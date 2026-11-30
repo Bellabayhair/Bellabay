@@ -3,11 +3,11 @@
      l'ASIN a été vérifié sur amazon.ca. L'achat, le paiement et la livraison
      se font sur Amazon : ce n'est jamais présenté comme une vente Bella Bay.
    - Attribution affiliée : renseigner BB_AMAZON_TAG avec l'identifiant
-     d'Associé de Bella (ex. « bellabay-20 ») dès l'inscription au programme
+     d'Associé de Bella (ex. « bellabay0c-20 ») dès l'inscription au programme
      d'Associés d'Amazon Canada. Tant qu'il est vide, le lien fonctionne
      mais aucune commission n'est attribuée. */
 (function () {
-  var BB_AMAZON_TAG = ""; // <-- identifiant Associés Amazon Canada de Bella Bay
+  var BB_AMAZON_TAG = "bellabay0c-20"; // <-- identifiant Associés Amazon Canada de Bella Bay
   var PRODUITS_AMAZON = [
     { match: "portofino", asin: "B01GXT75Y0", nom: "Sèche-cheveux Portofino BaBylissPRO" }
   ];
