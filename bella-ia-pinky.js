@@ -1,9 +1,9 @@
 /* ============================================================
-   BELLA IA v2 — copie du correctif Pinky (2026-11-27).
-   AUCUNE modification fonctionnelle dans ce fichier : les garde-fous
-   du correctif sont preserves a l'identique (amazon.ca dans la liste
-   blanche, Pinterest @bellabayca, aucun pourcentage ambassadrice).
-   L'enrichissement v3 vit dans index.corrige.v2.html (bloc Bella IA v3).
+   BELLA IA v2 — fusion v5.3 (2026-11-29) : base staging-v5.2
+   + liste blanche du live (amazon.ca) ; Pinterest @bellabaybeauty.
+   Garde-fous du correctif Pinky (2026-11-27) preserves :
+   amazon.ca dans la liste blanche, aucun pourcentage ambassadrice.
+   L'enrichissement v3 vit dans index.html (bloc Bella IA v3).
    ============================================================ */
 /* ============================================================================
    BELLA IA + PINKY — v5 (2026-11-25)
@@ -181,8 +181,8 @@
         { host: 'instagram.com', path: '/bella.bay.beauty/' },
         { host: 'www.tiktok.com', path: '/@bella.bay82' },
         { host: 'tiktok.com', path: '/@bella.bay82' },
-        { host: 'ca.pinterest.com', path: '/bellabayca/' },
-        { host: 'www.pinterest.com', path: '/bellabayca/' },
+        { host: 'ca.pinterest.com', path: '/bellabaybeauty/' },
+        { host: 'www.pinterest.com', path: '/bellabaybeauty/' },
         { host: 'www.google.com', path: '/maps/search/Bella+Bay+Laval' },
         { host: 'google.com', path: '/maps/search/Bella+Bay+Laval' },
         { host: 'www.youtube.com', path: '/@BB_Kids_story' },
@@ -672,7 +672,9 @@
         var toast = document.getElementById('bbCartToast');
         if (!toast) return;
         var txt = toast.querySelector('.bb-cart-toast-text');
-        if (txt) txt.textContent = 'Bella IA vous rappelle : ' + t('cartToast') + ' ' + n + ' ' + t('cartToastEnd');
+        var end = t('cartToastEnd');
+        if (n === 1) end = end.replace('article(s)', 'article').replace('item(s)', 'item');
+        if (txt) txt.textContent = 'Bella IA vous rappelle : ' + t('cartToast') + ' ' + n + ' ' + end;
         toast.hidden = false;
     }
     window.bbCartToastClose = function () {
