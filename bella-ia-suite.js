@@ -179,7 +179,7 @@
       tuile("🧠", "Bella Beauty Memory", "Vos préférences retenues sur votre appareil, avec votre consentement.", "memory") +
       tuile("🎁", "Bella Gift Designer", "Le créateur de paniers cadeaux Bella Bay.", "gift") +
       tuile("👑", "Bella VIP Concierge", "Rendez-vous et services à domicile, en un toucher.", "vip") +
-      tuile("🎮", "BB Kids AI", "Jeux éducatifs gratuits pour les enfants de 3 à 5 ans — 7 jeux et la Zone Squishy aux 266 modèles, sans aucun achat.", "kids") +
+      tuile("🎮", "BB Kids AI", "Jeux éducatifs gratuits pour les enfants de 3 à 5 ans — 9 jeux et la Zone Squishy aux 266 modèles, sans aucun achat.", "kids") +
       "</div></div>";
     var match = document.getElementById("bbBeautyMatch");
     if (match && match.parentNode) match.parentNode.insertBefore(sec, match);
