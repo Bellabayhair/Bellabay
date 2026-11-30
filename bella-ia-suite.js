@@ -179,6 +179,7 @@
       tuile("🧠", "Bella Beauty Memory", "Vos préférences retenues sur votre appareil, avec votre consentement.", "memory") +
       tuile("🎁", "Bella Gift Designer", "Le créateur de paniers cadeaux Bella Bay.", "gift") +
       tuile("👑", "Bella VIP Concierge", "Rendez-vous et services à domicile, en un toucher.", "vip") +
+      tuile("🎮", "BB Kids AI", "Jeux éducatifs gratuits pour les enfants de 3 à 5 ans — 7 jeux et la Zone Squishy aux 266 modèles, sans aucun achat.", "kids") +
       "</div></div>";
     var match = document.getElementById("bbBeautyMatch");
     if (match && match.parentNode) match.parentNode.insertBefore(sec, match);
@@ -192,6 +193,7 @@
         else if (a === "look") fenetre("✨ Complete My Look", "<p>Ouvrez n'importe quelle fiche produit : Bella IA y ajoute automatiquement les produits complémentaires du catalogue — un shampooing appelle son revitalisant, une extension appelle son soin, un outil appelle son protecteur.</p>");
         else if (a === "gift") { if (typeof openGiftBuilder === "function") openGiftBuilder(); else fenetre("🎁 Bella Gift Designer", "<p>Le créateur de panier cadeau se trouve dans le menu « 🎁 Panier cadeau » en haut du site.</p>"); }
         else if (a === "vip") fenetre("👑 Bella VIP Concierge", '<p>Services de coiffure à domicile — Montréal, Laval et Rive-Nord.</p><p><a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25d366;color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">Réserver sur WhatsApp</a></p><p>Ou posez votre question à Bella IA, en bas de l\'écran — elle répond et vous redirige, jour et nuit.</p>');
+        else if (a === "kids") { window.location.href = "bb-kids-ai.html"; }
       });
     });
   }
