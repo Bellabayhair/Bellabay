@@ -158,6 +158,24 @@
     brancherBoutons(div);
   }
 
+  /* ---------- BB Kids : choix par âge (3 / 4 / 5 ans) ---------- */
+  /* Les niveaux existent déjà dans bb-kids-ai.html (Petit poussin 3 ans,
+     Explorateur 4 ans, Super héros 5 ans) ; on ne fait que lier vers eux.
+     Aucun prix, aucun bouton d'achat : seulement des liens vers les jeux
+     gratuits. Le correctif 01 (liens profonds) doit être appliqué pour que
+     #niveau= et #jeu= ouvrent directement le bon jeu au bon niveau. */
+  function ouvrirKids() {
+    var f = fenetre("🎮 BB Kids AI — jeux gratuits, 3 à 5 ans",
+      '<p style="margin-top:4px">9 jeux éducatifs et la Zone Squishy aux 266 modèles — 100 % gratuits, sans aucun achat, sans publicité.</p>' +
+      '<p><strong>Quel âge a ton petit trésor ?</strong></p>' +
+      '<a href="bb-kids-ai.html#niveau=1" style="display:block;text-align:center;background:#fff8e1;color:#0d0a0c;border:2px solid #e8cf98;border-radius:12px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🌱 3 ans — Petit poussin, tout doux</a>' +
+      '<a href="bb-kids-ai.html#niveau=2" style="display:block;text-align:center;background:#fff8e1;color:#0d0a0c;border:2px solid #e8cf98;border-radius:12px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🌼 4 ans — Explorateur, un peu plus grand</a>' +
+      '<a href="bb-kids-ai.html#niveau=3" style="display:block;text-align:center;background:#fff8e1;color:#0d0a0c;border:2px solid #e8cf98;border-radius:12px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🌟 5 ans — Super héros, le plus grand défi</a>' +
+      '<a href="bb-kids-ai.html#jeux" style="display:block;text-align:center;background:linear-gradient(90deg,#b76e79,#c9a227);color:#fff;border-radius:999px;padding:12px;margin:10px 0 6px;text-decoration:none;font-weight:700">🎮 Voir les 9 jeux</a>' +
+      '<a href="bb-kids-ai.html#zone-squishy" style="display:block;text-align:center;background:#fff;color:#0d0a0c;border:1px solid #f0d9e2;border-radius:999px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🫧 Zone Squishy — 266 modèles</a>' +
+      '<p style="font-size:.85em;color:#5b4a4f">👨‍👩‍👧 Pour offrir un cadeau à un enfant, un parent peut utiliser le Gift Designer (🎁 ci-dessus) : la collection Univers Enfants arrive bientôt.</p>');
+  }
+
   /* ---------- Section hub Bella IA ---------- */
   function tuile(emoji, nom, desc, action) {
     return '<button type="button" data-suite="' + action + '" style="text-align:left;background:#fff;border:1px solid #f0d9e2;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 6px 16px rgba(13,10,12,.06)">' +
@@ -171,7 +189,7 @@
     sec.id = "bbIaSuite"; sec.className = "section";
     sec.style.background = "#fdf2f5";
     sec.innerHTML = '<div class="container"><div class="section-title"><small>BELLA IA — MORE THAN AN ASSISTANT</small><h2>L\'Expérience Beauté Bella IA</h2>' +
-      "<p>Six spécialistes beauté, branchées sur le vrai catalogue Bella Bay, prêtes à vous conseiller jour et nuit.</p></div>" +
+      "<p>Sept spécialistes beauté, branchées sur le vrai catalogue Bella Bay, prêtes à vous conseiller jour et nuit.</p></div>" +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">' +
       tuile("💇‍♀️", "Bella Hair Studio", "Diagnostic capillaire et routine sur mesure selon votre souci.", "hair") +
       tuile("🛍️", "Bella Personal Shopper", "Une sélection composée selon l'occasion et votre budget.", "shopper") +
@@ -193,7 +211,7 @@
         else if (a === "look") fenetre("✨ Complete My Look", "<p>Ouvrez n'importe quelle fiche produit : Bella IA y ajoute automatiquement les produits complémentaires du catalogue — un shampooing appelle son revitalisant, une extension appelle son soin, un outil appelle son protecteur.</p>");
         else if (a === "gift") { if (typeof openGiftBuilder === "function") openGiftBuilder(); else fenetre("🎁 Bella Gift Designer", "<p>Le créateur de panier cadeau se trouve dans le menu « 🎁 Panier cadeau » en haut du site.</p>"); }
         else if (a === "vip") fenetre("👑 Bella VIP Concierge", '<p>Services de coiffure à domicile — Montréal, Laval et Rive-Nord.</p><p><a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25d366;color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">Réserver sur WhatsApp</a></p><p>Ou posez votre question à Bella IA, en bas de l\'écran — elle répond et vous redirige, jour et nuit.</p>');
-        else if (a === "kids") { window.location.href = "bb-kids-ai.html"; }
+        else if (a === "kids") { ouvrirKids(); }
       });
     });
   }
