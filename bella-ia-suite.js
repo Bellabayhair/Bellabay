@@ -166,13 +166,13 @@
      #niveau= et #jeu= ouvrent directement le bon jeu au bon niveau. */
   function ouvrirKids() {
     var f = fenetre("🎮 BB Kids AI — jeux gratuits, 3 à 5 ans",
-      '<p style="margin-top:4px">9 jeux éducatifs et la Zone Squishy aux 266 modèles — 100 % gratuits, sans aucun achat, sans publicité.</p>' +
+      '<p style="margin-top:4px">9 jeux éducatifs et la Zone Squishy aux 253 modèles — 100 % gratuits, sans aucun achat, sans publicité.</p>' +
       '<p><strong>Quel âge a ton petit trésor ?</strong></p>' +
       '<a href="bb-kids-ai.html#niveau=1" style="display:block;text-align:center;background:#fff8e1;color:#0d0a0c;border:2px solid #e8cf98;border-radius:12px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🌱 3 ans — Petit poussin, tout doux</a>' +
       '<a href="bb-kids-ai.html#niveau=2" style="display:block;text-align:center;background:#fff8e1;color:#0d0a0c;border:2px solid #e8cf98;border-radius:12px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🌼 4 ans — Explorateur, un peu plus grand</a>' +
       '<a href="bb-kids-ai.html#niveau=3" style="display:block;text-align:center;background:#fff8e1;color:#0d0a0c;border:2px solid #e8cf98;border-radius:12px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🌟 5 ans — Super héros, le plus grand défi</a>' +
       '<a href="bb-kids-ai.html#jeux" style="display:block;text-align:center;background:linear-gradient(90deg,#b76e79,#c9a227);color:#fff;border-radius:999px;padding:12px;margin:10px 0 6px;text-decoration:none;font-weight:700">🎮 Voir les 9 jeux</a>' +
-      '<a href="bb-kids-ai.html#zone-squishy" style="display:block;text-align:center;background:#fff;color:#0d0a0c;border:1px solid #f0d9e2;border-radius:999px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🫧 Zone Squishy — 266 modèles</a>' +
+      '<a href="bb-kids-ai.html#zone-squishy" style="display:block;text-align:center;background:#fff;color:#0d0a0c;border:1px solid #f0d9e2;border-radius:999px;padding:12px;margin:6px 0;text-decoration:none;font-weight:700">🫧 Zone Squishy — 253 modèles</a>' +
       '<p style="font-size:.85em;color:#5b4a4f">👨‍👩‍👧 Pour offrir un cadeau à un enfant, un parent peut utiliser le Gift Designer (🎁 ci-dessus) : la collection Univers Enfants arrive bientôt.</p>');
   }
 
@@ -197,7 +197,7 @@
       tuile("🧠", "Bella Beauty Memory", "Vos préférences retenues sur votre appareil, avec votre consentement.", "memory") +
       tuile("🎁", "Bella Gift Designer", "Le créateur de paniers cadeaux Bella Bay.", "gift") +
       tuile("👑", "Bella VIP Concierge", "Rendez-vous et services à domicile, en un toucher.", "vip") +
-      tuile("🎮", "BB Kids AI", "Jeux éducatifs gratuits pour les enfants de 3 à 5 ans — 9 jeux et la Zone Squishy aux 266 modèles, sans aucun achat.", "kids") +
+      tuile("🎮", "BB Kids AI", "Jeux éducatifs gratuits pour les enfants de 3 à 5 ans — 9 jeux et la Zone Squishy aux 253 modèles, sans aucun achat.", "kids") +
       "</div></div>";
     var match = document.getElementById("bbBeautyMatch");
     if (match && match.parentNode) match.parentNode.insertBefore(sec, match);
