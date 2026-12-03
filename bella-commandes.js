@@ -15,6 +15,9 @@
         il survit à la fermeture du navigateur sur l'appareil de la cliente.
    C. Aucune confirmation détaillée pour la cliente.
       → bbRenderConfirmation() produit le récapitulatif HTML (échappé).
+      LOT 1 (3 déc. 2026) : le titre ne dit plus « commande confirmée » —
+      le paiement est « reçu », la commande est confirmée par Bella Bay
+      seulement après réception de la preuve de paiement de la cliente.
    D. Aucune transmission structurée de la commande à Bella Bay.
       → bbOrderHandoffLinks() génère des liens WhatsApp et courriel
         PRÉ-REMPLIS avec le détail complet. Le module n'envoie RIEN tout
@@ -486,9 +489,9 @@
             : '';
         return '<div style="background:linear-gradient(135deg,#fdf2f5,#fffaf0);border:1.5px solid #c9a45c;border-radius:14px;padding:20px 16px;margin-top:14px;color:#5b2333;">'
             + '<div style="font-size:34px;line-height:1;text-align:center;">\uD83D\uDC1A\u2728</div>'
-            + '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:24px;margin:8px 0 4px;text-align:center;">Merci ! Votre commande est confirmée.</h3>'
+            + '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:24px;margin:8px 0 4px;text-align:center;">Paiement reçu — merci !</h3>'
             + '<p style="font-size:14px;line-height:1.6;margin:0 0 4px;text-align:center;">Commande PayPal : <strong>' + escapeHtml(order.orderId) + '</strong> · Statut : ' + escapeHtml(order.statutPayPal) + '</p>'
-            + '<p style="font-size:13px;line-height:1.6;margin:0 0 12px;text-align:center;color:#766d70;">Un reçu officiel PayPal vous est envoyé par courriel par PayPal. Conservez ce numéro de commande.</p>'
+            + '<p style="font-size:13px;line-height:1.6;margin:0 0 12px;text-align:center;color:#766d70;">Un reçu officiel PayPal vous est envoyé par courriel par PayPal. Conservez ce numéro de commande. Retrouvez cette commande à tout moment sur cet appareil, dans la page <a href="mes-commandes.html" style="color:#d63384;font-weight:600;">Mes commandes</a>.</p>'
             + '<table style="width:100%;border-collapse:collapse;font-size:14px;background:#ffffff;border:1px solid #ead9c2;border-radius:10px;overflow:hidden;">'
             + '<thead><tr style="background:#fdf2f5;"><th style="padding:6px 8px;text-align:left;">Article</th><th style="padding:6px 8px;">Qté</th><th style="padding:6px 8px;text-align:right;">Total</th></tr></thead>'
             + '<tbody>' + rows + '</tbody></table>'
@@ -501,8 +504,8 @@
             + (order.adresseLivraison.complete
                 ? '<p style="font-size:13px;line-height:1.6;margin:10px 0 0;">Livraison à : ' + escapeHtml(order.adresseLivraison.complete) + '</p>' : '')
             + '<p style="font-size:13px;line-height:1.7;margin:12px 0 6px;"><strong>Prochaines étapes :</strong><br>'
-            + '1. Transmettez votre commande à Bella Bay en un toucher (bouton ci-dessous) pour déclencher sa préparation.<br>'
-            + '2. Bella Bay confirme la préparation et l’expédition sur WhatsApp.<br>'
+            + '1. Transmettez votre preuve de paiement à Bella Bay en un toucher (bouton ci-dessous) : c\'est à ce moment-là que Bella Bay confirme votre commande et lance sa préparation.<br>'
+            + '2. Bella Bay vous confirme la préparation et l’expédition sur WhatsApp.<br>'
             + '3. Suivi et questions : WhatsApp 514-582-2856.</p>'
             + '<p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap;">'
             + '<a href="' + escapeHtml(links.whatsapp) + '" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#ffffff;padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;">Transmettre ma commande sur WhatsApp</a>'

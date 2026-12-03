@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes commandes — Bella Bay</title>
+<meta name="description" content="Bella Bay — retrouvez vos commandes passées sur bellabay.ca, sur cet appareil. Envoyez votre preuve de paiement sur WhatsApp pour confirmation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:#fdf2f5;color:#5b2333;line-height:1.6}
+  a{color:#d63384}
+  header{background:#0d0d0d;color:#f5d98b;padding:18px 20px;text-align:center}
+  header .brand{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;letter-spacing:1px;color:#f5d98b;text-decoration:none}
+  header nav{margin-top:8px;font-size:13px}
+  header nav a{color:#f5d98b;text-decoration:none;margin:0 10px;font-weight:600}
+  header nav a:hover{text-decoration:underline}
+  main{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-family:'Cormorant Garamond',serif;font-size:36px;color:#292126;text-align:center;margin:6px 0 4px}
+  .subtitle{text-align:center;color:#766d70;font-size:14px;margin:0 0 8px}
+  .honest{background:#fff;border:1px solid #ead9c2;border-left:4px solid #c9a45c;border-radius:10px;padding:14px 16px;font-size:13.5px;margin:18px 0 26px}
+  .honest strong{color:#292126}
+  .order{background:#fff;border:1.5px solid #c9a45c;border-radius:14px;padding:20px 18px;margin-bottom:20px;box-shadow:0 2px 12px rgba(91,35,51,.06)}
+  .order h2{font-family:'Cormorant Garamond',serif;font-size:22px;color:#292126;margin:0 0 2px}
+  .order .meta{font-size:13px;color:#766d70;margin:0 0 10px}
+  .order .status{display:inline-block;background:#fdf2f5;border:1px solid #c9a45c;color:#5b2333;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:4px 0 12px}
+  .order table{width:100%;border-collapse:collapse;font-size:14px}
+  .order th{background:#fdf2f5;text-align:left;padding:6px 8px}
+  .order td{padding:6px 8px;border-top:1px solid #f3e2e8}
+  .order .totals{margin-top:10px;font-size:14px}
+  .order .totals p{margin:2px 0}
+  .order .addr{font-size:13px;color:#766d70;margin:10px 0 0}
+  .order .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
+  .btn-wa{background:#25D366;color:#fff}
+  .btn-dark{background:#241a1f;color:#f5d98b}
+  .btn-ghost{background:transparent;border:1px solid #c9a45c;color:#d63384}
+  .empty{background:#fff;border:1.5px solid #c9a45c;border-radius:14px;padding:28px 20px;text-align:center}
+  .empty h2{font-family:'Cormorant Garamond',serif;font-size:24px;color:#292126;margin:0 0 8px}
+  .empty p{font-size:14px;margin:0 0 10px}
+  .back{text-align:center;margin-top:26px}
+  footer{background:#0d0d0d;color:#cfc4c8;text-align:center;padding:22px 16px;font-size:12.5px;line-height:2}
+  footer a{color:#f5d98b;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Bella Bay</a>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="index.html#boutique">Boutique</a>
+    <a href="mes-commandes.html">Mes commandes</a>
+    <a href="index.html#bb-cgv">Conditions de vente</a>
+  </nav>
+</header>
+<main>
+  <h1>Mes commandes</h1>
+  <p class="subtitle">Vos commandes passées sur bellabay.ca, sur cet appareil.</p>
+  <div class="honest">
+    <strong>Bon à savoir :</strong> vos commandes sont conservées <strong>uniquement sur cet appareil</strong>
+    (dans votre navigateur) — elles ne sont visibles que sur l'appareil utilisé pour l'achat.
+    Bella Bay ne les reçoit pas automatiquement : après chaque paiement, envoyez votre preuve
+    de paiement sur WhatsApp (bouton sous chaque commande) pour que Bella Bay confirme
+    votre commande et prépare votre colis. Si vous changez d'appareil ou effacez les données
+    de votre navigateur, l'historique disparaît — conservez votre reçu PayPal, envoyé par courriel par PayPal.
+  </div>
+  <div id="bbOrdersList"><p style="text-align:center;color:#766d70;">Chargement de vos commandes…</p></div>
+  <p class="back"><a class="btn btn-dark" href="index.html#boutique">← Retour à la boutique</a></p>
+</main>
+<footer>
+  Bella Bay — Laval, Québec, Canada · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · WhatsApp <a href="https://wa.me/15145822856" target="_blank" rel="noopener">514-582-2856</a><br>
+  Paiement sécurisé par PayPal · Livraison gratuite · Code BELLA : −10 %
+</footer>
+<script src="bella-commandes.js"></script>
+<script>
+(function(){
+  'use strict';
+  var WHATSAPP = '15145822856';
+  var EMAIL = 'bellabay.coiffure@gmail.com';
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function money(n){
+    var v = Number(n);
+    if(isNaN(v)) return '—';
+    return v.toFixed(2).replace('.', ',') + ' $';
+  }
+  function fmtDate(iso){
+    try { return new Date(iso).toLocaleString('fr-CA', {dateStyle:'long', timeStyle:'short'}); }
+    catch(e){ return iso || '—'; }
+  }
+  function loadOrders(){
+    if(typeof bbGetOrders === 'function'){ try { return bbGetOrders() || []; } catch(e){} }
+    try {
+      var arr = JSON.parse(localStorage.getItem('bbOrdersV1') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function handoffLinks(order){
+    if(typeof bbOrderHandoffLinks === 'function'){ try { return bbOrderHandoffLinks(order); } catch(e){} }
+    var lines = ['NOUVELLE COMMANDE BELLA BAY — ' + order.orderId,
+      'Date : ' + order.date, 'Statut PayPal : ' + (order.statutPayPal || ''),
+      '', 'ARTICLES :'];
+    (order.articles || []).forEach(function(a){
+      lines.push('• ' + a.quantite + ' × ' + a.titre + ' — ' + money(a.totalLigne));
+    });
+    lines.push('', 'TOTAL PAYÉ : ' + money(order.total) + ' ' + (order.devise || 'CAD'));
+    var texte = lines.join('\n');
+    return {
+      whatsapp: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texte),
+      courriel: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Commande Bella Bay ' + order.orderId) + '&body=' + encodeURIComponent(texte)
+    };
+  }
+  function renderOrder(order){
+    var links = handoffLinks(order);
+    var rows = (order.articles || []).map(function(a){
+      return '<tr><td>' + esc(a.titre) + (a.variante ? '<br><span style="color:#766d70;font-size:12px;">' + esc(a.variante) + '</span>' : '') + '</td>'
+        + '<td style="text-align:center;">' + esc(a.quantite) + '</td>'
+        + '<td style="text-align:right;">' + esc(money(a.totalLigne)) + '</td></tr>';
+    }).join('');
+    var rabais = (Number(order.rabais) > 0)
+      ? '<p>Rabais' + (order.codePromo ? ' (' + esc(order.codePromo) + ' −10 %)' : '') + ' : −' + esc(money(order.rabais)) + '</p>' : '';
+    var statut = esc(order.statutPayPal || 'INCONNU');
+    var addr = order.adresseLivraison && order.adresseLivraison.complete
+      ? '<p class="addr">Livraison à : ' + esc(order.adresseLivraison.complete) + '</p>' : '';
+    return '<article class="order">'
+      + '<h2>Commande ' + esc(order.orderId) + '</h2>'
+      + '<p class="meta">' + esc(fmtDate(order.date)) + ' · Payée par PayPal · ' + esc(order.devise || 'CAD') + '</p>'
+      + '<span class="status">⏳ Confirmation Bella Bay : en attente — envoyez votre preuve de paiement ci-dessous</span>'
+      + '<table><thead><tr><th>Article</th><th style="text-align:center;">Qté</th><th style="text-align:right;">Total</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      + '<div class="totals"><p>Sous-total : ' + esc(money(order.sousTotal)) + '</p>' + rabais
+      + '<p>Livraison : Gratuite</p>'
+      + '<p><strong>Total payé : ' + esc(money(order.total)) + ' ' + esc(order.devise || 'CAD') + '</strong></p></div>'
+      + addr
+      + '<div class="actions"><a class="btn btn-wa" href="' + esc(links.whatsapp) + '" target="_blank" rel="noopener">Envoyer ma preuve sur WhatsApp</a>'
+      + '<a class="btn btn-dark" href="' + esc(links.courriel) + '">Envoyer par courriel</a></div>'
+      + '<p style="font-size:12.5px;color:#766d70;margin:12px 0 0;">Statut PayPal : ' + statut + ' — un reçu officiel vous a été envoyé par courriel par PayPal.</p>'
+      + '</article>';
+  }
+  function render(){
+    var box = document.getElementById('bbOrdersList');
+    var orders = loadOrders();
+    orders.sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+    if(!orders.length){
+      box.innerHTML = '<div class="empty"><h2>Aucune commande sur cet appareil</h2>'
+        + '<p>Vous n’avez pas encore de commande enregistrée sur cet appareil, ou l’historique a été effacé.</p>'
+        + '<p>Les commandes ne sont visibles que sur l’appareil utilisé pour l’achat : si vous avez commandé depuis un autre téléphone ou un autre navigateur, retrouvez votre commande là-bas — ou avec votre reçu PayPal (envoyé par courriel par PayPal).</p>'
+        + '<p style="margin-top:16px;"><a class="btn btn-dark" href="index.html#boutique">Découvrir la boutique</a> '
+        + '<a class="btn btn-ghost" href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener">Contacter Bella Bay sur WhatsApp</a></p></div>';
+      return;
+    }
+    box.innerHTML = orders.map(renderOrder).join('');
+  }
+  render();
+})();
+</script>
+</body>
+</html>
