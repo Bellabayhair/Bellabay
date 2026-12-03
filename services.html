@@ -4,66 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services à domicile — Laval, Montréal & Rive-Nord — Bella Bay</title>
-<meta name="description" content="Services de beauté à domicile Bella Bay à Laval, Montréal et sur la Rive-Nord : coloration, mèches, balayage, botox, kératine, extensions.">
+<meta name="description" content="Services de beauté à domicile Bella Bay à Laval, Montréal et sur la Rive-Nord.">
 <link rel="canonical" href="https://bellabay.ca/services.html">
-<meta property="og:title" content="Services à domicile — Bella Bay">
+<meta property="og:title" content="Services à domicile — Laval, Montréal & Rive-Nord — Bella Bay">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bellabay.ca/services.html">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:image" content="https://bellabay.ca/img/balayage-ice-cool-tones.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--gold-dark:#8c6d2d;--gold-light:#e8cf98;--blush:#fbeef1;--pink:#f3d3dc;--rose:#cf8fa1;--rose-dark:#9d6173;--cream:#fffafa;--ivory:#fffdf8;--text:#292124;--line:#ead9c2;--shadow-luxe:0 24px 48px rgba(33,23,25,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+a{color:var(--gold-dark)}
+.bb-header{background:var(--ivory);border-bottom:1px solid var(--line);padding:18px 24px;text-align:center}
+.bb-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:.14em;color:var(--text);text-decoration:none}
+.bb-logo span{color:var(--gold)}
+.bb-fil{max-width:960px;margin:0 auto;padding:16px 24px 0;font-size:.82rem;color:#7a6a70}
+.bb-fil a{text-decoration:none}
+.bb-fil a:hover{text-decoration:underline}
+.bb-main{max-width:960px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+@media(max-width:720px){.bb-main{grid-template-columns:1fr}}
+.bb-photo{background:var(--white,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-luxe);padding:14px}
+.bb-photo img{width:100%;height:auto;display:block;border-radius:8px}
+.bb-infos h1{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;line-height:1.2;margin-bottom:10px}
+.bb-marque{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-dark);margin-bottom:14px}
+.bb-prix{font-size:1.6rem;font-weight:600;color:var(--gold-dark);margin-bottom:6px}
+.bb-dispo{font-size:.9rem;color:#3e7d4e;margin-bottom:18px}
+.bb-desc{font-size:.95rem;margin-bottom:22px}
+.bb-desc p{margin-bottom:10px}
+.bb-type{font-size:.85rem;color:#7a6a70;margin-bottom:22px}
+.bb-btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:600;letter-spacing:.04em}
+.bb-btn:hover{background:var(--gold-dark)}
+.bb-btn-secondaire{background:transparent;color:var(--gold-dark);border:1.5px solid var(--gold);margin-left:10px}
+.bb-livraison{font-size:.88rem;color:#5b2333;margin:14px 0 8px}
+.bb-footer{border-top:1px solid var(--line);background:var(--blush);text-align:center;padding:22px;font-size:.85rem;color:#7a6a70;margin-top:12px}
+.bb-footer a{text-decoration:none}
+</style>
+<style>
+.bb-grid{max-width:960px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:720px){.bb-grid{grid-template-columns:1fr}}
+.bb-hero{max-width:960px;margin:0 auto;padding:36px 24px 8px;text-align:center}
+.bb-hero h1{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;line-height:1.2;margin-bottom:12px}
+.bb-box{max-width:960px;margin:0 auto 24px;padding:18px 24px;background:var(--blush);border:1px solid var(--line);border-radius:14px;text-align:center;font-size:.95rem}
+</style>
 </head>
 <body>
-<header class="bb-top">
-<a class="bb-logo" href="index.html">BELLA <span>BAY</span></a>
-<nav aria-label="Navigation principale">
-<a href="index.html">Accueil</a>
-<a href="hair.html">Hair</a>
-<a href="beauty.html">Beauty</a>
-<a href="cils.html">Cils</a>
-<a href="bijoux.html">Bijoux</a>
-<a href="coffrets.html">Coffrets</a>
-<a href="services.html" aria-current="page">Services</a>
-<a href="noel.html">🎄 Noël</a>
-<a href="infos.html">Infos</a>
-<a class="bb-wa" href="https://wa.me/15145822856">WhatsApp</a>
-</nav>
-</header>
+<header class="bb-header"><a class="bb-logo" href="index.html">BELLA <span>BAY</span></a></header>
+<nav class="bb-fil" aria-label="Nos univers" style="text-align:center;font-size:.9rem;"><a href="index.html">Accueil</a> · <a href="hair.html">Hair</a> · <a href="beauty.html">Beauty</a> · <a href="cils.html">Cils</a> · <a href="bijoux.html">Bijoux</a> · <a href="coffrets.html">Coffrets</a> · <a href="services.html" style="color:#8c6d2d;font-weight:700;text-decoration:underline;">Services</a></nav>
 <main>
-<section class="hero">
-<img class="bg" src="img/balayage-ice-cool-tones.jpg" alt="Balayage aux tons froids, service Bella Bay">
-<div class="shade"></div>
-<div class="txt">
-<h1>Le salon, chez vous.</h1>
-<p class="lead">Laval · Montréal · Rive-Nord — à domicile.</p>
-<p><a class="btn" href="https://wa.me/15145822856">Réserver sur WhatsApp</a></p>
-</div>
-</section>
-<p class="proof"><strong>★★★★★ 5,0/5 — Toutes nos clientes nous donnent 5 étoiles.</strong></p>
+<div class="bb-hero"><h1>Services à domicile — Laval, Montréal & Rive-Nord</h1><p style="font-size:1rem;">La beauté vient à vous. Nos services de beauté à domicile à Laval, Montréal et sur la Rive-Nord : on s’occupe de vous, chez vous, avec des produits Bella Bay.</p></div>
+<p style="text-align:center;font-size:1.05rem;"><strong>★★★★★ 5,0/5 — Toutes nos clientes nous donnent 5 étoiles.</strong></p>
+<div class="bb-grid">
 
-<section class="wrap">
-<h2>Nos services</h2>
-<p class="intro">−10 % sur tous les services avec le code BELLA.</p>
-<ul class="serv">
-<li><span>Coloration + Brushing</span><span class="price">99 $</span></li>
-<li><span>Mèches</span><span class="price">dès 180 $</span></li>
-<li><span>Balayage / Ombré</span><span class="price">dès 160 $</span></li>
-<li><span>Botox capillaire</span><span class="price">dès 195 $</span></li>
-<li><span>Kératine</span><span class="price">180 $</span></li>
-<li><span>Extensions Tape-in</span><span class="price">dès 150 $</span></li>
-</ul>
-<p class="note">📷 Photos réelles des services (avant / après, à domicile) à fournir.</p>
-<p class="center" style="margin-top:22px"><a class="btn" href="https://wa.me/15145822856">Réserver sur WhatsApp — 514-582-2856</a></p>
-</section>
+</div>
+<div style="max-width:960px;margin:0 auto;padding:0 24px 24px;"><ul style="list-style:none;padding:0;"><li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coloration de base + Brushing</strong><br><span style="font-size:.85rem;color:#7a6a70;">Promotion du moment · Brushing inclus · Transport inclus à Laval, Montréal et Rive-Nord</span></span><span class="bb-prix" style="white-space:nowrap;">99 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coloration racines</strong><br><span style="font-size:.85rem;color:#7a6a70;">Retouche des racines pour raviver votre couleur</span></span><span class="bb-prix" style="white-space:nowrap;">75 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coloration globale</strong><br><span style="font-size:.85rem;color:#7a6a70;">Une couleur complète et uniforme, de la racine aux pointes</span></span><span class="bb-prix" style="white-space:nowrap;">95 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coloration globale + flash</strong><br><span style="font-size:.85rem;color:#7a6a70;">Couleur complète perfectionnée avec un peu de flash</span></span><span class="bb-prix" style="white-space:nowrap;">120 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Mèches</strong><br><span style="font-size:.85rem;color:#7a6a70;">Des mèches lumineuses pour apporter dimension et profondeur</span></span><span class="bb-prix" style="white-space:nowrap;">dès 180 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Mèches au bonnet</strong><br><span style="font-size:.85rem;color:#7a6a70;">Des mèches lumineuses réalisées au bonnet</span></span><span class="bb-prix" style="white-space:nowrap;">dès 120 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Mèches au bonnet + couleur fantaisie</strong><br><span style="font-size:.85rem;color:#7a6a70;">Mèches au bonnet avec une couleur fantaisie</span></span><span class="bb-prix" style="white-space:nowrap;">180 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Botox capillaire</strong><br><span style="font-size:.85rem;color:#7a6a70;">Un soin profond pour améliorer la douceur, la brillance et la fibre</span></span><span class="bb-prix" style="white-space:nowrap;">dès 195 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Lissage à la kératine</strong><br><span style="font-size:.85rem;color:#7a6a70;">Une technique qui aide à discipliner et lisser durablement vos cheveux</span></span><span class="bb-prix" style="white-space:nowrap;">180 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Ombré / Balayage</strong><br><span style="font-size:.85rem;color:#7a6a70;">Un vrai balayage — un dégradé lumineux, base foncée vers pointes claires</span></span><span class="bb-prix" style="white-space:nowrap;">dès 160 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Extensions Tape-in</strong><br><span style="font-size:.85rem;color:#7a6a70;">Ajoutez longueur, volume ou les deux · Autres méthodes : sur consultation</span></span><span class="bb-prix" style="white-space:nowrap;">dès 150 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coloration fantaisie</strong><br><span style="font-size:.85rem;color:#7a6a70;">Des couleurs créatives et personnalisées pour un look unique</span></span><span class="bb-prix" style="white-space:nowrap;">120 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Contouring</strong><br><span style="font-size:.85rem;color:#7a6a70;">Une coloration placée autour du visage pour mettre les traits en valeur</span></span><span class="bb-prix" style="white-space:nowrap;">90 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Traitement capillaire</strong><br><span style="font-size:.85rem;color:#7a6a70;">Un soin professionnel pour hydrater, nourrir et revitaliser la chevelure</span></span><span class="bb-prix" style="white-space:nowrap;">80 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coupe + brushing</strong><br><span style="font-size:.85rem;color:#7a6a70;">Une coupe soignée, terminée par un brushing impeccable</span></span><span class="bb-prix" style="white-space:nowrap;">95 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coupe seulement</strong><br><span style="font-size:.85rem;color:#7a6a70;">Une coupe classique soignée, adaptée à votre visage</span></span><span class="bb-prix" style="white-space:nowrap;">75 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coupe stylisée</strong><br><span style="font-size:.85rem;color:#7a6a70;">Effilage, amincissant, asymétrique, coupe flyé, style fantasy</span></span><span class="bb-prix" style="white-space:nowrap;">100 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coupe stylisée + couleur</strong><br><span style="font-size:.85rem;color:#7a6a70;">Coupe stylisée avec une couleur</span></span><span class="bb-prix" style="white-space:nowrap;">180 $</span></li>
+<li style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);"><span><strong>Coupe stylisée + couleur fantaisie</strong><br><span style="font-size:.85rem;color:#7a6a70;">Coupe stylisée avec une couleur fantaisie</span></span><span class="bb-prix" style="white-space:nowrap;">dès 225 $</span></li></ul><p style="text-align:center;margin-top:16px;"><strong>-10 % sur tous les services avec le code BELLA.</strong><br>Service privé mobile, directement chez vous.</p><div style="text-align:center;"><a class="bb-btn" href="https://wa.me/15145822856">Réserver sur WhatsApp — 514-582-2856</a></div></div>
+<div class="bb-box"><strong>Livraison rapide</strong> partout au Canada et dans le monde — coffrets, maquillage, shampooing et accessoires prêts à partir.<br>
+<strong>Concours de 250 $ — tirage le 25 décembre 2026 !</strong><br>
+Code BELLA : -10 % sur votre commande · WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a></div>
+<div style="text-align:center;margin-bottom:32px;"><a class="bb-btn" href="index.html#boutique">Découvrir la boutique — Code BELLA : -10 %</a></div>
 </main>
-<footer>
-<strong>Bella Bay — La beauté a son adresse. <em>Beauty without borders.</em></strong><br>
-WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a><br>
-Paiement sécurisé par PayPal — paiement par carte (Stripe) bientôt disponible.<br>
-Livraison partout dans le monde — normale 7 à 15 jours · express 3 à 5 jours. Retours 14 jours.<br>
-Instagram <a href="https://www.instagram.com/bella.bay.beauty">@bella.bay.beauty</a> · Facebook : Bella Bay · <a href="infos.html">Infos : livraison, retours, quiz, parrainage</a>
+<footer class="bb-footer">
+  <strong>Bella Bay — La beauté a son adresse. <em>Beauty without borders.</em></strong><br>
+  Paiement sécurisé par PayPal — paiement par carte (Stripe) bientôt disponible.<br>
+  Livraison rapide partout au Canada et dans le monde. Code BELLA : -10 %.<br>
+  WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · Services à domicile : Laval, Montréal, Rive-Nord.<br>
+  Concours de 250 $ — tirage le 25 décembre 2026.
 </footer>
 </body>
 </html>
