@@ -41,7 +41,7 @@
     /* ---------- Textes FR / EN ---------- */
     var TXT = {
         fr: {
-            pinkyHello: 'Bonjour, je suis Pinky — la gardienne de Bella Bay. Je veille sur ce site et je t’avertis si un lien me semble suspect.',
+            pinkyHello: 'Bonjour, je suis Bella IA. Pour ta sécurité, ne clique jamais sur un lien suspect et ne donne jamais ton mot de passe ni tes informations de paiement.',
             pinkyWatch: 'Surveillance active',
             pinkyLinksOk: 'liens officiels vérifiés',
             pinkyNoAlert: 'aucune alerte aujourd’hui',
@@ -50,12 +50,12 @@
             findLook: 'Trouver mon look',
             boxes: 'Coffrets Bella Bay',
             security: 'Sécurité du site',
-            warnTitle: 'Pinky t’arrête ici',
+            warnTitle: 'Lien non vérifié',
             warnText: 'Ce lien ne fait pas partie des liens officiels de Bella Bay. Il peut être une imitation : ne donne jamais ton mot de passe ni tes informations de paiement après avoir cliqué un lien inconnu.',
             warnUrl: 'Lien signalé :',
             warnBack: 'Revenir en sécurité',
             warnGo: 'Ouvrir quand même',
-            warnLogged: 'Cette alerte est notée dans le tableau de sécurité (Espace Bella Bay, en bas de page).',
+            warnLogged: 'Cette alerte est notée dans la case Sécurité et normes du Québec, en bas de page.',
             lookTitle: 'Complétez votre look',
             lookSub: 'Pour aller avec ce produit, Bella Bay vous suggère :',
             cartReminderTitle: 'Rappel de panier',
@@ -73,7 +73,7 @@
             matchAdd: '+ Panier'
         },
         en: {
-            pinkyHello: 'Hello, I’m Pinky — Bella Bay’s guardian. I watch over this site and warn you if a link looks suspicious.',
+            pinkyHello: 'Hello, I’m Bella IA. For your safety, never click a suspicious link and never share your password or payment details.',
             pinkyWatch: 'Watch active',
             pinkyLinksOk: 'official links checked',
             pinkyNoAlert: 'no alert today',
@@ -82,12 +82,12 @@
             findLook: 'Find my look',
             boxes: 'Bella Bay gift boxes',
             security: 'Site security',
-            warnTitle: 'Pinky is stopping you here',
+            warnTitle: 'Unverified link',
             warnText: 'This link is not one of Bella Bay’s official links. It could be an imitation: never enter your password or payment details after clicking an unknown link.',
             warnUrl: 'Flagged link:',
             warnBack: 'Go back safely',
             warnGo: 'Open anyway',
-            warnLogged: 'This alert is recorded in the security dashboard (Bella Bay Space, at the bottom of the page).',
+            warnLogged: 'This alert is recorded in the Security and Quebec standards box, at the bottom of the page.',
             lookTitle: 'Complete your look',
             lookSub: 'To go with this product, Bella Bay suggests:',
             cartReminderTitle: 'Cart reminder',
@@ -108,10 +108,11 @@
     function t(k) { var L = TXT[lang()] || TXT.fr; return L[k] || TXT.fr[k] || k; }
 
     /* ==========================================================================
-       1. PINKY — mascotte interactive reliee a Bella IA
-       v5.1 : Pinky n'apparait plus a l'entree (ni bouton flottant, ni panneau,
-       ni bulle). Elle ne sort plus que dans Bella IA pour la securite, et
-       dans la modale d'alerte lien suspect + le tableau de securite.
+       1. PINKY — visible UNIQUEMENT dans la case Securite et normes du
+       Quebec (#bbSecurityAdmin). Plus de modale d'alerte (aucun pop-up),
+       plus de reponse Pinky dans Bella IA. La verification des liens
+       continue en arriere-plan ; les alertes sont notees dans la case
+       Securite.
        Visuel : illustration SVG (leopard stylise, yeux roses). Ce n’est pas
        une photo d’un vrai animal et ce n’est pas le logo officiel v4.
        ========================================================================== */
@@ -235,16 +236,12 @@
     }
 
     var __bbPinkyPendingUrl = null;
+    /* Plus de modale d'alerte (directive 3 dec. 2026 : aucun pop-up Pinky).
+       La verification des liens continue en arriere-plan et les alertes
+       restent visibles uniquement dans la case Securite et normes du Quebec. */
     function bbPinkyShowWarning(url, reason) {
-        var m = document.getElementById('bbPinkyWarnModal');
-        if (!m) { window.open(url, '_blank', 'noopener'); return; }
-        __bbPinkyPendingUrl = url;
-        var u = document.getElementById('bbPinkyWarnUrl');
-        if (u) u.textContent = url;
-        var r = document.getElementById('bbPinkyWarnReason');
-        if (r) r.textContent = reason;
-        m.classList.add('active');
-        document.body.classList.add('modal-open');
+        bbPinkyLogAlert(url, reason);
+        if (url) window.open(url, '_blank', 'noopener');
     }
     window.bbPinkyWarnClose = function () {
         var m = document.getElementById('bbPinkyWarnModal');
@@ -715,9 +712,7 @@
        INITIALISATION
        ========================================================================== */
     function bbPinkyInit() {
-        /* Visuel Pinky dans la modale d'alerte securite (v5.1 : FAB, panneau et bulle retires de l'entree). */
-        var warnAv = document.getElementById('bbPinkyWarnAvatar');
-        if (warnAv && !warnAv.querySelector('svg')) warnAv.innerHTML = PINKY_SVG;
+        /* Plus de visuel Pinky : la modale d'alerte est retiree (directive 3 dec. 2026). */
 
         /* Restaurer le consentement rappel panier. */
         var consent = document.getElementById('bbCartReminderConsent');
