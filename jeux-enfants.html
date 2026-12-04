@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎮 Jeux gratuits pour enfants — Bella Bay</title>
+<meta name="description" content="Jeux gratuits pour enfants sur Bella Bay : jeu de mémoire de Noël, quiz pour enfants et coloriage de Noël. 100 % gratuit, sans inscription, directement dans le navigateur.">
+<link rel="canonical" href="https://bellabay.ca/jeux-enfants.html">
+<meta property="og:title" content="🎮 Jeux gratuits pour enfants — Bella Bay">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bellabay.ca/jeux-enfants.html">
+<meta property="og:locale" content="fr_CA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--gold-dark:#8c6d2d;--gold-light:#e8cf98;--blush:#fbeef1;--pink:#f3d3dc;--rose:#cf8fa1;--rose-dark:#9d6173;--cream:#fffafa;--ivory:#fffdf8;--text:#292124;--line:#ead9c2;--shadow-luxe:0 24px 48px rgba(33,23,25,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+a{color:var(--gold-dark)}
+.bb-header{background:var(--ivory);border-bottom:1px solid var(--line);padding:18px 24px;text-align:center}
+.bb-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:.14em;color:var(--text);text-decoration:none}
+.bb-logo span{color:var(--gold)}
+.bb-nav{max-width:960px;margin:0 auto;padding:14px 24px 0;font-size:.92rem;text-align:center}
+.bb-nav a{text-decoration:none;margin:0 4px}
+.bb-nav a:hover{text-decoration:underline}
+.bb-fil{max-width:960px;margin:0 auto;padding:12px 24px 0;font-size:.82rem;color:#7a6a70}
+.bb-fil a{text-decoration:none}
+.bb-main{max-width:960px;margin:0 auto;padding:24px}
+.bb-hero{text-align:center;margin-bottom:8px}
+.bb-hero h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;line-height:1.2}
+.bb-hero p{font-size:1.02rem;margin-top:6px}
+.bb-box{background:var(--blush);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0;font-size:.95rem}
+.bb-box strong{color:var(--gold-dark)}
+.bb-btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:600;letter-spacing:.04em;margin:4px}
+.bb-btn:hover{background:var(--gold-dark)}
+.bb-btn-secondaire{background:transparent;color:var(--gold-dark);border:1.5px solid var(--gold)}
+.bb-btn-secondaire:hover{background:var(--blush);color:var(--gold-dark)}
+.bb-game{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-luxe);padding:22px;margin:28px 0}
+.bb-game h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:4px}
+.bb-game .bb-regle{font-size:.92rem;color:#7a6a70;margin-bottom:16px}
+.bb-score{font-weight:600;color:var(--gold-dark);margin:10px 0}
+.bb-small-btn{display:inline-block;background:var(--gold);color:#fff;border:none;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:600;font-family:'Montserrat',sans-serif;font-size:.92rem}
+.bb-small-btn:hover{background:var(--gold-dark)}
+.bb-small-btn.light{background:transparent;color:var(--gold-dark);border:1.5px solid var(--gold)}
+/* Mémoire */
+#memoire-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto}
+@media(max-width:480px){#memoire-grille{grid-template-columns:repeat(3,1fr)}}
+.carte{aspect-ratio:1;border:none;border-radius:12px;font-size:2rem;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;box-shadow:0 4px 10px rgba(33,23,25,.15);transition:transform .15s}
+.carte:hover{transform:scale(1.04)}
+.carte.retournee{background:#fff;border:2px solid var(--gold);box-shadow:none}
+.carte.trouvee{background:var(--blush);border:2px solid var(--rose);box-shadow:none;cursor:default}
+/* Quiz */
+.quiz-reponse{display:block;width:100%;text-align:left;background:var(--ivory);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;font-family:'Montserrat',sans-serif;font-size:1rem;cursor:pointer;color:var(--text)}
+.quiz-reponse:hover{border-color:var(--gold)}
+.quiz-reponse.bonne{background:#e6f4e6;border-color:#3e7d4e}
+.quiz-reponse.mauvaise{background:#fbeaea;border-color:#b23a3a}
+.quiz-reponse:disabled{cursor:default;opacity:.75}
+/* Coloriage */
+#palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.couleur{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.couleur.choisie{border-color:var(--text);transform:scale(1.12)}
+#coloriage-svg{display:block;margin:0 auto;max-width:420px;width:100%;height:auto}
+#coloriage-svg [data-zone]{cursor:pointer;stroke:#fff;stroke-width:2}
+.bb-footer{border-top:1px solid var(--line);background:var(--blush);text-align:center;padding:22px;font-size:.85rem;color:#7a6a70;margin-top:12px}
+.bb-footer a{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="bb-header">
+  <a class="bb-logo" href="index.html">BELLA <span>BAY</span></a>
+</header>
+<nav class="bb-nav">
+  <a href="index.html">Accueil</a> · <a href="hair.html">Hair</a> · <a href="beauty.html">Beauty</a> · <a href="cils.html">Cils</a> · <a href="bijoux.html">Bijoux</a> · <a href="coffrets.html">Coffrets</a> · <a href="services.html">Services</a> · <a href="enfants.html">🧒 Enfants</a> · <a href="noel.html">🎄 Noël</a> · <a href="jeux-enfants.html" style="color:#8c6d2d;font-weight:700;text-decoration:underline;">🎮 Jeux gratuits</a> · <a href="panier.html">🛍️ Mon panier</a>
+</nav>
+<div class="bb-fil"><a href="index.html">Accueil</a> › <a href="enfants.html">Enfants</a> › Jeux gratuits</div>
+
+<main class="bb-main">
+  <div class="bb-hero">
+    <h1>🎮 Jeux gratuits pour enfants</h1>
+    <p>Trois jeux à jouer tout de suite, directement dans ton navigateur — sur l'ordinateur, la tablette ou le téléphone.</p>
+  </div>
+
+  <div class="bb-box">
+    <strong>🎁 100 % gratuit — aucun abonnement, aucun achat, aucune inscription.</strong><br>
+    Les jeux sont gratuits pour tous les enfants, sans publicité et sans collecte de données. Amuse-toi autant que tu veux&nbsp;!<br><br>
+    👩 Tu es une maman&nbsp;? Découvre <a href="index.html#bbBeautyMatch"><strong>Bella IA</strong></a>, le quiz Beauty Match qui trouve les soins et le maquillage faits pour toi — et visite l'<a href="enfants.html"><strong>Univers Enfants</strong></a> pour les jouets livrés du Canada.<br>
+    🐚 Tu veux encore plus de jeux&nbsp;? <a href="bb-kids-ai.html"><strong>BB Kids AI</strong></a> propose 9 jeux éducatifs pour les 3 à 5 ans, avec Pipo, Bibi, Malo, Coco, Lila, Étoilou et Titou — plus la Zone Squishy&nbsp;!
+  </div>
+
+  <!-- JEU 1 : MÉMOIRE -->
+  <section class="bb-game" id="jeu-memoire">
+    <h2>🎄 1. Mémoire de Noël</h2>
+    <p class="bb-regle">Retourne deux cartes à la fois et retrouve les 6 paires identiques. Le moins d'essais possible, c'est le défi&nbsp;!</p>
+    <div id="memoire-grille" role="grid" aria-label="Jeu de mémoire"></div>
+    <p class="bb-score" id="memoire-score">Paires trouvées : 0 / 6 · Essais : 0</p>
+    <p id="memoire-message" style="font-weight:600;color:#3e7d4e;"></p>
+    <button class="bb-small-btn" type="button" onclick="initMemoire()">🔄 Rejouer</button>
+  </section>
+
+  <!-- JEU 2 : QUIZ -->
+  <section class="bb-game" id="jeu-quiz">
+    <h2>⭐ 2. Quiz des petits curieux</h2>
+    <p class="bb-regle">8 questions faciles sur Noël, les animaux et la beauté. Choisis la bonne réponse et collectionne les étoiles&nbsp;!</p>
+    <p style="font-size:1.05rem;font-weight:600;" id="quiz-question"></p>
+    <div id="quiz-reponses"></div>
+    <p class="bb-score" id="quiz-score">Question 1 / 8 · Score : 0 ⭐</p>
+    <p id="quiz-message" style="font-weight:600;color:#3e7d4e;"></p>
+    <button class="bb-small-btn" type="button" onclick="initQuiz()">🔄 Rejouer au quiz</button>
+  </section>
+
+  <!-- JEU 3 : COLORIAGE -->
+  <section class="bb-game" id="jeu-coloriage">
+    <h2>🎨 3. Coloriage de Noël</h2>
+    <p class="bb-regle">Choisis une couleur dans la palette, puis touche une partie du sapin pour la colorier. Au doigt ou à la souris&nbsp;!</p>
+    <div id="palette" role="group" aria-label="Palette de couleurs"></div>
+    <p style="text-align:center;font-size:.9rem;color:#7a6a70;">Couleur choisie : <strong id="couleur-nom">Rouge</strong></p>
+    <svg id="coloriage-svg" viewBox="0 0 300 340" role="img" aria-label="Sapin de Noël à colorier">
+      <rect x="135" y="285" width="30" height="35" fill="#fff" data-zone="tronc" />
+      <polygon points="150,20 205,120 95,120" fill="#fff" data-zone="haut" />
+      <polygon points="150,70 225,175 75,175" fill="#fff" data-zone="milieu" />
+      <polygon points="150,130 245,235 55,235" fill="#fff" data-zone="bas" />
+      <polygon points="150,235 205,290 95,290" fill="#fff" data-zone="pied" />
+      <circle cx="150" cy="18" r="12" fill="#fff" data-zone="etoile" />
+      <circle cx="130" cy="105" r="9" fill="#fff" data-zone="boule1" />
+      <circle cx="170" cy="105" r="9" fill="#fff" data-zone="boule2" />
+      <circle cx="115" cy="165" r="9" fill="#fff" data-zone="boule3" />
+      <circle cx="185" cy="165" r="9" fill="#fff" data-zone="boule4" />
+      <circle cx="150" cy="205" r="9" fill="#fff" data-zone="boule5" />
+      <circle cx="105" cy="220" r="9" fill="#fff" data-zone="boule6" />
+      <circle cx="195" cy="220" r="9" fill="#fff" data-zone="boule7" />
+    </svg>
+    <p style="text-align:center;margin-top:14px;">
+      <button class="bb-small-btn light" type="button" onclick="effacerColoriage()">🧽 Tout effacer</button>
+    </p>
+  </section>
+
+  <div style="text-align:center;margin:32px 0;">
+    <a class="bb-btn" href="enfants.html">🧒 Voir l'Univers Enfants</a>
+    <a class="bb-btn bb-btn-secondaire" href="index.html#bbBeautyMatch">✨ Faire le quiz Bella IA</a>
+    <a class="bb-btn bb-btn-secondaire" href="bb-kids-ai.html">🐚 Jouer à BB Kids AI</a>
+  </div>
+</main>
+
+<footer class="bb-footer">
+  <strong>Bella Bay — La beauté a son adresse. <em>Beauty without borders.</em></strong><br>
+  Paiement sécurisé par PayPal — paiement par carte (Stripe) bientôt disponible.<br>
+  Livraison rapide partout au Canada et dans le monde. Code BELLA : -10 %.<br>
+  WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · Services à domicile : Laval, Montréal, Rive-Nord.<br>
+  Concours de 250 $ — tirage le 25 décembre 2026.<br>
+  🛍️ Boutique en ligne : <a href="https://bellabay.ca/">https://bellabay.ca</a>
+</footer>
+
+<script>
+/* ---------- 1. MÉMOIRE DE NOËL ---------- */
+var EMOJIS_MEMOIRE = ['🎄','🎅','🎁','⭐','❄️','⛄'];
+var cartes = [], premiereCarte = null, verrouille = false, pairesTrouvees = 0, essais = 0;
+
+function melanger(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+
+function initMemoire(){
+  var symboles = melanger(EMOJIS_MEMOIRE.concat(EMOJIS_MEMOIRE));
+  var grille = document.getElementById('memoire-grille');
+  grille.innerHTML = '';
+  cartes = []; premiereCarte = null; verrouille = false; pairesTrouvees = 0; essais = 0;
+  document.getElementById('memoire-message').textContent = '';
+  symboles.forEach(function(symbole, index){
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'carte';
+    bouton.textContent = '🎀';
+    bouton.setAttribute('aria-label', 'Carte ' + (index+1));
+    bouton.dataset.symbole = symbole;
+    bouton.onclick = function(){ retournerCarte(bouton); };
+    grille.appendChild(bouton);
+    cartes.push(bouton);
+  });
+  majScoreMemoire();
+}
+
+function majScoreMemoire(){
+  document.getElementById('memoire-score').textContent = 'Paires trouvées : ' + pairesTrouvees + ' / 6 · Essais : ' + essais;
+}
+
+function retournerCarte(bouton){
+  if(verrouille || bouton.classList.contains('retournee') || bouton.classList.contains('trouvee')) return;
+  bouton.classList.add('retournee');
+  bouton.textContent = bouton.dataset.symbole;
+  if(!premiereCarte){ premiereCarte = bouton; return; }
+  essais++;
+  if(premiereCarte.dataset.symbole === bouton.dataset.symbole){
+    premiereCarte.classList.add('trouvee');
+    bouton.classList.add('trouvee');
+    premiereCarte = null;
+    pairesTrouvees++;
+    majScoreMemoire();
+    if(pairesTrouvees === 6){
+      document.getElementById('memoire-message').textContent = '🎉 Bravo ! Tu as trouvé les 6 paires en ' + essais + ' essais !';
+    }
+  } else {
+    verrouille = true;
+    var premiere = premiereCarte, deuxieme = bouton;
+    premiereCarte = null;
+    setTimeout(function(){
+      premiere.classList.remove('retournee'); premiere.textContent = '🎀';
+      deuxieme.classList.remove('retournee'); deuxieme.textContent = '🎀';
+      verrouille = false;
+    }, 900);
+    majScoreMemoire();
+  }
+}
+
+/* ---------- 2. QUIZ ENFANTS ---------- */
+var QUESTIONS_QUIZ = [
+  { q: "De quelle couleur est le costume du Père Noël ?", r: ["Rouge et blanc", "Bleu et jaune", "Vert et noir"], b: 0 },
+  { q: "Quel animal tire le traîneau du Père Noël ?", r: ["Le renne", "Le chat", "Le poisson"], b: 0 },
+  { q: "Que met-on tout en haut du sapin de Noël ?", r: ["Une étoile", "Une chaussure", "Un livre"], b: 0 },
+  { q: "Combien de pattes a un chat ?", r: ["4 pattes", "2 pattes", "8 pattes"], b: 0 },
+  { q: "Quelle saison vient après l'automne ?", r: ["L'hiver", "L'été", "Le printemps"], b: 0 },
+  { q: "De quelle couleur est la neige ?", r: ["Blanche", "Violette", "Orange"], b: 0 },
+  { q: "Qu'est-ce qu'on offre à Noël ?", r: ["Des cadeaux", "Des devoirs", "Des factures"], b: 0 },
+  { q: "Quel fruit est jaune et se mange en banane… euh, en dessert ?", r: ["La banane", "La fraise", "La carotte"], b: 0 }
+];
+var quizIndex = 0, quizScore = 0;
+
+function initQuiz(){
+  quizIndex = 0; quizScore = 0;
+  document.getElementById('quiz-message').textContent = '';
+  afficherQuestion();
+}
+
+function afficherQuestion(){
+  var question = QUESTIONS_QUIZ[quizIndex];
+  document.getElementById('quiz-question').textContent = question.q;
+  document.getElementById('quiz-score').textContent = 'Question ' + (quizIndex+1) + ' / ' + QUESTIONS_QUIZ.length + ' · Score : ' + quizScore + ' ⭐';
+  var zone = document.getElementById('quiz-reponses');
+  zone.innerHTML = '';
+  question.r.forEach(function(texte, i){
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'quiz-reponse';
+    bouton.textContent = texte;
+    bouton.onclick = function(){ repondreQuiz(bouton, i); };
+    zone.appendChild(bouton);
+  });
+}
+
+function repondreQuiz(bouton, i){
+  var question = QUESTIONS_QUIZ[quizIndex];
+  var boutons = document.querySelectorAll('#quiz-reponses .quiz-reponse');
+  boutons.forEach(function(b){ b.disabled = true; });
+  if(i === question.b){
+    bouton.classList.add('bonne');
+    quizScore++;
+  } else {
+    bouton.classList.add('mauvaise');
+    boutons[question.b].classList.add('bonne');
+  }
+  document.getElementById('quiz-score').textContent = 'Question ' + (quizIndex+1) + ' / ' + QUESTIONS_QUIZ.length + ' · Score : ' + quizScore + ' ⭐';
+  setTimeout(function(){
+    quizIndex++;
+    if(quizIndex < QUESTIONS_QUIZ.length){
+      afficherQuestion();
+    } else {
+      document.getElementById('quiz-question').textContent = '🎉 Quiz terminé !';
+      document.getElementById('quiz-reponses').innerHTML = '';
+      var message = quizScore === QUESTIONS_QUIZ.length ? 'Score parfait : 8 / 8 ⭐ Tu es un vrai champion !' :
+        quizScore >= 5 ? 'Bravo ! ' + quizScore + ' / 8 ⭐ Très bien joué !' :
+        'Bien joué ! ' + quizScore + ' / 8 ⭐ Rejoue pour faire encore mieux !';
+      document.getElementById('quiz-message').textContent = message;
+    }
+  }, 1200);
+}
+
+/* ---------- 3. COLORIAGE DE NOËL ---------- */
+var COULEURS = [
+  { nom: 'Rouge', code: '#d62828' },
+  { nom: 'Vert sapin', code: '#2d6a4f' },
+  { nom: 'Doré', code: '#e9b44c' },
+  { nom: 'Bleu', code: '#4361ee' },
+  { nom: 'Rose', code: '#ff70a6' },
+  { nom: 'Violet', code: '#8338ec' },
+  { nom: 'Orange', code: '#fb8500' },
+  { nom: 'Brun', code: '#7f4f24' }
+];
+var couleurChoisie = COULEURS[0];
+
+function initColoriage(){
+  var palette = document.getElementById('palette');
+  COULEURS.forEach(function(c){
+    var bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'couleur' + (c === couleurChoisie ? ' choisie' : '');
+    bouton.style.background = c.code;
+    bouton.setAttribute('aria-label', c.nom);
+    bouton.title = c.nom;
+    bouton.onclick = function(){
+      couleurChoisie = c;
+      document.getElementById('couleur-nom').textContent = c.nom;
+      document.querySelectorAll('#palette .couleur').forEach(function(b){ b.classList.remove('choisie'); });
+      bouton.classList.add('choisie');
+    };
+    palette.appendChild(bouton);
+  });
+  document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
+    zone.addEventListener('click', function(){ zone.setAttribute('fill', couleurChoisie.code); });
+  });
+}
+
+function effacerColoriage(){
+  document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
+    zone.setAttribute('fill', '#ffffff');
+  });
+}
+
+initMemoire();
+initQuiz();
+initColoriage();
+</script>
+</body>
+</html>

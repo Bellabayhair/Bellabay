@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🛍️ Fais ton propre panier — Bella Bay</title>
+<meta name="description" content="Compose ton propre coffret Bella Bay : choisis tes produits de maquillage et de coiffure, le total se calcule en direct et le code BELLA −10 % s'applique. Commande sur WhatsApp.">
+<link rel="canonical" href="https://bellabay.ca/panier.html">
+<meta property="og:title" content="🛍️ Fais ton propre panier — Bella Bay">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bellabay.ca/panier.html">
+<meta property="og:locale" content="fr_CA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--gold-dark:#8c6d2d;--gold-light:#e8cf98;--blush:#fbeef1;--pink:#f3d3dc;--rose:#cf8fa1;--rose-dark:#9d6173;--cream:#fffafa;--ivory:#fffdf8;--text:#292124;--line:#ead9c2;--shadow-luxe:0 24px 48px rgba(33,23,25,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+a{color:var(--gold-dark)}
+.bb-header{background:var(--ivory);border-bottom:1px solid var(--line);padding:18px 24px;text-align:center}
+.bb-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;letter-spacing:.14em;color:var(--text);text-decoration:none}
+.bb-logo span{color:var(--gold)}
+.bb-nav{max-width:960px;margin:0 auto;padding:14px 24px 0;font-size:.92rem;text-align:center}
+.bb-nav a{text-decoration:none;margin:0 4px}
+.bb-nav a:hover{text-decoration:underline}
+.bb-fil{max-width:960px;margin:0 auto;padding:12px 24px 0;font-size:.82rem;color:#7a6a70}
+.bb-fil a{text-decoration:none}
+.bb-main{max-width:960px;margin:0 auto;padding:24px}
+.bb-hero{text-align:center;margin-bottom:8px}
+.bb-hero h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;line-height:1.2}
+.bb-hero p{font-size:1.02rem;margin-top:6px}
+.bb-box{background:var(--blush);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0;font-size:.95rem}
+.bb-box strong{color:var(--gold-dark)}
+.bb-btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:600;letter-spacing:.04em;margin:4px}
+.bb-btn:hover{background:var(--gold-dark)}
+.bb-btn-secondaire{background:transparent;color:var(--gold-dark);border:1.5px solid var(--gold)}
+.bb-btn-secondaire:hover{background:var(--blush);color:var(--gold-dark)}
+.bb-section{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-luxe);padding:22px;margin:28px 0}
+.bb-section h2{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:4px}
+.bb-section .bb-regle{font-size:.92rem;color:#7a6a70;margin-bottom:14px}
+.bb-produit{display:flex;align-items:flex-start;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.bb-produit:last-child{border-bottom:none}
+.bb-produit input{width:22px;height:22px;margin-top:3px;accent-color:#8c6d2d;cursor:pointer;flex-shrink:0}
+.bb-produit .bb-nom{flex:1;font-weight:500}
+.bb-produit .bb-nom small{display:block;font-weight:400;font-size:.85rem;color:#7a6a70}
+.bb-produit .bb-prix{font-weight:600;color:var(--gold-dark);white-space:nowrap}
+.bb-produit.choisi{background:var(--blush);border-radius:10px}
+#resume{position:sticky;bottom:0;background:var(--ivory);border:1px solid var(--gold);border-radius:14px;box-shadow:var(--shadow-luxe);padding:20px 22px;margin:28px 0}
+#resume h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:8px}
+#resume .ligne{display:flex;justify-content:space-between;padding:4px 0;font-size:1rem}
+#resume .ligne.total{font-size:1.35rem;font-weight:700;color:var(--gold-dark);border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+#resume .ligne.economie{color:#3e7d4e;font-weight:600}
+#btn-whatsapp{display:inline-block;background:#25d366;color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.02em;margin-top:14px}
+#btn-whatsapp:hover{background:#1eb856}
+#btn-whatsapp.desactive{opacity:.5;pointer-events:none}
+#liste-choix{font-size:.9rem;color:#7a6a70;margin-top:6px}
+.bb-footer{border-top:1px solid var(--line);background:var(--blush);text-align:center;padding:22px;font-size:.85rem;color:#7a6a70;margin-top:12px}
+.bb-footer a{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="bb-header">
+  <a class="bb-logo" href="index.html">BELLA <span>BAY</span></a>
+</header>
+<nav class="bb-nav">
+  <a href="index.html">Accueil</a> · <a href="hair.html">Hair</a> · <a href="beauty.html">Beauty</a> · <a href="cils.html">Cils</a> · <a href="bijoux.html">Bijoux</a> · <a href="coffrets.html">Coffrets</a> · <a href="services.html">Services</a> · <a href="enfants.html">🧒 Enfants</a> · <a href="noel.html">🎄 Noël</a> · <a href="jeux-enfants.html">🎮 Jeux gratuits</a> · <a href="panier.html" style="color:#8c6d2d;font-weight:700;text-decoration:underline;">🛍️ Mon panier</a>
+</nav>
+<div class="bb-fil"><a href="index.html">Accueil</a> › Fais ton propre panier</div>
+
+<main class="bb-main">
+  <div class="bb-hero">
+    <h1>🛍️ Fais ton propre panier</h1>
+    <p>Compose ton coffret sur mesure : coche les produits que tu veux, le total se calcule tout seul — et le code <strong>BELLA −10&nbsp;%</strong> s'applique automatiquement.</p>
+  </div>
+
+  <div class="bb-box">
+    <strong>🎁 Comment ça marche&nbsp;?</strong> Coche tes produits ci-dessous, vérifie ton total avec la remise BELLA, puis commande ton panier sur WhatsApp en un clic. Prix en dollars canadiens, tels qu'affichés sur la boutique. Livraison rapide partout au Canada et dans le monde.
+  </div>
+
+  <!-- MAQUILLAGE -->
+  <section class="bb-section">
+    <h2>💄 Maquillage &amp; soins</h2>
+    <p class="bb-regle">Les essentiels beauté de la boutique — prix vérifiés sur bellabay.ca.</p>
+    <label class="bb-produit"><input type="checkbox" data-nom="Rouge à lèvres Au Naturel" data-prix="1999"><span class="bb-nom">Rouge à lèvres Au Naturel<small>La teinte parfaite, tous les jours. Crémeux et longue tenue.</small></span><span class="bb-prix">19,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Sérum niacinamide" data-prix="3499"><span class="bb-nom">Sérum niacinamide<small>Une peau lumineuse, un teint uniforme.</small></span><span class="bb-prix">34,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Beurre corporel karité" data-prix="3999"><span class="bb-nom">Beurre corporel karité<small>Une peau de soie, une hydratation intense.</small></span><span class="bb-prix">39,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Cils Bande 3D" data-prix="1999"><span class="bb-nom">Cils Bande 3D<small>Regard intense, pose facile.</small></span><span class="bb-prix">19,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Cils Individuels" data-prix="1999"><span class="bb-nom">Cils Individuels<small>Pour un regard sur mesure.</small></span><span class="bb-prix">19,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Cils Magnétiques" data-prix="2499"><span class="bb-nom">Cils Magnétiques<small>Pose sans colle, en un clin d'œil.</small></span><span class="bb-prix">24,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Coffret Cils" data-prix="4999"><span class="bb-nom">Coffret Cils<small>Le coffret complet pour des cils de rêve.</small></span><span class="bb-prix">49,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Valise maquillage 3 niveaux — rose" data-prix="4499"><span class="bb-nom">Valise maquillage 3 niveaux — rose<small>Texture diamant, avec miroir.</small></span><span class="bb-prix">44,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Valise maquillage roulante aluminium — noire" data-prix="16599"><span class="bb-nom">Valise maquillage roulante aluminium — noire<small>4 en 1, 2 roues. Pour les pros et les passionnées.</small></span><span class="bb-prix">165,99 $</span></label>
+  </section>
+
+  <!-- COIFFURE -->
+  <section class="bb-section">
+    <h2>💇‍♀️ Coiffure &amp; extensions</h2>
+    <p class="bb-regle">Extensions, soins et outils — prix vérifiés sur bellabay.ca.</p>
+    <label class="bb-produit"><input type="checkbox" data-nom="Extension Mèche Body Wave 22 pouces" data-prix="13999"><span class="bb-nom">Extension Mèche Body Wave 22 pouces<small>Des vagues sublimes, un volume de rêve. 100 g — 22 pouces.</small></span><span class="bb-prix">139,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Shampooing Daily Repair" data-prix="3499"><span class="bb-nom">Shampooing Daily Repair<small>Répare tes cheveux au quotidien — 237 mL.</small></span><span class="bb-prix">34,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Coffret Duo Shampooing + Conditioner" data-prix="5999"><span class="bb-nom">Coffret Duo Shampooing + Conditioner<small>Shampooing + Revitalisant Daily Repair. Boîte rose doublée de soie.</small></span><span class="bb-prix">59,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Coffret Trio Capillaire" data-prix="9999"><span class="bb-nom">Coffret Trio Capillaire<small>Trois soins, un seul coffret. Boîte rose doublée de soie.</small></span><span class="bb-prix">99,99 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Sèche-cheveux Portofino" data-prix="21404"><span class="bb-nom">Sèche-cheveux Portofino<small>Le brushing de salon, à la maison. Moteur AC italien 2000 W, garantie 4 ans.</small></span><span class="bb-prix">214,04 $</span></label>
+  </section>
+
+  <!-- COFFRETS -->
+  <section class="bb-section">
+    <h2>🎁 Coffrets cadeaux</h2>
+    <p class="bb-regle">Des coffrets prêts à offrir — prix vérifiés sur bellabay.ca.</p>
+    <label class="bb-produit"><input type="checkbox" data-nom="Pink Luxury Box" data-prix="16397"><span class="bb-nom">Pink Luxury Box<small>Le coffret signature Bella Bay.</small></span><span class="bb-prix">163,97 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Beauty Essentials Box" data-prix="12727"><span class="bb-nom">Beauty Essentials Box<small>Les essentiels beauté en un seul coffret.</small></span><span class="bb-prix">127,27 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Spa at Home Box" data-prix="14997"><span class="bb-nom">Spa at Home Box<small>Un moment spa, à la maison.</small></span><span class="bb-prix">149,97 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Hair Transformation Box" data-prix="24496"><span class="bb-nom">Hair Transformation Box<small>La transformation capillaire complète.</small></span><span class="bb-prix">244,96 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-nom="Accessories Box" data-prix="12206"><span class="bb-nom">Accessories Box<small>Les accessoires indispensables.</small></span><span class="bb-prix">122,06 $</span></label>
+  </section>
+
+  <!-- RÉSUMÉ -->
+  <section id="resume" aria-live="polite">
+    <h2>🧾 Ton panier</h2>
+    <p id="liste-choix">Aucun produit sélectionné pour l'instant — coche tes coups de cœur ci-dessus&nbsp;!</p>
+    <div class="ligne"><span>Sous-total</span><span id="sous-total">0,00 $</span></div>
+    <div class="ligne economie"><span>Code BELLA −10 %</span><span id="remise">− 0,00 $</span></div>
+    <div class="ligne total"><span>Total à payer</span><span id="total">0,00 $</span></div>
+    <a id="btn-whatsapp" class="desactive" href="https://wa.me/15145822856" target="_blank" rel="noopener">💬 Commander mon panier sur WhatsApp</a>
+    <p style="font-size:.85rem;color:#7a6a70;margin-top:10px;">En cliquant, WhatsApp s'ouvre avec le détail de ton panier et ton total déjà écrits — il ne reste qu'à envoyer le message au 514-582-2856.</p>
+  </section>
+
+  <div style="text-align:center;margin:32px 0;">
+    <a class="bb-btn" href="index.html#boutique">🛍️ Découvrir toute la boutique</a>
+    <a class="bb-btn bb-btn-secondaire" href="noel.html">🎄 Voir les idées de Noël</a>
+  </div>
+</main>
+
+<footer class="bb-footer">
+  <strong>Bella Bay — La beauté a son adresse. <em>Beauty without borders.</em></strong><br>
+  Paiement sécurisé par PayPal — paiement par carte (Stripe) bientôt disponible.<br>
+  Livraison rapide partout au Canada et dans le monde. Code BELLA : -10 %.<br>
+  WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · Services à domicile : Laval, Montréal, Rive-Nord.<br>
+  Concours de 250 $ — tirage le 25 décembre 2026.<br>
+  🛍️ Boutique en ligne : <a href="https://bellabay.ca/">https://bellabay.ca</a>
+</footer>
+
+<script>
+function formatCAD(cents){
+  return (cents / 100).toFixed(2).replace('.', ',') + ' $';
+}
+
+function majPanier(){
+  var coches = document.querySelectorAll('.bb-produit input[type="checkbox"]:checked');
+  var sousTotal = 0;
+  var lignes = [];
+  coches.forEach(function(c){
+    sousTotal += parseInt(c.dataset.prix, 10);
+    lignes.push('• ' + c.dataset.nom + ' — ' + formatCAD(parseInt(c.dataset.prix, 10)));
+  });
+  var remise = Math.round(sousTotal * 0.10);
+  var total = sousTotal - remise;
+
+  document.getElementById('sous-total').textContent = formatCAD(sousTotal);
+  document.getElementById('remise').textContent = '− ' + formatCAD(remise);
+  document.getElementById('total').textContent = formatCAD(total);
+
+  var liste = document.getElementById('liste-choix');
+  var bouton = document.getElementById('btn-whatsapp');
+  if(coches.length === 0){
+    liste.textContent = "Aucun produit sélectionné pour l'instant — coche tes coups de cœur ci-dessus !";
+    bouton.classList.add('desactive');
+    bouton.href = 'https://wa.me/15145822856';
+  } else {
+    liste.textContent = coches.length + (coches.length > 1 ? ' produits sélectionnés : ' : ' produit sélectionné : ') + lignes.map(function(l){ return l.replace('• ', ''); }).join(' · ');
+    bouton.classList.remove('desactive');
+    var message = 'Bonjour Bella Bay ! Je veux commander mon panier :\n\n' +
+      lignes.join('\n') +
+      '\n\nSous-total : ' + formatCAD(sousTotal) +
+      '\nCode BELLA −10 % : − ' + formatCAD(remise) +
+      '\nTotal : ' + formatCAD(total) + ' CAD.\n\nMerci !';
+    bouton.href = 'https://wa.me/15145822856?text=' + encodeURIComponent(message);
+  }
+
+  document.querySelectorAll('.bb-produit').forEach(function(label){
+    var input = label.querySelector('input[type="checkbox"]');
+    label.classList.toggle('choisi', input.checked);
+  });
+}
+
+document.querySelectorAll('.bb-produit input[type="checkbox"]').forEach(function(c){
+  c.addEventListener('change', majPanier);
+});
+majPanier();
+</script>
+</body>
+</html>
