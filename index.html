@@ -2408,7 +2408,7 @@
             <div id="bbPaypalButtons"></div>
             <!-- STRIPE — bouton désactivé tant que Stripe n'est pas connecté (voir section Paiements). -->
             <button type="button" disabled style="width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1.5px solid #d8b98a;background:#fdf2f5;color:#8a5a6b;font:600 14px Montserrat,sans-serif;cursor:not-allowed;">💳 Payer par carte (Stripe) — bientôt disponible</button>
-            <p class="bb-cart-note" id="bbPaypalNote" style="display:none">Le paiement PayPal n'a pas pu se charger. Vérifiez votre connexion ou désactivez votre bloqueur de publicité, puis rechargez la page — ou commandez sur WhatsApp : 514-582-2856.</p>
+            <p class="bb-cart-note" id="bbPaypalNote" style="display:none">Le paiement PayPal n'a pas pu se charger. Vérifiez votre connexion ou désactivez votre bloqueur de publicité, puis rechargez la page — ou écrivez-nous sur WhatsApp : 514-582-2856 — on vous aide à commander.</p>
             <p class="bb-cart-note" data-i18n="cart.note">Paiement sécurisé par PayPal ou par carte bancaire. Après le paiement, envoyez votre preuve sur WhatsApp en un toucher : Bella Bay confirme alors votre commande. Pour les extensions, le prix final est confirmé selon la longueur et la couleur choisies. 🎄 Pour les Fêtes, pensez à commander tôt pour recevoir vos cadeaux à temps.</p>
             <p class="bb-delivery-note" data-i18n="cart.delivery">🚚 Livraison gratuite — expédition mondiale, livraison normale en 7 à 15 jours, express en 3 à 5 jours — emballage Bella Bay personnalisé, avec une carte plastifiée. Suivi et confirmation sur WhatsApp.</p>
             <p style="text-align:center;font-size:13px;margin:10px 0 0;"><a href="mes-commandes.html" style="color:#d63384;font-weight:600;">📦 Voir mes commandes</a></p>
@@ -7254,7 +7254,71 @@
         }
 
         /* ---- Panier Bella Bay ---- */
-        const bbExtProducts = {};
+        const bbExtProducts = {
+            "bb-aosom-02-0342": {"id": "bb-aosom-02-0342", "title": "Sapin artificiel 6 pi pré-éclairé DEL Bella Bay", "priceCAD": 95.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/03/nQta731a06824d069.jpg", "brand": "Bella Bay"},
+            "bb-aosom-02-0770": {"id": "bb-aosom-02-0770", "title": "Sapin artificiel Bella Bay — vert", "priceCAD": 69.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/29/KMS7e41a04d817836.jpg", "brand": "Bella Bay"},
+            "bb-aosom-330-077": {"id": "bb-aosom-330-077", "title": "Cheval à bascule en peluche Bella Bay — brun (enfant)", "priceCAD": 93.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/PDR5e619ffd96810a.jpg", "brand": "Bella Bay"},
+            "bb-aosom-331-113v00gy": {"id": "bb-aosom-331-113v00gy", "title": "Glissoire et maison de jeux 7 en 1 Bella Bay — gris", "priceCAD": 295.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/03/Krn0651a06871d753.jpg", "brand": "Bella Bay"},
+            "bb-aosom-341-036": {"id": "bb-aosom-341-036", "title": "Kart à pédales Bella Bay — siège ajustable", "priceCAD": 160.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/04/SFJa0d1a06b78db7a.jpg", "brand": "Bella Bay"},
+            "bb-aosom-345-033v00bn": {"id": "bb-aosom-345-033v00bn", "title": "Maison de jeux en bois Bella Bay", "priceCAD": 339.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/H83cf419ffe545f28.jpg", "brand": "Bella Bay"},
+            "bb-aosom-350-239v80pk": {"id": "bb-aosom-350-239v80pk", "title": "Maison de poupées en bois 3 étages Bella Bay — rose", "priceCAD": 96.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/10/KiL7a91a08a6221ff.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-096bk": {"id": "bb-aosom-370-096bk", "title": "Porteur 4 roues Bella Bay — noir", "priceCAD": 80.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/12/7De0cb19ff5dbfa4f.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-096pk": {"id": "bb-aosom-370-096pk", "title": "Porteur 4 roues Bella Bay — rose", "priceCAD": 73.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/17/Wnh66919816a98ec9.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-104rd": {"id": "bb-aosom-370-104rd", "title": "Moto électrique 6 V Bella Bay — rouge", "priceCAD": 109.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/1jwa7b19ffec09775.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-123": {"id": "bb-aosom-370-123", "title": "Excavatrice porteur avec pelle Bella Bay", "priceCAD": 78.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/15/qA813a1a0066084c2.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-150rd": {"id": "bb-aosom-370-150rd", "title": "VUS électrique 12 V Bella Bay — rouge", "priceCAD": 258.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/30/afgfbe1a05427681d.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-165v80rd": {"id": "bb-aosom-370-165v80rd", "title": "Moto cross électrique 12 V Bella Bay — rouge", "priceCAD": 192.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/07/3fk5be197e5f5b424.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-171v80pk": {"id": "bb-aosom-370-171v80pk", "title": "Voiture électrique 12 V Bella Bay — télécommande parentale, rose", "priceCAD": 331.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/fYAfe119494f90380.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-189v80pk": {"id": "bb-aosom-370-189v80pk", "title": "Quad ATV électrique 6 V Bella Bay — rose", "priceCAD": 111.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/jEP33819fff6653ba.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-198bk": {"id": "bb-aosom-370-198bk", "title": "Tricycle 5 en 1 pliable Bella Bay — noir", "priceCAD": 149.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/13/mHee9019ffcd2f3c8.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-199rd": {"id": "bb-aosom-370-199rd", "title": "Tricycle 5 en 1 avec auvent Bella Bay — rouge", "priceCAD": 125.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/zQ27e119ffe8b3219.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-286v00bk": {"id": "bb-aosom-370-286v00bk", "title": "Kart à pédales noir Bella Bay — marche avant / arrière", "priceCAD": 187.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/6Ih4ab19fff656e1e.jpg", "brand": "Bella Bay"},
+            "bb-aosom-370-287v80rd": {"id": "bb-aosom-370-287v80rd", "title": "Kart de drift électrique 24 V Bella Bay — rouge", "priceCAD": 473.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/04/n1df231a06b06f045.jpg", "brand": "Bella Bay"},
+            "bb-aosom-501-004pk": {"id": "bb-aosom-501-004pk", "title": "Valise maquillage 3 niveaux Bella Bay — rose", "priceCAD": 44.99, "img": "https://img-us.aosomcdn.com/100/product/2026/11/19/B6V7b71a1f4edc582.jpg", "brand": "Bella Bay"},
+            "bb-aosom-501-021bk": {"id": "bb-aosom-501-021bk", "title": "Valise maquillage roulante aluminium Bella Bay — noire", "priceCAD": 165.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/h8y308194950b78f8.jpg", "brand": "Bella Bay"},
+            "bb-aosom-54-0003": {"id": "bb-aosom-54-0003", "title": "Cheval à bascule en peluche Bella Bay — brun (bébé)", "priceCAD": 100.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/15/1lv2ae1a005bd18f7.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-017": {"id": "bb-aosom-830-017", "title": "Sapin artificiel Bella Bay — vert", "priceCAD": 67.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/02/C0u7911a06011f5ac.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-182": {"id": "bb-aosom-830-182", "title": "Sapin artificiel 6 pi mince Bella Bay", "priceCAD": 60.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/njEbec19493e75463.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-243": {"id": "bb-aosom-830-243", "title": "Sapin artificiel Bella Bay — vert", "priceCAD": 89.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/pvg04819493e638ed.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-315": {"id": "bb-aosom-830-315", "title": "Sapin artificiel Bella Bay — vert", "priceCAD": 67.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/03/6Alce41a0679c704e.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-340v01mx": {"id": "bb-aosom-830-340v01mx", "title": "Décoration de Noël Bella Bay", "priceCAD": 52.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/03/F5h7991a06820a837.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-404v80": {"id": "bb-aosom-830-404v80", "title": "Arbre lumineux décoratif Bella Bay — blanc", "priceCAD": 51.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/04/gWG3ab1a06bc6a539.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-413": {"id": "bb-aosom-830-413", "title": "Calendrier de l'Avent en bois lumineux Bella Bay", "priceCAD": 71.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/ICz2be19493d2e1fe.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-416": {"id": "bb-aosom-830-416", "title": "Calendrier de l'Avent Bella Bay — blanc", "priceCAD": 65.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/29/rDy9ea1a04db85e3b.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-546v01gn": {"id": "bb-aosom-830-546v01gn", "title": "Sapin artificiel Bella Bay — vert", "priceCAD": 74.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/HF40e619492f84e2e.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-550v81wt": {"id": "bb-aosom-830-550v81wt", "title": "Arbre lumineux décoratif Bella Bay — blanc", "priceCAD": 58.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/03/fac2881a066a46f63.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-842v00gn": {"id": "bb-aosom-830-842v00gn", "title": "Couronne de Noël Bella Bay — vert", "priceCAD": 49.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/18/8lN3121a0130af982.jpg", "brand": "Bella Bay"},
+            "bb-aosom-830-871v81mx": {"id": "bb-aosom-830-871v81mx", "title": "Sapin artificiel Bella Bay — vert", "priceCAD": 229.99, "img": "https://img-us.aosomcdn.com/100/product/2026/11/25/O9L16b1a212454341.jpg", "brand": "Bella Bay"},
+            "bb-aosom-831-220": {"id": "bb-aosom-831-220", "title": "Armoire à bijoux sur pied Bella Bay — miroir éclairé DEL", "priceCAD": 120.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/01/7rBe381a05ad00df4.jpg", "brand": "Bella Bay"},
+            "bb-aosom-844-010": {"id": "bb-aosom-844-010", "title": "Bonhomme de neige gonflable lumineux 8 pi Bella Bay", "priceCAD": 62.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/18/KXY6f91a016407095.jpg", "brand": "Bella Bay"},
+            "bb-aosom-844-375v80": {"id": "bb-aosom-844-375v80", "title": "Bonhomme de neige gonflable Bella Bay — blanc", "priceCAD": 80.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/24/LK93b519495e60092.jpg", "brand": "Bella Bay"},
+            "bb-aosom-844-376v80": {"id": "bb-aosom-844-376v80", "title": "Père Noël gonflable Bella Bay — rouge", "priceCAD": 86.99, "img": "https://img-us.aosomcdn.com/100/product/2026/10/27/5Sa7d71a17b4406a5.jpg", "brand": "Bella Bay"},
+            "bb-aosom-844-421v80": {"id": "bb-aosom-844-421v80", "title": "Père Noël gonflable Bella Bay — blanc", "priceCAD": 103.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/16/JUP1461981467ca61.jpg", "brand": "Bella Bay"},
+            "bb-aosom-844-555v80mx": {"id": "bb-aosom-844-555v80mx", "title": "Bonhomme de neige gonflable Bella Bay — blanc", "priceCAD": 116.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/04/Ic45241a06e2176a9.jpg", "brand": "Bella Bay"},
+            "bb-aosom-844-995v80wt": {"id": "bb-aosom-844-995v80wt", "title": "Décoration de Noël Bella Bay — blanc", "priceCAD": 114.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/24/1okbcb1a035af15ff.jpg", "brand": "Bella Bay"},
+            "bb-aosom-84j-312v80bn": {"id": "bb-aosom-84j-312v80bn", "title": "Décoration de Noël Bella Bay — brun", "priceCAD": 144.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/08/yJu6ff1a080e62db7.jpg", "brand": "Bella Bay"},
+            "bb-aosom-84j-314v80sr": {"id": "bb-aosom-84j-314v80sr", "title": "Décoration de Noël Bella Bay — argenté", "priceCAD": 193.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/28/gZM3d71a047d1b816.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d02-029bu": {"id": "bb-aosom-d02-029bu", "title": "Maison en rotin avec auvent Bella Bay — bleue", "priceCAD": 128.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/09/412133197ef146102.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d03-008v01bu": {"id": "bb-aosom-d03-008v01bu", "title": "Lanceur de balle automatique Bella Bay — bleu", "priceCAD": 104.99, "img": "https://img-us.aosomcdn.com/100/product/2026/11/27/cM229e1a21c75d892.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d04-060": {"id": "bb-aosom-d04-060", "title": "Lit surélevé avec auvent Bella Bay — gris (TG)", "priceCAD": 72.99, "img": "https://img-us.aosomcdn.com/100/product/2026/04/09/zkI68219d74483a38.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d04-140": {"id": "bb-aosom-d04-140", "title": "Canapé pour chien Bella Bay — gris clair", "priceCAD": 131.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/15/mbucc41980bee9fad.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d07-002": {"id": "bb-aosom-d07-002", "title": "Kit d'agilité pour chien Bella Bay", "priceCAD": 62.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/24/7mZ32e1a035284318.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d08-040v00bk": {"id": "bb-aosom-d08-040v00bk", "title": "Station d'alimentation surélevée 2 bols Bella Bay — noire", "priceCAD": 95.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/25/zKx33a1983ff73060.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d08-103v81wt": {"id": "bb-aosom-d08-103v81wt", "title": "Distributeur automatique avec caméra Bella Bay — blanc", "priceCAD": 106.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/14/j36bd619fff664e7a.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d1-0042": {"id": "bb-aosom-d1-0042", "title": "Enclos 8 panneaux pour chien Bella Bay — noir", "priceCAD": 68.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/05/6nz6301a0731c0a92.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d1-0237": {"id": "bb-aosom-d1-0237", "title": "Lit surélevé pour chien Bella Bay — bleu (M)", "priceCAD": 47.99, "img": "https://img-us.aosomcdn.com/100/product/2025/06/18/W9be2d19783fe1617.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d30-050gy": {"id": "bb-aosom-d30-050gy", "title": "Arbre à chat 68 po Bella Bay — gris", "priceCAD": 106.99, "img": "https://img-us.aosomcdn.com/100/product/2025/04/07/IPUdad1960f609ab6.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d30-201": {"id": "bb-aosom-d30-201", "title": "Arbre à chat 52 po avec hamac Bella Bay — gris", "priceCAD": 87.99, "img": "https://img-us.aosomcdn.com/100/product/2025/07/24/jpI8731983ead0e39.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d30-236gy": {"id": "bb-aosom-d30-236gy", "title": "Maison extérieure 2 étages pour chat Bella Bay — grise", "priceCAD": 187.99, "img": "https://img-us.aosomcdn.com/100/product/2025/01/23/0UJ442194949c3df8.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d31-016cf": {"id": "bb-aosom-d31-016cf", "title": "Meuble cache-litière Bella Bay — café", "priceCAD": 160.99, "img": "https://img-us.aosomcdn.com/100/product/2026/09/02/x7g8c01a061c9445b.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d32-012": {"id": "bb-aosom-d32-012", "title": "Catio extérieur 79 po Bella Bay", "priceCAD": 234.99, "img": "https://img-us.aosomcdn.com/100/product/2026/08/13/AB998b19ffd5dfe17.jpg", "brand": "Bella Bay"},
+            "bb-aosom-d34-009v01cg": {"id": "bb-aosom-d34-009v01cg", "title": "Tunnel pour chat 98 po Bella Bay — gris foncé", "priceCAD": 195.99, "img": "https://img-us.aosomcdn.com/100/product/2026/11/20/c8070e1a1f742c32d.jpg", "brand": "Bella Bay"},
+            "bb-box-accessories": {"id": "bb-box-accessories", "title": "Accessories Box Bella Bay", "priceCAD": 122.06, "img": "img/accessories-box.jpg", "brand": "Bella Bay"},
+            "bb-box-beauty-essentials": {"id": "bb-box-beauty-essentials", "title": "Beauty Essentials Box Bella Bay", "priceCAD": 127.27, "img": "img/beauty-essentials-box.jpg", "brand": "Bella Bay"},
+            "bb-box-hair-transformation": {"id": "bb-box-hair-transformation", "title": "Hair Transformation Box Bella Bay", "priceCAD": 244.96, "img": "img/hair-transformation-box.jpg", "brand": "Bella Bay"},
+            "bb-box-pink-luxury": {"id": "bb-box-pink-luxury", "title": "Pink Luxury Box Bella Bay", "priceCAD": 163.97, "img": "img/pink-luxury-box.jpg", "brand": "Bella Bay"},
+            "bb-box-spa-at-home": {"id": "bb-box-spa-at-home", "title": "Spa at Home Box Bella Bay", "priceCAD": 149.97, "img": "img/spa-at-home-box.jpg", "brand": "Bella Bay"}
+        };
         let bbCart = [];
         try { bbCart = JSON.parse(localStorage.getItem('bbCart') || '[]'); } catch(e) { bbCart = []; }
         function bbMoney(n){ return n.toFixed(2).replace('.', ',') + ' $ CAD'; }
@@ -7623,6 +7687,11 @@
             if(typeof toggleCart === 'function'){ toggleCart(true); }
             return true;
         }
+        /* ---- Lien « Mon panier » de panier.html : #panier ouvre le tiroir panier (paiement PayPal) ---- */
+        function bbHandleCartDeepLink(){
+            if((window.location.hash || '') === '#panier'){ if(typeof toggleCart === 'function'){ toggleCart(true); } return true; }
+            return false;
+        }
         function bbHandleProductDeepLink(){
             const id = bbProductDeepLinkId();
             if(!id) return false;
@@ -7631,13 +7700,13 @@
             }
             return false;
         }
-        window.addEventListener('load', function(){ if(!bbHandleAddToCartDeepLink()){ bbHandleProductDeepLink(); } });
-        window.addEventListener('hashchange', function(){ if(!bbHandleAddToCartDeepLink()){ bbHandleProductDeepLink(); } });
+        window.addEventListener('load', function(){ if(!bbHandleAddToCartDeepLink()){ if(!bbHandleCartDeepLink()){ bbHandleProductDeepLink(); } } });
+        window.addEventListener('hashchange', function(){ if(!bbHandleAddToCartDeepLink()){ if(!bbHandleCartDeepLink()){ bbHandleProductDeepLink(); } } });
 
         /* Pop-up cils (restauré 2026-11-24) : visible à chaque entrée sur le site, après 2,5 s — sauf si un lien produit direct est ouvert. */
         window.addEventListener('load', function(){
             setTimeout(function(){
-                if(bbProductDeepLinkId() || (window.location.hash || '').indexOf('#ajouter-') === 0) return;
+                if(bbProductDeepLinkId() || (window.location.hash || '').indexOf('#ajouter-') === 0 || (window.location.hash || '') === '#panier') return;
                 openLashPopup();
             }, 2500);
         });
