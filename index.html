@@ -5818,7 +5818,7 @@
 ,'ai.add':{fr:'Ajouter 🛒',en:'Add 🛒',it:'Aggiungi 🛒',ar:'أضيفي 🛒'}
 ,'ai.added':{fr:'✓ Ajouté !',en:'✓ Added!',it:'✓ Aggiunto!',ar:'✓ تمت الإضافة!'}
 ,'ai.view':{fr:'Voir →',en:'See →',it:'Vedi →',ar:'عرض ←'}
-,'ai.ext':{fr:'Nos extensions Bella Bay sont en ligne — plusieurs types au catalogue : mèches, closures, frontaux et perruques, en longueurs de 16 à 32 pouces et en textures lisses, ondulées (Body Wave) ou bouclées (Deep Wave). Chaque fiche produit précise le type, la longueur et la texture du modèle : ouvre la fiche pour vérifier le détail avant de choisir. Voici nos modèles les plus aimés.',en:'Our Bella Bay extensions are online — several types in the catalogue: bundles, closures, frontals and wigs, in lengths from 14 to 32 inches and in straight, wavy (Body Wave) or curly (Deep Wave) textures. Each product sheet states the model\'s type, length and texture: open the sheet to check the details before you choose. Here are our most loved styles.',it:'Le nostre extension Bella Bay sono online — diversi tipi nel catalogo: ciocche, closure, frontali e parrucche, in lunghezze da 14 a 32 pollici e in texture lisce, ondulate (Body Wave) o ricce (Deep Wave). Ogni scheda prodotto indica tipo, lunghezza e texture del modello: apri la scheda per verificare i dettagli prima di scegliere. Ecco i nostri modelli più amati.',ar:'وصلات بيلا باي متاحة على الموقع — أنواع متعددة في الكتالوج: خصل وإغلاقات وفرونتال وباروكات، بأطوال من 14 إلى 32 بوصة وبقوام أملس أو مموّج (Body Wave) أو مجعّد (Deep Wave). كل بطاقة منتج توضح نوع الموديل وطوله وقوامه: افتحي البطاقة للتحقق من التفاصيل قبل الاختيار. إليك أكثر موديلاتنا حبًا.'}
+,'ai.ext':{fr:'Nos extensions Bella Bay sont en ligne — plusieurs types au catalogue : mèches, closures, frontaux et perruques, en longueurs de 16 à 32 pouces et en textures lisses, ondulées (Body Wave) ou bouclées (Deep Wave). Chaque fiche produit précise le type, la longueur et la texture du modèle : ouvre la fiche pour vérifier le détail avant de choisir. Voici nos modèles les plus aimés.',en:'Our Bella Bay extensions are online — several types in the catalogue: bundles, closures, frontals and wigs, in lengths from 16 to 32 inches and in straight, wavy (Body Wave) or curly (Deep Wave) textures. Each product sheet states the model\'s type, length and texture: open the sheet to check the details before you choose. Here are our most loved styles.',it:'Le nostre extension Bella Bay sono online — diversi tipi nel catalogo: ciocche, closure, frontali e parrucche, in lunghezze da 16 a 32 pollici e in texture lisce, ondulate (Body Wave) o ricce (Deep Wave). Ogni scheda prodotto indica tipo, lunghezza e texture del modello: apri la scheda per verificare i dettagli prima di scegliere. Ecco i nostri modelli più amati.',ar:'وصلات بيلا باي متاحة على الموقع — أنواع متعددة في الكتالوج: خصل وإغلاقات وفرونتال وباروكات، بأطوال من 16 إلى 32 بوصة وبقوام أملس أو مموّج (Body Wave) أو مجعّد (Deep Wave). كل بطاقة منتج توضح نوع الموديل وطوله وقوامه: افتحي البطاقة للتحقق من التفاصيل قبل الاختيار. إليك أكثر موديلاتنا حبًا.'}
 ,'ai.securite':{fr:'Pour ta sécurité : ne clique jamais sur un lien suspect et ne donne jamais ton mot de passe ni tes informations de paiement. Si un lien te semble bizarre, dis-le-moi ici, ou écris à Miraa sur WhatsApp au 514-582-2856 — elle vérifie. Tu peux aussi consulter la case « Sécurité et normes du Québec », en bas de page.',en:'For your safety: never click a suspicious link and never share your password or payment details. If a link looks odd, tell me here, or message Miraa on WhatsApp at 514-582-2856 — she checks. You can also see the “Security and Quebec standards” box at the bottom of the page.',it:'Per la tua sicurezza: non cliccare mai su un link sospetto e non condividere mai la password o i dati di pagamento. Se un link ti sembra strano, dimmelo qui, o scrivi a Miraa su WhatsApp al 514-582-2856 — lei verifica. Puoi anche consultare la sezione « Sécurité et normes du Québec » in fondo alla pagina.',ar:'لسلامتك: لا تنقري أبدًا على رابط مشبوه ولا تشاركي كلمة المرور أو بيانات الدفع أبدًا. إذا بدا لك رابط غريبًا، أخبريني هنا أو راسلي ميرا على واتساب 514-582-2856 — هي تتحقق. يمكنك أيضًا الاطلاع على قسم « Sécurité et normes du Québec » أسفل الصفحة.'}
 ,'ai.cart':{fr:'Voir mon panier 🛒',en:'See my cart 🛒',it:'Vedi il carrello 🛒',ar:'عرض السلة 🛒'}
 ,'ai.whatsapp':{fr:'Parler à Bella Bay 💬',en:'Chat with Bella Bay 💬',it:'Parla con Bella Bay 💬',ar:'تحدثي مع بيلا باي 💬'}
@@ -7248,13 +7248,24 @@
                 if(b && b.min !== undefined && p.priceCAD < b.min) return false;
                 return true;
             });
-            if(!cands.length) cands = bbProducts.filter(function(p){ return p.brand === 'BELLA BAY'; });
+            let bbQuizBudgetEmpty = false;
+            if(!cands.length){ bbQuizBudgetEmpty = true; cands = []; }
             const ranked = cands.map(function(p){ return {p: p, s: bbQuizScore(p)}; })
                 .sort(function(a, b){ return b.s - a.s; }).slice(0, 3);
-            let html = '<div class="modal-number">✨ Votre sélection Bella Bay</div>'
-                + '<h2>Voici vos produits idéaux</h2>'
+            let html = '<div class="modal-number">✨ Votre sélection Bella Bay</div>';
+            if(bbQuizBudgetEmpty){
+                var qb = bbQuizAnswers.filter(function(a){ return a.max !== undefined || a.min !== undefined; })[0];
+                var qmax = (qb && qb.max !== undefined) ? qb.max : 0;
+                var qcheap = null;
+                bbProducts.forEach(function(p){ if(p.brand !== 'BELLA BAY') return; if(!qcheap || p.priceCAD < qcheap.priceCAD) qcheap = p; });
+                html += '<h2>Aucun produit à ' + (qmax ? qmax + ' $' : 'ce budget') + ' ou moins pour ton envie</h2>'
+                    + '<p>Ton budget est respecté : je ne te montre rien au-dessus. Le plus abordable de la boutique est ' + (qcheap ? bbTranslateTitle(qcheap.title, bbLang) + ' — ' + bbMoney(qcheap.priceCAD) : '') + '.</p>'
+                    + (qcheap ? '<div class="bb-rec-row">' + bbRecCardHtml(qcheap, true) + '</div>' : '');
+            } else {
+                html += '<h2>Voici vos produits idéaux</h2>'
                 + '<p>Choisis pour vous, selon vos réponses — prix en $ CAD, -10 % avec le code BELLA.</p>'
-                + '<div class="bb-rec-row">' + ranked.map(function(x){ return bbRecCardHtml(x.p, true); }).join('') + '</div>'
+                + '<div class="bb-rec-row">' + ranked.map(function(x){ return bbRecCardHtml(x.p, true); }).join('') + '</div>';
+            }
                 + '<p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">'
                 + '<button type="button" onclick="bbQuizOpen()" style="padding:12px 20px;background:#241a1f;color:#f5d98b;border:none;border-radius:30px;font:700 12px Montserrat,sans-serif;cursor:pointer;">↻ Recommencer le quiz</button>'
                 + '<button type="button" onclick="bbCloseQuiz();bbShowAll();" style="padding:12px 20px;background:#e8cf98;border:none;color:#1c1417;border-radius:30px;font:700 12px Montserrat,sans-serif;cursor:pointer;">Voir tout le catalogue →</button>'
@@ -7772,7 +7783,7 @@
     function bbAiToggle(){ var p = document.getElementById('bbAiPanel'); if(p && p.classList.contains('active')) bbAiClose(); else bbAiOpen(); }
     function bbAiAddMsg(who, html){ var box = document.getElementById('bbAiMsgs'); if(!box) return; var d = document.createElement('div'); d.className = 'bb-ai-msg ' + (who === 'me' ? 'me' : 'ai'); d.innerHTML = html; box.appendChild(d); box.scrollTop = box.scrollHeight; }
     function bbAiChips(keys){ var box = document.getElementById('bbAiChips'); if(!box) return; box.innerHTML = keys.map(function(k){ return '<button type="button" onclick="bbAiChip(\'' + k + '\')">' + bbEscapeHtml(bbT(k)) + '</button>'; }).join(''); }
-    function bbAiChip(key){ if(key === 'ai.whatsapp'){ window.open('https://wa.me/15145822856', '_blank'); return; } if(key === 'ai.cart'){ bbAiClose(); toggleCart(true); return; } if(key === 'ai.quiz'){ bbAiClose(); bbQuizOpen(); return; } bbAiSend(bbT(key)); }
+    function bbAiChip(key){ if(key === 'ai.cart'){ bbAiClose(); toggleCart(true); return; } if(key === 'ai.quiz'){ bbAiClose(); bbQuizOpen(); return; } bbAiSend(bbT(key)); }
     function bbAiCardHtml(p){ var img = p.img || ''; var title = bbEscapeHtml(bbTranslateTitle(p.title, bbLang)); var price = bbMoney(p.priceCAD); return '<div class="bb-ai-card"><img src="' + bbEscapeHtml(img) + '" alt="" loading="lazy"><div style="flex:1;min-width:0;"><b>' + title + '</b><span>' + price + '</span><div class="bb-ai-card-btns"><button type="button" onclick="bbAiAdd(\'' + p.id + '\', this)">' + bbEscapeHtml(bbT('ai.add')) + '</button><button type="button" onclick="bbAiView(\'' + p.id + '\')">' + bbEscapeHtml(bbT('ai.view')) + '</button></div></div></div>'; }
     function bbAiAdd(id, btn){ var p = bbFindProduct(id); if(!p) return; var line = bbCart.find(function(l){ return l.id === id; }); if(line){ line.qty += 1; } else { bbCart.push({id:id, qty:1}); } saveCart(); bbAiCartRecap(); if(btn){ btn.textContent = bbT('ai.added'); btn.disabled = true; setTimeout(function(){ btn.textContent = bbT('ai.add'); btn.disabled = false; }, 1800); } }
     function bbAiOpenCart(){ bbAiClose(); toggleCart(true); }
@@ -7862,22 +7873,36 @@
     function bbAiAnswer(q){
         var norm = bbNorm(q);
         /* Securite : reponse neutre, sans mascotte ; voir la case Securite et normes du Quebec. */
-        if(/\b(securite|spam|hameconnage|phishing|arnaque|fraude|bug|pirate|escroquerie|imitation|suspect)\b|ne fonctionne pas|ca ne (marche|fonctionne) pas|faux site/.test(norm)){ bbAiAddMsg('ai', '<strong>Sécurité Bella Bay</strong><br>' + bbEscapeHtml(bbT('ai.securite'))); bbAiChips(['ai.whatsapp','ai.cart']); return; }
+        if(/\b(securite|spam|hameconnage|phishing|arnaque|fraude|bug|pirate|escroquerie|imitation|suspect)\b|ne fonctionne pas|ca ne (marche|fonctionne) pas|faux site/.test(norm)){ bbAiAddMsg('ai', '<strong>Sécurité Bella Bay</strong><br>' + bbEscapeHtml(bbT('ai.securite'))); bbAiChips(['ai.cart']); return; }
         if(/^(bonjour|salut|hello|hi|hey|cc|coucou|merci)\b/.test(norm)){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.hello')) + bbAiModesHtml()); bbAiChips(['ai.hair','ai.face','ai.makeup','ai.gift','ai.kids','ai.cheap']); return; }
         var r = bbAiFind(q);
         if(r.cat === 'extensions'){
-            var alt = ['bb-ext-weft-body-wave-22','bb-ext-weft-body-wave-24','bb-ext-weft-body-wave-28'].map(function(id){ var p = bbFindProduct(id); return p ? bbAiCardHtml(p) : ''; }).join('');
-            bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.ext')) + alt);
-            bbAiChips(['ai.cheap','ai.gift','ai.whatsapp']);
+            /* v4 : les 3 modeles les plus aimes, sans jamais depasser le budget. */
+            var extIds = ['bb-ext-weft-body-wave-22','bb-ext-weft-body-wave-24','bb-ext-weft-body-wave-28'];
+            var extCap = (r.budget || 0);
+            var alt = extIds.map(function(id){ var p = bbFindProduct(id); if(!p) return ''; if(extCap && p.priceCAD > extCap) return ''; return bbAiCardHtml(p); }).join('');
+            if(!alt && extCap){
+                var cheapExt = bbFindProduct('bb-ext-weft-body-wave-16');
+                if(cheapExt && cheapExt.priceCAD > extCap){
+                    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.budgetNone').replace('{B}', bbMoney(extCap))) + bbAiCardHtml(cheapExt));
+                } else if(cheapExt){
+                    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.ext')) + bbAiCardHtml(cheapExt));
+                } else {
+                    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.ext')));
+                }
+            } else {
+                bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.ext')) + alt);
+            }
+            bbAiChips(['ai.cheap','ai.gift']);
             return;
         }
         if(!r.list.length){
             bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.none')));
-            bbAiChips(['ai.quiz','ai.cheap','ai.gift','ai.whatsapp']);
+            bbAiChips(['ai.quiz','ai.cheap','ai.gift']);
             return;
         }
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.found')) + r.list.map(bbAiCardHtml).join(''));
-        bbAiChips(['ai.cart','ai.whatsapp','ai.cheap']);
+        bbAiChips(['ai.cart','ai.cheap']);
     }
     function bbAiSend(text){
         var inp = document.getElementById('bbAiText');
@@ -7962,11 +7987,7 @@ var BB_AI_SERVICES = [
 var BB_AI_SERVICE_NAMES = ['coupe stylisee','coloration','meches au bonnet','balayage','ombre','botox capillaire','lissage keratine','traitement capillaire','contouring','coupe + brushing','coupe seulement'];
 
 /* ---- 3. Aides ---- */
-var BB_AI_WA = 'https://wa.me/15145822856';
-function bbAiWaLink(text){ return BB_AI_WA + '?text=' + encodeURIComponent(text); }
-function bbAiWaBtn(label, text){
-    return '<div style="margin-top:10px;"><a href="' + bbEscapeHtml(bbAiWaLink(text)) + '" target="_blank" rel="noopener" style="display:inline-block;background:#5b2333;color:#f9e8ed;padding:10px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;">' + bbEscapeHtml(label) + '</a></div>';
-}
+/* v4 : BB_AI_WA / bbAiWaLink / bbAiWaBtn retires — WhatsApp n'est plus une reference dans Bella IA. */
 function bbAiServicesHtml(){
     var rows = BB_AI_SERVICES.map(function(s){
         var name = bbLang === 'en' ? s.en : s.fr;
@@ -7975,7 +7996,7 @@ function bbAiServicesHtml(){
     }).join('');
     return bbEscapeHtml(bbT('ai.bookIntro')) + '<div style="margin-top:8px;text-align:left;">' + rows + '</div>'
         + '<div style="margin-top:10px;">' + bbEscapeHtml(bbT('ai.bookNoSquare')) + '</div>'
-        + bbAiWaBtn(bbT('ai.bookWa'), 'Bonjour Bella Bay ! Je veux prendre rendez-vous pour un service à domicile (Laval / Montréal / Rive-Nord). Service souhaité : \nDate souhaitée : ');
+        + '<div style="margin-top:10px;"><button type="button" onclick="bbAiBookStart()" style="background:#5b2333;color:#f9e8ed;border:0;border-radius:30px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">' + bbEscapeHtml(bbT('ai.book')) + '</button></div>';
 }
 function bbAiTrackNum(q){
     var s = String(q || '');
@@ -7991,7 +8012,7 @@ function bbAiTrackHtml(q){
     var num = bbAiTrackNum(q);
     var text = 'Bonjour Bella Bay ! Je suis ma commande.' + (num ? ' Numéro de commande PayPal : ' + num : ' Numéro de commande PayPal : ');
     return '<b>' + bbEscapeHtml(bbT('ai.trackIntro')) + '</b><br>' + bbEscapeHtml(bbT('ai.trackText'))
-        + bbAiWaBtn(bbT('ai.trackWa'), text);
+        + bbAiMailBtn(bbT('ai.trackMail'), 'Suivi de commande Bella Bay' + (num ? ' ' + num : ''), text);
 }
 
 /* ---- 4. Detection d'intention (FR + EN, apres normalisation bbNorm).
@@ -8031,28 +8052,28 @@ bbAiAnswer = function(q){
            (bbOrdersV1) ; sinon, message honnête + renvoi WhatsApp. */
         var found = bbAiFindOrderHtml(q);
         bbAiAddMsg('ai', found || bbAiTrackHtml(q));
-        bbAiChips(['ai.whatsapp','ai.book','ai.ambassador']);
+        bbAiChips(['ai.book','ai.ambassador']);
         return;
     }
     if(intent === 'ambassador'){
         bbAiAddMsg('ai', '<b>' + bbEscapeHtml(bbT('ai.ambIntro')) + '</b><br>' + bbEscapeHtml(bbT('ai.ambText'))
-            + bbAiWaBtn(bbT('ai.ambWa'), 'Bonjour Bella Bay ! Je veux devenir ambassadrice. Mon nom : \nMon Instagram : \nMa ville : '));
-        bbAiChips(['ai.whatsapp','ai.book','ai.track']);
+            + bbAiSiteBtn(bbT('ai.ambGo'), 'bbAmbassadors'));
+        bbAiChips(['ai.book','ai.track']);
         return;
     }
     if(intent === 'booking'){
         bbAiAddMsg('ai', bbAiServicesHtml());
-        bbAiChips(['ai.whatsapp','ai.ambassador','ai.track']);
+        bbAiChips(['ai.ambassador','ai.track']);
         return;
     }
     if(intent === 'about'){
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.aboutText')));
-        bbAiChips(['ai.book','ai.ambassador','ai.whatsapp']);
+        bbAiChips(['ai.book','ai.ambassador']);
         return;
     }
     if(intent === 'policies'){
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.policiesText')));
-        bbAiChips(['ai.whatsapp','ai.book','ai.track']);
+        bbAiChips(['ai.book','ai.track']);
         return;
     }
     if(intent === 'contact'){
@@ -8064,7 +8085,7 @@ bbAiAnswer = function(q){
         /* Lot 2 (P2) : après le tirage, Bella IA n'invite plus à participer. */
         if(new Date() > new Date('2026-12-26T00:00:00-05:00')){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.contestOver'))); }
         else { bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.contestText'))); }
-        bbAiChips(['ai.whatsapp','ai.book','ai.ambassador']);
+        bbAiChips(['ai.book','ai.ambassador']);
         return;
     }
     /* Achat (v1 inchangee) + phrase de finalisation vers le paiement. */
@@ -8072,7 +8093,7 @@ bbAiAnswer = function(q){
     bbAiAnswerV1(q);
     if(r.list.length || r.cat === 'extensions'){
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.checkout')));
-        bbAiChips(['ai.cart','ai.modes','ai.whatsapp','ai.book']);
+        bbAiChips(['ai.cart','ai.modes','ai.book']);
     }
 };
 
@@ -8397,8 +8418,7 @@ function bbV3Find(M){
         {drop:{texture:true}, keys:['texture']},
         {drop:{texture:true, length:true}, keys:['texture','length']},
         {drop:{texture:true, length:true, type:true}, keys:['texture','length','type']},
-        {drop:{texture:true, length:true, type:true, budgetMin:true}, keys:['texture','length','type','budgetMin']},
-        {drop:{texture:true, length:true, type:true, budgetMin:true, budgetMax:true}, keys:['texture','length','type','budgetMin','budgetMax']}
+        {drop:{texture:true, length:true, type:true, budgetMin:true}, keys:['texture','length','type','budgetMin']}
     ];
     for(var i = 0; i < ladder.length; i++){
         /* Lot 2 (P0-4) : « moins cher » ne relâche jamais le plafond — sinon
@@ -8454,7 +8474,7 @@ function bbV3RenderResults(M, res, needOnly){
     html += res.list.map(bbAiCardHtml).join('');
     bbAiAddMsg('ai', html);
     bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.checkout')));
-    bbAiChips(['ai.cart','ai.studio','ai.shopper','ai.modes','ai.whatsapp']);
+    bbAiChips(['ai.cart','ai.studio','ai.shopper','ai.modes']);
 }
 
 /* ---- 7. Comparaisons (fiches reelles uniquement) ---- */
@@ -8505,7 +8525,7 @@ function bbV3TypeLabel(p){
 function bbV3CompareAnswer(cmp){
     if(cmp.same){
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.v3cmpSame')) + bbAiCardHtml(cmp.a));
-        bbAiChips(['ai.cart','ai.studio','ai.shopper','ai.whatsapp']);
+        bbAiChips(['ai.cart','ai.studio','ai.shopper']);
         return;
     }
     var a = cmp.a, b = cmp.b, ns = bbT('ai.v3notStated');
@@ -8529,7 +8549,7 @@ function bbV3CompareAnswer(cmp){
     bbAiAddMsg('ai', html);
     bbV3Ctx.lastList = [a.id, b.id];
     bbV3Ctx.lastPrices = [a.priceCAD, b.priceCAD];
-    bbAiChips(['ai.cart','ai.studio','ai.shopper','ai.whatsapp']);
+    bbAiChips(['ai.cart','ai.studio','ai.shopper']);
 }
 
 /* ---- 8. Ouverture des modules de la suite depuis le clavardage ---- */
@@ -8546,7 +8566,7 @@ function bbV3LaunchModule(which){
         setTimeout(function(){ tile.click(); }, 350);
     } else {
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.v3moduleMissing')));
-        bbAiChips(['ai.hair','ai.gift','ai.whatsapp']);
+        bbAiChips(['ai.hair','ai.gift']);
     }
 }
 var bbAiChipV2 = bbAiChip;
@@ -8559,7 +8579,7 @@ bbAiChip = function(key){
 /* ---- 9. Clarification ciblee (repli elegant) ---- */
 function bbV3Clarify(P){
     bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.v3none')));
-    if(P && P.cats.indexOf('extensions') !== -1) bbAiChips(['ai.v3cHair','ai.v3cGift','ai.whatsapp']);
+    if(P && P.cats.indexOf('extensions') !== -1) bbAiChips(['ai.v3cHair','ai.v3cGift']);
     else bbAiChips(['ai.v3cExt','ai.v3cHair','ai.v3cGift']);
 }
 
@@ -8574,12 +8594,12 @@ function bbAiKidsIntent(norm){
     return /\b(jeux?|jouer|joue|memoire|histoires?|dessin\w*|colori\w*|squish\w*|mascottes?|enfants?|kids?|bebes?|nourrisson)\b|bb kids/.test(norm);
 }
 function bbAiKidsAnswer(norm){
-    var msg = '', chips = ['ai.kids','ai.whatsapp'];
+    var msg = '', chips = ['ai.kids'];
     if(/\b(bebe|nourrisson)\b|0 ?a ?3 ans|0-3/.test(norm)){ msg = bbT('ai.kidsBebe'); }
     else if(/\bmemoire\b/.test(norm)){ msg = bbT('ai.kidsMemoire'); }
     else if(/\b(histoires?|story|stories|conte)\b/.test(norm)){ msg = bbT('ai.kidsHistoire'); }
     else if(/\b(dessin\w*|colori\w*)\b/.test(norm)){ msg = bbT('ai.kidsDessin'); }
-    else if(/\b(cadeau|offrir|offert)\b/.test(norm)){ msg = bbT('ai.kidsCadeau'); chips = ['ai.gift','ai.kids','ai.whatsapp']; }
+    else if(/\b(cadeau|offrir|offert)\b/.test(norm)){ msg = bbT('ai.kidsCadeau'); chips = ['ai.gift','ai.kids']; }
     else if(/\b(squish\w*|zone)\b/.test(norm)){ msg = bbT('ai.kidsSquishy'); }
     else { msg = bbT('ai.kidsJeux'); }
     bbAiAddMsg('ai', msg);
@@ -8615,7 +8635,7 @@ bbAiAnswer = function(q){
         if(P.cheaper && bbV3Ctx.lastList.length){
             var cheapest = null;
             bbV3Ctx.lastList.forEach(function(id){ var pp = bbFindProduct(id); if(pp && (!cheapest || pp.priceCAD < cheapest.priceCAD)) cheapest = pp; });
-            if(cheapest){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.v3noCheaper').replace('{F}', bbTranslateTitle(cheapest.title, bbLang) + ' — ' + bbMoney(cheapest.priceCAD))) + bbAiCardHtml(cheapest)); bbAiChips(['ai.cart','ai.modes','ai.whatsapp']); return; }
+            if(cheapest){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.v3noCheaper').replace('{F}', bbTranslateTitle(cheapest.title, bbLang) + ' — ' + bbMoney(cheapest.priceCAD))) + bbAiCardHtml(cheapest)); bbAiChips(['ai.cart','ai.modes']); return; }
         }
         bbV3Clarify(M);
         return;
@@ -8686,16 +8706,16 @@ function bbAiModeSet(mode){
         var souci = function(txt, label){ return '<button type="button" onclick="bbAiSend(\'' + txt + '\')" style="margin:4px 4px 0 0;padding:7px 13px;border-radius:999px;border:1px solid #b76e79;background:#fff;color:#8a2a5c;font-weight:700;cursor:pointer;">' + bbEscapeHtml(label) + '</button>'; };
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.modeHelloHair')) + '<br><br>' +
             souci('cheveux secs', '💧 Cheveux secs') + souci('cheveux cassants', '✂️ Cassants / abîmés') + souci('frisottis', '〰️ Frisottis') + souci('cheveux sans volume', '🎈 Sans volume') + souci('cheveux ternes', '✨ Ternes') + souci('cuir chevelu sensible', '🌿 Cuir chevelu sensible'));
-        bbAiChips(['ai.modes','ai.studio','ai.whatsapp']); return;
+        bbAiChips(['ai.modes','ai.studio']); return;
     }
     if(mode === 'shop'){
         var palier = function(n, label){ return '<button type="button" onclick="bbAiModeSetBudget(' + n + ')" style="margin:4px 4px 0 0;padding:7px 13px;border-radius:999px;border:1px solid #b76e79;background:#fff;color:#8a2a5c;font-weight:700;cursor:pointer;">' + bbEscapeHtml(label) + '</button>'; };
         bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.modeHelloShop')) + '<br><br>' + palier(25, '25 $') + palier(50, '50 $') + palier(75, '75 $') + palier(100, '100 $ et plus'));
-        bbAiChips(['ai.modes','ai.cart','ai.whatsapp']); return;
+        bbAiChips(['ai.modes','ai.cart']); return;
     }
-    if(mode === 'baby'){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.modeHelloBaby'))); bbAiChips(['ai.kids','ai.modes','ai.whatsapp']); return; }
-    if(mode === 'kids'){ bbAiAddMsg('ai', bbT('ai.kidsJeux')); bbAiChips(['ai.kids','ai.modes','ai.whatsapp']); return; }
-    if(mode === 'support'){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.modeHelloSupport'))); bbAiChips(['ai.track','ai.modes','ai.whatsapp']); return; }
+    if(mode === 'baby'){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.modeHelloBaby'))); bbAiChips(['ai.kids','ai.modes']); return; }
+    if(mode === 'kids'){ bbAiAddMsg('ai', bbT('ai.kidsJeux')); bbAiChips(['ai.kids','ai.modes']); return; }
+    if(mode === 'support'){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.modeHelloSupport'))); bbAiChips(['ai.track','ai.modes']); return; }
 }
 function bbAiModeSetBudget(n){
     bbAiMode = 'shop'; bbAiModeBudget = n;
@@ -8730,7 +8750,7 @@ function bbAiFindOrderHtml(q){
         return bbEscapeHtml(bbLang === 'en'
             ? 'I cannot find an order "' + num + '" on this device — orders are only visible on the device and browser where they were placed. Check the My orders page, or send your PayPal order number on WhatsApp and Miraa will check for you.'
             : 'Je ne trouve pas de commande « ' + num + ' » sur cet appareil — les commandes ne sont visibles que sur l’appareil et le navigateur où elles ont été passées. Vérifie sur la page Mes commandes, ou envoie ton numéro de commande PayPal sur WhatsApp et Miraa vérifiera pour toi.')
-            + pied() + bbAiWaBtn(bbT('ai.trackWa'), 'Bonjour Bella Bay ! Je suis ma commande. Numéro de commande PayPal : ' + num);
+            + pied() + bbAiMailBtn(bbT('ai.trackMail'), 'Suivi de commande Bella Bay ' + num, 'Bonjour Bella Bay ! Je suis ma commande.\nNumero de commande PayPal : ' + num);
     }
     if(orders.length){
         return bbEscapeHtml(bbLang === 'en' ? 'Here are the orders placed on this device:' : 'Voici les commandes passées sur cet appareil :') + '<br>' +
@@ -8739,7 +8759,7 @@ function bbAiFindOrderHtml(q){
     return bbEscapeHtml(bbLang === 'en'
         ? 'I cannot find any order on this device — orders are only visible on the device and browser where they were placed. If you ordered from another device, send your PayPal order number on WhatsApp and Miraa will check for you.'
         : 'Je ne trouve aucune commande sur cet appareil — les commandes ne sont visibles que sur l’appareil et le navigateur où elles ont été passées. Si tu as commandé depuis un autre appareil, envoie ton numéro de commande PayPal sur WhatsApp et Miraa vérifiera pour toi.')
-        + pied() + bbAiWaBtn(bbT('ai.trackWa'), 'Bonjour Bella Bay ! Je suis ma commande. Numéro de commande PayPal : ');
+        + pied() + bbAiMailBtn(bbT('ai.trackMail'), 'Suivi de commande Bella Bay', 'Bonjour Bella Bay ! Je suis ma commande.\nNumero de commande PayPal : ');
 }
 /* Lot 2 (P2) : effacer la conversation — vide les messages et réinitialise
    le contexte de session (catégorie, contexte v3, mode). Rien n'est conservé
@@ -8760,6 +8780,810 @@ bbAiChip = function(key){
 };
 /* === FIN BELLA IA — MODES (Lot 2) === */
 /* === FIN BELLA IA v3 === */
+/* === BELLA IA v4 — CORRECTIFS (2026-12-05) ===
+   Bloc AJOUTE apres les Modes (Lot 2), dans le MEME <script>, sans rien
+   remplacer d'autre. 100 % navigateur, 0 $, aucune donnee envoyee,
+   AUCUNE cle API. Correctifs :
+   1. WhatsApp N'EST PLUS une reference dans Bella IA (regle absolue) :
+      pastille WhatsApp retiree, boutons WhatsApp remplaces (reservation
+      en chat + courriel, suivi en chat + courriel, ambassadrice = formulaire
+      sur le site, retours = courriel avec photo, concours = Instagram).
+   2. Budget RESPECTE partout : le budget du mode Shopping Assistant
+      (< 100 $) plafonne les recommandations ; la relaxation v3 ne relache
+      JAMAIS le plafond ; message honnete + moins cher de la categorie
+      quand rien ne rentre dans le budget. (Corrige : Grand Luxe 229,99 $
+      recommande pour un budget < 100 $.)
+   3. Achat DIRECT dans le chat : panier en chat (quantites, retrait),
+      code BELLA, bouton PayPal dans la conversation (meme createOrder /
+      capture / enregistrement bbOrdersV1 que le panier du site).
+   4. Base de connaissances BB_AI_KB (fichier bella-ia-kb.js, charge
+      separement) : reponses directes avec prix lus en direct via {{p:ID}}.
+   5. Apprentissage continu : questions sans reponse enregistrees sur
+      l'appareil (localStorage bbAiUnanswered, 200 max, aucune donnee
+      envoyee).
+   6. Rappel du panier abandonne a l'ouverture du chat.
+   7. Reservation en chat : service + date + heure, demande enregistree
+      sur l'appareil + courriel pre-rempli — jamais de reservation
+      confirmee inventee. */
+
+/* ---- 1. Textes FR + EN sans WhatsApp (remplacent les textes v2) ---- */
+bbI18n['ai.bookNoSquare'] = {fr:'Pour réserver, choisis ton service et ta date ici, dans le chat : je prépare ta demande et tu l’envoies par courriel — Miraa te confirme. Il n’y a pas de lien de réservation en ligne pour l’instant.', en:'To book, choose your service and date here, in the chat: I prepare your request and you send it by email — Miraa confirms it for you. There is no online booking link yet.'};
+bbI18n['ai.ambText'] = {fr:'Devenir ambassadrice Bella Bay 💗 Le programme : tu fais découvrir Bella Bay autour de toi, et les ambassadrices profitent d’avantages réservés, confirmés par écrit par Bella Bay. Pour candidater, remplis le formulaire de la section Programme ambassadrices sur bellabay.ca — touche le bouton ci-dessous, je t’y emmène.', en:'Become a Bella Bay ambassador 💗 The programme: you share Bella Bay with the people around you, and ambassadors enjoy reserved perks, confirmed in writing by Bella Bay. To apply, fill in the form in the Ambassador Programme section on bellabay.ca — tap the button below and I will take you there.'};
+bbI18n['ai.ambGo'] = {fr:'Remplir le formulaire ambassadrice →', en:'Fill in the ambassador form →'};
+bbI18n['ai.trackText'] = {fr:'Bella Bay n’a pas de suivi automatique en direct : il n’y a pas de serveur ni d’intégration avec un transporteur, donc je ne peux pas te montrer où est ton colis en temps réel. Donne-moi ton numéro de commande PayPal ici : je vérifie s’il est sur cet appareil. Délais : 7 à 15 jours en livraison normale, 3 à 5 jours en express. Si ta commande vient d’un autre appareil, envoie ton numéro par courriel à bellabay.coiffure@gmail.com — Miraa vérifie pour toi.', en:'Bella Bay has no live automatic tracking: there is no server and no carrier integration, so I cannot show you where your parcel is in real time. Give me your PayPal order number here: I will check whether it is on this device. Delivery times: 7 to 15 days standard, 3 to 5 days express. If your order came from another device, send your number by email to bellabay.coiffure@gmail.com — Miraa will check for you.'};
+bbI18n['ai.trackMail'] = {fr:'Envoyer mon numéro par courriel 📧', en:'Send my number by email 📧'};
+bbI18n['ai.trackDelays'] = {fr:'Délais de livraison : 7 à 15 jours en livraison normale, 3 à 5 jours en express. La livraison est gratuite, partout dans le monde.', en:'Delivery times: 7 to 15 days standard, 3 to 5 days express. Delivery is free, worldwide.'};
+bbI18n['ai.policiesText'] = {fr:'Retours : 14 jours après la réception, article non utilisé, non porté, dans son emballage d’origine. Frais de retour à ta charge. Pour un changement d’idée : tu reçois un crédit du même montant, valable en boutique. Boucles d’oreilles et articles personnalisés : vente finale. Article endommagé, défectueux ou erreur de notre part : envoie une photo par courriel à bellabay.coiffure@gmail.com — échange, crédit complet ou remboursement, selon ton choix. Tes droits légaux ne sont pas affectés par cette politique. Livraison mondiale : 7 à 15 jours en normale, 3 à 5 jours en express, gratuite. Paiement : PayPal seulement — carte de crédit ou de débit acceptée via PayPal, sans compte PayPal nécessaire. Code BELLA : -10 % sur tout le panier. Parrainage : 10 % pour la marraine, 10 % pour la référée.', en:'Returns: 14 days after delivery, item unused, unworn, in its original packaging. Return shipping is on you. For a change of mind: you receive a credit for the same amount, valid in the boutique. Earrings and personalised items: final sale. Damaged, defective item or our mistake: send a photo by email to bellabay.coiffure@gmail.com — exchange, full credit or refund, as you choose. Your legal rights are not affected by this policy. Worldwide delivery: 7 to 15 days standard, 3 to 5 days express, free. Payment: PayPal only — credit or debit card accepted via PayPal, no PayPal account needed. Code BELLA: -10% off the whole cart. Referral: 10% for the sponsor, 10% for the referred person.'};
+bbI18n['ai.contactText'] = {fr:'Tu peux nous joindre ici : courriel bellabay.coiffure@gmail.com, site bellabay.ca. Instagram @bella.bay.beauty, Facebook Bella Bay (facebook.com/bellabay.coiffure), TikTok @bella.bay82, Pinterest @bellabaybeauty.', en:'You can reach us here: email bellabay.coiffure@gmail.com, website bellabay.ca. Instagram @bella.bay.beauty, Facebook Bella Bay (facebook.com/bellabay.coiffure), TikTok @bella.bay82, Pinterest @bellabaybeauty.'};
+bbI18n['ai.contestText'] = {fr:'Concours Bella Bay : 250 $ à gagner — un service gratuit au choix et/ou des produits. Tirage le 25 décembre 2026, ouvert à tout le monde, partout dans le monde. Pour participer : suis-nous, aime et commente « Bella » sur Instagram @bella.bay.beauty. 💗', en:'Bella Bay contest: $250 to win — a free service of your choice and/or products. Draw on 25 December 2026, open to everyone, worldwide. To enter: follow us, like and comment “Bella” on Instagram @bella.bay.beauty. 💗'};
+bbI18n['ai.contestOver'] = {fr:'Le tirage du 25 décembre 2026 est passé — merci à toutes les participantes ! La gagnante est annoncée sur Instagram @bella.bay.beauty. 💗', en:'The draw of 25 December 2026 has passed — thank you to everyone who entered! The winner is announced on Instagram @bella.bay.beauty. 💗'};
+bbI18n['ai.checkout'] = {fr:'Pour finaliser : ajoute tes coups de cœur au panier — tu peux aussi payer directement ici, dans le chat, avec PayPal (carte de crédit ou de débit acceptée via PayPal, sans compte PayPal nécessaire). Code BELLA : -10 % sur tout le panier. 💗', en:'To check out: add your favourites to the cart — you can also pay right here, in the chat, with PayPal (credit or debit card accepted via PayPal, no PayPal account needed). Code BELLA: -10% off the whole cart. 💗'};
+bbI18n['ai.quizOpen'] = {fr:'C’est parti pour le quiz beauté ! 💗 Réponds aux 4 questions et je te propose tes 3 produits idéaux, avec leurs prix exacts.', en:'Let’s start the beauty quiz! 💗 Answer the 4 questions and I will suggest your 3 ideal products, with their exact prices.'};
+bbI18n['ai.pay'] = {fr:'💳 Payer ici', en:'💳 Pay here'};
+bbI18n['ai.payTitle'] = {fr:'💳 Payer directement dans le chat', en:'💳 Pay right here in the chat'};
+bbI18n['ai.cartEmpty'] = {fr:'Ton panier est vide pour l’instant — dis-moi ce que tu cherches, je te trouve le bon produit, et tu pourras payer ici même avec PayPal. 💗', en:'Your cart is empty for now — tell me what you are looking for, I will find the right product for you, and you can pay right here with PayPal. 💗'};
+bbI18n['ai.payBella'] = {fr:'Appliquer le code BELLA (-10 %)', en:'Apply code BELLA (-10%)'};
+bbI18n['ai.payBellaOn'] = {fr:'Code BELLA appliqué : -10 % sur tout le panier 💗', en:'Code BELLA applied: -10% off the whole cart 💗'};
+bbI18n['ai.payLoading'] = {fr:'Chargement du paiement sécurisé PayPal…', en:'Loading secure PayPal checkout…'};
+bbI18n['ai.payNoPaypal'] = {fr:'Le paiement PayPal n’a pas pu se charger ici — ouvre ton panier pour payer, le bouton PayPal t’y attend. 💗', en:'PayPal checkout could not load here — open your cart to pay, the PayPal button is waiting for you there. 💗'};
+bbI18n['ai.payError'] = {fr:'Le paiement n’a pas abouti — aucun montant n’a été débité. Vérifie ta carte ou réessaie dans un instant, ou ouvre ton panier pour payer. 💗', en:'The payment did not go through — no amount was charged. Check your card or try again in a moment, or open your cart to pay. 💗'};
+bbI18n['ai.payDone'] = {fr:'Merci d’avoir fait affaire avec Bella Bay ! 💗 Ton paiement PayPal est bien reçu.', en:'Thank you for shopping with Bella Bay! 💗 Your PayPal payment was received.'};
+bbI18n['ai.payDoneNum'] = {fr:'Commande PayPal :', en:'PayPal order:'};
+bbI18n['ai.payDoneSaved'] = {fr:'Ta commande est gardée sur cet appareil, dans la page Mes commandes. Délais : 7 à 15 jours en livraison normale, 3 à 5 jours en express.', en:'Your order is saved on this device, on the My orders page. Delivery times: 7 to 15 days standard, 3 to 5 days express.'};
+bbI18n['ai.bookAskService'] = {fr:'Avec plaisir ! 💗 Dis-moi quel service tu veux : par exemple « coupe + brushing », « coloration globale », « botox capillaire » ou « balayage ». (Écris « annuler » pour arrêter.)', en:'With pleasure! 💗 Tell me which service you want: for example “haircut + blow-dry”, “full colour”, “hair botox” or “balayage”. (Write “cancel” to stop.)'};
+bbI18n['ai.bookAskServiceAgain'] = {fr:'Je n’ai pas reconnu ce service — voici les services à domicile : coupe, coloration, mèches, balayage, botox capillaire, lissage, Tape-in… Dis-moi lequel tu veux, ou touche « Choisir un mode » pour voir la liste complète.', en:'I did not recognise that service — here are the at-home services: haircut, colour, highlights, balayage, hair botox, smoothing, tape-in… Tell me which one you want, or tap “Choose a mode” to see the full list.'};
+bbI18n['ai.bookAskDate'] = {fr:'Parfait, {S} 💗 Pour quelle date ? (par exemple « samedi 12 décembre »)', en:'Perfect, {S} 💗 For which date? (for example “Saturday, December 12”)'};
+bbI18n['ai.bookAskTime'] = {fr:'Et à quelle heure ? (par exemple « 14 h » ou « matin »)', en:'And at what time? (for example “2 pm” or “morning”)'};
+bbI18n['ai.bookReady'] = {fr:'Ta demande de rendez-vous est prête 💗', en:'Your appointment request is ready 💗'};
+bbI18n['ai.bookSaved'] = {fr:'Ta demande est enregistrée sur cet appareil. Touche le bouton pour l’envoyer par courriel — Miraa te confirme ton rendez-vous par courriel.', en:'Your request is saved on this device. Tap the button to send it by email — Miraa confirms your appointment by email.'};
+bbI18n['ai.bookSend'] = {fr:'Envoyer ma demande par courriel 📧', en:'Send my request by email 📧'};
+bbI18n['ai.bookCancel'] = {fr:'Pas de souci, la demande est annulée. 💗 Dis-moi ce qu’il te faut d’autre !', en:'No problem, the request is cancelled. 💗 Tell me what else you need!'};
+bbI18n['ai.budgetNone'] = {fr:'Je n’ai rien trouvé à {B} ou moins dans cette catégorie — sans dépasser ton budget, le plus abordable est :', en:'I found nothing at {B} or less in this category — without going over your budget, the most affordable is:'};
+bbI18n['ai.budgetNoneGift'] = {fr:'Je n’ai rien trouvé à {B} ou moins parmi les coffrets — le plus abordable est :', en:'I found nothing at {B} or less among the gift sets — the most affordable is:'};
+bbI18n['ai.cartReminder'] = {fr:'💗 Tu as {N} dans ton panier ({T}) — veux-tu payer maintenant ou continuer ta visite ?', en:'💗 You have {N} in your cart ({T}) — would you like to pay now or keep browsing?'};
+bbI18n['ai.orderWindow'] = {fr:'Livraison estimée : entre le {A} et le {B}.', en:'Estimated delivery: between {A} and {B}.'};
+bbI18n['ai.orderNotOnDevice'] = {fr:'Je ne trouve pas de commande « {N} » sur cet appareil — les commandes ne sont visibles que sur l’appareil et le navigateur où elles ont été passées. Vérifie sur la page Mes commandes, ou envoie ton numéro de commande PayPal par courriel à bellabay.coiffure@gmail.com et Miraa vérifiera pour toi.', en:'I cannot find an order “{N}” on this device — orders are only visible on the device and browser where they were placed. Check the My orders page, or send your PayPal order number by email to bellabay.coiffure@gmail.com and Miraa will check for you.'};
+bbI18n['ai.orderNoneOnDevice'] = {fr:'Je ne trouve aucune commande sur cet appareil — les commandes ne sont visibles que sur l’appareil et le navigateur où elles ont été passées. Si tu as commandé depuis un autre appareil, envoie ton numéro de commande PayPal par courriel à bellabay.coiffure@gmail.com et Miraa vérifiera pour toi.', en:'I cannot find any order on this device — orders are only visible on the device and browser where they were placed. If you ordered from another device, send your PayPal order number by email to bellabay.coiffure@gmail.com and Miraa will check for you.'};
+
+/* ---- 2. Aides v4 ---- */
+function bbAiMailBtn(label, subject, body){
+    var href = 'mailto:bellabay.coiffure@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return '<div style="margin-top:10px;"><a href="' + bbEscapeHtml(href) + '" style="display:inline-block;background:#5b2333;color:#f9e8ed;padding:10px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:13px;">' + bbEscapeHtml(label) + '</a></div>';
+}
+function bbAiSiteBtn(label, target){
+    return '<div style="margin-top:10px;"><button type="button" onclick="bbAiClose();var el=document.getElementById(\'' + target + '\');if(el){el.scrollIntoView({behavior:\'smooth\'});}" style="background:#5b2333;color:#f9e8ed;border:0;border-radius:30px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">' + bbEscapeHtml(label) + '</button></div>';
+}
+/* Budget effectif du mode Shopping Assistant : un palier < 100 $ est un
+   plafond reel. Le palier « 100 $ et plus » n'est PAS un plafond. */
+function bbAiEffBudget(){
+    try {
+        if(typeof bbAiMode === 'string' && bbAiMode === 'shop' && typeof bbAiModeBudget === 'number' && bbAiModeBudget > 0 && bbAiModeBudget < 100) return bbAiModeBudget;
+    } catch(e){}
+    return 0;
+}
+function bbAiCheapestInCats(cats){
+    var best = null;
+    try {
+        bbProducts.forEach(function(p){
+            var ok = false;
+            (cats || []).forEach(function(k){
+                if(k === 'coffrets'){ if(p.gift) ok = true; }
+                else if(k === 'extensions'){ if(p.category === 'extensions') ok = true; }
+                else { try { if(typeof bbV3CatMatch === 'function' && bbV3CatMatch(p, [k])) ok = true; } catch(e){} try { if(typeof bbSectionMatch === 'function' && bbSectionMatch(p, k)) ok = true; } catch(e){} }
+            });
+            if(ok && (!best || p.priceCAD < best.priceCAD)) best = p;
+        });
+    } catch(e){}
+    return best;
+}
+function bbAiLogUnanswered(q){
+    try {
+        var raw = localStorage.getItem('bbAiUnanswered');
+        var arr = raw ? JSON.parse(raw) : [];
+        if(!Array.isArray(arr)) arr = [];
+        var n = bbNorm(q);
+        if(!n) return;
+        var ex = null;
+        arr.forEach(function(e){ if(e.q === n) ex = e; });
+        if(ex){ ex.count = (ex.count || 1) + 1; ex.last = new Date().toISOString(); }
+        else { arr.push({q:n, count:1, first:new Date().toISOString(), last:new Date().toISOString()}); }
+        if(arr.length > 200) arr = arr.slice(-200);
+        localStorage.setItem('bbAiUnanswered', JSON.stringify(arr));
+    } catch(e){}
+}
+
+/* ---- 3. Services / suivi / commande : versions v4 sans WhatsApp ---- */
+bbAiServicesHtml = function(){
+    var rows = BB_AI_SERVICES.map(function(s){
+        var name = bbLang === 'en' ? s.en : s.fr;
+        var pr = bbLang === 'en' ? s.pen : s.pfr;
+        return '<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #f3d3dc;"><span>' + bbEscapeHtml(name) + '</span><b style="white-space:nowrap;">' + bbEscapeHtml(pr) + '</b></div>';
+    }).join('');
+    return bbEscapeHtml(bbT('ai.bookIntro')) + '<div style="margin-top:8px;text-align:left;">' + rows + '</div>'
+        + '<div style="margin-top:10px;">' + bbEscapeHtml(bbT('ai.bookNoSquare')) + '</div>'
+        + '<div style="margin-top:10px;"><button type="button" onclick="bbAiBookStart()" style="background:#5b2333;color:#f9e8ed;border:0;border-radius:30px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer;">' + bbEscapeHtml(bbT('ai.book')) + '</button></div>';
+};
+bbAiTrackHtml = function(q){
+    var num = '';
+    try { num = bbAiTrackNum(q) || ''; } catch(e){}
+    var body = 'Bonjour Bella Bay ! Je suis ma commande.' + (num ? '\nNumero de commande PayPal : ' + num : '\nNumero de commande PayPal : ');
+    return '<b>' + bbEscapeHtml(bbT('ai.trackIntro')) + '</b><br>' + bbEscapeHtml(bbT('ai.trackText'))
+        + bbAiMailBtn(bbT('ai.trackMail'), 'Suivi de commande Bella Bay' + (num ? ' ' + num : ''), body);
+};
+bbAiFindOrderHtml = function(q){
+    var num = '';
+    try { num = bbAiTrackNum(q) || ''; } catch(e){ num = ''; }
+    var orders = [];
+    try { var raw = localStorage.getItem('bbOrdersV1'); orders = raw ? JSON.parse(raw) : []; if(!Array.isArray(orders)) orders = []; } catch(e){ orders = []; }
+    function normId(s){ return String(s || '').toLowerCase().replace(/[\s\-_]/g, ''); }
+    function windowHtml(o){
+        try {
+            var d = new Date(o.date);
+            if(isNaN(d.getTime())) return '';
+            var a = new Date(d.getTime() + 7 * 86400000), b = new Date(d.getTime() + 15 * 86400000);
+            var fmt = function(x){ return x.toLocaleDateString(bbLang === 'en' ? 'en-CA' : 'fr-CA'); };
+            return '<br>' + bbEscapeHtml(bbT('ai.orderWindow').replace('{A}', fmt(a)).replace('{B}', fmt(b)));
+        } catch(e){ return ''; }
+    }
+    function resume(o){
+        var date = '';
+        try { date = new Date(o.date).toLocaleDateString(bbLang === 'en' ? 'en-CA' : 'fr-CA'); } catch(e){}
+        var arts = (o.articles || []).map(function(a){ return (a.quantite || 1) + ' × ' + (a.titre || ''); }).join(', ');
+        return (bbLang === 'en' ? '✅ Order found on this device: ' : '✅ Commande retrouvée sur cet appareil : ') + '<b>' + bbEscapeHtml(o.orderId || '') + '</b>' +
+            (date ? ' — ' + bbEscapeHtml(date) : '') + ' — <b>' + bbMoney(o.total) + '</b>' +
+            (o.statutPayPal ? ' — PayPal : ' + bbEscapeHtml(o.statutPayPal) : '') +
+            (arts ? '<br>' + bbEscapeHtml(arts) : '') + windowHtml(o);
+    }
+    function pied(){
+        return '<br><br><a href="mes-commandes.html" style="color:#d63384;font-weight:700;">' + bbEscapeHtml(bbLang === 'en' ? '📦 See my orders (on this device)' : '📦 Voir mes commandes (sur cet appareil)') + '</a>';
+    }
+    function mailFor(n){
+        var body = 'Bonjour Bella Bay ! Je suis ma commande.\nNumero de commande PayPal : ' + (n || '') + '\nMerci de verifier pour moi.';
+        return bbAiMailBtn(bbT('ai.trackMail'), 'Suivi de commande Bella Bay' + (n ? ' ' + n : ''), body);
+    }
+    if(num){
+        var n = normId(num), found = null;
+        orders.forEach(function(o){ if(!found && (normId(o.orderId).indexOf(n) !== -1 || n.indexOf(normId(o.orderId)) !== -1 || normId(o.captureId).indexOf(n) !== -1)) found = o; });
+        if(found) return resume(found) + pied();
+        return bbEscapeHtml(bbT('ai.orderNotOnDevice').replace('{N}', num)) + '<br>' + bbEscapeHtml(bbT('ai.trackDelays')) + pied() + mailFor(num);
+    }
+    if(orders.length){
+        return bbEscapeHtml(bbLang === 'en' ? 'Here are the orders placed on this device:' : 'Voici les commandes passées sur cet appareil :') + '<br>' +
+            orders.slice(-3).reverse().map(resume).join('<br>') + pied();
+    }
+    return bbEscapeHtml(bbT('ai.orderNoneOnDevice')) + '<br>' + bbEscapeHtml(bbT('ai.trackDelays')) + pied() + mailFor('');
+};
+
+/* ---- 4. Reservation en chat (service + date + heure) ---- */
+var bbAiBook = {active:false, step:0, service:'', date:'', time:''};
+function bbAiBookStart(){
+    bbAiBook = {active:true, step:1, service:'', date:'', time:''};
+    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.bookAskService')));
+    bbAiChips([]);
+}
+function bbAiBookMatchService(norm){
+    var best = null, bestScore = 0;
+    BB_AI_SERVICES.forEach(function(s){
+        var nm = bbNorm(s.fr + ' ' + s.en);
+        var words = nm.split(' ').filter(function(w){ return w.length > 2; });
+        var sc = 0;
+        words.forEach(function(w){ if(norm.indexOf(w) !== -1) sc++; });
+        if(sc > bestScore){ bestScore = sc; best = s; }
+    });
+    return bestScore >= 1 ? best : null;
+}
+function bbAiBookHandle(q){
+    var norm = bbNorm(q);
+    if(/annuler|cancel/.test(norm)){ bbAiBook.active = false; bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.bookCancel'))); bbAiChips(['ai.modes','ai.book']); return true; }
+    if(bbAiBook.step === 1){
+        var found = bbAiBookMatchService(norm);
+        if(!found){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.bookAskServiceAgain'))); return true; }
+        bbAiBook.service = bbLang === 'en' ? found.en : found.fr;
+        bbAiBook.step = 2;
+        bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.bookAskDate').replace('{S}', bbAiBook.service)));
+        return true;
+    }
+    if(bbAiBook.step === 2){
+        bbAiBook.date = String(q || '').trim();
+        bbAiBook.step = 3;
+        bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.bookAskTime')));
+        return true;
+    }
+    if(bbAiBook.step === 3){
+        bbAiBook.time = String(q || '').trim();
+        bbAiBook.active = false;
+        var rec = {service: bbAiBook.service, date: bbAiBook.date, time: bbAiBook.time, asked: new Date().toISOString()};
+        try {
+            var raw = localStorage.getItem('bbAiBookings');
+            var arr = raw ? JSON.parse(raw) : [];
+            if(!Array.isArray(arr)) arr = [];
+            arr.push(rec);
+            localStorage.setItem('bbAiBookings', JSON.stringify(arr.slice(-20)));
+        } catch(e){}
+        var body = 'Bonjour Bella Bay ! Je veux prendre rendez-vous pour un service a domicile (Laval / Montreal / Rive-Nord).\nService souhaite : ' + rec.service + '\nDate souhaitee : ' + rec.date + '\nHeure souhaitee : ' + rec.time + '\nMerci de confirmer mon rendez-vous.';
+        var html = '<b>' + bbEscapeHtml(bbT('ai.bookReady')) + '</b><br>' +
+            bbEscapeHtml(rec.service + ' — ' + rec.date + ' — ' + rec.time) +
+            '<br><br>' + bbEscapeHtml(bbT('ai.bookSaved')) +
+            bbAiMailBtn(bbT('ai.bookSend'), 'Demande de rendez-vous Bella Bay — ' + rec.service, body);
+        bbAiAddMsg('ai', html);
+        bbAiChips(['ai.modes','ai.book']);
+        return true;
+    }
+    return false;
+}
+
+/* ---- 5. Paiement DIRECT dans le chat (PayPal) ---- */
+function bbAiCoLinesHtml(){
+    var rows = '';
+    bbCart.forEach(function(l){
+        var p = null;
+        try { p = bbFindProduct(l.id); } catch(e){}
+        if(!p) return;
+        rows += '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f3d3dc;">'
+            + '<span style="flex:1;min-width:0;">' + bbEscapeHtml(bbTranslateTitle(p.title, bbLang)) + '<br><b>' + bbMoney(p.priceCAD) + '</b></span>'
+            + '<button type="button" onclick="bbAiQty(\'' + p.id + '\',-1)" style="width:28px;height:28px;border-radius:50%;border:1px solid #b76e79;background:#fff;color:#8a2a5c;font-weight:700;cursor:pointer;">−</button>'
+            + '<b>' + l.qty + '</b>'
+            + '<button type="button" onclick="bbAiQty(\'' + p.id + '\',1)" style="width:28px;height:28px;border-radius:50%;border:1px solid #b76e79;background:#fff;color:#8a2a5c;font-weight:700;cursor:pointer;">+</button>'
+            + '<button type="button" onclick="bbAiRemoveLine(\'' + p.id + '\')" style="border:0;background:transparent;color:#c0392b;font-weight:700;cursor:pointer;font-size:12px;">✕</button>'
+            + '</div>';
+    });
+    return rows;
+}
+function bbAiCoTotalsHtml(){
+    var sub = 0, disc = 0, tot = 0;
+    try { sub = cartSubtotal(); disc = cartDiscount(); tot = cartTotal(); } catch(e){}
+    var html = '<div style="margin-top:8px;text-align:right;">'
+        + '<div>' + bbEscapeHtml(bbLang === 'en' ? 'Subtotal: ' : 'Sous-total : ') + '<b>' + bbMoney(sub) + '</b></div>';
+    if(disc > 0) html += '<div>' + bbEscapeHtml(bbLang === 'en' ? 'BELLA code (-10%): ' : 'Code BELLA (-10 %) : ') + '<b>−' + bbMoney(disc) + '</b></div>';
+    html += '<div style="font-size:16px;">' + bbEscapeHtml(bbLang === 'en' ? 'Total: ' : 'Total : ') + '<b>' + bbMoney(tot) + '</b></div></div>';
+    return html;
+}
+function bbAiCoRefresh(){
+    try {
+        var lines = document.getElementById('bbAiCoLines');
+        if(lines) lines.innerHTML = bbAiCoLinesHtml();
+        var tots = document.getElementById('bbAiCoTotals');
+        if(tots) tots.innerHTML = bbAiCoTotalsHtml();
+        var bel = document.getElementById('bbAiCoBella');
+        if(bel) bel.style.display = (typeof bbPromo !== 'undefined' && bbPromo === 'BELLA') ? 'none' : '';
+        var belOn = document.getElementById('bbAiCoBellaOn');
+        if(belOn) belOn.style.display = (typeof bbPromo !== 'undefined' && bbPromo === 'BELLA') ? '' : 'none';
+    } catch(e){}
+}
+function bbAiQty(id, d){ try { changeQty(id, d); } catch(e){} bbAiCoRefresh(); try { bbAiCartRecapLight(); } catch(e){} }
+function bbAiRemoveLine(id){ try { removeFromCart(id); } catch(e){} bbAiCoRefresh(); }
+function bbAiApplyBella(){
+    try { bbPromo = 'BELLA'; localStorage.setItem('bbPromo', 'BELLA'); saveCart(); } catch(e){}
+    bbAiCoRefresh();
+}
+function bbAiCartRecapLight(){}
+function bbAiCheckout(){
+    if(!bbCart.length){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.cartEmpty'))); bbAiChips(['ai.hair','ai.gift','ai.modes']); return; }
+    var bellaOn = (typeof bbPromo !== 'undefined' && bbPromo === 'BELLA');
+    var html = '<div id="bbAiCheckoutPanel"><b>' + bbEscapeHtml(bbT('ai.payTitle')) + '</b>'
+        + '<div id="bbAiCoLines">' + bbAiCoLinesHtml() + '</div>'
+        + '<div id="bbAiCoTotals">' + bbAiCoTotalsHtml() + '</div>'
+        + '<div id="bbAiCoBella" style="margin-top:10px;' + (bellaOn ? 'display:none;' : '') + '"><button type="button" onclick="bbAiApplyBella()" style="background:#fff;border:1px solid #b76e79;color:#8a2a5c;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;">' + bbEscapeHtml(bbT('ai.payBella')) + '</button></div>'
+        + '<div id="bbAiCoBellaOn" style="margin-top:10px;' + (bellaOn ? '' : 'display:none;') + '">' + bbEscapeHtml(bbT('ai.payBellaOn')) + '</div>'
+        + '<div id="bbAiPaypal" style="margin-top:12px;min-height:44px;"><span style="color:#8a6d75;font-size:13px;">' + bbEscapeHtml(bbT('ai.payLoading')) + '</span></div>'
+        + '<div style="margin-top:8px;"><button type="button" onclick="bbAiOpenCart()" style="background:transparent;border:0;color:#d63384;font-weight:700;cursor:pointer;font-size:13px;">' + bbEscapeHtml(bbT('ai.cartPay')) + '</button></div>'
+        + '</div>';
+    bbAiAddMsg('ai', html);
+    setTimeout(function(){
+        var box = document.getElementById('bbAiPaypal');
+        if(!box) return;
+        if(!window.paypal){
+            box.innerHTML = '<span style="color:#8a6d75;font-size:13px;">' + bbEscapeHtml(bbT('ai.payNoPaypal')) + '</span>';
+            return;
+        }
+        try {
+            paypal.Buttons({
+                style: {layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal'},
+                createOrder: function(data, actions){
+                    if(!bbCart.length) return;
+                    if(typeof bbBuildPayPalPayload === 'function'){
+                        return actions.order.create(bbBuildPayPalPayload(bbCart, {promo: bbPromo, expectedTotal: cartTotal(), referral: (typeof bbReferralLabel === 'function' ? bbReferralLabel() : '')}));
+                    }
+                    return actions.order.create({purchase_units: [{amount: {currency_code: 'CAD', value: cartTotal().toFixed(2)}}]});
+                },
+                onApprove: function(data, actions){
+                    return actions.order.capture().then(function(details){
+                        var orderLines = [];
+                        try { if(typeof bbOrderLines === 'function') orderLines = bbOrderLines(); } catch(e){}
+                        var orderTotal = 0;
+                        try { orderTotal = cartTotal(); } catch(e){}
+                        var bbOrder = null;
+                        try { if(typeof bbRecordOrder === 'function') bbOrder = bbRecordOrder(details, bbCart, {promo: bbPromo, referral: (typeof bbReferralLabel === 'function' ? bbReferralLabel() : '')}); } catch(e){ bbOrder = null; }
+                        try { if(bbOrder && typeof bbVerifyOrder === 'function') bbVerifyOrder(bbOrder, details, {persist: true}); } catch(e){}
+                        try { bbCart = []; bbPromo = ''; saveCart(); } catch(e){}
+                        var pp = document.getElementById('bbAiPaypal');
+                        if(pp) pp.innerHTML = '';
+                        var done = '<b>' + bbEscapeHtml(bbT('ai.payDone')) + '</b><br>'
+                            + bbEscapeHtml(bbT('ai.payDoneNum')) + ' <b>' + bbEscapeHtml(details.id || '') + '</b> — <b>' + bbMoney(orderTotal) + '</b>'
+                            + '<br><br>' + bbEscapeHtml(bbT('ai.payDoneSaved'))
+                            + '<br><br><a href="mes-commandes.html" style="color:#d63384;font-weight:700;">' + bbEscapeHtml(bbLang === 'en' ? '📦 See my orders (on this device)' : '📦 Voir mes commandes (sur cet appareil)') + '</a>';
+                        bbAiAddMsg('ai', done);
+                        bbAiChips(['ai.hair','ai.gift','ai.modes']);
+                    });
+                },
+                onError: function(err){
+                    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.payError')));
+                    bbAiChips(['ai.cart','ai.modes']);
+                },
+                onCancel: function(){
+                    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.payError')));
+                    bbAiChips(['ai.cart','ai.modes']);
+                }
+            }).render('#bbAiPaypal');
+        } catch(e){
+            box.innerHTML = '<span style="color:#8a6d75;font-size:13px;">' + bbEscapeHtml(bbT('ai.payNoPaypal')) + '</span>';
+        }
+    }, 60);
+}
+
+/* ---- 6. Recap panier v4 : bouton « Payer ici » en plus ---- */
+bbAiCartRecap = function(){
+    try {
+        var n = 0, sub = 0;
+        bbCart.forEach(function(l){ var p = bbFindProduct(l.id); if(p){ n += l.qty; sub += p.priceCAD * l.qty; } });
+        /* Le total affiche est celui a payer : cartTotal() applique le code
+           BELLA (-10 %) quand il est actif — sinon le recap montrait 19,00 $
+           pour un panier a 17,10 $. */
+        var total = sub;
+        try { total = cartTotal(); } catch(e){}
+        var art = n > 1 ? 'articles' : 'article';
+        var html = bbLang === 'en'
+            ? '🛒 Your cart: <b>' + n + ' ' + art + ' — ' + bbMoney(total) + '</b>' + (bbPromo === 'BELLA' ? ' (BELLA code: -10% applied to the cart)' : ' — BELLA code: -10% off the whole cart')
+            : '🛒 Ton panier : <b>' + n + ' ' + art + ' — ' + bbMoney(total) + '</b>' + (bbPromo === 'BELLA' ? ' (code BELLA : -10 % appliqué au panier)' : ' — code BELLA : -10 % sur tout le panier');
+        if(typeof bbAiMode !== 'undefined' && bbAiMode === 'shop' && typeof bbAiModeBudget !== 'undefined' && bbAiModeBudget > 0){
+            html += '<br>' + (bbLang === 'en' ? 'Budget followed: ' : 'Budget suivi : ') + '<b>' + bbMoney(total) + ' / ' + bbMoney(bbAiModeBudget) + '</b>' + (total > bbAiModeBudget ? (bbLang === 'en' ? ' — over budget, remove an item or pick a cheaper one.' : ' — au-dessus du budget, retire un article ou choisis moins cher.') : (bbLang === 'en' ? ' — within budget. 💗' : ' — dans le budget. 💗'));
+        }
+        html += '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" onclick="bbAiCheckout()" style="background:#5b2333;color:#f9e8ed;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;">' + bbEscapeHtml(bbT('ai.pay')) + '</button><button type="button" onclick="bbAiOpenCart()" style="background:#fff;border:1px solid #b76e79;color:#8a2a5c;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;">' + bbEscapeHtml(bbT('ai.cartPay')) + '</button></div>';
+        bbAiAddMsg('ai', html);
+    } catch(e){}
+};
+
+/* ---- 7. Budget : plafond dur dans toutes les recherches ---- */
+var bbV3ParseV4 = bbV3Parse;
+bbV3Parse = function(q){
+    var P = bbV3ParseV4(q);
+    var cap = bbAiEffBudget();
+    if(cap && !P.budgetMax) P.budgetMax = cap;
+    /* Budget nu (« je n'ai que 15 $ », « j'ai 20 $ ») : ni le parseur v3 ni
+       la recherche v1 ne lisent un montant seul comme un budget (la v1
+       cherche « $ », que bbNorm a retire). On le lit sur la question brute
+       et il devient le plafond — sinon « je n'ai que 15 $ » rendait un
+       outil a 356,75 $. */
+    if(!P.budgetMax){
+        try {
+            var mB = String(q || '').match(/(\d+(?:[.,]\d{2})?)\s*(?:\$|dollars?|piastres?)/i);
+            if(mB){ var bv = parseFloat(mB[1].replace(',', '.')); if(bv > 0) P.budgetMax = bv; }
+        } catch(e){}
+    }
+    return P;
+};
+var bbAiFindV4 = bbAiFind;
+bbAiFind = function(q){
+    var r = bbAiFindV4(q);
+    var cap = bbAiEffBudget();
+    if(!cap){
+        try {
+            var mB = String(q || '').match(/(\d+(?:[.,]\d{2})?)\s*(?:\$|dollars?|piastres?)/i);
+            if(mB){ var bv = parseFloat(mB[1].replace(',', '.')); if(bv > 0) cap = bv; }
+        } catch(e){}
+    }
+    if(cap){
+        r.list = r.list.filter(function(p){ return p.priceCAD <= cap; });
+        if(!r.budget) r.budget = cap;
+    }
+    return r;
+};
+var bbV3FindV4 = bbV3Find;
+bbV3Find = function(M){
+    var res = bbV3FindV4(M);
+    var cap = M.budgetMax || bbAiEffBudget();
+    if(cap && res.list && res.list.length){
+        res.list = res.list.filter(function(p){ return p.priceCAD <= cap; });
+        if(res.relaxed) res.relaxed = res.relaxed.filter(function(k){ return k !== 'budgetMax'; });
+    }
+    return res;
+};
+
+/* ---- 8. Base de connaissances : recherche et rendu ---- */
+/* Mots generiques a ne jamais compter comme mot-cle de la base : ils font
+   gagner de mauvaises entrees (« comment » faisait gagner la pose des
+   extensions pour « comment appliquer le mascara », « tout/en/un » faisait
+   gagner le gel douche pour « article endommage »). */
+var BB_AI_KB_STOP = ['comment','quoi','que','est','pour','avec','faire','avoir','etre','plus','bien','peut','puis','quand','ou','ce','ca','sur','dans','les','des','une','pas','non','oui','tout','en','un','aux','par','au','du','de','la','le','il','elle','nous','vous','tu','je','mon','ma','mes','ton','ta','tes','son','sa','ses','cette','ces','cet','qui','dont','tres','trop','peu','comme','aussi','alors','donc','mais','si','et','chez','vers','sans','apres','avant','entre','pendant','encore','jamais','toujours','souvent','parfois','maintenant','demain','hier','c','j','n','s','t','y','a','quel','quelle','quels','quelles','combien','pourquoi','faut','dois','doit'];
+function bbAiKbScore(e, norm){
+    var matched = [];
+    (e.k || []).forEach(function(kw){
+        if(!kw) return;
+        /* On normalise le mot-cle comme la question : « press-on » devient
+           « press on », sinon il ne matche jamais (« press on » dans la
+           question normalisee). */
+        var nkw = bbNorm(kw);
+        if(!nkw) return;
+        /* Un chiffre seul (« 1 », « 5 ») matche en sous-chaine n'importe quel
+           nombre (« 15 ») et faisait gagner la mauvaise entree. */
+        if(nkw.length < 2) return;
+        if(nkw.length < 3 && !/^\d\d+$/.test(nkw)) return;
+        if(BB_AI_KB_STOP.indexOf(nkw) !== -1) return;
+        if(norm.indexOf(nkw) !== -1 && matched.indexOf(nkw) === -1) matched.push(nkw);
+    });
+    /* Un mot plus court deja contenu dans un mot plus long ne compte qu'une fois
+       (ex. « extension » dans « extensions ») ; pas de double comptage. */
+    var kept = matched.filter(function(kw){
+        return !matched.some(function(o){ return o !== kw && o.indexOf(kw) !== -1; });
+    });
+    var s = 0;
+    kept.forEach(function(kw){ s += kw.length >= 4 ? 3 : 2; });
+    return s;
+}
+function bbAiKbMatch(q, min){
+    if(typeof BB_AI_KB === 'undefined' || !BB_AI_KB || !BB_AI_KB.length) return null;
+    var norm = bbNorm(q);
+    if(!norm) return null;
+    var best = null, bs = 0, bp = 1e9;
+    BB_AI_KB.forEach(function(e){
+        var s = bbAiKbScore(e, norm);
+        if(!s) return;
+        /* En cas d'egalite, l'entree dont le mot-cle apparait le plus tot dans
+           la question gagne (« quels sont vos avis clientes » -> l'entree
+           avis, pas l'entree plainte qui ne matche que « clientes »). */
+        var fp = 1e9;
+        (e.k || []).forEach(function(kw){
+            if(!kw) return;
+            var nkw = bbNorm(kw);
+            if(!nkw || nkw.length < 2) return;
+            if(nkw.length < 3 && !/^\d\d+$/.test(nkw)) return;
+            if(BB_AI_KB_STOP.indexOf(nkw) !== -1) return;
+            if(norm.indexOf(nkw) !== -1){
+                var i = norm.indexOf(nkw);
+                if(i < fp) fp = i;
+            }
+        });
+        if(s > bs || (s === bs && fp < bp)){ bs = s; best = e; bp = fp; }
+    });
+    return (best && bs >= (min || 6)) ? {e: best, s: bs} : null;
+}
+function bbAiKbResolve(text){
+    return String(text || '').replace(/\{\{p:([a-z0-9\-]+)\}\}/g, function(m, id){
+        try {
+            var p = bbFindProduct(id);
+            if(p) return bbTranslateTitle(p.title, bbLang) + ' — ' + bbMoney(p.priceCAD);
+        } catch(e){}
+        return '';
+    });
+}
+function bbAiKbAnswer(m){
+    var e = m.e;
+    var txt = bbLang === 'en' ? (e.a.en || e.a.fr || '') : (e.a.fr || e.a.en || '');
+    var html = bbEscapeHtml(bbAiKbResolve(txt));
+    var cards = '';
+    (e.p || []).slice(0, 3).forEach(function(id){
+        var p = null;
+        try { p = bbFindProduct(id); } catch(err){}
+        if(p) cards += bbAiCardHtml(p);
+    });
+    bbAiAddMsg('ai', html + cards);
+    bbAiChips(['ai.cart','ai.pay','ai.modes']);
+}
+
+/* ---- 9. Pastilles et ouverture v4 ---- */
+var bbAiChipV4 = bbAiChip;
+bbAiChip = function(key){
+    if(key === 'ai.pay'){ bbAiCheckout(); return; }
+    bbAiChipV4(key);
+};
+var bbAiOpenV4 = bbAiOpen;
+bbAiOpen = function(){
+    bbAiOpenV4();
+    try {
+        if(!bbAiCtx.cartReminded && bbCart.length){
+            bbAiCtx.cartReminded = true;
+            var n = 0, total = 0;
+            bbCart.forEach(function(l){ var p = bbFindProduct(l.id); if(p){ n += l.qty; total += p.priceCAD * l.qty; } });
+            var art = n > 1 ? 'articles' : 'article';
+            bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.cartReminder').replace('{N}', n + ' ' + art).replace('{T}', bbMoney(total))));
+            bbAiChips(['ai.pay','ai.cart','ai.modes']);
+        }
+    } catch(e){}
+};
+
+/* ---- 10. Enveloppe v4 : reservation, budget honnete, intentions, base, apprentissage ---- */
+
+/* Une question qui cherche un produit (ou son prix) va d'abord a la recherche
+   produit : la base de connaissances ne doit jamais cacher les cartes a acheter.
+   Mais ce n'est pas une recherche produit si :
+   - la question porte sur la disponibilite (« les paniers Sephora sont-ils
+     disponibles ? » — c'est la base qui repond « pas encore en ligne ») ;
+   - la question porte sur un SERVICE (« je veux un lissage a domicile » —
+     c'est la base des services qui repond, avec le prix du service). */
+function bbAiIsProductSeeking(norm){
+    if(/\b(sont-ils|sont-elles|est-il|est-elle|est-ce|disponible|disponibles)\b/.test(norm)) return false;
+    if(/\b(coupe|coloration|balayage|botox|lissage|keratine|traitement capillaire|contouring|rendez-vous|coiffeuse|brushing)\b/.test(norm)) return false;
+    if(/\b(je veux|je cherche|cherche|trouve|trouver|montre|montrez|acheter|commander|je voudrais|j aimerais|combien coute|combien coutent|quel est le prix|le prix de|moins de|budget|offre|promo|en promotion)\b/.test(norm)) return true;
+    if(/^(un|une|des|le|la|les|du|de la)\b/.test(norm)) return true;
+    return false;
+}
+
+/* Apres une reponse de l'original : si c'est une demande de clarification, la
+   base de connaissances peut encore repondre (score plus faible), sinon la
+   question est journalisee pour etre apprise. */
+function bbAiPostCheck(q){
+    try {
+        var box = document.getElementById('bbAiMsgs');
+        var last = box ? box.lastChild : null;
+        var txt = last ? (last.textContent || '') : '';
+        var clarify = '';
+        try { clarify = bbT('ai.v3none'); } catch(e){}
+        if(clarify && txt.indexOf(clarify) !== -1){
+            var kb2 = null;
+            try { kb2 = bbAiKbMatch(q, 3); } catch(e){ kb2 = null; }
+            if(kb2){
+                if(last && last.parentNode) last.parentNode.removeChild(last);
+                bbAiKbAnswer(kb2);
+            } else {
+                bbAiLogUnanswered(q);
+            }
+        }
+    } catch(e){}
+}
+
+var bbAiAnswerV4 = bbAiAnswer;
+bbAiAnswer = function(q){
+    var norm = bbNorm(q);
+    /* Reservation en cours : la demande passe avant tout. */
+    if(bbAiBook.active){ bbAiBookHandle(q); return; }
+    /* Salutation : comportement d'origine. */
+    if(/^(bonjour|salut|hello|hi|hey|cc|coucou|merci)\b/.test(norm)){
+        bbAiAnswerV4(q);
+        return;
+    }
+    /* Securite : reponse directe (l'original ne reconnait pas « securise »,
+       seulement « securite » — « est-ce que ce site est securise ? » recevait
+       des produits au hasard). */
+    if(/\b(securite|securise|securiser|spam|hameconnage|phishing|arnaque|fraude|pirate|escroquerie|imitation|suspect)\b|faux site/.test(norm)){
+        bbAiAddMsg('ai', '<strong>Sécurité Bella Bay</strong><br>' + bbEscapeHtml(bbT('ai.securite')));
+        bbAiChips(['ai.cart']);
+        return;
+    }
+    /* BB Kids : comme l'enveloppe d'origine, les demandes enfants passent
+       avant tout — jamais de prix ni de bouton d'achat pour un enfant. La
+       base de connaissances ne doit pas contourner ce garde (l'entree
+       « jouets » montre des cartes produits avec prix). */
+    try { if(bbAiKidsIntent(norm)){ bbAiAnswerV4(q); return; } } catch(e){}
+    /* Suivi de commande sans numero : « quand vais-je recevoir ma commande ? »,
+       « j'ai paye mais je n'ai rien recu » — l'intention de suivi de l'original
+       ne reconnait pas ces tournures. On repond avec la recherche sur
+       l'appareil (liste les commandes si elles y sont, sinon message honnete)
+       + courriel, jamais WhatsApp. */
+    var isTrackQ = (/\b(ma commande|mes commandes|mon colis|ma livraison)\b/.test(norm) && /\b(quand|ou|recevoir|arrive|statut|suivi|suivre|delai|livraison|recu|recois|arrivee)\b/.test(norm))
+        || (/\b(paye|paiement|payee)\b/.test(norm) && /\b(rien recu|pas recu|aucune nouvelle|pas arrive|toujours pas)\b/.test(norm));
+    if(isTrackQ){
+        try { bbAiAddMsg('ai', bbAiFindOrderHtml(q)); } catch(e){ bbAiAnswerV4(q); }
+        return;
+    }
+    /* Analyse v3 de la question, partagee par les gardes ci-dessous. */
+    var P0 = null;
+    try { P0 = bbV3Parse(q); } catch(e){ P0 = null; }
+    /* Budget honnete : si rien de la categorie demandee ne rentre dans le
+       budget, le dire et montrer le moins cher — jamais un produit au-dessus. */
+    try {
+        if(P0){
+            var cap0 = P0.budgetMax || bbAiEffBudget();
+            var cats0 = P0.cats.slice();
+            if(!cats0.length && P0.gift) cats0 = ['coffrets'];
+            if(cap0 && cats0.length){
+                var cheap0 = bbAiCheapestInCats(cats0);
+                if(cheap0 && cheap0.priceCAD > cap0){
+                    var msg = (cats0.indexOf('coffrets') !== -1 ? bbT('ai.budgetNoneGift') : bbT('ai.budgetNone')).replace('{B}', bbMoney(cap0));
+                    bbAiAddMsg('ai', bbEscapeHtml(msg) + bbAiCardHtml(cheap0));
+                    bbAiChips(['ai.cart','ai.pay','ai.modes']);
+                    return;
+                }
+            }
+        }
+    } catch(e){}
+    /* Budget seul, sans categorie (« je n'ai que 15 $ », « le moins cher du
+       site ») : la recherche v1 ignore le budget (son regex cherche « $ »,
+       que bbNorm a retire) et rend des produits au-dessus — des extensions
+       a 99,99 $ pour un budget de 15 $. On montre les moins chers qui
+       rentrent dans le budget, ou les 3 moins chers du site. Jamais en
+       suivi de conversation : « moins cher » apres une recommandation
+       appartient au contexte v3, pas a tout le site. */
+    try {
+        if(P0 && (P0.budgetMax || P0.cheaper) && !P0.cats.length && !P0.needs.length && !P0.gift){
+            var isFollowB = false;
+            try { isFollowB = bbV3IsFollowUp(P0); } catch(e){}
+            if(!isFollowB){
+                var capB = P0.budgetMax || 0;
+                var candsB = bbProducts.filter(function(p){ return !capB || p.priceCAD <= capB; }).sort(function(a, b){ return a.priceCAD - b.priceCAD; }).slice(0, 3);
+                if(candsB.length){
+                    var msgB = (bbLang === 'en' ? 'Here is what fits your budget' : 'Voici ce qui rentre dans ton budget') + (capB ? ' (' + bbMoney(capB) + ')' : '') + ' :';
+                    bbAiAddMsg('ai', bbEscapeHtml(msgB) + candsB.map(bbAiCardHtml).join(''));
+                    bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.checkout')));
+                    bbAiChips(['ai.cart','ai.pay','ai.modes']);
+                    return;
+                }
+                var cheapB = null;
+                bbProducts.forEach(function(p){ if(!cheapB || p.priceCAD < cheapB.priceCAD) cheapB = p; });
+                bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.budgetNone').replace('{B}', bbMoney(capB))) + (cheapB ? bbAiCardHtml(cheapB) : ''));
+                bbAiChips(['ai.cart','ai.pay','ai.modes']);
+                return;
+            }
+        }
+    } catch(e){}
+    /* Intentions suivi et rendez-vous : elles passent d'abord — le suivi sur
+       l'appareil et le collecteur de reservation ne doivent jamais etre
+       devances par la base. Les autres intentions (politiques, contact,
+       a propos, concours, ambassadrice) sont traitees APRES la base : sinon
+       « c'est quoi le parrainage ? » recevait la reponse ambassadrice (sans
+       le 10 % / 10 %) et « puis-je retourner des boucles d'oreilles ? »
+       recevait des cartes produits au lieu de la politique de retour. */
+    var intent0 = '';
+    try { intent0 = bbAiIntent(q); } catch(e){}
+    if(intent0 === 'track' || intent0 === 'booking'){ bbAiAnswerV4(q); return; }
+    /* Quiz beaute : la demande en texte ouvre le quiz (4 questions -> 3
+       produits recommandes avec prix exacts), comme la pastille du chat. */
+    if(/\bquiz\b/.test(norm)){
+        try { bbQuizOpen(); } catch(e){}
+        try { bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.quizOpen'))); } catch(e){}
+        return;
+    }
+    /* Panier et paiement en texte : « voir mon panier » et « je veux payer »
+       n'avaient aucun declencheur — la recherche produit rendait des
+       coffrets, et le garde hors sujet clarifiait « je veux payer ».
+       (Un « panier cadeau » reste une recherche de coffrets, pas le panier.) */
+    var isCartQ = (/mon panier/.test(norm) || /voir (le )?panier/.test(norm) || /contenu du panier/.test(norm)) && !/cadeau|offrir|creer|personnalis|faire/.test(norm);
+    var isPayQ = /\b(je veux payer|payer maintenant|passer au paiement|proceder au paiement|je paie|checkout)\b/.test(norm);
+    if(isCartQ || isPayQ){
+        try {
+            if(isPayQ){ bbAiCheckout(); return; }
+            if(!bbCart.length){ bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.cartEmpty'))); bbAiChips(['ai.hair','ai.gift','ai.modes']); }
+            else { bbAiCartRecap(); }
+        } catch(e){}
+        return;
+    }
+    /* Contrainte dure sans categorie (ex. « et en 24 pouces ? ») : le moteur
+       v3 sait filtrer par longueur/texture/type, mais l'enveloppe d'origine
+       ne le lance que si la question a une categorie ou un contexte. Sans
+       categorie, on l'appelle directement — jamais la recherche v1, qui
+       ignore la longueur et rendrait 16/18/20 pouces pour une demande de 24. */
+    try {
+        if(P0 && (P0.lengthIn || P0.texture || P0.type) && !P0.cats.length){
+            var isFollow = false;
+            try { isFollow = bbV3IsFollowUp(P0); } catch(e){}
+            if(!isFollow){
+                var M3 = bbV3MergeCtx(P0, false);
+                var res3 = bbV3Find(M3);
+                if(res3 && res3.list && res3.list.length){
+                    bbV3RenderResults(M3, res3, false);
+                    bbV3SaveCtx(M3, res3.list);
+                    return;
+                }
+            }
+        }
+    } catch(e){}
+    /* Prix d'un produit (« combien coute le fond de teint ? ») : le moteur v3
+       connait la categorie et trouve les bons produits ; la recherche v1
+       rendait des produits voisins sans rapport (papiers matifiants, masque
+       Glow, serum anti-age — aucun fond de teint). « Combien de temps » est
+       une duree, pas un prix : jamais cette branche pour une duree. */
+    try {
+        if(P0 && P0.cats.length && /\b(combien|coute|coutent|prix|tarif)\b/.test(norm) && !/combien de (temps|jours|semaines|mois)\b/.test(norm)){
+            var M4 = bbV3MergeCtx(P0, false);
+            var res4 = bbV3Find(M4);
+            if(res4 && res4.list && res4.list.length){
+                bbV3RenderResults(M4, res4, false);
+                bbV3SaveCtx(M4, res4.list);
+                return;
+            }
+        }
+    } catch(e){}
+    /* Comparaison « X ou Y ? » (« coffret trio ou grand luxe ? ») : le module
+       de comparaison de l'original montre les deux produits avec leurs prix ;
+       la base ne montrerait qu'un seul produit. Le detecteur de l'original
+       exige « lequel » ou « difference entre » — on teste les deux cotes
+       directement. */
+    try {
+        var mOu = norm.match(/^(.+?)\s+ou\s+(.+?)\s*\??$/);
+        if(mOu){
+            var pa = null, pb = null;
+            try { pa = bbV3MatchProduct(mOu[1]); } catch(e){}
+            try { pb = bbV3MatchProduct(mOu[2]); } catch(e){}
+            if(pa && pb && pa.id !== pb.id){ bbV3CompareAnswer({a: pa, b: pb}); return; }
+        }
+    } catch(e){}
+    /* Question qui cherche un produit : recherche produit d'abord, puis
+       apprentissage continu si elle n'a rien trouve. */
+    if(bbAiIsProductSeeking(norm)){
+        bbAiAnswerV4(q);
+        bbAiPostCheck(q);
+        return;
+    }
+    /* Meteo : jamais un sujet Bella Bay — on clarifie et on journalise, au
+       lieu de repondre sur la zone de services parce que la question
+       mentionne une ville (« quel temps fait-il a Montreal ? »). */
+    if(/\b(meteo|quel temps|temperature|pluie|neige|ensoleille|nuageux|vent)\b/.test(norm)){
+        try { bbV3Clarify(P0 || {cats: []}); } catch(e){}
+        bbAiLogUnanswered(q);
+        return;
+    }
+    /* Base de connaissances : reponse directe si le score est fort (6), puis
+       si le score est moyen (3) — avec la liste de mots generiques, un score
+       de 3 est un mot-cle de sujet (parrainage, international, endommage),
+       pas un faux positif. */
+    var kb = null;
+    try { kb = bbAiKbMatch(q, 6) || bbAiKbMatch(q, 3); } catch(e){ kb = null; }
+    if(kb){ bbAiKbAnswer(kb); return; }
+    /* Autres intentions gerees par l'original (politiques, contact, a propos,
+       concours, ambassadrice). */
+    if(intent0){ bbAiAnswerV4(q); return; }
+    /* Hors sujet : aucune categorie, aucun besoin, aucune contrainte, aucun
+       mot exact du catalogue et aucune reponse de la base — on clarifie au
+       lieu de montrer des produits au hasard, et on journalise la question
+       pour l'apprendre. (L'enveloppe d'origine exige 3 mots pleins ; 2
+       suffisent : « quel temps fait-il a Montreal ? » n'a que 2 mots pleins
+       et recevait quand meme des produits.) */
+    try {
+        if(P0){
+            var noSig = !P0.cats.length && !P0.needs.length && !P0.type && !P0.texture && !P0.lengthIn && !P0.budgetMax && !P0.budgetMin && !P0.color && !P0.gift && !P0.cheaper;
+            var cToks = (P0.rawNorm || '').split(' ').filter(function(t){ return t.length >= 4 && BB_AI_STOP.indexOf(t) === -1; });
+            /* Correspondance par MOT ENTIER sur les titres et les mots-cles des
+               categories/besoins — jamais en sous-chaine : bbV3ExactHits compte
+               « fait » dans « parfait » et laissait passer les hors-sujet. */
+            var sigWords = {};
+            try {
+                bbProducts.forEach(function(p){ bbNorm(p.title || '').split(' ').forEach(function(w){ if(w.length >= 4) sigWords[w] = 1; }); });
+                [BB_V3_CATS, BB_V3_NEEDS, BB_AI_CATS, BB_AI_NEEDS].forEach(function(list){
+                    (list || []).forEach(function(e){ (e.kw || []).forEach(function(w){ if(w && w.length >= 4) sigWords[bbNorm(w)] = 1; }); });
+                });
+            } catch(e){}
+            var exHits = 0;
+            cToks.forEach(function(t){ if(sigWords[t]) exHits++; });
+            var kbWeak = null;
+            try { kbWeak = bbAiKbMatch(q, 3); } catch(e){}
+            if(noSig && cToks.length >= 2 && exHits === 0 && !kbWeak){
+                bbV3Clarify(P0);
+                bbAiLogUnanswered(q);
+                return;
+            }
+        }
+    } catch(e){}
+    /* Comportement d'origine, puis apprentissage continu. */
+    bbAiAnswerV4(q);
+    bbAiPostCheck(q);
+};
+/* ---- 10b. Securite : aucun renvoi WhatsApp, meme en cas de lien suspect ---- */
+bbI18n['ai.securite'] = {fr:'Pour ta sécurité : ne clique jamais sur un lien suspect et ne donne jamais ton mot de passe ni tes informations de paiement. Si un lien te semble bizarre, dis-le-moi ici — je t’explique comment vérifier. Tu peux aussi consulter la case « Sécurité et normes du Québec », en bas de page.', en:'For your safety: never click a suspicious link and never share your password or payment details. If a link looks odd, tell me here — I will explain how to check it. You can also see the “Security and Quebec standards” box at the bottom of the page.'};
+bbI18n['ai.ambWa'] = {fr:'Candidater 💗', en:'Apply 💗'};
+bbI18n['ai.bookWa'] = {fr:'Réserver 📅', en:'Book 📅'};
+bbI18n['ai.trackWa'] = {fr:'Suivre ma commande 📦', en:'Track my order 📦'};
+
+/* ---- 10c. BB Kids — jouets : la demande « jouets pour enfants » recoit la
+   reponse securisee (jeux gratuits), plus la mention de la boutique jouets
+   pour les adultes — sans prix ni bouton d'achat dans le chat. */
+bbI18n['ai.kidsJouets'] = {fr:'BB Kids, ce sont 9 jeux éducatifs gratuits pour les 3 à 5 ans, plus la Zone Squishy aux 266 modèles — sans aucun achat, sans publicité. Pour offrir un jouet, les adultes peuvent parcourir la boutique enfants sur bellabay.ca. 💗', en:'BB Kids offers 9 free educational games for ages 3 to 5, plus the Squishy Zone with 266 models — no purchases, no ads. To give a toy, adults can browse the kids’ shop on bellabay.ca. 💗'};
+bbI18n['ai.kidsSecurite'] = {fr:'La sécurité des enfants est notre priorité dans Baby Kids : aucun achat, aucune publicité ciblée, aucune collecte de données personnelles, et aucune redirection vers des pages commerciales inappropriées. Les enfants jouent librement, en toute sécurité. 💗', en:'Children’s safety is our priority in Baby Kids: no purchases, no targeted ads, no personal data collection, and no redirects to inappropriate commercial pages. Children play freely, in complete safety. 💗'};
+var bbAiKidsAnswerV4 = bbAiKidsAnswer;
+bbAiKidsAnswer = function(norm){
+    if(/\b(surs?|securite|securise|dangereux|dangereuse|protection|protege)\b/.test(norm)){
+        bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.kidsSecurite')));
+        bbAiChips(['ai.kids']);
+        return;
+    }
+    if(/\bjouets?\b/.test(norm)){
+        bbAiAddMsg('ai', bbEscapeHtml(bbT('ai.kidsJouets')));
+        bbAiChips(['ai.kids']);
+        return;
+    }
+    bbAiKidsAnswerV4(norm);
+};
+
+/* === FIN BELLA IA v4 === */
+
     (function(){
         var inp = document.getElementById('bbAiText');
         if(inp){ inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); bbAiSend(); } }); }
@@ -8884,6 +9708,7 @@ function bbV5Collection(slug){
 <script src="bella-amazon.js"></script>
 <script src="bella-luxe.js"></script>
 <script src="bella-ia-suite.js"></script>
+    <script src="bella-ia-kb.js"></script>
 <script src="bella-budget.js"></script>
 </body>
 

@@ -1,0 +1,4454 @@
+var BB_AI_KB = [
+  {
+    "k": [
+      "extension",
+      "extensions",
+      "meches",
+      "meche",
+      "cheveux",
+      "humains"
+    ],
+    "a": {
+      "fr": "Nos extensions sont en 100 % cheveux humains, en mèches Body Wave, Straight et Deep Wave, de 16 à 32 pouces. Les longueurs les plus populaires sont 22, 24 et 28 pouces, parfaites pour un bel effet longueur sans alourdir. Dis-moi la texture et la longueur que tu aimes, et je te guide vers la bonne mèche.",
+      "en": "Our extensions are 100% human hair, in Body Wave, Straight and Deep Wave wefts, from 16 to 32 inches. The most popular lengths are 22, 24 and 28 inches, lovely for length without weighing hair down. Tell me the texture and length you like and I will guide you to the right weft."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-weft-straight-22",
+      "bb-ext-weft-deep-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "16",
+      "pouces",
+      "courte",
+      "longueur"
+    ],
+    "a": {
+      "fr": "Une mèche de 16 pouces tombe environ aux épaules : c'est le choix idéal pour du volume et une longueur naturelle au quotidien. Elle se fond très facilement avec tes cheveux, surtout en Straight ou en Body Wave. Essaie {{p:bb-ext-weft-body-wave-16}} ou {{p:bb-ext-weft-straight-16}} pour commencer en douceur.",
+      "en": "A 16-inch weft falls around shoulder length: the ideal choice for volume and a natural everyday length. It blends very easily with your own hair, especially in Straight or Body Wave. Try {{p:bb-ext-weft-body-wave-16}} or {{p:bb-ext-weft-straight-16}} to start gently."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-16",
+      "bb-ext-weft-straight-16"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "18",
+      "pouces",
+      "longueur"
+    ],
+    "a": {
+      "fr": "Une mèche de 18 pouces arrive vers le haut du dos : un beau compromis entre naturel et glamour. Elle donne du mouvement sans demander trop d'entretien. Regarde {{p:bb-ext-weft-body-wave-18}} ou {{p:bb-ext-weft-straight-18}} selon la texture que tu préfères.",
+      "en": "An 18-inch weft reaches the upper back: a lovely balance between natural and glamorous. It gives movement without asking for too much upkeep. Look at {{p:bb-ext-weft-body-wave-18}} or {{p:bb-ext-weft-straight-18}} depending on the texture you prefer."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-18",
+      "bb-ext-weft-straight-18"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "20",
+      "pouces",
+      "longueur"
+    ],
+    "a": {
+      "fr": "Une mèche de 20 pouces donne une belle longueur qui passe les épaules avec élégance. C'est une longueur très demandée, facile à coiffer lisse ou ondulée. Découvre {{p:bb-ext-weft-body-wave-20}} ou {{p:bb-ext-weft-straight-20}}.",
+      "en": "A 20-inch weft gives a beautiful length that falls past the shoulders with elegance. It is a very requested length, easy to style straight or wavy. Discover {{p:bb-ext-weft-body-wave-20}} or {{p:bb-ext-weft-straight-20}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-20",
+      "bb-ext-weft-straight-20"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "22",
+      "pouces",
+      "longueur",
+      "populaire"
+    ],
+    "a": {
+      "fr": "22 pouces, c'est LA longueur star chez Bella Bay : longue, glamour, mais encore très facile à porter au quotidien. Elle se marie à merveille avec une closure ou un frontal pour une finition naturelle. Essaie {{p:bb-ext-weft-body-wave-22}} ou {{p:bb-ext-weft-straight-22}}.",
+      "en": "22 inches is THE star length at Bella Bay: long and glamorous, yet still very easy to wear every day. It pairs beautifully with a closure or a frontal for a natural finish. Try {{p:bb-ext-weft-body-wave-22}} or {{p:bb-ext-weft-straight-22}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-weft-straight-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "24",
+      "pouces",
+      "longueur",
+      "populaire"
+    ],
+    "a": {
+      "fr": "24 pouces, c'est la longueur glamour par excellence : une chevelure longue et généreuse qui fait tourner les têtes. Pense à bien hydrater les pointes pour garder le mouvement soyeux. Découvre {{p:bb-ext-weft-body-wave-24}} ou {{p:bb-ext-weft-straight-24}}.",
+      "en": "24 inches is glamour at its best: long, generous hair that turns heads. Remember to keep the ends well hydrated to preserve that silky movement. Discover {{p:bb-ext-weft-body-wave-24}} or {{p:bb-ext-weft-straight-24}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-24",
+      "bb-ext-weft-straight-24"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "28",
+      "pouces",
+      "longueur",
+      "populaire",
+      "longue"
+    ],
+    "a": {
+      "fr": "28 pouces, c'est la longueur spectaculaire : très longue, très dense, parfaite pour un look de rêve ou une occasion spéciale. Pour un rendu harmonieux, une offre de 3 mèches est idéale. Regarde {{p:bb-ext-weft-body-wave-28}} ou {{p:bb-ext-weft-combo-body-wave-24-26-28}}.",
+      "en": "28 inches is the spectacular length: very long, very full, perfect for a dream look or a special occasion. For a balanced result, a 3-bundle offer is ideal. Look at {{p:bb-ext-weft-body-wave-28}} or {{p:bb-ext-weft-combo-body-wave-24-26-28}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-28",
+      "bb-ext-weft-combo-body-wave-24-26-28"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "30",
+      "pouces",
+      "longueur",
+      "tres",
+      "longue"
+    ],
+    "a": {
+      "fr": "30 pouces, c'est une longueur extra-longue, réservée aux looks les plus audacieux et aux grandes occasions. Prévois une offre de 3 mèches pour garder une belle densité jusqu'aux pointes. Découvre {{p:bb-ext-weft-body-wave-30}} ou {{p:bb-ext-weft-straight-30}}.",
+      "en": "30 inches is an extra-long length, for the boldest looks and big occasions. Plan on a 3-bundle offer to keep beautiful fullness right to the ends. Discover {{p:bb-ext-weft-body-wave-30}} or {{p:bb-ext-weft-straight-30}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-30",
+      "bb-ext-weft-straight-30"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "32",
+      "pouces",
+      "longueur",
+      "maximum"
+    ],
+    "a": {
+      "fr": "32 pouces, c'est notre longueur maximale : une chevelure de rêve, ultra-longue et spectaculaire. C'est le choix des grandes occasions et des looks les plus glamour. Essaie {{p:bb-ext-weft-body-wave-32}} ou {{p:bb-ext-weft-straight-32}}.",
+      "en": "32 inches is our maximum length: dream hair, ultra-long and spectacular. It is the choice for big occasions and the most glamorous looks. Try {{p:bb-ext-weft-body-wave-32}} or {{p:bb-ext-weft-straight-32}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-32",
+      "bb-ext-weft-straight-32"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "choisir",
+      "longueur",
+      "quelle",
+      "conseil"
+    ],
+    "a": {
+      "fr": "Pour choisir ta longueur, pense à ta taille et à ton style : 16 à 20 pouces pour un effet naturel au quotidien, 22 à 24 pouces pour le glamour signature Bella Bay, 28 à 32 pouces pour un look spectaculaire. Si tu hésites entre deux longueurs, prends la plus longue : on peut toujours couper, jamais rallonger. Dis-moi ton style et je t'aide à trancher.",
+      "en": "To choose your length, think about your height and your style: 16 to 20 inches for a natural everyday effect, 22 to 24 inches for the signature Bella Bay glamour, 28 to 32 inches for a spectacular look. If you hesitate between two lengths, take the longer one: you can always cut, never add. Tell me your style and I will help you decide."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-weft-body-wave-24",
+      "bb-ext-weft-body-wave-28"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "body",
+      "wave",
+      "ondule",
+      "vague",
+      "texture"
+    ],
+    "a": {
+      "fr": "La texture Body Wave, ce sont de belles vagues souples et naturelles, avec du mouvement et du volume. Elle se coiffe lisse au fer ou se laisse onduler librement, et elle se fond très bien avec la plupart des cheveux. Découvre {{p:bb-ext-weft-body-wave-22}} en 22 pouces, notre longueur la plus demandée.",
+      "en": "Body Wave texture means beautiful soft, natural waves, with movement and volume. It can be flat-ironed straight or left to wave freely, and it blends very well with most hair. Discover {{p:bb-ext-weft-body-wave-22}} in 22 inches, our most requested length."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-weft-body-wave-24"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "straight",
+      "lisse",
+      "raide",
+      "texture"
+    ],
+    "a": {
+      "fr": "La texture Straight, c'est le lisse soyeux et brillant, élégant en toute occasion. Elle se coiffe facilement et se boucle aussi très bien au fer si tu veux varier. Essaie {{p:bb-ext-weft-straight-22}} ou {{p:bb-ext-weft-straight-24}} pour un lisse parfait.",
+      "en": "Straight texture is silky, shiny sleek hair, elegant on every occasion. It styles easily and also curls beautifully with a curling iron if you want variety. Try {{p:bb-ext-weft-straight-22}} or {{p:bb-ext-weft-straight-24}} for a perfect sleek look."
+    },
+    "p": [
+      "bb-ext-weft-straight-22",
+      "bb-ext-weft-straight-24"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "deep",
+      "wave",
+      "boucle",
+      "frise",
+      "texture"
+    ],
+    "a": {
+      "fr": "La texture Deep Wave offre des vagues profondes et définies, pleines de volume et de caractère. C'est le choix idéal si tu aimes les cheveux texturés avec beaucoup de présence. Découvre notre mèche Deep Wave 22 pouces : {{p:bb-ext-weft-deep-wave-22}}.",
+      "en": "Deep Wave texture offers deep, defined waves, full of volume and character. It is the ideal choice if you love textured hair with lots of presence. Discover our 22-inch Deep Wave weft: {{p:bb-ext-weft-deep-wave-22}}."
+    },
+    "p": [
+      "bb-ext-weft-deep-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "brazilian",
+      "bresilien",
+      "combo",
+      "offre",
+      "3",
+      "meches"
+    ],
+    "a": {
+      "fr": "Nos offres 3 mèches Brazilian sont pensées pour une pose complète et dense : trois longueurs dégradées qui donnent volume et mouvement jusqu'aux pointes. Quatre combinaisons existent, en Body Wave et en Straight, de 20 à 32 pouces. Par exemple {{p:bb-ext-weft-combo-body-wave-20-22-24}} ou {{p:bb-ext-weft-combo-straight-22-24-26}}.",
+      "en": "Our Brazilian 3-bundle offers are designed for a complete, full install: three graduated lengths that give volume and movement right to the ends. Four combinations exist, in Body Wave and Straight, from 20 to 32 inches. For example {{p:bb-ext-weft-combo-body-wave-20-22-24}} or {{p:bb-ext-weft-combo-straight-22-24-26}}."
+    },
+    "p": [
+      "bb-ext-weft-combo-body-wave-20-22-24",
+      "bb-ext-weft-combo-straight-22-24-26"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "combo",
+      "20",
+      "22",
+      "24",
+      "offre"
+    ],
+    "a": {
+      "fr": "L'offre 3 mèches 20, 22, 24 pouces est parfaite pour une première pose complète : longue, dense et harmonieuse. Elle existe en Body Wave et en Straight selon ta texture préférée. Choisis {{p:bb-ext-weft-combo-body-wave-20-22-24}} ou {{p:bb-ext-weft-combo-straight-20-22-24}}.",
+      "en": "The 3-bundle offer in 20, 22, 24 inches is perfect for a first full install: long, full and balanced. It comes in Body Wave and Straight, depending on your favourite texture. Choose {{p:bb-ext-weft-combo-body-wave-20-22-24}} or {{p:bb-ext-weft-combo-straight-20-22-24}}."
+    },
+    "p": [
+      "bb-ext-weft-combo-body-wave-20-22-24",
+      "bb-ext-weft-combo-straight-20-22-24"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "combo",
+      "22",
+      "24",
+      "26",
+      "offre"
+    ],
+    "a": {
+      "fr": "L'offre 3 mèches 22, 24, 26 pouces donne une belle longueur glamour avec une densité généreuse. C'est le format préféré de celles qui veulent un effet wow sans aller jusqu'au très long. Découvre {{p:bb-ext-weft-combo-body-wave-22-24-26}} ou {{p:bb-ext-weft-combo-straight-22-24-26}}.",
+      "en": "The 3-bundle offer in 22, 24, 26 inches gives beautiful glamorous length with generous fullness. It is the favourite format for those who want a wow effect without going extra-long. Discover {{p:bb-ext-weft-combo-body-wave-22-24-26}} or {{p:bb-ext-weft-combo-straight-22-24-26}}."
+    },
+    "p": [
+      "bb-ext-weft-combo-body-wave-22-24-26",
+      "bb-ext-weft-combo-straight-22-24-26"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "combo",
+      "24",
+      "26",
+      "28",
+      "offre"
+    ],
+    "a": {
+      "fr": "L'offre 3 mèches 24, 26, 28 pouces est faite pour les grandes longueurs : spectaculaire, dense et très glamour. Idéale pour un mariage, un shooting ou simplement pour te sentir extraordinaire. Regarde {{p:bb-ext-weft-combo-body-wave-24-26-28}} ou {{p:bb-ext-weft-combo-straight-24-26-28}}.",
+      "en": "The 3-bundle offer in 24, 26, 28 inches is made for great lengths: spectacular, full and very glamorous. Ideal for a wedding, a photoshoot, or simply to feel extraordinary. Look at {{p:bb-ext-weft-combo-body-wave-24-26-28}} or {{p:bb-ext-weft-combo-straight-24-26-28}}."
+    },
+    "p": [
+      "bb-ext-weft-combo-body-wave-24-26-28",
+      "bb-ext-weft-combo-straight-24-26-28"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "combo",
+      "28",
+      "30",
+      "32",
+      "offre"
+    ],
+    "a": {
+      "fr": "L'offre 3 mèches 28, 30, 32 pouces est notre format le plus spectaculaire : une chevelure ultra-longue et dense, digne d'un tapis rouge. C'est le choix des looks les plus audacieux. Découvre {{p:bb-ext-weft-combo-body-wave-28-30-32}} ou {{p:bb-ext-weft-combo-straight-28-30-32}}.",
+      "en": "The 3-bundle offer in 28, 30, 32 inches is our most spectacular format: ultra-long, full hair worthy of a red carpet. It is the choice for the boldest looks. Discover {{p:bb-ext-weft-combo-body-wave-28-30-32}} or {{p:bb-ext-weft-combo-straight-28-30-32}}."
+    },
+    "p": [
+      "bb-ext-weft-combo-body-wave-28-30-32",
+      "bb-ext-weft-combo-straight-28-30-32"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "closure",
+      "5x5",
+      "dentelle",
+      "lace",
+      "fermeture"
+    ],
+    "a": {
+      "fr": "La Closure 5x5 HD Lace Lisse ferme joliment ta pose : elle couvre le dessus de la tête et donne une raie naturelle, sans laisser paraître tes cheveux. Elle se marie parfaitement avec nos mèches lisses. Découvre {{p:bb-ext-closure-5x5-straight}}.",
+      "en": "The 5x5 HD Lace Straight Closure finishes your install beautifully: it covers the top of the head and gives a natural part, without showing your own hair. It pairs perfectly with our straight wefts. Discover {{p:bb-ext-closure-5x5-straight}}."
+    },
+    "p": [
+      "bb-ext-closure-5x5-straight",
+      "bb-ext-weft-straight-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "closure",
+      "frontal",
+      "difference",
+      "choisir"
+    ],
+    "a": {
+      "fr": "La différence est simple : la closure couvre une petite zone au sommet de la tête, parfaite pour une raie naturelle et discrète, tandis que le frontal couvre d'une oreille à l'autre et permet de coiffer les cheveux en arrière. Pour un effet très naturel au quotidien, la closure suffit ; pour plus de liberté de coiffage, choisis le frontal. Compare {{p:bb-ext-closure-5x5-straight}} et {{p:bb-ext-frontal-straight-13x4-18}}.",
+      "en": "The difference is simple: a closure covers a small area at the crown, perfect for a natural, discreet part, while a frontal spans ear to ear and lets you style hair back. For a very natural everyday effect, a closure is enough; for more styling freedom, choose a frontal. Compare {{p:bb-ext-closure-5x5-straight}} and {{p:bb-ext-frontal-straight-13x4-18}}."
+    },
+    "p": [
+      "bb-ext-closure-5x5-straight",
+      "bb-ext-frontal-straight-13x4-18"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "frontal",
+      "13x4",
+      "dentelle",
+      "lace",
+      "lisse"
+    ],
+    "a": {
+      "fr": "Nos Frontals 13x4 HD Lace Lisse couvrent d'une oreille à l'autre pour une ligne de cheveux naturelle et une grande liberté de coiffage. Ils existent en 14, 18 et 22 pouces. Découvre {{p:bb-ext-frontal-straight-13x4-14}} ou {{p:bb-ext-frontal-straight-13x4-22}} selon la longueur souhaitée.",
+      "en": "Our 13x4 HD Lace Straight Frontals span ear to ear for a natural hairline and great styling freedom. They come in 14, 18 and 22 inches. Discover {{p:bb-ext-frontal-straight-13x4-14}} or {{p:bb-ext-frontal-straight-13x4-22}} depending on the length you want."
+    },
+    "p": [
+      "bb-ext-frontal-straight-13x4-14",
+      "bb-ext-frontal-straight-13x4-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "frontal",
+      "body",
+      "wave",
+      "ondule"
+    ],
+    "a": {
+      "fr": "Nos Frontals 13x4 HD Lace Body Wave donnent une ligne de cheveux naturelle avec de belles vagues souples. Ils existent en 14 et 22 pouces, à assortir à tes mèches Body Wave. Essaie {{p:bb-ext-frontal-body-wave-13x4-14}} ou {{p:bb-ext-frontal-body-wave-13x4-22}}.",
+      "en": "Our 13x4 HD Lace Body Wave Frontals give a natural hairline with beautiful soft waves. They come in 14 and 22 inches, to match your Body Wave wefts. Try {{p:bb-ext-frontal-body-wave-13x4-14}} or {{p:bb-ext-frontal-body-wave-13x4-22}}."
+    },
+    "p": [
+      "bb-ext-frontal-body-wave-13x4-14",
+      "bb-ext-frontal-body-wave-13x4-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "perruque",
+      "wig",
+      "dentelle",
+      "lace"
+    ],
+    "a": {
+      "fr": "Notre Perruque Silky Straight 13x4 est en cheveux humains, avec une dentelle transparente pour une ligne de cheveux naturelle. Elle se pose rapidement, se coiffe lisse ou bouclée, et se retire le soir sans contrainte. Découvre {{p:bb-ext-wig-straight-13x4}}.",
+      "en": "Our Silky Straight 13x4 Wig is made of human hair, with transparent lace for a natural hairline. It goes on quickly, styles straight or curled, and comes off in the evening with no hassle. Discover {{p:bb-ext-wig-straight-13x4}}."
+    },
+    "p": [
+      "bb-ext-wig-straight-13x4"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "perruque",
+      "choisir",
+      "meches",
+      "difference"
+    ],
+    "a": {
+      "fr": "La perruque est idéale si tu veux changer de look en quelques minutes, sans pose : tu la mets, tu la retires, et tes cheveux restent protégés en dessous. Les mèches, elles, donnent une pose plus durable et un volume intégré à ta chevelure. Pour débuter sans engagement, la perruque est parfaite : {{p:bb-ext-wig-straight-13x4}}.",
+      "en": "A wig is ideal if you want to change your look in minutes, with no install: you put it on, take it off, and your hair stays protected underneath. Wefts give a longer-lasting install and volume blended into your own hair. To start with no commitment, a wig is perfect: {{p:bb-ext-wig-straight-13x4}}."
+    },
+    "p": [
+      "bb-ext-wig-straight-13x4",
+      "bb-ext-weft-body-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "entretien",
+      "laver",
+      "soin",
+      "duree"
+    ],
+    "a": {
+      "fr": "Pour garder tes extensions belles longtemps, lave-les doucement avec un shampooing doux, démêle toujours des pointes vers les racines, et hydrate les longueurs avec un soin sans rinçage. Évite de dormir les cheveux mouillés et protège-les de la chaleur avec un coiffage doux. Notre coffret dédié regroupe l'essentiel : {{p:bb-excl-entretien-extensions}}.",
+      "en": "To keep your extensions beautiful for a long time, wash them gently with a mild shampoo, always detangle from the ends toward the roots, and hydrate the lengths with a leave-in care. Avoid sleeping with wet hair and protect them from heat with gentle styling. Our dedicated set gathers the essentials: {{p:bb-excl-entretien-extensions}}."
+    },
+    "p": [
+      "bb-excl-entretien-extensions",
+      "bb-daily-repair-shampoo",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "pose",
+      "installer",
+      "comment",
+      "tape-in",
+      "couture"
+    ],
+    "a": {
+      "fr": "Nos mèches se posent en couture sur tresses, ou avec un frontal ou une closure pour une finition naturelle. La pose Tape-in est aussi proposée en service à domicile dès 150 $. Pour une pose réussie, je te conseille de faire appel à une professionnelle : écris-nous en chat et nous t'aiderons à réserver.",
+      "en": "Our wefts are installed by sew-in on braids, or with a frontal or a closure for a natural finish. Tape-in installation is also offered as a home service from $150. For a successful install, I recommend a professional: write to us in the chat and we will help you book."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-closure-5x5-straight"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "colorer",
+      "teindre",
+      "couleur",
+      "decolorer"
+    ],
+    "a": {
+      "fr": "Nos extensions sont en 100 % cheveux humains, elles peuvent donc être colorées comme tes propres cheveux, de préférence par une professionnelle. Fais toujours un test sur une petite mèche d'abord, et hydrate bien après la couleur. Si tu veux une couleur ou un balayage, nos services à domicile incluent la coloration dès 75 $ pour les racines.",
+      "en": "Our extensions are 100% human hair, so they can be coloured like your own hair, preferably by a professional. Always test on a small weft first, and hydrate well after colouring. If you want colour or balayage, our home services include colouring from $75 for roots."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "volume",
+      "fin",
+      "plat",
+      "epais"
+    ],
+    "a": {
+      "fr": "Si tes cheveux sont fins, une ou deux mèches suffisent pour donner du volume sans alourdir, surtout en 16 à 22 pouces. Pour un volume spectaculaire, une offre de 3 mèches est idéale. Essaie {{p:bb-ext-weft-body-wave-22}} pour le volume, ou {{p:bb-ext-weft-combo-body-wave-20-22-24}} pour un effet maximum.",
+      "en": "If your hair is fine, one or two wefts are enough to add volume without weighing it down, especially in 16 to 22 inches. For spectacular volume, a 3-bundle offer is ideal. Try {{p:bb-ext-weft-body-wave-22}} for volume, or {{p:bb-ext-weft-combo-body-wave-20-22-24}} for maximum effect."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-weft-combo-body-wave-20-22-24"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "cheveux",
+      "humains",
+      "vrais",
+      "naturels",
+      "qualite"
+    ],
+    "a": {
+      "fr": "Oui, nos extensions sont en 100 % cheveux humains : elles se coiffent au fer, se colorent et se comportent comme tes propres cheveux. C'est ce qui donne ce rendu si naturel et ce toucher soyeux. Découvre la gamme complète, de 16 à 32 pouces, en commençant par {{p:bb-ext-weft-body-wave-22}}.",
+      "en": "Yes, our extensions are 100% human hair: they can be heat-styled, coloured and behave like your own hair. That is what gives such a natural look and silky feel. Discover the full range, from 16 to 32 inches, starting with {{p:bb-ext-weft-body-wave-22}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "bb-ext-weft-straight-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "chaleur",
+      "fer",
+      "lisseur",
+      "boucler",
+      "coiffer"
+    ],
+    "a": {
+      "fr": "Comme ce sont de vrais cheveux humains, tu peux lisser ou boucler tes extensions au fer, en gardant une température modérée et en protégeant les longueurs avec un soin sans rinçage. Laisse toujours refroidir la mèche avant de la toucher. Protège-les avec {{p:bb-luxe-leavein}} avant chaque coiffage à chaud.",
+      "en": "Since they are real human hair, you can straighten or curl your extensions with heat tools, keeping a moderate temperature and protecting the lengths with a leave-in care. Always let the weft cool before touching it. Protect them with {{p:bb-luxe-leavein}} before every heat styling."
+    },
+    "p": [
+      "bb-luxe-leavein",
+      "bb-ext-weft-body-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "dormir",
+      "nuit",
+      "proteger",
+      "tresses"
+    ],
+    "a": {
+      "fr": "La nuit, attache tes extensions en tresse lâche ou en chignon bas et souple, et dors de préférence sur une taie douce. Ne dors jamais les cheveux mouillés : cela emmêle les longueurs et abîme les pointes. Un bon soin sans rinçage le soir aide aussi : {{p:bb-luxe-leavein}}.",
+      "en": "At night, tie your extensions in a loose braid or a low, soft bun, and sleep preferably on a smooth pillowcase. Never sleep with wet hair: it tangles the lengths and damages the ends. A good leave-in care in the evening helps too: {{p:bb-luxe-leavein}}."
+    },
+    "p": [
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "demeler",
+      "noeud",
+      "emmeler",
+      "brosse"
+    ],
+    "a": {
+      "fr": "Démêle toujours tes extensions des pointes vers les racines, doucement, mèche par mèche, de préférence sur cheveux légèrement humidifiés avec un soin sans rinçage. Ne tire jamais sur un nœud : démêle-le aux doigts d'abord. Le soin {{p:bb-luxe-leavein}} facilite beaucoup le démêlage.",
+      "en": "Always detangle your extensions from the ends toward the roots, gently, section by section, preferably on hair lightly dampened with a leave-in care. Never pull on a knot: work it out with your fingers first. The {{p:bb-luxe-leavein}} care makes detangling much easier."
+    },
+    "p": [
+      "bb-luxe-leavein",
+      "bb-daily-repair-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "mariage",
+      "mariee",
+      "occasion",
+      "fete"
+    ],
+    "a": {
+      "fr": "Pour un mariage ou une grande occasion, les extensions 22 à 28 pouces donnent une chevelure de rêve, parfaite pour un chignon, des boucles ou des cheveux lâchés. Une offre de 3 mèches assure une belle densité sur les photos. Pense aussi à notre coffret mariée : {{p:bb-coffret-mariee}} et à {{p:bb-ext-weft-combo-body-wave-22-24-26}}.",
+      "en": "For a wedding or a big occasion, 22 to 28-inch extensions give dream hair, perfect for an updo, curls or hair worn down. A 3-bundle offer ensures beautiful fullness in photos. Also think of our bridal set: {{p:bb-coffret-mariee}} and {{p:bb-ext-weft-combo-body-wave-22-24-26}}."
+    },
+    "p": [
+      "bb-coffret-mariee",
+      "bb-ext-weft-combo-body-wave-22-24-26"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "budget",
+      "moins",
+      "cher",
+      "abordable",
+      "premier",
+      "prix"
+    ],
+    "a": {
+      "fr": "Pour un premier achat, une seule mèche en 16 ou 18 pouces est le meilleur rapport qualité-prix : volume immédiat et longueur naturelle. Le code BELLA donne -10 % sur tout le panier. Commence par {{p:bb-ext-weft-body-wave-16}} ou {{p:bb-ext-weft-straight-18}}, et ajoute une closure plus tard si tu le souhaites.",
+      "en": "For a first purchase, a single weft in 16 or 18 inches is the best value: instant volume and natural length. The BELLA code gives 10% off the whole cart. Start with {{p:bb-ext-weft-body-wave-16}} or {{p:bb-ext-weft-straight-18}}, and add a closure later if you wish."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-16",
+      "bb-ext-weft-straight-18"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "coffret",
+      "entretien",
+      "kit",
+      "soin"
+    ],
+    "a": {
+      "fr": "Le Coffret Entretien Extensions & Cheveux Bella Bay regroupe les soins essentiels pour garder tes mèches douces, brillantes et faciles à démêler. C'est le compagnon idéal après chaque pose. Découvre-le ici : {{p:bb-excl-entretien-extensions}}.",
+      "en": "The Bella Bay Extensions & Hair Care Set gathers the essential care to keep your wefts soft, shiny and easy to detangle. It is the ideal companion after every install. Discover it here: {{p:bb-excl-entretien-extensions}}."
+    },
+    "p": [
+      "bb-excl-entretien-extensions"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "synthetique",
+      "faux",
+      "vrai"
+    ],
+    "a": {
+      "fr": "Non, nos extensions ne sont pas synthétiques : ce sont de vrais cheveux humains à 100 %, avec un toucher naturel et la possibilité de les coiffer à chaud et de les colorer. C'est la signature Bella Bay, la qualité avant tout. Découvre {{p:bb-ext-weft-body-wave-22}} pour t'en rendre compte.",
+      "en": "No, our extensions are not synthetic: they are 100% real human hair, with a natural feel and the ability to heat-style and colour them. That is the Bella Bay signature: quality first. Discover {{p:bb-ext-weft-body-wave-22}} to see for yourself."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "raie",
+      "naturelle",
+      "ligne",
+      "cheveux"
+    ],
+    "a": {
+      "fr": "Pour une raie naturelle, la closure ou le frontal sont tes meilleurs alliés : leur dentelle HD se fond dans la peau et imite une vraie ligne de cheveux. Choisis la raie au milieu ou sur le côté selon ton visage. Essaie {{p:bb-ext-closure-5x5-straight}} pour une raie discrète, ou {{p:bb-ext-frontal-straight-13x4-18}} pour plus de liberté.",
+      "en": "For a natural part, a closure or a frontal are your best allies: their HD lace melts into the skin and mimics a real hairline. Choose a middle or side part to suit your face. Try {{p:bb-ext-closure-5x5-straight}} for a discreet part, or {{p:bb-ext-frontal-straight-13x4-18}} for more freedom."
+    },
+    "p": [
+      "bb-ext-closure-5x5-straight",
+      "bb-ext-frontal-straight-13x4-18"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "combien",
+      "meches",
+      "faut",
+      "tete",
+      "complete"
+    ],
+    "a": {
+      "fr": "Pour une tête complète, compte généralement 2 à 3 mèches : 2 pour un volume naturel, 3 pour une densité généreuse, surtout en 24 pouces et plus. Nos offres 3 mèches sont pensées exactement pour ça. Par exemple {{p:bb-ext-weft-combo-body-wave-20-22-24}} couvre une pose complète en une seule commande.",
+      "en": "For a full head, usually count 2 to 3 wefts: 2 for natural volume, 3 for generous fullness, especially in 24 inches and longer. Our 3-bundle offers are designed exactly for that. For example {{p:bb-ext-weft-combo-body-wave-20-22-24}} covers a complete install in a single order."
+    },
+    "p": [
+      "bb-ext-weft-combo-body-wave-20-22-24",
+      "bb-ext-weft-body-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "laver",
+      "shampooing",
+      "frequence"
+    ],
+    "a": {
+      "fr": "Lave tes extensions une à deux fois par semaine maximum, avec un shampooing doux, en massant délicatement sans frotter les longueurs. Rince à l'eau tiède et applique un soin démêlant. Notre shampooing doux est parfait pour ça : {{p:bb-daily-repair-shampoo}}.",
+      "en": "Wash your extensions once or twice a week at most, with a gentle shampoo, massaging delicately without rubbing the lengths. Rinse with lukewarm water and apply a detangling care. Our gentle shampoo is perfect for that: {{p:bb-daily-repair-shampoo}}."
+    },
+    "p": [
+      "bb-daily-repair-shampoo",
+      "bb-daily-repair-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "sec",
+      "abime",
+      "pointe",
+      "reparer"
+    ],
+    "a": {
+      "fr": "Si tes extensions semblent sèches, c'est souvent un manque d'hydratation : applique un soin sans rinçage sur les longueurs et les pointes, et espace les coiffages à chaud. Un masque doux une fois par semaine aide aussi à retrouver de la souplesse. Essaie {{p:bb-luxe-leavein}} et {{p:bb-glow-mask}}.",
+      "en": "If your extensions feel dry, it is often a lack of hydration: apply a leave-in care on the lengths and ends, and space out heat styling. A gentle mask once a week also helps restore softness. Try {{p:bb-luxe-leavein}} and {{p:bb-glow-mask}}."
+    },
+    "p": [
+      "bb-luxe-leavein",
+      "bb-glow-mask"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "brillance",
+      "briller",
+      "soyeux",
+      "eclat"
+    ],
+    "a": {
+      "fr": "Pour des extensions brillantes et soyeuses, hydrate les longueurs après chaque lavage et termine par un soin sans rinçage. Un brossage doux, des pointes vers les racines, ravive aussi l'éclat. Le duo {{p:bb-daily-repair-shampoo}} et {{p:bb-luxe-leavein}} est parfait pour ça.",
+      "en": "For shiny, silky extensions, hydrate the lengths after every wash and finish with a leave-in care. Gentle brushing, from the ends toward the roots, also revives shine. The duo {{p:bb-daily-repair-shampoo}} and {{p:bb-luxe-leavein}} is perfect for that."
+    },
+    "p": [
+      "bb-daily-repair-shampoo",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "boucler",
+      "boucles",
+      "onduler",
+      "fer"
+    ],
+    "a": {
+      "fr": "Oui, tu peux boucler tes extensions au fer : ce sont de vrais cheveux humains. Travaille mèche par mèche à température modérée, laisse refroidir la boucle avant de la toucher, et fixe avec un soin léger. La texture Body Wave se prête merveilleusement aux boucles : {{p:bb-ext-weft-body-wave-22}}.",
+      "en": "Yes, you can curl your extensions with a curling iron: they are real human hair. Work section by section at moderate heat, let each curl cool before touching it, and set with a light care. Body Wave texture is wonderful for curls: {{p:bb-ext-weft-body-wave-22}}."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22",
+      "spring-curling"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "lisser",
+      "lisse",
+      "plaque",
+      "fer"
+    ],
+    "a": {
+      "fr": "Oui, tu peux lisser tes extensions : ce sont de vrais cheveux humains. Utilise une température modérée et protège toujours les longueurs avec un soin sans rinçage avant le fer. Pour un lisse parfait dès le départ, choisis la texture Straight : {{p:bb-ext-weft-straight-22}}.",
+      "en": "Yes, you can straighten your extensions: they are real human hair. Use moderate heat and always protect the lengths with a leave-in care before the iron. For perfect straight hair from the start, choose the Straight texture: {{p:bb-ext-weft-straight-22}}."
+    },
+    "p": [
+      "bb-ext-weft-straight-22",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "enfant",
+      "ado",
+      "adolescente",
+      "jeune"
+    ],
+    "a": {
+      "fr": "Nos extensions sont pensées pour les adultes ; pour une adolescente, je recommande d'en parler d'abord avec un parent et de privilégier une longueur naturelle comme 16 ou 18 pouces, avec une pose professionnelle. Pour les plus jeunes, l'univers Baby Kids propose des jeux gratuits et amusants, sans aucun achat. Découvre {{p:bb-ext-weft-body-wave-16}} pour un effet doux et naturel.",
+      "en": "Our extensions are designed for adults; for a teenager, I recommend talking it over with a parent first and choosing a natural length like 16 or 18 inches, with a professional install. For younger ones, the Baby Kids world offers free, fun games with no purchase at all. Discover {{p:bb-ext-weft-body-wave-16}} for a soft, natural effect."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-16"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "homme",
+      "monsieur",
+      "barbe"
+    ],
+    "a": {
+      "fr": "Nos extensions sont surtout portées par des femmes, mais les hommes qui veulent du volume ou de la longueur peuvent aussi les porter. Pour les soins masculins, nous avons aussi une crème contour des yeux pour hommes et des huiles à barbe. Découvre {{p:bb-mens-eye-cream}} et {{p:bb-beard-oil-classic}}.",
+      "en": "Our extensions are mostly worn by women, but men who want volume or length can wear them too. For men's care, we also have an eye cream for men and beard oils. Discover {{p:bb-mens-eye-cream}} and {{p:bb-beard-oil-classic}}."
+    },
+    "p": [
+      "bb-mens-eye-cream",
+      "bb-beard-oil-classic"
+    ]
+  },
+  {
+    "k": [
+      "shampooing",
+      "shampoo",
+      "laver",
+      "cheveux"
+    ],
+    "a": {
+      "fr": "Notre Shampooing Daily Repair nettoie en douceur tout en réparant et en faisant briller. Il convient à un usage régulier et prépare parfaitement les cheveux au soin. Découvre-le ici : {{p:bb-daily-repair-shampoo}}.",
+      "en": "Our Daily Repair Shampoo gently cleanses while repairing and adding shine. It suits regular use and perfectly prepares hair for care. Discover it here: {{p:bb-daily-repair-shampoo}}."
+    },
+    "p": [
+      "bb-daily-repair-shampoo"
+    ]
+  },
+  {
+    "k": [
+      "conditioner",
+      "revitalisant",
+      "apres",
+      "shampooing",
+      "demeler"
+    ],
+    "a": {
+      "fr": "Notre Conditioner Daily Repair nourrit, démêle et redonne du rebond aux cheveux, sans les alourdir. Applique-le sur les longueurs après le shampooing, laisse poser quelques minutes puis rince. Essaie {{p:bb-daily-repair-conditioner}}.",
+      "en": "Our Daily Repair Conditioner nourishes, detangles and restores bounce, without weighing hair down. Apply it on the lengths after shampooing, leave it on for a few minutes, then rinse. Try {{p:bb-daily-repair-conditioner}}."
+    },
+    "p": [
+      "bb-daily-repair-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "shampooing",
+      "conditioner",
+      "duo",
+      "ensemble",
+      "routine"
+    ],
+    "a": {
+      "fr": "Le duo Shampooing + Conditioner Daily Repair est la base parfaite de ta routine : nettoyer, nourrir, démêler. Pour encore plus de douceur, ajoute le soin sans rinçage Luxe. Le coffret duo regroupe les deux essentiels : {{p:bb-coffret-duo-shampooing-conditioner}}.",
+      "en": "The Daily Repair Shampoo + Conditioner duo is the perfect base for your routine: cleanse, nourish, detangle. For even more softness, add the Luxe leave-in care. The duo set gathers both essentials: {{p:bb-coffret-duo-shampooing-conditioner}}."
+    },
+    "p": [
+      "bb-coffret-duo-shampooing-conditioner",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "sans",
+      "rincage",
+      "leave",
+      "in",
+      "spray",
+      "luxe"
+    ],
+    "a": {
+      "fr": "Notre Conditioner sans rinçage Luxe démêle, adoucit et protège les cheveux sans les alourdir. Vaporise ou applique une petite quantité sur cheveux humides, surtout sur les longueurs et les pointes. Découvre {{p:bb-luxe-leavein}}.",
+      "en": "Our Luxe Leave-In Conditioner detangles, softens and protects hair without weighing it down. Spray or apply a small amount on damp hair, especially on lengths and ends. Discover {{p:bb-luxe-leavein}}."
+    },
+    "p": [
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "mousse",
+      "boucle",
+      "volume",
+      "bounce",
+      "coiffant"
+    ],
+    "a": {
+      "fr": "La Mousse Bounce Boost donne du rebond et du volume aux cheveux, avec une tenue souple et naturelle. Applique une noisette sur cheveux humides, puis coiffe comme d'habitude. Essaie {{p:bb-bounce-boost-mousse}}.",
+      "en": "The Bounce Boost Mousse gives bounce and volume to hair, with soft, natural hold. Apply a dollop on damp hair, then style as usual. Try {{p:bb-bounce-boost-mousse}}."
+    },
+    "p": [
+      "bb-bounce-boost-mousse"
+    ]
+  },
+  {
+    "k": [
+      "masque",
+      "cheveux",
+      "glow",
+      "hydrater",
+      "profond"
+    ],
+    "a": {
+      "fr": "Notre Masque Glow est un soin qui redonne éclat et douceur aux cheveux ternes ou fatigués. Applique-le une fois par semaine sur les longueurs, laisse poser quelques minutes puis rince bien. Découvre {{p:bb-glow-mask}}.",
+      "en": "Our Glow Mask is a care that restores radiance and softness to dull or tired hair. Apply it once a week on the lengths, leave it on for a few minutes, then rinse well. Discover {{p:bb-glow-mask}}."
+    },
+    "p": [
+      "bb-glow-mask"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "secs",
+      "sec",
+      "deshydrates",
+      "hydratation"
+    ],
+    "a": {
+      "fr": "Pour les cheveux secs, la clé est l'hydratation régulière : un shampooing doux, un conditioner à chaque lavage, et un soin sans rinçage sur les pointes. Évite l'eau trop chaude et espace les coiffages à chaud. Commence avec {{p:bb-daily-repair-shampoo}} et {{p:bb-luxe-leavein}}.",
+      "en": "For dry hair, the key is regular hydration: a gentle shampoo, a conditioner at every wash, and a leave-in care on the ends. Avoid very hot water and space out heat styling. Start with {{p:bb-daily-repair-shampoo}} and {{p:bb-luxe-leavein}}."
+    },
+    "p": [
+      "bb-daily-repair-shampoo",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "abimes",
+      "casses",
+      "fourchus",
+      "reparer"
+    ],
+    "a": {
+      "fr": "Pour les cheveux abîmés, mise sur la douceur : lavage délicat, conditioner nourrissant à chaque fois, soin sans rinçage sur les pointes, et une pause sur la chaleur quand c'est possible. Notre trio capillaire est pensé pour réparer en douceur : {{p:bb-coffret-trio}}.",
+      "en": "For damaged hair, go gentle: delicate washing, nourishing conditioner every time, leave-in care on the ends, and a break from heat when possible. Our hair trio is designed to repair gently: {{p:bb-coffret-trio}}."
+    },
+    "p": [
+      "bb-coffret-trio",
+      "bb-daily-repair-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "frisottis",
+      "crepus",
+      "indisciplines",
+      "lisse"
+    ],
+    "a": {
+      "fr": "Contre les frisottis, lisse les longueurs avec un soin sans rinçage et évite de frotter les cheveux avec la serviette : tamponne doucement. Un conditioner nourrissant à chaque lavage aide aussi beaucoup. Essaie {{p:bb-luxe-leavein}} et {{p:bb-daily-repair-conditioner}}.",
+      "en": "Against frizz, smooth the lengths with a leave-in care and avoid rubbing hair with the towel: pat gently instead. A nourishing conditioner at every wash helps a lot too. Try {{p:bb-luxe-leavein}} and {{p:bb-daily-repair-conditioner}}."
+    },
+    "p": [
+      "bb-luxe-leavein",
+      "bb-daily-repair-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "volume",
+      "plat",
+      "fin",
+      "epais",
+      "racines"
+    ],
+    "a": {
+      "fr": "Pour donner du volume aux cheveux fins, applique la mousse sur cheveux humides en insistant aux racines, puis sèche tête en bas ou avec une brosse ronde. Le shampooing et le conditioner Daily Repair gardent les cheveux légers. Essaie {{p:bb-bounce-boost-mousse}}.",
+      "en": "To add volume to fine hair, apply mousse on damp hair, focusing on the roots, then blow-dry upside down or with a round brush. The Daily Repair shampoo and conditioner keep hair light. Try {{p:bb-bounce-boost-mousse}}."
+    },
+    "p": [
+      "bb-bounce-boost-mousse",
+      "bb-daily-repair-shampoo"
+    ]
+  },
+  {
+    "k": [
+      "brillance",
+      "brillant",
+      "terne",
+      "eclat",
+      "cheveux"
+    ],
+    "a": {
+      "fr": "Pour des cheveux brillants, rince à l'eau tiède puis fraîche en fin de lavage, et termine avec un soin sans rinçage sur les longueurs. Un masque hebdomadaire ravive aussi l'éclat. Découvre {{p:bb-glow-mask}} et {{p:bb-luxe-leavein}}.",
+      "en": "For shiny hair, rinse with lukewarm then cool water at the end of washing, and finish with a leave-in care on the lengths. A weekly mask also revives radiance. Discover {{p:bb-glow-mask}} and {{p:bb-luxe-leavein}}."
+    },
+    "p": [
+      "bb-glow-mask",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "colores",
+      "couleur",
+      "coloration",
+      "proteger"
+    ],
+    "a": {
+      "fr": "Pour les cheveux colorés, privilégie un lavage doux à l'eau tiède et un conditioner nourrissant pour garder la couleur lumineuse plus longtemps. Évite les lavages trop fréquents et protège les longueurs du soleil et de la chaleur. Notre duo doux est idéal : {{p:bb-coffret-duo-shampooing-conditioner}}.",
+      "en": "For coloured hair, favour gentle washing with lukewarm water and a nourishing conditioner to keep colour luminous longer. Avoid washing too often and protect lengths from sun and heat. Our gentle duo is ideal: {{p:bb-coffret-duo-shampooing-conditioner}}."
+    },
+    "p": [
+      "bb-coffret-duo-shampooing-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "cuir",
+      "chevelu",
+      "demangeaison",
+      "gras",
+      "pellicule"
+    ],
+    "a": {
+      "fr": "Pour un cuir chevelu inconfortable, masse doucement avec un shampooing doux et rince bien à l'eau tiède. Si l'inconfort persiste ou s'aggrave, je te conseille de consulter un professionnel de santé. Pour un lavage doux au quotidien, voici notre shampooing : {{p:bb-daily-repair-shampoo}}.",
+      "en": "For an uncomfortable scalp, massage gently with a mild shampoo and rinse well with lukewarm water. If discomfort persists or worsens, I recommend seeing a healthcare professional. For gentle daily washing, here is our shampoo: {{p:bb-daily-repair-shampoo}}."
+    },
+    "p": [
+      "bb-daily-repair-shampoo"
+    ]
+  },
+  {
+    "k": [
+      "routine",
+      "capillaire",
+      "ordre",
+      "etape",
+      "soin"
+    ],
+    "a": {
+      "fr": "L'ordre idéal de la routine capillaire : shampooing, conditioner, puis soin sans rinçage sur cheveux humides, et une fois par semaine un masque à la place du conditioner. La mousse se met en dernier, avant le coiffage. Tout est réuni dans notre trio : {{p:bb-coffret-trio}}.",
+      "en": "The ideal hair routine order: shampoo, conditioner, then leave-in care on damp hair, and once a week a mask instead of the conditioner. Mousse goes last, before styling. Everything is gathered in our trio: {{p:bb-coffret-trio}}."
+    },
+    "p": [
+      "bb-coffret-trio"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "gras",
+      "racines",
+      "grasses",
+      "lavage"
+    ],
+    "a": {
+      "fr": "Pour les cheveux qui regraissent vite, lave avec un shampooing doux en massant bien le cuir chevelu, rince soigneusement, et applique le conditioner seulement sur les longueurs et les pointes. Évite de toucher tes cheveux trop souvent dans la journée. Notre shampooing doux : {{p:bb-daily-repair-shampoo}}.",
+      "en": "For hair that gets oily quickly, wash with a gentle shampoo while massaging the scalp well, rinse thoroughly, and apply conditioner only on lengths and ends. Avoid touching your hair too often during the day. Our gentle shampoo: {{p:bb-daily-repair-shampoo}}."
+    },
+    "p": [
+      "bb-daily-repair-shampoo"
+    ]
+  },
+  {
+    "k": [
+      "chute",
+      "perte",
+      "cheveux",
+      "densite",
+      "serum"
+    ],
+    "a": {
+      "fr": "Pour la densité et les cheveux qui semblent s'affiner, nous proposons le Sérum Densité Beaver Pro, à utiliser en cure régulière selon les conseils de sa fiche. La patience est essentielle : les résultats se jugent sur plusieurs semaines. Découvre {{p:beaver-serum}} et le duo {{p:beaver-starter-duo}}.",
+      "en": "For density and hair that seems to be thinning, we offer the Beaver Pro Density Serum, to use as a regular course following its product page advice. Patience is essential: results are judged over several weeks. Discover {{p:beaver-serum}} and the {{p:beaver-starter-duo}} duo."
+    },
+    "p": [
+      "beaver-serum",
+      "beaver-starter-duo"
+    ]
+  },
+  {
+    "k": [
+      "beaver",
+      "serum",
+      "densite",
+      "duo",
+      "shampooing"
+    ],
+    "a": {
+      "fr": "La gamme Beaver Pro propose un shampooing et un sérum densité, en duo découverte ou en duo complet. C'est une belle option si tu cherches une routine ciblée densité. Découvre le duo découverte {{p:beaver-starter-duo}} ou le duo complet {{p:beaver-full-duo}}.",
+      "en": "The Beaver Pro range offers a density shampoo and serum, as a discovery duo or a complete duo. It is a lovely option if you are looking for a targeted density routine. Discover the discovery duo {{p:beaver-starter-duo}} or the complete duo {{p:beaver-full-duo}}."
+    },
+    "p": [
+      "beaver-starter-duo",
+      "beaver-full-duo"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "boucles",
+      "boucles",
+      "definir",
+      "ondules"
+    ],
+    "a": {
+      "fr": "Pour de belles boucles définies, applique la mousse sur cheveux humides, froisse délicatement les longueurs vers le haut et laisse sécher naturellement ou au diffuseur. Ne brosse pas les boucles sèches. Essaie {{p:bb-bounce-boost-mousse}} avec {{p:bb-luxe-leavein}} en base.",
+      "en": "For beautifully defined curls, apply mousse on damp hair, scrunch the lengths gently upward and let dry naturally or with a diffuser. Do not brush dry curls. Try {{p:bb-bounce-boost-mousse}} with {{p:bb-luxe-leavein}} as a base."
+    },
+    "p": [
+      "bb-bounce-boost-mousse",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "lisses",
+      "raides",
+      "soyeux"
+    ],
+    "a": {
+      "fr": "Pour un lisse soyeux, lave avec le duo Daily Repair, applique un soin sans rinçage, puis sèche en lissant mèche par mèche à température modérée. Termine par un brossage doux des pointes vers les racines. Le duo de base : {{p:bb-coffret-duo-shampooing-conditioner}}.",
+      "en": "For silky straight hair, wash with the Daily Repair duo, apply a leave-in care, then blow-dry smoothing section by section at moderate heat. Finish with gentle brushing from the ends toward the roots. The base duo: {{p:bb-coffret-duo-shampooing-conditioner}}."
+    },
+    "p": [
+      "bb-coffret-duo-shampooing-conditioner",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "traitement",
+      "capillaire",
+      "soin",
+      "profond",
+      "salon"
+    ],
+    "a": {
+      "fr": "En plus des soins à la maison, nous proposons un traitement capillaire à domicile à 80 $, et un Botox capillaire dès 195 $. Ces soins professionnels sont réalisés par Miraa à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver ton moment.",
+      "en": "In addition to at-home care, we offer a home hair treatment for $80, and a hair Botox from $195. These professional treatments are done by Miraa in Laval, Montreal and the North Shore. Write to us in the chat to book your moment."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "cheveux",
+      "enfant",
+      "bebe",
+      "kids",
+      "shampooing"
+    ],
+    "a": {
+      "fr": "Pour les enfants, l'univers Baby Kids du site propose des jeux gratuits et une Zone Squishy, sans aucun achat. Pour les soins, choisis toujours des produits doux adaptés aux enfants et demande conseil à un professionnel. Côté boutique, nos coffrets cadeaux restent pensés pour les adultes.",
+      "en": "For children, the Baby Kids world on the site offers free games and a Squishy Zone, with no purchase at all. For care, always choose gentle products made for children and ask a professional for advice. In the shop, our gift sets are designed for adults."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "coffret",
+      "cheveux",
+      "brillants",
+      "volume",
+      "rebond",
+      "rituel"
+    ],
+    "a": {
+      "fr": "Pour les cheveux, trois beaux coffrets t'attendent : Cheveux Brillants pour l'éclat, Volume & Rebond pour le corps et le mouvement, et le Rituel Capillaire Complet pour une routine entière. Découvre {{p:bb-coffret-cheveux-brillants}}, {{p:bb-coffret-volume-rebond}} et {{p:bb-coffret-rituel-capillaire-complet}}.",
+      "en": "For hair, three lovely sets await you: Shiny Hair for radiance, Volume & Bounce for body and movement, and the Complete Hair Ritual for a full routine. Discover {{p:bb-coffret-cheveux-brillants}}, {{p:bb-coffret-volume-rebond}} and {{p:bb-coffret-rituel-capillaire-complet}}."
+    },
+    "p": [
+      "bb-coffret-cheveux-brillants",
+      "bb-coffret-volume-rebond",
+      "bb-coffret-rituel-capillaire-complet"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "ete",
+      "soleil",
+      "piscine",
+      "mer",
+      "proteger"
+    ],
+    "a": {
+      "fr": "L'été, protège tes cheveux et tes extensions du soleil, du chlore et du sel : rince-les à l'eau claire après la baignade et hydrate les pointes avec un soin sans rinçage. Attache-les en tresse lâche pour limiter les nœuds. Pense à {{p:bb-luxe-leavein}} avant chaque exposition.",
+      "en": "In summer, protect your hair and extensions from sun, chlorine and salt: rinse with fresh water after swimming and hydrate the ends with a leave-in care. Tie them in a loose braid to limit tangles. Think of {{p:bb-luxe-leavein}} before every exposure."
+    },
+    "p": [
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "cheveux",
+      "hiver",
+      "froid",
+      "statique",
+      "sec"
+    ],
+    "a": {
+      "fr": "L'hiver, le froid et le chauffage assèchent les cheveux : hydrate davantage les longueurs, couvre-les dehors quand c'est possible, et évite de sortir les cheveux mouillés. Un masque hebdomadaire fait beaucoup de bien. Essaie {{p:bb-glow-mask}} et {{p:bb-daily-repair-conditioner}}.",
+      "en": "In winter, cold and heating dry hair out: hydrate the lengths more, cover them outside when possible, and avoid going out with wet hair. A weekly mask does a lot of good. Try {{p:bb-glow-mask}} and {{p:bb-daily-repair-conditioner}}."
+    },
+    "p": [
+      "bb-glow-mask",
+      "bb-daily-repair-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "lipstick",
+      "teinte",
+      "couleur"
+    ],
+    "a": {
+      "fr": "Nos rouges à lèvres Bella Bay existent en 14 teintes, du nude discret au rouge audacieux, pour toutes les envies et toutes les carnations. Chaque teinte a sa fiche avec son prix affiché en direct. Pour commencer, regarde {{p:bb-lipstick-au-naturel}} pour un nude, ou {{p:bb-lipstick-red-audacity}} pour un rouge affirmé.",
+      "en": "Our Bella Bay lipsticks come in 14 shades, from discreet nude to bold red, for every mood and every skin tone. Each shade has its own page with its price shown live. To start, look at {{p:bb-lipstick-au-naturel}} for a nude, or {{p:bb-lipstick-red-audacity}} for a confident red."
+    },
+    "p": [
+      "bb-lipstick-au-naturel",
+      "bb-lipstick-red-audacity"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "nude",
+      "naturel",
+      "discret"
+    ],
+    "a": {
+      "fr": "Pour un nude naturel, nos teintes Au Naturel, Barely Beige et Misty Mauve sont parfaites au quotidien : elles rehaussent les lèvres sans les surcharger. Découvre {{p:bb-lipstick-au-naturel}}, {{p:bb-lipstick-barely-beige}} et {{p:bb-lipstick-misty-mauve}}.",
+      "en": "For a natural nude, our Au Naturel, Barely Beige and Misty Mauve shades are perfect for every day: they enhance lips without overwhelming them. Discover {{p:bb-lipstick-au-naturel}}, {{p:bb-lipstick-barely-beige}} and {{p:bb-lipstick-misty-mauve}}."
+    },
+    "p": [
+      "bb-lipstick-au-naturel",
+      "bb-lipstick-barely-beige",
+      "bb-lipstick-misty-mauve"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "rouge",
+      "red",
+      "audacieux",
+      "soiree"
+    ],
+    "a": {
+      "fr": "Pour un rouge qui attire tous les regards, Red Audacity et Fire Cracker Red sont nos rouges signature : intenses, élégants, parfaits pour une soirée. Découvre {{p:bb-lipstick-red-audacity}} et {{p:bb-lipstick-fire-cracker-red}}.",
+      "en": "For a red that turns every head, Red Audacity and Fire Cracker Red are our signature reds: intense, elegant, perfect for an evening out. Discover {{p:bb-lipstick-red-audacity}} and {{p:bb-lipstick-fire-cracker-red}}."
+    },
+    "p": [
+      "bb-lipstick-red-audacity",
+      "bb-lipstick-fire-cracker-red"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "rose",
+      "pink",
+      "prune",
+      "plum"
+    ],
+    "a": {
+      "fr": "Pour les roses et les prunes, tu as le choix : Pink Pizzazz et Bubble Gum pour un rose joyeux, Perfect Plum et Plum Wine pour un prune élégant. Découvre {{p:bb-lipstick-pink-pizzazz}}, {{p:bb-lipstick-bubble-gum}} et {{p:bb-lipstick-perfect-plum}}.",
+      "en": "For pinks and plums, you have plenty of choice: Pink Pizzazz and Bubble Gum for a joyful pink, Perfect Plum and Plum Wine for an elegant plum. Discover {{p:bb-lipstick-pink-pizzazz}}, {{p:bb-lipstick-bubble-gum}} and {{p:bb-lipstick-perfect-plum}}."
+    },
+    "p": [
+      "bb-lipstick-pink-pizzazz",
+      "bb-lipstick-bubble-gum",
+      "bb-lipstick-perfect-plum"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "mauve",
+      "cremeux",
+      "creamy"
+    ],
+    "a": {
+      "fr": "Pour un mauve doux et crémeux, Misty Mauve et Creamy Mauve sont deux très belles options, faciles à porter du matin au soir. Découvre {{p:bb-lipstick-misty-mauve}} et {{p:bb-lipstick-creamy-mauve}}.",
+      "en": "For a soft, creamy mauve, Misty Mauve and Creamy Mauve are two beautiful options, easy to wear from morning to night. Discover {{p:bb-lipstick-misty-mauve}} and {{p:bb-lipstick-creamy-mauve}}."
+    },
+    "p": [
+      "bb-lipstick-misty-mauve",
+      "bb-lipstick-creamy-mauve"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "luxe",
+      "creme",
+      "darling",
+      "rambling",
+      "magical"
+    ],
+    "a": {
+      "fr": "Nos rouges à lèvres crème luxe offrent une texture fondante et un fini élégant, en teintes Darling Dahlia, Rambling Rose et Magical Mauve. Ce sont de beaux choix pour un cadeau ou une occasion spéciale. Découvre {{p:bb-luxury-lipstick-darling-dahlia}} et {{p:bb-luxury-lipstick-rambling-rose}}.",
+      "en": "Our luxury cream lipsticks offer a melting texture and an elegant finish, in Darling Dahlia, Rambling Rose and Magical Mauve shades. They are lovely choices for a gift or a special occasion. Discover {{p:bb-luxury-lipstick-darling-dahlia}} and {{p:bb-luxury-lipstick-rambling-rose}}."
+    },
+    "p": [
+      "bb-luxury-lipstick-darling-dahlia",
+      "bb-luxury-lipstick-rambling-rose"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "choisir",
+      "teinte",
+      "carnation",
+      "teint"
+    ],
+    "a": {
+      "fr": "Pour choisir ta teinte, regarde ta carnation : les nudes et les roses doux conviennent à toutes, les rouges vifs réveillent les teints clairs, les prunes et les bordeaux subliment les teints plus profonds. Si tu hésites, commence par un nude : {{p:bb-lipstick-au-naturel}} va à presque tout le monde.",
+      "en": "To choose your shade, look at your skin tone: nudes and soft pinks suit everyone, bright reds wake up fair skin, plums and wines flatter deeper skin tones. If you hesitate, start with a nude: {{p:bb-lipstick-au-naturel}} suits almost everyone."
+    },
+    "p": [
+      "bb-lipstick-au-naturel",
+      "bb-lipstick-red-audacity"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "tenir",
+      "longue",
+      "duree",
+      "astuce"
+    ],
+    "a": {
+      "fr": "Pour faire tenir ton rouge plus longtemps, hydrate d'abord les lèvres avec un baume, dessine le contour avec un crayon, puis applique le rouge en deux fines couches en tamponnant entre les deux. Notre baume à lèvres est parfait en base : {{p:bb-lip-balm}}.",
+      "en": "To make your lipstick last longer, hydrate lips first with a balm, outline with a lip liner, then apply the lipstick in two thin coats, blotting in between. Our lip balm is perfect as a base: {{p:bb-lip-balm}}."
+    },
+    "p": [
+      "bb-lip-balm",
+      "bb-lip-liner-antique-rose"
+    ]
+  },
+  {
+    "k": [
+      "crayon",
+      "contour",
+      "levres",
+      "lip",
+      "liner"
+    ],
+    "a": {
+      "fr": "Nos crayons contour des lèvres existent en 12 teintes, pour dessiner, définir et faire tenir ton rouge plus longtemps. Assortis-les à ton rouge préféré ou porte-les seuls pour un effet naturel. Découvre {{p:bb-lip-liner-antique-rose}} ou {{p:bb-lip-liner-coffee}}.",
+      "en": "Our lip liners come in 12 shades, to outline, define and make your lipstick last longer. Match them to your favourite lipstick or wear them alone for a natural effect. Discover {{p:bb-lip-liner-antique-rose}} or {{p:bb-lip-liner-coffee}}."
+    },
+    "p": [
+      "bb-lip-liner-antique-rose",
+      "bb-lip-liner-coffee"
+    ]
+  },
+  {
+    "k": [
+      "gloss",
+      "levres",
+      "brillant",
+      "shine"
+    ],
+    "a": {
+      "fr": "Nos gloss à lèvres donnent un bel effet brillant et repulpé, seuls ou par-dessus un rouge. Sept teintes existent, du transparent au doré en passant par le rose chaud. Essaie {{p:bb-lip-gloss-clear}} pour un effet miroir, ou {{p:bb-lip-gloss-warm-rose}} pour un rose lumineux.",
+      "en": "Our lip glosses give a beautiful shiny, plumped effect, alone or over a lipstick. Seven shades exist, from clear to gold to warm rose. Try {{p:bb-lip-gloss-clear}} for a mirror effect, or {{p:bb-lip-gloss-warm-rose}} for a luminous pink."
+    },
+    "p": [
+      "bb-lip-gloss-clear",
+      "bb-lip-gloss-warm-rose"
+    ]
+  },
+  {
+    "k": [
+      "baume",
+      "levres",
+      "lip",
+      "balm",
+      "sec",
+      "hydrate"
+    ],
+    "a": {
+      "fr": "Notre Baume à lèvres végan hydrate et protège les lèvres sèches au quotidien. Applique-le seul, ou en base sous ton rouge pour un meilleur confort. Découvre {{p:bb-lip-balm}}.",
+      "en": "Our vegan Lip Balm hydrates and protects dry lips every day. Wear it alone, or as a base under your lipstick for better comfort. Discover {{p:bb-lip-balm}}."
+    },
+    "p": [
+      "bb-lip-balm"
+    ]
+  },
+  {
+    "k": [
+      "beurre",
+      "levres",
+      "lip",
+      "butter",
+      "repulpant",
+      "plumper"
+    ],
+    "a": {
+      "fr": "Notre Beurre à lèvres Pure Butter nourrit intensément les lèvres, et notre Repulpant à lèvres donne un effet volume tout en douceur. Pour des lèvres douces et pulpeuses, découvre {{p:bb-lip-butter-pure-butter}} et {{p:bb-lip-plumper}}.",
+      "en": "Our Pure Butter Lip Butter intensely nourishes lips, and our Lip Plumper gives a gentle volume effect. For soft, plump lips, discover {{p:bb-lip-butter-pure-butter}} and {{p:bb-lip-plumper}}."
+    },
+    "p": [
+      "bb-lip-butter-pure-butter",
+      "bb-lip-plumper"
+    ]
+  },
+  {
+    "k": [
+      "mascara",
+      "cils",
+      "volume",
+      "longueur",
+      "regard"
+    ],
+    "a": {
+      "fr": "Notre Mascara Bella Bay allonge et donne du volume aux cils, pour un regard ouvert et défini en un seul geste. Applique-le en zigzag de la racine vers la pointe, puis une seconde couche si tu veux plus d'intensité. Découvre {{p:bb-mascara}}.",
+      "en": "Our Bella Bay Mascara lengthens and adds volume to lashes, for an open, defined gaze in a single gesture. Apply it in a zigzag from root to tip, then a second coat if you want more intensity. Discover {{p:bb-mascara}}."
+    },
+    "p": [
+      "bb-mascara"
+    ]
+  },
+  {
+    "k": [
+      "serum",
+      "cils",
+      "lash",
+      "rejuvenator",
+      "pousse"
+    ],
+    "a": {
+      "fr": "Notre Sérum Cils Lash Rejuvenator prend soin de tes cils au quotidien et les aide à paraître plus forts et plus fournis. Applique-le le soir sur des cils propres, avec patience et régularité. Découvre {{p:bb-lash-rejuvenator}}.",
+      "en": "Our Lash Rejuvenator Lash Serum cares for your lashes daily and helps them look stronger and fuller. Apply it in the evening on clean lashes, with patience and regularity. Discover {{p:bb-lash-rejuvenator}}."
+    },
+    "p": [
+      "bb-lash-rejuvenator"
+    ]
+  },
+  {
+    "k": [
+      "fond",
+      "teint",
+      "foundation",
+      "teinte",
+      "couvrant"
+    ],
+    "a": {
+      "fr": "Nos fonds de teint couvrants existent en 7 teintes, de Seashell à Cafe, pour un teint uniforme et naturel. Choisis la teinte la plus proche de ton cou, et estompe bien vers le bas. Découvre {{p:bb-full-cover-foundation-bella}} ou {{p:bb-full-cover-foundation-seashell}} pour les teints clairs.",
+      "en": "Our full-coverage foundations come in 7 shades, from Seashell to Cafe, for an even, natural complexion. Choose the shade closest to your neck, and blend well downward. Discover {{p:bb-full-cover-foundation-bella}} or {{p:bb-full-cover-foundation-seashell}} for fair skin."
+    },
+    "p": [
+      "bb-full-cover-foundation-bella",
+      "bb-full-cover-foundation-seashell"
+    ]
+  },
+  {
+    "k": [
+      "fond",
+      "teint",
+      "choisir",
+      "teinte",
+      "clair",
+      "fonce"
+    ],
+    "a": {
+      "fr": "Pour choisir ton fond de teint, teste la teinte sur ta mâchoire à la lumière du jour : la bonne teinte disparaît dans ta peau. Si tu hésites entre deux, prends la plus claire et réchauffe avec un blush. Nos teintes vont de Seashell à Cafe : {{p:bb-full-cover-foundation-bella}} est un bon point de départ.",
+      "en": "To choose your foundation, test the shade on your jawline in daylight: the right shade disappears into your skin. If you hesitate between two, take the lighter one and warm up with blush. Our shades range from Seashell to Cafe: {{p:bb-full-cover-foundation-bella}} is a good starting point."
+    },
+    "p": [
+      "bb-full-cover-foundation-bella",
+      "bb-full-cover-foundation-cafe"
+    ]
+  },
+  {
+    "k": [
+      "bb",
+      "creme",
+      "teint",
+      "leger",
+      "naturel"
+    ],
+    "a": {
+      "fr": "Notre BB Crème est parfaite pour un teint léger et naturel au quotidien : elle unifie, hydrate et donne bonne mine sans effet masque. Six teintes existent, de Pearly à Sienna Love. Essaie {{p:bb-bb-cream-vanilla}} ou {{p:bb-bb-cream-wheat}}.",
+      "en": "Our BB Cream is perfect for a light, natural everyday complexion: it evens out, hydrates and gives a healthy glow with no mask effect. Six shades exist, from Pearly to Sienna Love. Try {{p:bb-bb-cream-vanilla}} or {{p:bb-bb-cream-wheat}}."
+    },
+    "p": [
+      "bb-bb-cream-vanilla",
+      "bb-bb-cream-wheat"
+    ]
+  },
+  {
+    "k": [
+      "fond",
+      "teint",
+      "poudre",
+      "dual",
+      "blend",
+      "ecru"
+    ],
+    "a": {
+      "fr": "Notre Fond de teint poudre Dual Blend donne un fini mat et velouté, parfait pour les retouches ou pour les peaux qui brillent. Applique-le au pinceau ou à l'éponge sur le teint préparé. Découvre {{p:bb-dual-blend-foundation-ecru}}.",
+      "en": "Our Dual Blend Powder Foundation gives a matte, velvety finish, perfect for touch-ups or for skin that shines. Apply it with a brush or sponge over prepared skin. Discover {{p:bb-dual-blend-foundation-ecru}}."
+    },
+    "p": [
+      "bb-dual-blend-foundation-ecru"
+    ]
+  },
+  {
+    "k": [
+      "correcteur",
+      "concealer",
+      "cerne",
+      "imperfection",
+      "camoufler"
+    ],
+    "a": {
+      "fr": "Nos Correcteurs crème en bâton existent en 7 teintes, de Butter à Choco, pour camoufler les cernes et les petites imperfections. Applique par petites touches et tapote pour estomper, sans frotter. Découvre {{p:bb-concealer-beige}} ou {{p:bb-concealer-pecan}}.",
+      "en": "Our cream stick Concealers come in 7 shades, from Butter to Choco, to hide dark circles and small imperfections. Dab on in small touches and pat to blend, without rubbing. Discover {{p:bb-concealer-beige}} or {{p:bb-concealer-pecan}}."
+    },
+    "p": [
+      "bb-concealer-beige",
+      "bb-concealer-pecan"
+    ]
+  },
+  {
+    "k": [
+      "blush",
+      "joue",
+      "liquide",
+      "rose",
+      "bonne",
+      "mine"
+    ],
+    "a": {
+      "fr": "Nos Blush liquides donnent un effet bonne mine frais et naturel, en 5 teintes : Dew Peach, Cherries, Cloud, Pinch et Cuties. Une goutte suffit : applique sur les pommettes et estompe aux doigts. Essaie {{p:bb-liquid-blush-dew-peach}} ou {{p:bb-liquid-blush-cherries}}.",
+      "en": "Our Liquid Blushes give a fresh, natural healthy glow, in 5 shades: Dew Peach, Cherries, Cloud, Pinch and Cuties. One drop is enough: apply on the cheekbones and blend with your fingers. Try {{p:bb-liquid-blush-dew-peach}} or {{p:bb-liquid-blush-cherries}}."
+    },
+    "p": [
+      "bb-liquid-blush-dew-peach",
+      "bb-liquid-blush-cherries"
+    ]
+  },
+  {
+    "k": [
+      "blush",
+      "palette",
+      "squish",
+      "pinch",
+      "kissable"
+    ],
+    "a": {
+      "fr": "Nos Palettes de blush existent en trois harmonies : Squish, Pinch et Kissable, pour varier les effets selon l'humeur et la saison. Applique au pinceau sur les pommettes, en souriant. Découvre {{p:bb-blush-palette-squish}} ou {{p:bb-blush-palette-kissable}}.",
+      "en": "Our Blush Palettes come in three harmonies: Squish, Pinch and Kissable, to vary effects with your mood and the season. Apply with a brush on the cheekbones, while smiling. Discover {{p:bb-blush-palette-squish}} or {{p:bb-blush-palette-kissable}}."
+    },
+    "p": [
+      "bb-blush-palette-squish",
+      "bb-blush-palette-kissable"
+    ]
+  },
+  {
+    "k": [
+      "fard",
+      "paupieres",
+      "eyeshadow",
+      "palette",
+      "couleur"
+    ],
+    "a": {
+      "fr": "Nos fards à paupières existent en teintes individuelles et en 4 palettes : Shimmy, La Creme, Sweet Almond et Dark Storm. Pour un regard de tous les jours, une teinte claire sur toute la paupière et une teinte plus soutenue dans le creux suffisent. Découvre {{p:bb-eyeshadow-palette-shimmy}} ou {{p:bb-eyeshadow-single-golden-egg}}.",
+      "en": "Our eyeshadows come as single shades and in 4 palettes: Shimmy, La Creme, Sweet Almond and Dark Storm. For an everyday eye look, one light shade over the whole lid and a deeper shade in the crease is enough. Discover {{p:bb-eyeshadow-palette-shimmy}} or {{p:bb-eyeshadow-single-golden-egg}}."
+    },
+    "p": [
+      "bb-eyeshadow-palette-shimmy",
+      "bb-eyeshadow-single-golden-egg"
+    ]
+  },
+  {
+    "k": [
+      "eyeliner",
+      "khol",
+      "crayon",
+      "yeux",
+      "regard"
+    ],
+    "a": {
+      "fr": "Pour souligner le regard, nos crayons khôl existent en White, Black, Dark Brown et Emerald, et nos eyeliners gel en Navy, Eggplant et White. Un trait fin au ras des cils ouvre le regard sans l'alourdir. Essaie {{p:bb-khol-black}} ou {{p:bb-gel-eyeliner-navy}}.",
+      "en": "To define your eyes, our kohl pencils come in White, Black, Dark Brown and Emerald, and our gel eyeliners in Navy, Eggplant and White. A fine line along the lashes opens the gaze without weighing it down. Try {{p:bb-khol-black}} or {{p:bb-gel-eyeliner-navy}}."
+    },
+    "p": [
+      "bb-khol-black",
+      "bb-gel-eyeliner-navy"
+    ]
+  },
+  {
+    "k": [
+      "poudre",
+      "finition",
+      "finishing",
+      "mat",
+      "fixer"
+    ],
+    "a": {
+      "fr": "Notre Poudre de finition fixe le maquillage et matifie le teint en douceur, sans effet plâtre. Applique une fine couche au pinceau, en insistant sur la zone T. Découvre {{p:bb-finishing-powder}}.",
+      "en": "Our Finishing Powder sets makeup and gently mattifies the complexion, with no cakey effect. Apply a thin layer with a brush, focusing on the T-zone. Discover {{p:bb-finishing-powder}}."
+    },
+    "p": [
+      "bb-finishing-powder"
+    ]
+  },
+  {
+    "k": [
+      "poudre",
+      "illuminatrice",
+      "luminizing",
+      "glow",
+      "eclat"
+    ],
+    "a": {
+      "fr": "Nos Poudres illuminatrices Dewy et Glowy donnent un bel éclat lumineux aux pommettes, à l'arcade sourcilière et au bout du nez. Applique une touche légère : l'éclat doit se deviner, pas se voir de loin. Découvre {{p:bb-luminizing-dewy}} ou {{p:bb-luminizing-glowy}}.",
+      "en": "Our Dewy and Glowy Luminizing Powders give a beautiful luminous glow to cheekbones, brow bone and the tip of the nose. Apply a light touch: the glow should be hinted at, not seen from afar. Discover {{p:bb-luminizing-dewy}} or {{p:bb-luminizing-glowy}}."
+    },
+    "p": [
+      "bb-luminizing-dewy",
+      "bb-luminizing-glowy"
+    ]
+  },
+  {
+    "k": [
+      "paillette",
+      "glitter",
+      "brillant",
+      "soiree",
+      "fete"
+    ],
+    "a": {
+      "fr": "Nos Poudres pailletées Amethyst, 24K, Silver et Aquamarine ajoutent une touche de lumière festive au regard ou aux pommettes. Parfaites pour une soirée ou les Fêtes. Découvre {{p:bb-glitter-dust-24k}} ou {{p:bb-glitter-dust-amethyst}}.",
+      "en": "Our Amethyst, 24K, Silver and Aquamarine Glitter Dusts add a festive touch of light to eyes or cheekbones. Perfect for an evening out or the holidays. Discover {{p:bb-glitter-dust-24k}} or {{p:bb-glitter-dust-amethyst}}."
+    },
+    "p": [
+      "bb-glitter-dust-24k",
+      "bb-glitter-dust-amethyst"
+    ]
+  },
+  {
+    "k": [
+      "sourcil",
+      "brow",
+      "savon",
+      "savon",
+      "sourcils"
+    ],
+    "a": {
+      "fr": "Notre Savon à sourcils Clear discipline et fixe les sourcils en place, pour un effet brossé et naturel qui tient toute la journée. Brosse les sourcils vers le haut, puis fixe. Découvre {{p:bb-brow-soap-clear}}.",
+      "en": "Our Clear Brow Soap tames and sets brows in place, for a brushed, natural effect that lasts all day. Brush brows upward, then set. Discover {{p:bb-brow-soap-clear}}."
+    },
+    "p": [
+      "bb-brow-soap-clear"
+    ]
+  },
+  {
+    "k": [
+      "pinceau",
+      "maquillage",
+      "stipple",
+      "blend",
+      "teint"
+    ],
+    "a": {
+      "fr": "Notre Pinceau Stipple & Blend est l'outil idéal pour appliquer fond de teint, blush et poudre en un fini lisse et naturel. Tapote plutôt que de frotter, pour un teint sans trace. Découvre {{p:bb-stipple-blend-brush}}.",
+      "en": "Our Stipple & Blend Brush is the ideal tool to apply foundation, blush and powder for a smooth, natural finish. Dab rather than rub, for a streak-free complexion. Discover {{p:bb-stipple-blend-brush}}."
+    },
+    "p": [
+      "bb-stipple-blend-brush"
+    ]
+  },
+  {
+    "k": [
+      "papiers",
+      "matifiants",
+      "blotting",
+      "brillance",
+      "retouche"
+    ],
+    "a": {
+      "fr": "Nos Papiers matifiants absorbent l'excès de brillance en une seconde, sans déplacer le maquillage. Parfaits dans le sac pour une retouche express en journée. Découvre {{p:bb-blotting}}.",
+      "en": "Our Blotting Papers absorb excess shine in a second, without moving your makeup. Perfect in your bag for a quick daytime touch-up. Discover {{p:bb-blotting}}."
+    },
+    "p": [
+      "bb-blotting"
+    ]
+  },
+  {
+    "k": [
+      "base",
+      "paupieres",
+      "primer",
+      "eye",
+      "primer"
+    ],
+    "a": {
+      "fr": "Notre Base paupières nacrée prépare la paupière, unifie et aide le fard à tenir plus longtemps. Applique une fine couche avant ton fard préféré. Découvre {{p:bb-eye-primer}}.",
+      "en": "Our pearly Eye Primer prepares the lid, evens it out and helps eyeshadow last longer. Apply a thin layer before your favourite shadow. Discover {{p:bb-eye-primer}}."
+    },
+    "p": [
+      "bb-eye-primer"
+    ]
+  },
+  {
+    "k": [
+      "eponge",
+      "konjac",
+      "nettoyer",
+      "visage",
+      "doux"
+    ],
+    "a": {
+      "fr": "Notre Éponge konjac naturelle nettoie le visage en douceur, matin et soir, avec ou sans nettoyant. Rince-la bien après chaque usage et laisse-la sécher à l'air libre. Découvre {{p:bb-konjac}}.",
+      "en": "Our natural Konjac Sponge gently cleanses the face, morning and evening, with or without cleanser. Rinse it well after each use and let it air-dry. Discover {{p:bb-konjac}}."
+    },
+    "p": [
+      "bb-konjac"
+    ]
+  },
+  {
+    "k": [
+      "autobronzant",
+      "tanning",
+      "gouttes",
+      "hale",
+      "bronze"
+    ],
+    "a": {
+      "fr": "Nos Gouttes autobronzantes donnent un teint hâlé progressif et naturel, à mélanger à ta crème habituelle. Commence par quelques gouttes et ajuste selon l'effet souhaité. Découvre {{p:bb-tanning}}.",
+      "en": "Our Self-Tanning Drops give a gradual, natural sun-kissed glow, to mix into your usual cream. Start with a few drops and adjust to the effect you want. Discover {{p:bb-tanning}}."
+    },
+    "p": [
+      "bb-tanning"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "routine",
+      "ordre",
+      "etape",
+      "debutante"
+    ],
+    "a": {
+      "fr": "L'ordre simple d'une routine maquillage : soin du visage, base, fond de teint ou BB crème, correcteur, poudre, blush, yeux, puis lèvres. Commence léger et ajoute l'intensité petit à petit : le maquillage se construit, il ne se pose pas d'un coup. Notre coffret découverte est parfait pour débuter : {{p:bb-coffret-maquillage-decouverte}}.",
+      "en": "The simple order of a makeup routine: skincare, primer, foundation or BB cream, concealer, powder, blush, eyes, then lips. Start light and build intensity little by little: makeup is built up, not applied all at once. Our discovery set is perfect for beginners: {{p:bb-coffret-maquillage-decouverte}}."
+    },
+    "p": [
+      "bb-coffret-maquillage-decouverte"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "soiree",
+      "glamour",
+      "fete",
+      "coffret"
+    ],
+    "a": {
+      "fr": "Pour une soirée glamour, mise sur un teint lumineux, un regard intense et une bouche affirmée : notre Coffret Soirée et notre Coffret Yeux Glamour regroupent l'essentiel. Découvre {{p:bb-coffret-soiree}} et {{p:bb-coffret-yeux-glamour}}.",
+      "en": "For a glamorous evening, go for a luminous complexion, an intense eye look and a bold lip: our Evening Set and Glamour Eyes Set gather the essentials. Discover {{p:bb-coffret-soiree}} and {{p:bb-coffret-yeux-glamour}}."
+    },
+    "p": [
+      "bb-coffret-soiree",
+      "bb-coffret-yeux-glamour"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "teint",
+      "parfait",
+      "complet",
+      "coffret"
+    ],
+    "a": {
+      "fr": "Pour un teint parfait, nos coffrets Teint Parfait et Teint Complet réunissent fond de teint, correcteur et poudre en harmonie. Découvre {{p:bb-coffret-teint-parfait}} et {{p:bb-coffret-teint-complet}}.",
+      "en": "For a flawless complexion, our Perfect Complexion and Complete Complexion sets bring together foundation, concealer and powder in harmony. Discover {{p:bb-coffret-teint-parfait}} and {{p:bb-coffret-teint-complet}}."
+    },
+    "p": [
+      "bb-coffret-teint-parfait",
+      "bb-coffret-teint-complet"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "levres",
+      "coffret",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Pour les amoureuses des lèvres, nos Coffrets Lèvres et Lèvres Luxe réunissent rouges, gloss et crayons en harmonie. Un beau cadeau à offrir ou à s'offrir. Découvre {{p:bb-coffret-levres}} et {{p:bb-coffret-levres-luxe}}.",
+      "en": "For lip lovers, our Lip Sets and Luxe Lip Sets bring together lipsticks, glosses and liners in harmony. A lovely gift to give or to treat yourself. Discover {{p:bb-coffret-levres}} and {{p:bb-coffret-levres-luxe}}."
+    },
+    "p": [
+      "bb-coffret-levres",
+      "bb-coffret-levres-luxe"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "regard",
+      "yeux",
+      "coffret"
+    ],
+    "a": {
+      "fr": "Pour un regard inoubliable, notre Coffret Regard réunit mascara, fards et crayons pour composer ton look en un seul coffret. Découvre {{p:bb-coffret-regard}}.",
+      "en": "For an unforgettable gaze, our Eye Look Set brings together mascara, shadows and pencils to create your look in a single set. Discover {{p:bb-coffret-regard}}."
+    },
+    "p": [
+      "bb-coffret-regard"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "homme",
+      "monsieur",
+      "yeux"
+    ],
+    "a": {
+      "fr": "Pour les hommes, nous proposons une Crème contour des yeux spécialement pensée pour eux, ainsi que des huiles à barbe. Découvre {{p:bb-mens-eye-cream}} et {{p:bb-beard-oil-classic}}.",
+      "en": "For men, we offer an Eye Cream specially designed for them, as well as beard oils. Discover {{p:bb-mens-eye-cream}} and {{p:bb-beard-oil-classic}}."
+    },
+    "p": [
+      "bb-mens-eye-cream",
+      "bb-beard-oil-classic"
+    ]
+  },
+  {
+    "k": [
+      "maquillage",
+      "demaquiller",
+      "retirer",
+      "nettoyer",
+      "soir"
+    ],
+    "a": {
+      "fr": "Le soir, démaquille toujours ton visage avant de dormir : nettoie doucement avec notre Nettoyant visage au kale, puis applique ta crème de nuit. Ta peau te dira merci au réveil. Découvre {{p:bb-cleanser}} et {{p:bb-night-cream}}.",
+      "en": "In the evening, always remove your makeup before bed: cleanse gently with our Kale Face Cleanser, then apply your night cream. Your skin will thank you in the morning. Discover {{p:bb-cleanser}} and {{p:bb-night-cream}}."
+    },
+    "p": [
+      "bb-cleanser",
+      "bb-night-cream"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "magnetiques",
+      "magnetique",
+      "facile",
+      "pose"
+    ],
+    "a": {
+      "fr": "Nos Cils Magnétiques se posent en un clin d'œil, sans colle : ils se fixent grâce à l'aimantation et se retirent tout aussi facilement. Parfaits pour débuter ou pour un look rapide. Découvre {{p:bb-cils-magnetiques}}.",
+      "en": "Our Magnetic Lashes go on in the blink of an eye, with no glue: they attach with magnets and come off just as easily. Perfect for beginners or for a quick look. Discover {{p:bb-cils-magnetiques}}."
+    },
+    "p": [
+      "bb-cils-magnetiques"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "bande",
+      "3d",
+      "volume",
+      "soiree"
+    ],
+    "a": {
+      "fr": "Nos Cils Bande 3D donnent un volume spectaculaire et un regard intense, parfaits pour une soirée ou une occasion spéciale. Ils se posent avec une colle à cils et se réutilisent avec soin. Découvre {{p:bb-cils-bande}}.",
+      "en": "Our 3D Band Lashes give spectacular volume and an intense gaze, perfect for an evening or a special occasion. They are applied with lash glue and can be reused with care. Discover {{p:bb-cils-bande}}."
+    },
+    "p": [
+      "bb-cils-bande"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "individuels",
+      "naturel",
+      "discret",
+      "coin"
+    ],
+    "a": {
+      "fr": "Nos Cils Individuels permettent un effet sur mesure, très naturel : quelques touffes au coin externe pour allonger le regard, ou plus pour un effet fourni. C'est la solution la plus discrète. Découvre {{p:bb-cils-individuels}}.",
+      "en": "Our Individual Lashes allow a made-to-measure, very natural effect: a few clusters at the outer corner to lengthen the gaze, or more for a fuller effect. It is the most discreet option. Discover {{p:bb-cils-individuels}}."
+    },
+    "p": [
+      "bb-cils-individuels"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "poser",
+      "comment",
+      "coller",
+      "application"
+    ],
+    "a": {
+      "fr": "Pour poser des faux cils, mesure la bande sur ton œil, coupe l'excédent si besoin, applique une fine ligne de colle, attends quelques secondes qu'elle devienne collante, puis pose au ras de tes cils en commençant par le centre. Pour débuter sans colle, choisis les magnétiques : {{p:bb-cils-magnetiques}}.",
+      "en": "To apply false lashes, measure the band against your eye, trim any excess, apply a thin line of glue, wait a few seconds until it gets tacky, then place it close to your lashes, starting from the centre. To start without glue, choose the magnetic ones: {{p:bb-cils-magnetiques}}."
+    },
+    "p": [
+      "bb-cils-magnetiques",
+      "bb-cils-bande"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "retirer",
+      "enlever",
+      "decoller",
+      "demaquillant"
+    ],
+    "a": {
+      "fr": "Pour retirer tes faux cils, décolle délicatement la bande du coin externe vers l'intérieur, sans tirer sur tes propres cils. Nettoie la bande après chaque usage pour la réutiliser. Si tu portes des cils magnétiques, le retrait est encore plus simple : {{p:bb-cils-magnetiques}}.",
+      "en": "To remove your false lashes, gently peel the band from the outer corner inward, without pulling on your own lashes. Clean the band after each use to reuse it. If you wear magnetic lashes, removal is even simpler: {{p:bb-cils-magnetiques}}."
+    },
+    "p": [
+      "bb-cils-magnetiques"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "entretien",
+      "nettoyer",
+      "reutiliser",
+      "conserver"
+    ],
+    "a": {
+      "fr": "Pour garder tes faux cils longtemps, retire la colle résiduelle après chaque usage, nettoie-les délicatement et range-les dans leur boîte d'origine. Évite le mascara directement sur les faux cils si tu veux les réutiliser. Notre Coffret Cils est parfait pour les ranger : {{p:bb-coffret-cils}}.",
+      "en": "To keep your false lashes for a long time, remove leftover glue after each use, clean them gently and store them in their original box. Avoid mascara directly on false lashes if you want to reuse them. Our Lash Set is perfect for storing them: {{p:bb-coffret-cils}}."
+    },
+    "p": [
+      "bb-coffret-cils"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "choisir",
+      "quel",
+      "type",
+      "debutante"
+    ],
+    "a": {
+      "fr": "Pour choisir tes cils : magnétiques pour la facilité et les débutantes, individuels pour un effet naturel sur mesure, bande 3D pour un volume spectaculaire. Si tu hésites, le Coffret Cils Découverte te permet d'essayer : {{p:bb-coffret-cils-decouverte}}.",
+      "en": "To choose your lashes: magnetic for ease and beginners, individual for a natural made-to-measure effect, 3D band for spectacular volume. If you hesitate, the Lash Discovery Set lets you try: {{p:bb-coffret-cils-decouverte}}."
+    },
+    "p": [
+      "bb-coffret-cils-decouverte",
+      "bb-cils-magnetiques"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "coffret",
+      "complet",
+      "cadeau",
+      "regard"
+    ],
+    "a": {
+      "fr": "Nos coffrets cils regroupent plusieurs modèles et accessoires : le Coffret Cils pour l'essentiel, le Coffret Cils Complet pour tout avoir, et le Coffret Cils & Regard pour un regard total. Découvre {{p:bb-coffret-cils}}, {{p:bb-coffret-cils-complet}} et {{p:bb-coffret-cils-regard}}.",
+      "en": "Our lash sets bring together several styles and accessories: the Lash Set for the essentials, the Complete Lash Set to have it all, and the Lashes & Gaze Set for a total eye look. Discover {{p:bb-coffret-cils}}, {{p:bb-coffret-cils-complet}} and {{p:bb-coffret-cils-regard}}."
+    },
+    "p": [
+      "bb-coffret-cils",
+      "bb-coffret-cils-complet",
+      "bb-coffret-cils-regard"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "magnetiques",
+      "duo",
+      "deux",
+      "paires"
+    ],
+    "a": {
+      "fr": "Le Coffret Cils Magnétiques Duo contient deux paires de cils magnétiques : parfait pour alterner les looks ou pour toujours en avoir une paire de rechange. Découvre {{p:bb-coffret-cils-magnetiques-duo}}.",
+      "en": "The Magnetic Lashes Duo Set contains two pairs of magnetic lashes: perfect to alternate looks or to always have a spare pair. Discover {{p:bb-coffret-cils-magnetiques-duo}}."
+    },
+    "p": [
+      "bb-coffret-cils-magnetiques-duo"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "serum",
+      "fort",
+      "fourni",
+      "soin"
+    ],
+    "a": {
+      "fr": "Pour prendre soin de tes cils naturels entre deux poses, notre Sérum Cils Lash Rejuvenator les aide à paraître plus forts et plus fournis. Applique-le le soir sur des cils propres. Découvre {{p:bb-lash-rejuvenator}}.",
+      "en": "To care for your natural lashes between installs, our Lash Rejuvenator Serum helps them look stronger and fuller. Apply it in the evening on clean lashes. Discover {{p:bb-lash-rejuvenator}}."
+    },
+    "p": [
+      "bb-lash-rejuvenator"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "extensions",
+      "pose",
+      "technicienne",
+      "salon"
+    ],
+    "a": {
+      "fr": "Nous vendons des faux cils à poser soi-même, pas des extensions de cils posées en salon. Pour un regard complet, nos cils magnétiques, bande 3D et individuels sont là. Si tu cherches une pose professionnelle, écris-nous en chat et nous t'orienterons.",
+      "en": "We sell false lashes to apply yourself, not salon-applied lash extensions. For a complete eye look, our magnetic, 3D band and individual lashes are here. If you are looking for a professional application, write to us in the chat and we will guide you."
+    },
+    "p": [
+      "bb-cils-magnetiques",
+      "bb-cils-bande",
+      "bb-cils-individuels"
+    ]
+  },
+  {
+    "k": [
+      "cils",
+      "allergie",
+      "colle",
+      "sensible",
+      "yeux"
+    ],
+    "a": {
+      "fr": "Si tu as les yeux sensibles ou une allergie connue à la colle à cils, choisis nos cils magnétiques : ils se posent sans colle. En cas de réaction, retire-les immédiatement et consulte un professionnel de santé si besoin. Découvre {{p:bb-cils-magnetiques}}.",
+      "en": "If you have sensitive eyes or a known allergy to lash glue, choose our magnetic lashes: they apply with no glue. If you have a reaction, remove them immediately and see a healthcare professional if needed. Discover {{p:bb-cils-magnetiques}}."
+    },
+    "p": [
+      "bb-cils-magnetiques"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "press-on",
+      "press",
+      "on",
+      "faux"
+    ],
+    "a": {
+      "fr": "Nos ongles press-on SIYOU sont la star de nos ongles : six modèles élégants, faciles à poser à la maison en quelques minutes, sans rendez-vous. Découvre par exemple {{p:siyou-seashell}} ou {{p:siyou-petallic}}.",
+      "en": "Our SIYOU press-on nails are the stars of our nail range: six elegant styles, easy to apply at home in minutes, with no appointment. Discover for example {{p:siyou-seashell}} or {{p:siyou-petallic}}."
+    },
+    "p": [
+      "siyou-seashell",
+      "siyou-petallic"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "press-on",
+      "poser",
+      "comment",
+      "coller"
+    ],
+    "a": {
+      "fr": "Pour poser tes press-on, prépare l'ongle propre et sec, choisis la bonne taille pour chaque doigt, puis colle ou fixe selon la méthode fournie avec ton modèle. Appuie quelques secondes sur chaque ongle pour une bonne tenue. Essaie {{p:siyou-aurora}} pour un effet doux et lumineux.",
+      "en": "To apply your press-ons, prepare a clean, dry nail, choose the right size for each finger, then glue or fix as instructed with your model. Press each nail for a few seconds for good hold. Try {{p:siyou-aurora}} for a soft, luminous effect."
+    },
+    "p": [
+      "siyou-aurora"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "press-on",
+      "retirer",
+      "enlever",
+      "duree"
+    ],
+    "a": {
+      "fr": "Pour retirer tes press-on en douceur, fais-les tremper dans de l'eau tiède savonneuse puis décolle-les délicatement par le bord, sans forcer. Avec une pose soignée, ils tiennent généralement plusieurs jours. Découvre {{p:siyou-ocean}} ou {{p:siyou-winter}}.",
+      "en": "To remove your press-ons gently, soak them in warm soapy water, then peel them off delicately from the edge, without forcing. With a careful application, they usually last several days. Discover {{p:siyou-ocean}} or {{p:siyou-winter}}."
+    },
+    "p": [
+      "siyou-ocean",
+      "siyou-winter"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "press-on",
+      "duree",
+      "combien de temps",
+      "tenir"
+    ],
+    "a": {
+      "fr": "La durée de tes press-on dépend de la préparation et de la méthode de pose : compte généralement plusieurs jours, et davantage avec une pose soignée et des ongles bien préparés. Évite l'eau chaude prolongée juste après la pose. Nos modèles SIYOU sont pensés pour tenir : {{p:siyou-luxy}}.",
+      "en": "How long your press-ons last depends on preparation and application method: usually several days, and longer with a careful application and well-prepared nails. Avoid prolonged hot water right after applying. Our SIYOU styles are made to last: {{p:siyou-luxy}}."
+    },
+    "p": [
+      "siyou-luxy"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "press-on",
+      "choisir",
+      "modele",
+      "quel"
+    ],
+    "a": {
+      "fr": "Six modèles SIYOU t'attendent : Seashell Pearl pour l'élégance nacrée, Aurora Blush Ombre pour un dégradé doux, Winter Stars Glow pour l'effet festif, Ocean of Stars, Petallic Cat Eye et Luxy Bay. Dis-moi ton style et je te conseille. Découvre {{p:siyou-seashell}} et {{p:siyou-petallic}}.",
+      "en": "Six SIYOU styles await you: Seashell Pearl for pearly elegance, Aurora Blush Ombre for a soft gradient, Winter Stars Glow for a festive effect, Ocean of Stars, Petallic Cat Eye and Luxy Bay. Tell me your style and I will advise you. Discover {{p:siyou-seashell}} and {{p:siyou-petallic}}."
+    },
+    "p": [
+      "siyou-seashell",
+      "siyou-petallic"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "vernis",
+      "gel",
+      "semi",
+      "permanent"
+    ],
+    "a": {
+      "fr": "Nous vendons uniquement des ongles press-on SIYOU : nous ne proposons pas de vernis, de gel ni de pose semi-permanente en boutique. Les press-on sont une belle alternative rapide et sans engagement. Découvre {{p:siyou-seashell}} pour commencer.",
+      "en": "We sell only SIYOU press-on nails: we do not offer polish, gel or semi-permanent sets in the shop. Press-ons are a lovely quick alternative with no commitment. Discover {{p:siyou-seashell}} to start."
+    },
+    "p": [
+      "siyou-seashell"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "coffret",
+      "duo",
+      "soin",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Nos coffrets ongles sont parfaits pour offrir ou pour compléter ta manucure : le Coffret Ongles SIYOU Duo et le Coffret Ongles & Soin. Découvre {{p:bb-coffret-ongles-siyou-duo}} et {{p:bb-coffret-ongles-soin}}.",
+      "en": "Our nail sets are perfect as a gift or to complete your manicure: the SIYOU Duo Nail Set and the Nails & Care Set. Discover {{p:bb-coffret-ongles-siyou-duo}} and {{p:bb-coffret-ongles-soin}}."
+    },
+    "p": [
+      "bb-coffret-ongles-siyou-duo",
+      "bb-coffret-ongles-soin"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "seashell",
+      "pearl",
+      "nacre",
+      "elegant"
+    ],
+    "a": {
+      "fr": "Le modèle Seashell Pearl est un press-on nacré et élégant, inspiré du coquillage, signature Bella Bay. Parfait pour un look raffiné au quotidien ou une occasion. Découvre {{p:siyou-seashell}}.",
+      "en": "The Seashell Pearl style is a pearly, elegant press-on, inspired by seashells, the Bella Bay signature. Perfect for a refined everyday look or an occasion. Discover {{p:siyou-seashell}}."
+    },
+    "p": [
+      "siyou-seashell"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "petallic",
+      "cat",
+      "eye",
+      "effet"
+    ],
+    "a": {
+      "fr": "Le modèle Petallic Cat Eye offre un bel effet œil de chat, lumineux et sophistiqué, qui change avec la lumière. C'est un de nos modèles les plus remarqués. Découvre {{p:siyou-petallic}}.",
+      "en": "The Petallic Cat Eye style offers a beautiful cat-eye effect, luminous and sophisticated, shifting with the light. It is one of our most noticed styles. Discover {{p:siyou-petallic}}."
+    },
+    "p": [
+      "siyou-petallic"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "hiver",
+      "winter",
+      "stars",
+      "fete",
+      "noel"
+    ],
+    "a": {
+      "fr": "Le modèle Winter Stars Glow est parfait pour les Fêtes : lumineux et festif, il habille tes mains pour toutes les soirées d'hiver. Découvre {{p:siyou-winter}}.",
+      "en": "The Winter Stars Glow style is perfect for the holidays: luminous and festive, it dresses your hands for every winter evening. Discover {{p:siyou-winter}}."
+    },
+    "p": [
+      "siyou-winter"
+    ]
+  },
+  {
+    "k": [
+      "ongles",
+      "entretien",
+      "soin",
+      "mains",
+      "abimes"
+    ],
+    "a": {
+      "fr": "Après avoir retiré tes press-on, laisse tes ongles respirer et hydrate tes mains et tes cuticules. Pour le soin des mains, notre Coffret Ongles & Soin est parfait. Découvre {{p:bb-coffret-ongles-soin}}.",
+      "en": "After removing your press-ons, let your nails breathe and hydrate your hands and cuticles. For hand care, our Nails & Care Set is perfect. Discover {{p:bb-coffret-ongles-soin}}."
+    },
+    "p": [
+      "bb-coffret-ongles-soin"
+    ]
+  },
+  {
+    "k": [
+      "serum",
+      "niacinamide",
+      "visage",
+      "eclat",
+      "teint"
+    ],
+    "a": {
+      "fr": "Notre Sérum niacinamide est un soin visage qui aide le teint à paraître plus uniforme et plus lumineux. Applique quelques gouttes matin ou soir sur une peau propre, avant ta crème. Découvre {{p:bb-niacinamide}}.",
+      "en": "Our Niacinamide Serum is a face care that helps skin look more even and more luminous. Apply a few drops morning or evening on clean skin, before your cream. Discover {{p:bb-niacinamide}}."
+    },
+    "p": [
+      "bb-niacinamide"
+    ]
+  },
+  {
+    "k": [
+      "serum",
+      "anti-age",
+      "age",
+      "raffermissant",
+      "firm"
+    ],
+    "a": {
+      "fr": "Pour une routine anti-âge, nos Sérums anti-âge et raffermissant prennent soin de la peau mature en douceur, matin et soir sur peau propre. La régularité est la clé. Découvre {{p:bb-serum-age}} et {{p:bb-firm-serum}}.",
+      "en": "For an anti-ageing routine, our Anti-Ageing and Firming Serums care for mature skin gently, morning and evening on clean skin. Consistency is key. Discover {{p:bb-serum-age}} and {{p:bb-firm-serum}}."
+    },
+    "p": [
+      "bb-serum-age",
+      "bb-firm-serum"
+    ]
+  },
+  {
+    "k": [
+      "serum",
+      "visage",
+      "choisir",
+      "quel",
+      "difference"
+    ],
+    "a": {
+      "fr": "Pour choisir ton sérum : niacinamide pour l'éclat et l'uniformité du teint, anti-âge pour les signes de l'âge, raffermissant pour la fermeté. Applique toujours ton sérum avant ta crème. Découvre {{p:bb-niacinamide}}, {{p:bb-serum-age}} et {{p:bb-firm-serum}}.",
+      "en": "To choose your serum: niacinamide for radiance and even tone, anti-ageing for signs of ageing, firming for firmness. Always apply your serum before your cream. Discover {{p:bb-niacinamide}}, {{p:bb-serum-age}} and {{p:bb-firm-serum}}."
+    },
+    "p": [
+      "bb-niacinamide",
+      "bb-serum-age",
+      "bb-firm-serum"
+    ]
+  },
+  {
+    "k": [
+      "creme",
+      "visage",
+      "hydratante",
+      "collagene",
+      "hydratation"
+    ],
+    "a": {
+      "fr": "Notre Crème hydratante au collagène hydrate et nourrit la peau au quotidien, pour un teint souple et confortable. Applique-la matin et soir après ton sérum. Découvre {{p:bb-collagen-moisturizer}}.",
+      "en": "Our Collagen Moisturizing Cream hydrates and nourishes skin daily, for a supple, comfortable complexion. Apply it morning and evening after your serum. Discover {{p:bb-collagen-moisturizer}}."
+    },
+    "p": [
+      "bb-collagen-moisturizer"
+    ]
+  },
+  {
+    "k": [
+      "creme",
+      "nuit",
+      "regenerante",
+      "soir",
+      "reparer"
+    ],
+    "a": {
+      "fr": "Notre Crème de nuit régénérante prend soin de ta peau pendant ton sommeil : applique-la le soir sur une peau propre, après ton sérum. Au réveil, la peau paraît reposée et douce. Découvre {{p:bb-night-cream}}.",
+      "en": "Our Regenerating Night Cream cares for your skin while you sleep: apply it in the evening on clean skin, after your serum. In the morning, skin looks rested and soft. Discover {{p:bb-night-cream}}."
+    },
+    "p": [
+      "bb-night-cream"
+    ]
+  },
+  {
+    "k": [
+      "nettoyant",
+      "visage",
+      "kale",
+      "nettoyer",
+      "peau"
+    ],
+    "a": {
+      "fr": "Notre Nettoyant visage au kale nettoie la peau en douceur, matin et soir, sans l'assécher. Masse délicatement sur peau humide, puis rince à l'eau tiède. Découvre {{p:bb-cleanser}}.",
+      "en": "Our Kale Face Cleanser gently cleanses skin, morning and evening, without drying it out. Massage gently on damp skin, then rinse with lukewarm water. Discover {{p:bb-cleanser}}."
+    },
+    "p": [
+      "bb-cleanser"
+    ]
+  },
+  {
+    "k": [
+      "masque",
+      "visage",
+      "glow",
+      "eclat",
+      "soin"
+    ],
+    "a": {
+      "fr": "Notre Masque Glow visage est un soin éclat à utiliser une à deux fois par semaine pour raviver le teint. Applique sur peau propre, laisse poser, puis rince. Découvre {{p:bb-glow-mask}}.",
+      "en": "Our Glow Face Mask is a radiance care to use once or twice a week to revive your complexion. Apply on clean skin, leave on, then rinse. Discover {{p:bb-glow-mask}}."
+    },
+    "p": [
+      "bb-glow-mask"
+    ]
+  },
+  {
+    "k": [
+      "creme",
+      "yeux",
+      "contour",
+      "cerne",
+      "fatigue"
+    ],
+    "a": {
+      "fr": "Notre Crème contour des yeux active prend soin de la zone délicate du regard, matin et soir, en tapotant délicatement avec le bout des doigts. Découvre {{p:bb-eye-cream-active}}.",
+      "en": "Our Active Eye Cream cares for the delicate eye area, morning and evening, patting gently with your fingertips. Discover {{p:bb-eye-cream-active}}."
+    },
+    "p": [
+      "bb-eye-cream-active"
+    ]
+  },
+  {
+    "k": [
+      "routine",
+      "visage",
+      "ordre",
+      "etape",
+      "soin"
+    ],
+    "a": {
+      "fr": "L'ordre idéal de la routine visage : nettoyant, sérum, crème contour des yeux, puis crème hydratante, matin et soir. Une à deux fois par semaine, ajoute un masque après le nettoyage. Tout est réuni dans notre coffret : {{p:bb-coffret-soin-visage}}.",
+      "en": "The ideal face routine order: cleanser, serum, eye cream, then moisturizing cream, morning and evening. Once or twice a week, add a mask after cleansing. Everything is gathered in our set: {{p:bb-coffret-soin-visage}}."
+    },
+    "p": [
+      "bb-coffret-soin-visage"
+    ]
+  },
+  {
+    "k": [
+      "peau",
+      "seche",
+      "hydratation",
+      "creme",
+      "confort"
+    ],
+    "a": {
+      "fr": "Pour une peau sèche, mise sur la douceur : nettoyage délicat, sérum hydratant puis crème riche matin et soir. Notre crème au collagène est parfaite pour le confort quotidien : {{p:bb-collagen-moisturizer}}.",
+      "en": "For dry skin, go gentle: delicate cleansing, hydrating serum, then rich cream morning and evening. Our collagen cream is perfect for daily comfort: {{p:bb-collagen-moisturizer}}."
+    },
+    "p": [
+      "bb-collagen-moisturizer"
+    ]
+  },
+  {
+    "k": [
+      "peau",
+      "grasse",
+      "brillance",
+      "matifier",
+      "pores"
+    ],
+    "a": {
+      "fr": "Pour une peau qui brille, nettoie matin et soir avec un nettoyant doux, applique un sérum léger puis une crème adaptée, et utilise nos papiers matifiants pour les retouches en journée. Découvre {{p:bb-cleanser}} et {{p:bb-blotting}}.",
+      "en": "For shiny skin, cleanse morning and evening with a gentle cleanser, apply a light serum then a suitable cream, and use our blotting papers for daytime touch-ups. Discover {{p:bb-cleanser}} and {{p:bb-blotting}}."
+    },
+    "p": [
+      "bb-cleanser",
+      "bb-blotting"
+    ]
+  },
+  {
+    "k": [
+      "acne",
+      "bouton",
+      "imperfection",
+      "peau",
+      "probleme"
+    ],
+    "a": {
+      "fr": "Pour les imperfections, une routine douce et régulière est essentielle : nettoyage matin et soir, sérum adapté et crème légère, sans agresser la peau. Si les boutons persistent ou s'aggravent, consulte un professionnel de santé ou un dermatologue. Notre sérum niacinamide est un bon départ : {{p:bb-niacinamide}}.",
+      "en": "For blemishes, a gentle, regular routine is essential: cleansing morning and evening, a suitable serum and a light cream, without irritating the skin. If breakouts persist or worsen, see a healthcare professional or dermatologist. Our niacinamide serum is a good start: {{p:bb-niacinamide}}."
+    },
+    "p": [
+      "bb-niacinamide"
+    ]
+  },
+  {
+    "k": [
+      "peau",
+      "sensible",
+      "rougeur",
+      "doux",
+      "delicat"
+    ],
+    "a": {
+      "fr": "Pour une peau sensible, choisis des soins doux, applique-les en petite quantité d'abord, et observe la réaction de ta peau avant d'adopter une routine complète. Notre nettoyant doux est un bon point de départ : {{p:bb-cleanser}}.",
+      "en": "For sensitive skin, choose gentle care, apply a small amount first, and watch how your skin reacts before adopting a full routine. Our gentle cleanser is a good starting point: {{p:bb-cleanser}}."
+    },
+    "p": [
+      "bb-cleanser"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "visage",
+      "soin",
+      "anti-age",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Nos coffrets visage sont pensés pour offrir ou pour constituer ta routine : le Coffret Soin Visage pour l'essentiel, et le Coffret Anti-Âge pour une routine ciblée. Découvre {{p:bb-coffret-soin-visage}} et {{p:bb-coffret-anti-age}}.",
+      "en": "Our face sets are designed as gifts or to build your routine: the Face Care Set for the essentials, and the Anti-Ageing Set for a targeted routine. Discover {{p:bb-coffret-soin-visage}} and {{p:bb-coffret-anti-age}}."
+    },
+    "p": [
+      "bb-coffret-soin-visage",
+      "bb-coffret-anti-age"
+    ]
+  },
+  {
+    "k": [
+      "visage",
+      "eclat",
+      "teint",
+      "lumineux",
+      "coffret"
+    ],
+    "a": {
+      "fr": "Pour un teint lumineux, notre Coffret Éclat Visage réunit les soins essentiels pour raviver l'éclat. Découvre {{p:bb-excl-eclat-visage}}.",
+      "en": "For a luminous complexion, our Face Radiance Set gathers the essential care to revive radiance. Discover {{p:bb-excl-eclat-visage}}."
+    },
+    "p": [
+      "bb-excl-eclat-visage"
+    ]
+  },
+  {
+    "k": [
+      "creme",
+      "sol",
+      "protection",
+      "soleil",
+      "spf"
+    ],
+    "a": {
+      "fr": "Nous n'avons pas de crème solaire dans notre catalogue actuel : pour te protéger du soleil, utilise une protection solaire adaptée achetée en pharmacie, et protège aussi tes cheveux et tes extensions. Pour le teint hâlé sans soleil, nos gouttes autobronzantes sont là : {{p:bb-tanning}}.",
+      "en": "We do not have sunscreen in our current catalogue: to protect yourself from the sun, use a suitable sunscreen from a pharmacy, and protect your hair and extensions too. For a sun-kissed glow without sun, our self-tanning drops are here: {{p:bb-tanning}}."
+    },
+    "p": [
+      "bb-tanning"
+    ]
+  },
+  {
+    "k": [
+      "beurre",
+      "corporel",
+      "karite",
+      "corps",
+      "hydrater"
+    ],
+    "a": {
+      "fr": "Notre Beurre corporel au karité hydrate et nourrit la peau du corps en profondeur, pour une peau douce et confortable. Applique-le après la douche, sur peau légèrement humide. Découvre {{p:bb-body-butter}}.",
+      "en": "Our Shea Body Butter deeply hydrates and nourishes body skin, for soft, comfortable skin. Apply it after showering, on slightly damp skin. Discover {{p:bb-body-butter}}."
+    },
+    "p": [
+      "bb-body-butter"
+    ]
+  },
+  {
+    "k": [
+      "gel",
+      "douche",
+      "tout",
+      "en",
+      "un",
+      "corps"
+    ],
+    "a": {
+      "fr": "Notre Gel douche tout-en-un nettoie la peau en douceur au quotidien, avec une belle mousse légère. Parfait pour toute la famille, matin ou soir. Découvre {{p:bb-body-wash}}.",
+      "en": "Our All-in-One Shower Gel gently cleanses skin daily, with a lovely light lather. Perfect for the whole family, morning or evening. Discover {{p:bb-body-wash}}."
+    },
+    "p": [
+      "bb-body-wash"
+    ]
+  },
+  {
+    "k": [
+      "savon",
+      "naturel",
+      "corps",
+      "mains",
+      "charcoal",
+      "citron",
+      "rose"
+    ],
+    "a": {
+      "fr": "Nos savons naturels existent en plusieurs parfums : Sunflower Goddess, Charcoal, Citron et Rose & Honey. Ils nettoient la peau en douceur, pour le corps et les mains. Découvre {{p:bb-soap-rose-honey}} ou {{p:bb-soap-citron}}.",
+      "en": "Our natural soaps come in several scents: Sunflower Goddess, Charcoal, Citron and Rose & Honey. They gently cleanse skin, for body and hands. Discover {{p:bb-soap-rose-honey}} or {{p:bb-soap-citron}}."
+    },
+    "p": [
+      "bb-soap-rose-honey",
+      "bb-soap-citron"
+    ]
+  },
+  {
+    "k": [
+      "savon",
+      "charbon",
+      "charcoal",
+      "purifiant",
+      "peau"
+    ],
+    "a": {
+      "fr": "Notre Savon naturel Charcoal est un savon au charbon, pour un nettoyage doux et purifiant au quotidien. Découvre {{p:bb-soap-charcoal}}.",
+      "en": "Our Charcoal Natural Soap is a charcoal soap, for gentle, purifying daily cleansing. Discover {{p:bb-soap-charcoal}}."
+    },
+    "p": [
+      "bb-soap-charcoal"
+    ]
+  },
+  {
+    "k": [
+      "gommage",
+      "exfoliant",
+      "corps",
+      "peeling",
+      "doux"
+    ],
+    "a": {
+      "fr": "Nous n'avons pas de gommage corporel dans notre catalogue actuel. Pour un moment spa à la maison, nos savons naturels, notre beurre corporel et nos bougies parfumées créent une belle ambiance. Découvre {{p:bb-body-butter}} et {{p:bb-candle-bergamot-lemon}}.",
+      "en": "We do not have a body scrub in our current catalogue. For a spa moment at home, our natural soaps, body butter and scented candles create a lovely atmosphere. Discover {{p:bb-body-butter}} and {{p:bb-candle-bergamot-lemon}}."
+    },
+    "p": [
+      "bb-body-butter",
+      "bb-candle-bergamot-lemon"
+    ]
+  },
+  {
+    "k": [
+      "bougie",
+      "parfumee",
+      "candle",
+      "ambiance",
+      "maison"
+    ],
+    "a": {
+      "fr": "Nos Bougies parfumées créent une ambiance douce et élégante à la maison : Bergamot + Lemon, Sandalwood + Tobacco et Lilac + Driftwood. Allume-la dans une pièce aérée et ne la laisse jamais sans surveillance. Découvre {{p:bb-candle-bergamot-lemon}} ou {{p:bb-candle-lilac-driftwood}}.",
+      "en": "Our Scented Candles create a soft, elegant atmosphere at home: Bergamot + Lemon, Sandalwood + Tobacco and Lilac + Driftwood. Light it in a ventilated room and never leave it unattended. Discover {{p:bb-candle-bergamot-lemon}} or {{p:bb-candle-lilac-driftwood}}."
+    },
+    "p": [
+      "bb-candle-bergamot-lemon",
+      "bb-candle-lilac-driftwood"
+    ]
+  },
+  {
+    "k": [
+      "parfum",
+      "solide",
+      "fragrance",
+      "cedar",
+      "rose",
+      "vanille"
+    ],
+    "a": {
+      "fr": "Nos Parfums solides se glissent partout : Cedar Tobacco, Rose Sandalwood, Speakeasy et Vanilla Sandalwood. Applique une touche sur les poignets et le cou, et glisse-le dans ton sac. Découvre {{p:bb-solid-fragrance-rose-sandalwood}} ou {{p:bb-solid-fragrance-vanilla-sandalwood}}.",
+      "en": "Our Solid Fragrances go everywhere: Cedar Tobacco, Rose Sandalwood, Speakeasy and Vanilla Sandalwood. Dab a touch on wrists and neck, and slip it into your bag. Discover {{p:bb-solid-fragrance-rose-sandalwood}} or {{p:bb-solid-fragrance-vanilla-sandalwood}}."
+    },
+    "p": [
+      "bb-solid-fragrance-rose-sandalwood",
+      "bb-solid-fragrance-vanilla-sandalwood"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "corps",
+      "detente",
+      "spa",
+      "relaxation"
+    ],
+    "a": {
+      "fr": "Notre Coffret Corps Détente est parfait pour un moment de relaxation : soins du corps et douceur réunis pour s'offrir une pause bien-être. Découvre {{p:bb-coffret-corps-detente}}.",
+      "en": "Our Relaxation Body Set is perfect for a moment of relaxation: body care and softness gathered to treat yourself to a wellness break. Discover {{p:bb-coffret-corps-detente}}."
+    },
+    "p": [
+      "bb-coffret-corps-detente"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "savons",
+      "fleurs",
+      "cadeau",
+      "corps"
+    ],
+    "a": {
+      "fr": "Notre Coffret Savons Fleurs réunit nos savons naturels dans un bel écrin : un cadeau doux et parfumé, parfait pour offrir. Découvre {{p:bb-coffret-savons-fleurs}}.",
+      "en": "Our Flower Soaps Set gathers our natural soaps in a beautiful case: a soft, fragrant gift, perfect for giving. Discover {{p:bb-coffret-savons-fleurs}}."
+    },
+    "p": [
+      "bb-coffret-savons-fleurs"
+    ]
+  },
+  {
+    "k": [
+      "huile",
+      "barbe",
+      "beard",
+      "homme",
+      "monsieur"
+    ],
+    "a": {
+      "fr": "Nos Huiles à barbe existent en trois parfums : Classic, Unscented et Speakeasy. Quelques gouttes suffisent pour adoucir et parfumer la barbe au quotidien. Découvre {{p:bb-beard-oil-classic}} ou {{p:bb-beard-oil-speakeasy}}.",
+      "en": "Our Beard Oils come in three scents: Classic, Unscented and Speakeasy. A few drops are enough to soften and scent the beard daily. Discover {{p:bb-beard-oil-classic}} or {{p:bb-beard-oil-speakeasy}}."
+    },
+    "p": [
+      "bb-beard-oil-classic",
+      "bb-beard-oil-speakeasy"
+    ]
+  },
+  {
+    "k": [
+      "corps",
+      "sec",
+      "peau",
+      "hydrate",
+      "hiver"
+    ],
+    "a": {
+      "fr": "Pour une peau du corps sèche, applique notre beurre corporel après chaque douche, sur peau encore légèrement humide : il nourrit et protège durablement. Découvre {{p:bb-body-butter}}.",
+      "en": "For dry body skin, apply our body butter after every shower, on skin still slightly damp: it nourishes and protects durably. Discover {{p:bb-body-butter}}."
+    },
+    "p": [
+      "bb-body-butter"
+    ]
+  },
+  {
+    "k": [
+      "spa",
+      "detente",
+      "relaxation",
+      "bien-etre",
+      "maison"
+    ],
+    "a": {
+      "fr": "Pour un moment spa à la maison, commence par un bain ou une douche avec notre gel douche, applique le beurre corporel, puis allume une bougie parfumée. Le Coffret Corps Détente réunit l'essentiel : {{p:bb-coffret-corps-detente}}.",
+      "en": "For a spa moment at home, start with a bath or shower with our shower gel, apply the body butter, then light a scented candle. The Relaxation Body Set gathers the essentials: {{p:bb-coffret-corps-detente}}."
+    },
+    "p": [
+      "bb-coffret-corps-detente",
+      "bb-body-butter"
+    ]
+  },
+  {
+    "k": [
+      "no",
+      "scream",
+      "cream",
+      "epilation",
+      "douleur",
+      "creme"
+    ],
+    "a": {
+      "fr": "Notre No Scream Cream est une crème à appliquer avant l'épilation, selon les conseils de sa fiche. Découvre {{p:nsc-cream}}.",
+      "en": "Our No Scream Cream is a cream to apply before hair removal, following its product page advice. Discover {{p:nsc-cream}}."
+    },
+    "p": [
+      "nsc-cream"
+    ]
+  },
+  {
+    "k": [
+      "bump",
+      "poil",
+      "incarne",
+      "epilation",
+      "soin"
+    ],
+    "a": {
+      "fr": "Notre soin Get The Bump Outta Here! est pensé pour les suites de l'épilation, selon les conseils de sa fiche. Découvre {{p:bump-outta-here}}.",
+      "en": "Our Get The Bump Outta Here! care is designed for after hair removal, following its product page advice. Discover {{p:bump-outta-here}}."
+    },
+    "p": [
+      "bump-outta-here"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "bijou",
+      "collier",
+      "papillon",
+      "coquillage"
+    ],
+    "a": {
+      "fr": "Notre Collier Papillon Coquillage & Perles est une pièce fantaisie plaquée or 18K, élégante et lumineuse. Il se porte seul ou avec nos boucles assorties. Découvre {{p:bb-bijou-collier-papillon}}.",
+      "en": "Our Butterfly Seashell & Pearls Necklace is an 18K gold-plated fashion piece, elegant and luminous. Wear it alone or with our matching earrings. Discover {{p:bb-bijou-collier-papillon}}."
+    },
+    "p": [
+      "bb-bijou-collier-papillon"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "collier",
+      "asymetrique",
+      "perles",
+      "cristaux"
+    ],
+    "a": {
+      "fr": "Notre Collier Asymétrique Perles & Cristaux est une pièce fantaisie plaquée or 18K, moderne et raffinée. Découvre {{p:bb-bijou-collier-asymetrique}}.",
+      "en": "Our Asymmetric Pearls & Crystals Necklace is an 18K gold-plated fashion piece, modern and refined. Discover {{p:bb-bijou-collier-asymetrique}}."
+    },
+    "p": [
+      "bb-bijou-collier-asymetrique"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "boucles",
+      "oreilles",
+      "boheme",
+      "coquillage"
+    ],
+    "a": {
+      "fr": "Nos Boucles d'oreilles Bohème Coquillage sont des pièces fantaisie plaquées or 18K, légères et lumineuses, parfaites pour l'été comme pour les fêtes. Découvre {{p:bb-bijou-boucles-boheme}}.",
+      "en": "Our Bohemian Seashell Earrings are 18K gold-plated fashion pieces, light and luminous, perfect for summer and for the holidays. Discover {{p:bb-bijou-boucles-boheme}}."
+    },
+    "p": [
+      "bb-bijou-boucles-boheme"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "boucles",
+      "oreilles",
+      "vintage",
+      "perle"
+    ],
+    "a": {
+      "fr": "Nos Boucles d'oreilles Vintage Perle Goutte sont des pièces fantaisie plaquées or 18K, élégantes et intemporelles. Découvre {{p:bb-bijou-boucles-vintage}}.",
+      "en": "Our Vintage Drop Pearl Earrings are 18K gold-plated fashion pieces, elegant and timeless. Discover {{p:bb-bijou-boucles-vintage}}."
+    },
+    "p": [
+      "bb-bijou-boucles-vintage"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "bague",
+      "vague",
+      "doree",
+      "doigt"
+    ],
+    "a": {
+      "fr": "Notre Bague Vague Dorée est une pièce fantaisie plaquée or 18K, délicate et moderne, qui se porte seule ou empilée. Découvre {{p:bb-bijou-bague-vague}}.",
+      "en": "Our Golden Wave Ring is an 18K gold-plated fashion piece, delicate and modern, worn alone or stacked. Discover {{p:bb-bijou-bague-vague}}."
+    },
+    "p": [
+      "bb-bijou-bague-vague"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "bracelet",
+      "cubain",
+      "dore",
+      "poignet"
+    ],
+    "a": {
+      "fr": "Notre Bracelet Cubain Doré est une pièce fantaisie plaquée or 18K, audacieuse et élégante. Découvre {{p:bb-bijou-bracelet-cubain}}.",
+      "en": "Our Golden Cuban Bracelet is an 18K gold-plated fashion piece, bold and elegant. Discover {{p:bb-bijou-bracelet-cubain}}."
+    },
+    "p": [
+      "bb-bijou-bracelet-cubain"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "ensemble",
+      "boheme",
+      "coquillage",
+      "perle",
+      "parure"
+    ],
+    "a": {
+      "fr": "Notre Ensemble Bohème Coquillage & Perle réunit des pièces assorties en fantaisie plaquée or 18K, pour un look complet et harmonieux. Découvre {{p:bb-bijou-ensemble-boheme}}.",
+      "en": "Our Bohemian Seashell & Pearl Set brings together matching 18K gold-plated fashion pieces, for a complete, harmonious look. Discover {{p:bb-bijou-ensemble-boheme}}."
+    },
+    "p": [
+      "bb-bijou-ensemble-boheme"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "coffret",
+      "perle",
+      "cadeau",
+      "18k"
+    ],
+    "a": {
+      "fr": "Notre Coffret Perle est un bel écrin de bijoux fantaisie plaqués or 18K, parfait pour offrir ou pour s'offrir. Découvre {{p:bb-bijou-coffret-perle}}.",
+      "en": "Our Pearl Set is a beautiful case of 18K gold-plated fashion jewellery, perfect as a gift or to treat yourself. Discover {{p:bb-bijou-coffret-perle}}."
+    },
+    "p": [
+      "bb-bijou-coffret-perle"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "or",
+      "veritable",
+      "vrai",
+      "plaque"
+    ],
+    "a": {
+      "fr": "Nos bijoux sont en fantaisie plaquée or 18K : ce ne sont pas des bijoux en or véritable, et nous ne les présentons jamais comme tels. Ils offrent l'éclat de l'or à un prix doux. Découvre la collection, par exemple {{p:bb-bijou-collier-papillon}}.",
+      "en": "Our jewellery is 18K gold-plated fashion jewellery: it is not solid gold, and we never present it as such. It offers the glow of gold at a gentle price. Discover the collection, for example {{p:bb-bijou-collier-papillon}}."
+    },
+    "p": [
+      "bb-bijou-collier-papillon"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "entretien",
+      "nettoyer",
+      "ternir",
+      "conserver"
+    ],
+    "a": {
+      "fr": "Pour garder tes bijoux plaqués or 18K éclatants, évite l'eau, le parfum et les produits chimiques directement dessus, et range-les à l'abri de l'humidité dans leur écrin. Essuie-les doucement avec un chiffon doux après chaque port. Découvre la collection : {{p:bb-bijou-ensemble-boheme}}.",
+      "en": "To keep your 18K gold-plated jewellery radiant, avoid water, perfume and chemicals directly on it, and store it away from humidity in its case. Wipe it gently with a soft cloth after each wear. Discover the collection: {{p:bb-bijou-ensemble-boheme}}."
+    },
+    "p": [
+      "bb-bijou-ensemble-boheme"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "allergie",
+      "sensible",
+      "oreille",
+      "nickel"
+    ],
+    "a": {
+      "fr": "Nos bijoux sont en fantaisie plaquée or 18K. Si tu as la peau très sensible ou une allergie connue aux bijoux fantaisie, porte-les d'abord brièvement pour tester ta tolérance. En cas de réaction, retire-les et consulte un professionnel de santé si besoin. Découvre {{p:bb-bijou-boucles-vintage}}.",
+      "en": "Our jewellery is 18K gold-plated fashion jewellery. If you have very sensitive skin or a known allergy to fashion jewellery, wear them briefly first to test your tolerance. If you have a reaction, remove them and see a healthcare professional if needed. Discover {{p:bb-bijou-boucles-vintage}}."
+    },
+    "p": [
+      "bb-bijou-boucles-vintage"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "coffret",
+      "cadeau",
+      "offrir",
+      "parure"
+    ],
+    "a": {
+      "fr": "Nos coffrets bijoux sont de beaux cadeaux : Coffret Bijoux Coquillage, Coffret Bijoux Perle, Coffret Bijoux Doré, Coffret Parure Complète et Coffret Bijoux Cadeau. Découvre {{p:bb-coffret-bijoux-coquillage}} et {{p:bb-coffret-bijoux-perle}}.",
+      "en": "Our jewellery sets make beautiful gifts: Seashell Jewellery Set, Pearl Jewellery Set, Golden Jewellery Set, Complete Parure Set and Jewellery Gift Set. Discover {{p:bb-coffret-bijoux-coquillage}} and {{p:bb-coffret-bijoux-perle}}."
+    },
+    "p": [
+      "bb-coffret-bijoux-coquillage",
+      "bb-coffret-bijoux-perle"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "piercing",
+      "nez",
+      "nombril",
+      "oreille"
+    ],
+    "a": {
+      "fr": "Nous n'avons pas encore de piercings dans notre catalogue : nos bijoux actuels sont des colliers, boucles d'oreilles, bagues et bracelets en fantaisie plaquée or 18K. Les piercings sont en préparation, reviens nous voir bientôt. En attendant, découvre {{p:bb-bijou-collier-papillon}}.",
+      "en": "We do not have piercings in our catalogue yet: our current jewellery is necklaces, earrings, rings and bracelets in 18K gold-plated fashion. Piercings are being prepared, come back soon. Meanwhile, discover {{p:bb-bijou-collier-papillon}}."
+    },
+    "p": [
+      "bb-bijou-collier-papillon"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "personnalise",
+      "prenom",
+      "gravure",
+      "sur",
+      "mesure"
+    ],
+    "a": {
+      "fr": "Les bijoux personnalisés sont en préparation chez Bella Bay : une catégorie dédiée arrive bientôt sur le site. Pour l'instant, nos bijoux fantaisie plaqués or 18K sont disponibles, par exemple {{p:bb-bijou-coffret-perle}}, parfait pour offrir.",
+      "en": "Personalised jewellery is being prepared at Bella Bay: a dedicated category is coming soon to the site. For now, our 18K gold-plated fashion jewellery is available, for example {{p:bb-bijou-coffret-perle}}, perfect as a gift."
+    },
+    "p": [
+      "bb-bijou-coffret-perle"
+    ]
+  },
+  {
+    "k": [
+      "bijoux",
+      "armoire",
+      "rangement",
+      "miroir",
+      "del"
+    ],
+    "a": {
+      "fr": "Pour ranger tes bijoux avec élégance, notre Armoire à bijoux sur pied avec miroir éclairé DEL est parfaite : elle expose et protège ta collection. Découvre {{p:bb-aosom-831-220}}.",
+      "en": "To store your jewellery elegantly, our Standing Jewellery Armoire with LED-lit mirror is perfect: it displays and protects your collection. Discover {{p:bb-aosom-831-220}}."
+    },
+    "p": [
+      "bb-aosom-831-220"
+    ]
+  },
+  {
+    "k": [
+      "brosse",
+      "brosses",
+      "bois",
+      "sanglier",
+      "cheveux"
+    ],
+    "a": {
+      "fr": "Nous n'avons pas encore de brosses Bella Bay en vente sur le site : elles sont en préparation, avec le logo Bella Bay. En attendant, nos soins capillaires prennent soin de tes cheveux et de tes extensions. Découvre {{p:bb-daily-repair-shampoo}} et {{p:bb-luxe-leavein}}.",
+      "en": "We do not have Bella Bay brushes on sale on the site yet: they are being prepared, with the Bella Bay logo. Meanwhile, our hair care looks after your hair and extensions. Discover {{p:bb-daily-repair-shampoo}} and {{p:bb-luxe-leavein}}."
+    },
+    "p": [
+      "bb-daily-repair-shampoo",
+      "bb-luxe-leavein"
+    ]
+  },
+  {
+    "k": [
+      "seche",
+      "cheveux",
+      "sechoir",
+      "portofino",
+      "rapido"
+    ],
+    "a": {
+      "fr": "Nos sèche-cheveux BaBylissPRO Portofino et Rapido 2.0 sont des outils professionnels pour un séchage rapide et un beau fini. Découvre {{p:portofino}} et {{p:rapido}}.",
+      "en": "Our BaBylissPRO Portofino and Rapido 2.0 hair dryers are professional tools for fast drying and a beautiful finish. Discover {{p:portofino}} and {{p:rapido}}."
+    },
+    "p": [
+      "portofino",
+      "rapido"
+    ]
+  },
+  {
+    "k": [
+      "fer",
+      "boucler",
+      "curling",
+      "titanium",
+      "boucles"
+    ],
+    "a": {
+      "fr": "Notre Fer à boucler Nano Titanium est parfait pour créer de belles boucles définies, sur tes cheveux comme sur tes extensions en cheveux humains. Découvre {{p:spring-curling}}.",
+      "en": "Our Nano Titanium Curling Iron is perfect for creating beautiful defined curls, on your hair as well as on your human-hair extensions. Discover {{p:spring-curling}}."
+    },
+    "p": [
+      "spring-curling"
+    ]
+  },
+  {
+    "k": [
+      "fer",
+      "lisser",
+      "lisseur",
+      "prima",
+      "plaque"
+    ],
+    "a": {
+      "fr": "Notre Fer à lisser Prima3000 est un outil professionnel pour un lisse soyeux et brillant. Utilise toujours une température modérée et protège les longueurs avant le coiffage. Découvre {{p:prima3000}}.",
+      "en": "Our Prima3000 Styling Iron is a professional tool for silky, shiny straight hair. Always use moderate heat and protect the lengths before styling. Discover {{p:prima3000}}."
+    },
+    "p": [
+      "prima3000"
+    ]
+  },
+  {
+    "k": [
+      "air",
+      "styler",
+      "5",
+      "en",
+      "1",
+      "styleswitch"
+    ],
+    "a": {
+      "fr": "Notre Style/Switch 5-en-1 Air Styler est un outil polyvalent pour sécher, lisser et boucler avec un seul appareil. Parfait pour varier les styles sans multiplier les outils. Découvre {{p:styleswitch}}.",
+      "en": "Our Style/Switch 5-in-1 Air Styler is a versatile tool to dry, straighten and curl with a single device. Perfect for varying styles without multiplying tools. Discover {{p:styleswitch}}."
+    },
+    "p": [
+      "styleswitch"
+    ]
+  },
+  {
+    "k": [
+      "valise",
+      "maquillage",
+      "rangement",
+      "trousse",
+      "malle"
+    ],
+    "a": {
+      "fr": "Nos valises maquillage sont parfaites pour ranger et transporter tes produits : une valise 3 niveaux rose, ou une valise roulante aluminium noire pour les professionnelles. Découvre {{p:bb-aosom-501-004pk}} et {{p:bb-aosom-501-021bk}}.",
+      "en": "Our makeup cases are perfect for storing and carrying your products: a pink 3-tier case, or a black rolling aluminium case for professionals. Discover {{p:bb-aosom-501-004pk}} and {{p:bb-aosom-501-021bk}}."
+    },
+    "p": [
+      "bb-aosom-501-004pk",
+      "bb-aosom-501-021bk"
+    ]
+  },
+  {
+    "k": [
+      "pince",
+      "epiler",
+      "tweezers",
+      "precision",
+      "sourcil"
+    ],
+    "a": {
+      "fr": "Notre Pince à épiler de précision est parfaite pour dessiner tes sourcils et retirer les petits poils avec précision. Découvre {{p:bb-tweezers}}.",
+      "en": "Our Precision Tweezers are perfect for shaping your brows and removing small hairs with precision. Discover {{p:bb-tweezers}}."
+    },
+    "p": [
+      "bb-tweezers"
+    ]
+  },
+  {
+    "k": [
+      "outil",
+      "coiffure",
+      "professionnel",
+      "babyliss",
+      "pro"
+    ],
+    "a": {
+      "fr": "Nos outils BaBylissPRO sont des outils professionnels : sèche-cheveux, fers à lisser et à boucler, et air styler. Ils complètent parfaitement nos soins et nos extensions. Découvre {{p:portofino}}, {{p:prima3000}} et {{p:spring-curling}}.",
+      "en": "Our BaBylissPRO tools are professional tools: hair dryers, straightening and curling irons, and air styler. They perfectly complement our care and extensions. Discover {{p:portofino}}, {{p:prima3000}} and {{p:spring-curling}}."
+    },
+    "p": [
+      "portofino",
+      "prima3000",
+      "spring-curling"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "cadeau",
+      "offrir",
+      "idee",
+      "quel"
+    ],
+    "a": {
+      "fr": "Pour offrir, nos coffrets sont prêts à donner : choisis selon la passion de la personne — cheveux, maquillage, cils, bijoux, visage ou corps. Chaque coffret a sa fiche avec son contenu et son prix affiché en direct. Pour une valeur sûre, le Trio Capillaire plaît à presque tout le monde : {{p:bb-coffret-trio}}.",
+      "en": "For gifting, our sets are ready to give: choose according to the person's passion — hair, makeup, lashes, jewellery, face or body. Each set has its own page with its contents and price shown live. For a safe bet, the Hair Trio pleases almost everyone: {{p:bb-coffret-trio}}."
+    },
+    "p": [
+      "bb-coffret-trio"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "trio",
+      "capillaire",
+      "shampooing",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Notre Coffret Cadeau Trio Capillaire contient le Shampooing Daily Repair, le Conditioner Daily Repair et le Conditioner sans rinçage Luxe, dans une belle boîte rose doublée de soie. C'est le cadeau signature Bella Bay. Découvre {{p:bb-coffret-trio}}.",
+      "en": "Our Hair Trio Gift Set contains the Daily Repair Shampoo, Daily Repair Conditioner and Luxe Leave-In Conditioner, in a beautiful pink silk-lined box. It is the signature Bella Bay gift. Discover {{p:bb-coffret-trio}}."
+    },
+    "p": [
+      "bb-coffret-trio"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "grand",
+      "luxe",
+      "250",
+      "prestige"
+    ],
+    "a": {
+      "fr": "Notre Coffret Grand Luxe est le plus prestigieux de la boutique : il contient le Trio Capillaire, le Coffret Cils, le Coffret Perle, un parfum solide et une bougie, pour près de 20 $ d'économie par rapport à la valeur de son contenu. Découvre {{p:bb-coffret-grand-luxe}}.",
+      "en": "Our Grand Luxe Set is the most prestigious in the shop: it contains the Hair Trio, the Lash Set, the Pearl Set, a solid fragrance and a candle, for nearly $20 in savings compared to the value of its contents. Discover {{p:bb-coffret-grand-luxe}}."
+    },
+    "p": [
+      "bb-coffret-grand-luxe"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "noel",
+      "fetes",
+      "christmas",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Pour Noël, nos Coffrets Noël Classique et Noël Luxe sont pensés pour offrir : des assortiments festifs prêts à glisser sous le sapin. Découvre {{p:bb-coffret-noel-classique}} et {{p:bb-coffret-noel-luxe}}.",
+      "en": "For Christmas, our Classic Christmas and Luxe Christmas Sets are designed for giving: festive assortments ready to slip under the tree. Discover {{p:bb-coffret-noel-classique}} and {{p:bb-coffret-noel-luxe}}."
+    },
+    "p": [
+      "bb-coffret-noel-classique",
+      "bb-coffret-noel-luxe"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "fete",
+      "meres",
+      "maman",
+      "mothers"
+    ],
+    "a": {
+      "fr": "Pour la Fête des Mères, notre Coffret Fête des Mères est le cadeau parfait pour dire merci avec élégance. Découvre {{p:bb-coffret-fete-des-meres}}.",
+      "en": "For Mother's Day, our Mother's Day Set is the perfect gift to say thank you with elegance. Discover {{p:bb-coffret-fete-des-meres}}."
+    },
+    "p": [
+      "bb-coffret-fete-des-meres"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "saint",
+      "valentin",
+      "amour",
+      "couple"
+    ],
+    "a": {
+      "fr": "Pour la Saint-Valentin, notre Coffret Saint-Valentin est un cadeau romantique et élégant, parfait pour célébrer l'amour. Découvre {{p:bb-coffret-saint-valentin}}.",
+      "en": "For Valentine's Day, our Valentine's Day Set is a romantic, elegant gift, perfect to celebrate love. Discover {{p:bb-coffret-saint-valentin}}."
+    },
+    "p": [
+      "bb-coffret-saint-valentin"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "anniversaire",
+      "birthday",
+      "fete",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Pour un anniversaire, notre Coffret Anniversaire est un cadeau festif et attentionné, prêt à offrir. Découvre {{p:bb-coffret-anniversaire}}.",
+      "en": "For a birthday, our Birthday Set is a festive, thoughtful gift, ready to give. Discover {{p:bb-coffret-anniversaire}}."
+    },
+    "p": [
+      "bb-coffret-anniversaire"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "mariee",
+      "mariage",
+      "wedding",
+      "bride"
+    ],
+    "a": {
+      "fr": "Pour une mariée, notre Coffret Mariée est pensé pour le grand jour : des soins et des attentions pour être resplendissante. Découvre {{p:bb-coffret-mariee}}.",
+      "en": "For a bride, our Bridal Set is designed for the big day: care and little touches to look radiant. Discover {{p:bb-coffret-mariee}}."
+    },
+    "p": [
+      "bb-coffret-mariee"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "decouverte",
+      "essentiels",
+      "voyage",
+      "debuter"
+    ],
+    "a": {
+      "fr": "Pour découvrir Bella Bay, nos coffrets Découverte, Essentiels et Voyage sont parfaits : ils regroupent les incontournables en format idéal pour essayer ou pour partir. Découvre {{p:bb-coffret-decouverte}}, {{p:bb-coffret-essentiels}} et {{p:bb-coffret-voyage}}.",
+      "en": "To discover Bella Bay, our Discovery, Essentials and Travel sets are perfect: they gather the must-haves in an ideal format to try or to take away. Discover {{p:bb-coffret-decouverte}}, {{p:bb-coffret-essentiels}} and {{p:bb-coffret-voyage}}."
+    },
+    "p": [
+      "bb-coffret-decouverte",
+      "bb-coffret-essentiels",
+      "bb-coffret-voyage"
+    ]
+  },
+  {
+    "k": [
+      "panier",
+      "cadeau",
+      "personnalise",
+      "creer",
+      "propre"
+    ],
+    "a": {
+      "fr": "Notre panier cadeau personnalisé te permet de créer ton propre coffret : choisis tes produits Bella Bay, puis ta boîte et ton papier d'emballage. Trois formats existent : Petit 11,99 $ pour 1 à 3 produits, Moyen 14,99 $ pour 3 à 5 produits avec carte message, et Grand 19,99 $ pour 5 produits et plus, avec carte et pétales. Les prix des produits choisis s'ajoutent au prix du panier.",
+      "en": "Our personalised gift basket lets you create your own set: choose your Bella Bay products, then your box and wrapping paper. Three sizes exist: Small $11.99 for 1 to 3 products, Medium $14.99 for 3 to 5 products with a message card, and Large $19.99 for 5 or more products, with a card and petals. The prices of the chosen products are added to the basket price."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "panier",
+      "cadeau",
+      "50",
+      "100",
+      "250",
+      "valeur"
+    ],
+    "a": {
+      "fr": "Nos paniers cadeaux existent en trois thèmes — capillaire, maquillage et mixte — et en trois valeurs : 50 $, 100 $ et 250 $. Chaque panier vaut exactement son prix en produits, sauf le Grand Luxe qui offre près de 20 $ d'économie. Découvre par exemple {{p:bb-panier-capillaire-50}} ou {{p:bb-panier-mixte-100}}.",
+      "en": "Our gift baskets come in three themes — hair, makeup and mixed — and in three values: $50, $100 and $250. Each basket is worth exactly its price in products, except the Grand Luxe which offers nearly $20 in savings. Discover for example {{p:bb-panier-capillaire-50}} or {{p:bb-panier-mixte-100}}."
+    },
+    "p": [
+      "bb-panier-capillaire-50",
+      "bb-panier-mixte-100"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "capillaire",
+      "50",
+      "100",
+      "250"
+    ],
+    "a": {
+      "fr": "Nos coffrets capillaires 50 $, 100 $ et 250 $ offrent des routines complètes pour tous les budgets, avec une valeur exacte en produits. Découvre {{p:bb-panier-capillaire-50}} et {{p:bb-panier-capillaire-250}}.",
+      "en": "Our $50, $100 and $250 hair sets offer complete routines for every budget, with exact value in products. Discover {{p:bb-panier-capillaire-50}} and {{p:bb-panier-capillaire-250}}."
+    },
+    "p": [
+      "bb-panier-capillaire-50",
+      "bb-panier-capillaire-250"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "maquillage",
+      "50",
+      "100",
+      "250"
+    ],
+    "a": {
+      "fr": "Nos coffrets maquillage 50 $, 100 $ et 250 $ réunissent le meilleur du maquillage Bella Bay, avec une valeur exacte en produits. Découvre {{p:bb-panier-maquillage-50}} et {{p:bb-panier-maquillage-100}}.",
+      "en": "Our $50, $100 and $250 makeup sets bring together the best of Bella Bay makeup, with exact value in products. Discover {{p:bb-panier-maquillage-50}} and {{p:bb-panier-maquillage-100}}."
+    },
+    "p": [
+      "bb-panier-maquillage-50",
+      "bb-panier-maquillage-100"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "mixte",
+      "50",
+      "100",
+      "250"
+    ],
+    "a": {
+      "fr": "Nos coffrets mixtes 50 $, 100 $ et 250 $ mélangent soins, maquillage et douceurs : parfaits quand on ne sait pas quoi choisir. Découvre {{p:bb-panier-mixte-50}} et {{p:bb-panier-mixte-250}}.",
+      "en": "Our $50, $100 and $250 mixed sets blend care, makeup and little treats: perfect when you don't know what to choose. Discover {{p:bb-panier-mixte-50}} and {{p:bb-panier-mixte-250}}."
+    },
+    "p": [
+      "bb-panier-mixte-50",
+      "bb-panier-mixte-250"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "glamour",
+      "eclat",
+      "visage",
+      "exclusif"
+    ],
+    "a": {
+      "fr": "Nos coffrets exclusifs Glamour et Éclat Visage sont des éditions spéciales pour celles qui aiment le raffinement. Découvre {{p:bb-excl-glamour}} et {{p:bb-excl-eclat-visage}}.",
+      "en": "Our exclusive Glamour and Face Radiance sets are special editions for those who love refinement. Discover {{p:bb-excl-glamour}} and {{p:bb-excl-eclat-visage}}."
+    },
+    "p": [
+      "bb-excl-glamour",
+      "bb-excl-eclat-visage"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "cadeau",
+      "maman",
+      "amie",
+      "soeur",
+      "femme"
+    ],
+    "a": {
+      "fr": "Pour offrir à une maman, une amie ou une sœur, choisis selon ses goûts : le Trio Capillaire pour les cheveux, le Coffret Éclat Visage pour le teint, ou le Coffret Perle pour les bijoux. Découvre {{p:bb-coffret-trio}}, {{p:bb-excl-eclat-visage}} et {{p:bb-bijou-coffret-perle}}.",
+      "en": "To give to a mum, a friend or a sister, choose according to her tastes: the Hair Trio for hair, the Face Radiance Set for complexion, or the Pearl Set for jewellery. Discover {{p:bb-coffret-trio}}, {{p:bb-excl-eclat-visage}} and {{p:bb-bijou-coffret-perle}}."
+    },
+    "p": [
+      "bb-coffret-trio",
+      "bb-excl-eclat-visage",
+      "bb-bijou-coffret-perle"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "cadeau",
+      "homme",
+      "monsieur",
+      "papa"
+    ],
+    "a": {
+      "fr": "Pour offrir à un homme, pense à nos huiles à barbe et à notre crème contour des yeux pour hommes. Découvre {{p:bb-beard-oil-classic}} et {{p:bb-mens-eye-cream}}.",
+      "en": "To give to a man, think of our beard oils and our eye cream for men. Discover {{p:bb-beard-oil-classic}} and {{p:bb-mens-eye-cream}}."
+    },
+    "p": [
+      "bb-beard-oil-classic",
+      "bb-mens-eye-cream"
+    ]
+  },
+  {
+    "k": [
+      "sephora",
+      "panier",
+      "teint",
+      "levres",
+      "regard",
+      "rituel",
+      "eclat"
+    ],
+    "a": {
+      "fr": "Nos trois paniers Sephora — Teint Frais, Lèvres & Regard et Rituel Éclat — ne sont pas encore en ligne sur le site. Ils arrivent bientôt : en attendant, nos coffrets Teint, Lèvres et Éclat Visage sont disponibles. Découvre {{p:bb-coffret-teint-parfait}} et {{p:bb-coffret-levres}}.",
+      "en": "Our three Sephora baskets — Teint Frais, Lèvres & Regard and Rituel Éclat — are not online on the site yet. They are coming soon: meanwhile, our Complexion, Lips and Face Radiance sets are available. Discover {{p:bb-coffret-teint-parfait}} and {{p:bb-coffret-levres}}."
+    },
+    "p": [
+      "bb-coffret-teint-parfait",
+      "bb-coffret-levres"
+    ]
+  },
+  {
+    "k": [
+      "jouet",
+      "licorne",
+      "ukulele",
+      "enfant",
+      "aosom"
+    ],
+    "a": {
+      "fr": "Nos deux jouets — la licorne et l'ukulélé — ne sont pas encore en ligne sur le site. En attendant, l'univers Baby Kids propose des jeux gratuits et une Zone Squishy, sans aucun achat, et nos autres jouets pour enfants sont disponibles dans la boutique. Découvre par exemple {{p:bb-aosom-330-077}}.",
+      "en": "Our two toys — the unicorn and the ukulele — are not online on the site yet. Meanwhile, the Baby Kids world offers free games and a Squishy Zone, with no purchase at all, and our other children's toys are available in the shop. Discover for example {{p:bb-aosom-330-077}}."
+    },
+    "p": [
+      "bb-aosom-330-077"
+    ]
+  },
+  {
+    "k": [
+      "baby",
+      "kids",
+      "enfant",
+      "jeu",
+      "jeux",
+      "gratuit"
+    ],
+    "a": {
+      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 7 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
+      "en": "The Baby Kids world is a free, safe space for children: 7 free, fun games, with no purchase, no advertising and no personal information ever requested. The games are designed for phones and tablets. Head to the Baby Kids area of the site."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "baby",
+      "kids",
+      "squishy",
+      "zone",
+      "sensoriel"
+    ],
+    "a": {
+      "fr": "La Zone Squishy de Baby Kids est un espace sensoriel gratuit où les enfants peuvent manipuler des objets virtuels doux et amusants, avec des animations satisfaisantes. Aucun achat, aucune information personnelle : juste du plaisir. Rendez-vous dans l'espace Baby Kids du site.",
+      "en": "The Baby Kids Squishy Zone is a free sensory space where children can play with soft, fun virtual objects, with satisfying animations. No purchase, no personal information: just fun. Head to the Baby Kids area of the site."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "baby",
+      "kids",
+      "jouet",
+      "jouets",
+      "enfant",
+      "acheter"
+    ],
+    "a": {
+      "fr": "Dans Baby Kids, les jeux sont gratuits et il n'y a jamais de bouton d'achat pour un enfant. Pour offrir un jouet, les adultes peuvent parcourir notre boutique enfants : cheval à bascule, maison de poupées, porteurs et bien plus. Découvre {{p:bb-aosom-330-077}} ou {{p:bb-aosom-350-239v80pk}}.",
+      "en": "In Baby Kids, games are free and there is never a buy button for a child. To give a toy, adults can browse our children's shop: rocking horse, dollhouse, ride-ons and much more. Discover {{p:bb-aosom-330-077}} or {{p:bb-aosom-350-239v80pk}}."
+    },
+    "p": [
+      "bb-aosom-330-077",
+      "bb-aosom-350-239v80pk"
+    ]
+  },
+  {
+    "k": [
+      "baby",
+      "kids",
+      "securite",
+      "enfant",
+      "securise",
+      "donnees"
+    ],
+    "a": {
+      "fr": "La sécurité des enfants est notre priorité dans Baby Kids : aucun achat, aucune publicité ciblée, aucune collecte de données personnelles, et aucune redirection vers des pages commerciales inappropriées. Les enfants jouent librement, en toute sécurité.",
+      "en": "Children's safety is our priority in Baby Kids: no purchases, no targeted advertising, no personal data collection, and no redirection to inappropriate commercial pages. Children play freely, in complete safety."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "bella",
+      "baby",
+      "bebe",
+      "0",
+      "3",
+      "ans"
+    ],
+    "a": {
+      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 7 jeux gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
+      "en": "The Bella Baby section, for ages 0 to 3, is still being created: it does not exist on the site yet. The Baby Kids world, with its 7 free games and Squishy Zone, is already available for older children."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "baby",
+      "kids",
+      "histoire",
+      "conte",
+      "flocon",
+      "celia",
+      "leon"
+    ],
+    "a": {
+      "fr": "Baby Kids propose aussi des histoires et des activités créatives pour les enfants, dans un univers coloré et rassurant. Les jeux restent gratuits et sans achat. Rendez-vous dans l'espace Baby Kids du site pour explorer.",
+      "en": "Baby Kids also offers stories and creative activities for children, in a colourful, reassuring world. Games stay free, with no purchase. Head to the Baby Kids area of the site to explore."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "jouet",
+      "enfant",
+      "cheval",
+      "bascule",
+      "peluche"
+    ],
+    "a": {
+      "fr": "Notre Cheval à bascule en peluche est un jouet classique et doux pour les enfants, parfait pour offrir. Découvre {{p:bb-aosom-330-077}}.",
+      "en": "Our Plush Rocking Horse is a classic, soft toy for children, perfect as a gift. Discover {{p:bb-aosom-330-077}}."
+    },
+    "p": [
+      "bb-aosom-330-077"
+    ]
+  },
+  {
+    "k": [
+      "jouet",
+      "enfant",
+      "maison",
+      "poupee",
+      "rose"
+    ],
+    "a": {
+      "fr": "Notre Maison de poupées en bois 3 étages, rose, est un beau jouet pour les enfants qui aiment inventer des histoires. Découvre {{p:bb-aosom-350-239v80pk}}.",
+      "en": "Our 3-storey pink Wooden Dollhouse is a beautiful toy for children who love inventing stories. Discover {{p:bb-aosom-350-239v80pk}}."
+    },
+    "p": [
+      "bb-aosom-350-239v80pk"
+    ]
+  },
+  {
+    "k": [
+      "jouet",
+      "enfant",
+      "voiture",
+      "electrique",
+      "moto",
+      "kart"
+    ],
+    "a": {
+      "fr": "Nos véhicules électriques pour enfants — voitures, motos, quads et karts — sont parfaits pour les petits aventuriers, avec des modèles adaptés à chaque âge. Découvre par exemple {{p:bb-aosom-370-171v80pk}} ou {{p:bb-aosom-370-104rd}}.",
+      "en": "Our electric ride-on vehicles for children — cars, motorbikes, quads and karts — are perfect for little adventurers, with models suited to each age. Discover for example {{p:bb-aosom-370-171v80pk}} or {{p:bb-aosom-370-104rd}}."
+    },
+    "p": [
+      "bb-aosom-370-171v80pk",
+      "bb-aosom-370-104rd"
+    ]
+  },
+  {
+    "k": [
+      "noel",
+      "enfant",
+      "sapin",
+      "decoration",
+      "avent"
+    ],
+    "a": {
+      "fr": "Pour Noël, nos décorations et calendriers de l'Avent créent une belle magie à la maison : sapins artificiels, couronnes et calendriers lumineux. Découvre {{p:bb-aosom-02-0342}} ou {{p:bb-aosom-830-413}}.",
+      "en": "For Christmas, our decorations and Advent calendars create beautiful magic at home: artificial trees, wreaths and light-up calendars. Discover {{p:bb-aosom-02-0342}} or {{p:bb-aosom-830-413}}."
+    },
+    "p": [
+      "bb-aosom-02-0342",
+      "bb-aosom-830-413"
+    ]
+  },
+  {
+    "k": [
+      "paiement",
+      "payer",
+      "paypal",
+      "carte",
+      "credit"
+    ],
+    "a": {
+      "fr": "Le paiement se fait par PayPal seulement, en dollars canadiens. Tu peux payer avec ta carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
+      "en": "Payment is by PayPal only, in Canadian dollars. You can pay with your credit or debit card via PayPal, without needing a PayPal account. It is simple and secure."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "code",
+      "bella",
+      "promo",
+      "rabais",
+      "reduction",
+      "10"
+    ],
+    "a": {
+      "fr": "Le code BELLA te donne -10 % sur tout ton panier, produits et services. Entre-le au moment du paiement pour profiter de la réduction. Un seul rabais de 10 % par facture : il ne se cumule pas avec le parrainage.",
+      "en": "The BELLA code gives you 10% off your whole cart, products and services. Enter it at checkout to enjoy the discount. Only one 10% discount per order: it cannot be combined with the referral offer."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "livraison",
+      "delai",
+      "shipping",
+      "expedition",
+      "commande"
+    ],
+    "a": {
+      "fr": "La livraison est gratuite partout dans le monde. Compte 7 à 15 jours en livraison normale, et 3 à 5 jours en express. Le délai exact est indiqué sur chaque fiche produit, car certains articles sur commande prennent 7 à 15 jours.",
+      "en": "Delivery is free worldwide. Allow 7 to 15 days for standard delivery, and 3 to 5 days for express. The exact delay is shown on each product page, as some made-to-order items take 7 to 15 days."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "livraison",
+      "gratuite",
+      "monde",
+      "international",
+      "pays"
+    ],
+    "a": {
+      "fr": "Oui, la livraison est gratuite partout dans le monde, et les prix sont en dollars canadiens, convertis par PayPal au moment du paiement. Les droits de douane et taxes éventuels sont à la charge de la cliente et payables à la livraison.",
+      "en": "Yes, delivery is free worldwide, and prices are in Canadian dollars, converted by PayPal at payment. Any customs duties and taxes are the customer's responsibility and payable on delivery."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "livraison",
+      "express",
+      "rapide",
+      "urgent",
+      "3"
+    ],
+    "a": {
+      "fr": "La livraison express prend 3 à 5 jours. Choisis-la au moment de ta commande si tu es pressée. La livraison normale prend 7 à 15 jours, et elle est gratuite partout dans le monde.",
+      "en": "Express delivery takes 3 to 5 days. Choose it when you place your order if you are in a hurry. Standard delivery takes 7 to 15 days, and it is free worldwide."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "suivi",
+      "commande",
+      "ou",
+      "est",
+      "colis",
+      "tracking"
+    ],
+    "a": {
+      "fr": "Je ne peux pas consulter le suivi de ta commande en direct ici. Pour connaître l'état de ta commande, écris-nous à bellabay.coiffure@gmail.com en indiquant ton numéro de commande, et nous te répondrons avec les informations disponibles. Merci de ta patience.",
+      "en": "I cannot check your order tracking live here. To know the status of your order, write to us at bellabay.coiffure@gmail.com with your order number, and we will reply with the information available. Thank you for your patience."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "retour",
+      "remboursement",
+      "echanger",
+      "retourner",
+      "14",
+      "jours"
+    ],
+    "a": {
+      "fr": "Tu as 14 jours après la réception pour retourner un article non utilisé, non porté, dans son emballage d'origine. Les frais de retour sont à la charge de l'acheteuse. Pour un changement d'idée, aucun argent n'est remis : tu reçois un crédit du même montant, valable en boutique.",
+      "en": "You have 14 days after delivery to return an item unused, unworn, in its original packaging. Return shipping is at the buyer's expense. For a change of mind, no money is refunded: you receive a credit for the same amount, valid in the shop."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "retour",
+      "endommage",
+      "defectueux",
+      "casse",
+      "erreur"
+    ],
+    "a": {
+      "fr": "Si ton article arrive endommagé, défectueux, ou s'il y a une erreur de notre part, écris-nous à bellabay.coiffure@gmail.com avec une photo du problème. Tu pourras choisir entre un échange, un crédit complet ou un remboursement. Nous réglerons ça avec toi.",
+      "en": "If your item arrives damaged, defective, or if we made a mistake, write to us at bellabay.coiffure@gmail.com with a photo of the issue. You can choose between an exchange, a full credit or a refund. We will sort it out with you."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "retour",
+      "boucles",
+      "oreilles",
+      "personnalise",
+      "vente",
+      "finale"
+    ],
+    "a": {
+      "fr": "Les boucles d'oreilles et les articles personnalisés sont en vente finale : ils ne peuvent pas être retournés. Pour tous les autres articles, tu as 14 jours après la réception, s'ils sont non utilisés et dans leur emballage d'origine.",
+      "en": "Earrings and personalised items are final sale: they cannot be returned. For all other items, you have 14 days after delivery, if they are unused and in their original packaging."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "parrainage",
+      "parrain",
+      "marraine",
+      "filleul",
+      "10"
+    ],
+    "a": {
+      "fr": "Notre programme de parrainage est simple : 10 % pour la marraine et 10 % pour la personne parrainée. Un seul rabais de 10 % par facture, jamais cumulé avec le code BELLA. Écris-nous à bellabay.coiffure@gmail.com pour en profiter.",
+      "en": "Our referral programme is simple: 10% for the referrer and 10% for the referred person. Only one 10% discount per order, never combined with the BELLA code. Write to us at bellabay.coiffure@gmail.com to enjoy it."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "stock",
+      "disponible",
+      "disponibilite",
+      "rupture",
+      "epuise"
+    ],
+    "a": {
+      "fr": "Nos produits sont vendus sans stock, avec expédition directe : le délai exact est indiqué sur chaque fiche produit. Je ne peux pas te confirmer un stock en direct ici. Si un article n'est pas disponible, je te proposerai le plus proche disponible.",
+      "en": "Our products are sold without stock, with direct shipping: the exact delay is shown on each product page. I cannot confirm live stock here. If an item is not available, I will suggest the closest available one."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "commande",
+      "passer",
+      "comment",
+      "acheter",
+      "panier"
+    ],
+    "a": {
+      "fr": "Pour commander, choisis tes produits sur bellabay.ca, ajoute-les à ton panier, puis paie par PayPal — avec ta carte, sans compte PayPal si tu le souhaites. N'oublie pas le code BELLA pour -10 % sur tout ton panier.",
+      "en": "To order, choose your products on bellabay.ca, add them to your cart, then pay by PayPal — with your card, without a PayPal account if you wish. Don't forget the BELLA code for 10% off your whole cart."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "commande",
+      "annuler",
+      "modifier",
+      "changer",
+      "adresse"
+    ],
+    "a": {
+      "fr": "Pour modifier ou annuler ta commande, écris-nous vite à bellabay.coiffure@gmail.com avec ton numéro de commande : nous ferons de notre mieux selon l'état de préparation de ta commande. Plus tu écris tôt, plus c'est facile.",
+      "en": "To change or cancel your order, write to us quickly at bellabay.coiffure@gmail.com with your order number: we will do our best depending on how far your order has progressed. The sooner you write, the easier it is."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "facture",
+      "confirmation",
+      "preuve",
+      "achat",
+      "commande"
+    ],
+    "a": {
+      "fr": "Après ta commande, tu reçois une confirmation par courriel avec le détail de ton achat. Si tu ne la trouves pas, vérifie tes courriels indésirables, ou écris-nous à bellabay.coiffure@gmail.com avec ton numéro de commande.",
+      "en": "After your order, you receive an email confirmation with the details of your purchase. If you can't find it, check your spam folder, or write to us at bellabay.coiffure@gmail.com with your order number."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "devise",
+      "dollar",
+      "cad",
+      "euro",
+      "conversion"
+    ],
+    "a": {
+      "fr": "Tous nos prix sont en dollars canadiens. Au paiement, PayPal convertit le montant dans ta devise si tu paies depuis un autre pays. La livraison reste gratuite partout dans le monde.",
+      "en": "All our prices are in Canadian dollars. At payment, PayPal converts the amount into your currency if you pay from another country. Delivery stays free worldwide."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "cadeau",
+      "carte",
+      "message",
+      "emballage",
+      "offrir"
+    ],
+    "a": {
+      "fr": "Pour offrir, nos coffrets sont prêts à donner, et notre panier personnalisé te permet de choisir tes produits, ta boîte et ton papier d'emballage, avec une carte message en format Moyen et Grand. Découvre le Trio Capillaire, notre cadeau signature : {{p:bb-coffret-trio}}.",
+      "en": "For gifting, our sets are ready to give, and our personalised basket lets you choose your products, box and wrapping paper, with a message card in Medium and Large sizes. Discover the Hair Trio, our signature gift: {{p:bb-coffret-trio}}."
+    },
+    "p": [
+      "bb-coffret-trio"
+    ]
+  },
+  {
+    "k": [
+      "avis",
+      "review",
+      "temoignage",
+      "google",
+      "5",
+      "etoiles"
+    ],
+    "a": {
+      "fr": "Nos clientes nous donnent 5,0 sur 5 sur Google : Amanda recommande nos balayages et extensions, Candy adore son blond, Elena parle d'un service haut de gamme, et Alain T nous a laissé 5 étoiles. Merci à elles pour leur confiance.",
+      "en": "Our clients give us 5.0 out of 5 on Google: Amanda recommends our balayage and extensions, Candy loves her blond, Elena calls it high-end service, and Alain T left us 5 stars. Thank you to them for their trust."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "plainte",
+      "probleme",
+      "insatisfaite",
+      "service",
+      "client"
+    ],
+    "a": {
+      "fr": "Si quelque chose ne te satisfait pas, écris-nous à bellabay.coiffure@gmail.com en expliquant le problème, avec une photo si possible. Nous lirons ton message avec attention et nous te proposerons une solution. Ta satisfaction compte beaucoup pour nous.",
+      "en": "If something does not satisfy you, write to us at bellabay.coiffure@gmail.com explaining the issue, with a photo if possible. We will read your message carefully and offer you a solution. Your satisfaction matters a lot to us."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "rendez-vous",
+      "rendez",
+      "vous",
+      "reserver",
+      "reservation",
+      "service"
+    ],
+    "a": {
+      "fr": "Pour réserver un service à domicile, écris-nous en chat en précisant le service souhaité, ta ville et tes disponibilités. Nous te confirmerons par courriel : la réservation n'est jamais instantanée, elle est toujours confirmée par courriel. Nos services sont offerts à Laval, Montréal et sur la Rive-Nord.",
+      "en": "To book a home service, write to us in the chat, telling us the service you want, your city and your availability. We will confirm by email: booking is never instant, it is always confirmed by email. Our services are offered in Laval, Montreal and the North Shore."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "service",
+      "prix",
+      "tarif",
+      "coupe",
+      "grille"
+    ],
+    "a": {
+      "fr": "Nos services à domicile : coupe + brushing 95 $, coupe seulement 75 $, coupe stylisée 100 $, coloration de base + brushing en promo 99 $, traitement capillaire 80 $, Botox capillaire dès 195 $, lissage kératine 180 $ sur demande. Le transport est inclus. Le code BELLA donne -10 % sur les services, sauf indication contraire.",
+      "en": "Our home services: cut + blow-dry $95, cut only $75, styled cut $100, base colour + blow-dry on promo $99, hair treatment $80, hair Botox from $195, keratin smoothing $180 on request. Transport is included. The BELLA code gives 10% off services, unless stated otherwise."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "coupe",
+      "brushing",
+      "coiffure",
+      "cheveux",
+      "service"
+    ],
+    "a": {
+      "fr": "Nos coupes à domicile : coupe + brushing 95 $, coupe seulement 75 $, coupe stylisée 100 $. Le transport est inclus, à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "Our home haircuts: cut + blow-dry $95, cut only $75, styled cut $100. Transport is included, in Laval, Montreal and the North Shore. Write to us in the chat to book, with confirmation by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "coloration",
+      "couleur",
+      "racines",
+      "globale",
+      "service"
+    ],
+    "a": {
+      "fr": "Nos colorations à domicile : racines 75 $, globale 95 $, globale + flash 120 $, couleur fantaisie seule 120 $, couleur flash seule dès 95 $ à confirmer. Le transport est inclus. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "Our home colouring: roots $75, global $95, global + flash $120, fantasy colour alone $120, flash colour alone from $95 to confirm. Transport is included. Write to us in the chat to book, with confirmation by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "meches",
+      "bonnet",
+      "balayage",
+      "ombre",
+      "service"
+    ],
+    "a": {
+      "fr": "Nos mèches et balayages à domicile : mèches au bonnet dès 120 $, bonnet + couleur fantaisie 180 $, autres mèches dès 180 $, ombré et balayage dès 160 $, contouring 90 $. Le transport est inclus. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "Our home highlights and balayage: cap highlights from $120, cap + fantasy colour $180, other highlights from $180, ombré and balayage from $160, contouring $90. Transport is included. Write to us in the chat to book, with confirmation by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "lissage",
+      "keratine",
+      "botox",
+      "traitement",
+      "service"
+    ],
+    "a": {
+      "fr": "Nos soins lissage à domicile : traitement capillaire 80 $, Botox capillaire dès 195 $, lissage kératine 180 $ sur demande. Le transport est inclus, à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "Our home smoothing treatments: hair treatment $80, hair Botox from $195, keratin smoothing $180 on request. Transport is included, in Laval, Montreal and the North Shore. Write to us in the chat to book, with confirmation by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "tape-in",
+      "pose",
+      "extension",
+      "service",
+      "150"
+    ],
+    "a": {
+      "fr": "La pose Tape-in est proposée en service à domicile dès 150 $, avec le transport inclus. Écris-nous en chat pour réserver, avec confirmation par courriel. Nos mèches en cheveux humains sont aussi en vente sur la boutique, de 16 à 32 pouces.",
+      "en": "Tape-in installation is offered as a home service from $150, with transport included. Write to us in the chat to book, with confirmation by email. Our human-hair wefts are also on sale in the shop, from 16 to 32 inches."
+    },
+    "p": [
+      "bb-ext-weft-body-wave-22"
+    ]
+  },
+  {
+    "k": [
+      "zone",
+      "laval",
+      "montreal",
+      "rive-nord",
+      "deplacement",
+      "ville"
+    ],
+    "a": {
+      "fr": "Nos services à domicile sont offerts à Laval, Montréal et sur la Rive-Nord, avec le transport inclus. Si tu es ailleurs, écris-nous quand même en chat : nous te dirons ce qui est possible.",
+      "en": "Our home services are offered in Laval, Montreal and the North Shore, with transport included. If you are elsewhere, write to us in the chat anyway: we will tell you what is possible."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "mariage",
+      "evenement",
+      "anniversaire",
+      "bapteme",
+      "service"
+    ],
+    "a": {
+      "fr": "Pour les événements — mariage, anniversaire, baptême — nous proposons des services à domicile sur mesure, dont la coloration + brushing en promo à 99 $. Écris-nous en chat avec la date et le lieu, et nous te confirmerons par courriel.",
+      "en": "For events — weddings, birthdays, baptisms — we offer made-to-measure home services, including colour + blow-dry on promo at $99. Write to us in the chat with the date and place, and we will confirm by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "maquillage",
+      "mariee",
+      "mariage",
+      "maquilleuse",
+      "service"
+    ],
+    "a": {
+      "fr": "Pour un maquillage de mariée ou d'événement, écris-nous en chat avec la date, le lieu et le look souhaité. Nous te confirmerons par courriel ce qui est possible. En attendant, nos coffrets maquillage sont parfaits pour préparer ton look : {{p:bb-coffret-mariee}}.",
+      "en": "For bridal or event makeup, write to us in the chat with the date, place and look you want. We will confirm by email what is possible. Meanwhile, our makeup sets are perfect to prepare your look: {{p:bb-coffret-mariee}}."
+    },
+    "p": [
+      "bb-coffret-mariee"
+    ]
+  },
+  {
+    "k": [
+      "service",
+      "annuler",
+      "reporter",
+      "modifier",
+      "rendez-vous"
+    ],
+    "a": {
+      "fr": "Pour annuler ou reporter ton rendez-vous, écris-nous en chat ou à bellabay.coiffure@gmail.com le plus tôt possible, en indiquant la date prévue. Nous trouverons ensemble un nouveau moment.",
+      "en": "To cancel or reschedule your appointment, write to us in the chat or at bellabay.coiffure@gmail.com as soon as possible, with the planned date. We will find a new time together."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "gloss",
+      "service",
+      "prix",
+      "verifier"
+    ],
+    "a": {
+      "fr": "Le prix du gloss en service à domicile est à vérifier : écris-nous en chat et nous te confirmerons le tarif exact par courriel, avec ta réservation.",
+      "en": "The price of the gloss as a home service is to be confirmed: write to us in the chat and we will confirm the exact price by email, along with your booking."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "coiffeuse",
+      "mobile",
+      "domicile",
+      "miraa",
+      "experience"
+    ],
+    "a": {
+      "fr": "Bella Bay, c'est Miraa, coiffeuse mobile à Laval, Montréal et sur la Rive-Nord depuis 2014. Entreprise enregistrée au Québec. Elle se déplace chez toi avec le transport inclus, pour des coupes, couleurs, lissages et extensions.",
+      "en": "Bella Bay is Miraa, a mobile hairdresser in Laval, Montreal and the North Shore since 2014. A business registered in Quebec. She comes to your home with transport included, for cuts, colour, smoothing and extensions."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "service",
+      "botox",
+      "145",
+      "promo",
+      "prix"
+    ],
+    "a": {
+      "fr": "La promotion Botox capillaire à 145 $ est terminée : le Botox capillaire est désormais proposé dès 195 $ en service à domicile. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "The $145 hair Botox promotion has ended: hair Botox is now offered from $195 as a home service. Write to us in the chat to book, with confirmation by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "ambassadrice",
+      "ambassadeur",
+      "ambassadeurs",
+      "influenceuse",
+      "partenariat"
+    ],
+    "a": {
+      "fr": "Pour devenir ambassadrice Bella Bay, remplis le formulaire dédié sur le site bellabay.ca. Nous lisons chaque candidature avec attention et nous te répondrons par courriel. Merci de ton intérêt pour Bella Bay.",
+      "en": "To become a Bella Bay ambassador, fill in the dedicated form on bellabay.ca. We read every application carefully and will reply by email. Thank you for your interest in Bella Bay."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "ambassadrice",
+      "commission",
+      "pourcentage",
+      "remuneration",
+      "gagner"
+    ],
+    "a": {
+      "fr": "Les conditions exactes du programme ambassadrice — dont la rémunération — sont présentées dans le formulaire sur le site bellabay.ca. Remplis-le pour recevoir tous les détails par courriel.",
+      "en": "The exact terms of the ambassador programme — including compensation — are presented in the form on bellabay.ca. Fill it in to receive all details by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "concours",
+      "250",
+      "gagner",
+      "tirage",
+      "decembre",
+      "bella"
+    ],
+    "a": {
+      "fr": "Notre concours : 250 $ à gagner, en service gratuit au choix et/ou en produits, avec tirage le 25 décembre 2026. Il est ouvert à tout le monde, partout dans le monde. Pour participer : suis, aime et commente « Bella » sur Instagram @bella.bay.beauty.",
+      "en": "Our contest: $250 to win, as a free service of your choice and/or products, with the draw on 25 December 2026. It is open to everyone, everywhere in the world. To enter: follow, like and comment 'Bella' on Instagram @bella.bay.beauty."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "concours",
+      "participer",
+      "comment",
+      "instagram",
+      "regle"
+    ],
+    "a": {
+      "fr": "Pour participer au concours, suis notre Instagram @bella.bay.beauty, aime la publication du concours et commente « Bella ». Le tirage de 250 $ aura lieu le 25 décembre 2026, ouvert à tout le monde, partout dans le monde.",
+      "en": "To enter the contest, follow our Instagram @bella.bay.beauty, like the contest post and comment 'Bella'. The $250 draw will take place on 25 December 2026, open to everyone, everywhere in the world."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "a",
+      "propos",
+      "bella",
+      "bay",
+      "histoire",
+      "qui"
+    ],
+    "a": {
+      "fr": "Bella Bay, c'est Miraa, coiffeuse mobile depuis 2014 à Laval, Montréal et sur la Rive-Nord, et une boutique en ligne de beauté : extensions en cheveux humains, soins, maquillage, cils, ongles, bijoux et coffrets cadeaux. Entreprise enregistrée au Québec. Notre devise : la beauté sans frontières.",
+      "en": "Bella Bay is Miraa, a mobile hairdresser since 2014 in Laval, Montreal and the North Shore, and an online beauty shop: human-hair extensions, care, makeup, lashes, nails, jewellery and gift sets. A business registered in Quebec. Our motto: beauty without borders."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "contact",
+      "joindre",
+      "email",
+      "courriel",
+      "telephone"
+    ],
+    "a": {
+      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
+      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "horaire",
+      "heure",
+      "ouverture",
+      "ouvert",
+      "ferme"
+    ],
+    "a": {
+      "fr": "La boutique en ligne bellabay.ca est ouverte 24 h/24, tous les jours. Pour les services à domicile, écris-nous en chat avec tes disponibilités et nous te confirmerons par courriel.",
+      "en": "The online shop bellabay.ca is open 24 hours a day, every day. For home services, write to us in the chat with your availability and we will confirm by email."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "securite",
+      "hameconnage",
+      "phishing",
+      "mot",
+      "passe",
+      "code",
+      "arnaque"
+    ],
+    "a": {
+      "fr": "Attention à la sécurité : Bella Bay ne te demandera jamais ton mot de passe ni un code de vérification, par courriel, par message ou par téléphone. Si quelqu'un te le demande au nom de Bella Bay, c'est de l'hameçonnage : ne réponds pas et ne clique sur aucun lien suspect. Écris-nous à bellabay.coiffure@gmail.com pour vérifier.",
+      "en": "For your safety: Bella Bay will never ask for your password or a verification code, by email, message or phone. If someone asks for it in Bella Bay's name, it is phishing: do not reply and do not click any suspicious link. Write to us at bellabay.coiffure@gmail.com to verify."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "securite",
+      "lien",
+      "suspect",
+      "faux",
+      "site",
+      "verifier"
+    ],
+    "a": {
+      "fr": "Pour ta sécurité, tape toujours bellabay.ca directement dans ton navigateur, et ne suis jamais un lien reçu par courriel ou message pour te connecter ou payer. Notre seul courriel officiel est bellabay.coiffure@gmail.com. En cas de doute, écris-nous pour vérifier.",
+      "en": "For your safety, always type bellabay.ca directly into your browser, and never follow a link received by email or message to log in or pay. Our only official email is bellabay.coiffure@gmail.com. If in doubt, write to us to verify."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "reseaux",
+      "sociaux",
+      "instagram",
+      "facebook",
+      "tiktok",
+      "pinterest"
+    ],
+    "a": {
+      "fr": "Retrouve Bella Bay sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure, sur TikTok @bella.bay82 et sur Pinterest @bellabaybeauty. La boutique est toujours sur bellabay.ca.",
+      "en": "Find Bella Bay on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure, on TikTok @bella.bay82 and on Pinterest @bellabaybeauty. The shop is always at bellabay.ca."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "bonjour",
+      "salut",
+      "hello",
+      "coucou",
+      "aide"
+    ],
+    "a": {
+      "fr": "Bonjour et bienvenue chez Bella Bay ! Je suis Bella IA, ta conseillère beauté. Dis-moi ce que tu cherches — extensions, soins, maquillage, cils, ongles, bijoux ou un coffret cadeau — et je te guide avec plaisir.",
+      "en": "Hello and welcome to Bella Bay! I am Bella IA, your beauty advisor. Tell me what you are looking for — extensions, care, makeup, lashes, nails, jewellery or a gift set — and I will gladly guide you."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "merci",
+      "thanks",
+      "super",
+      "genial",
+      "bravo"
+    ],
+    "a": {
+      "fr": "Avec grand plaisir ! N'hésite pas si tu as une autre question sur nos produits, nos services ou ta commande. Belle journée de la part de toute l'équipe Bella Bay.",
+      "en": "With great pleasure! Don't hesitate if you have another question about our products, services or your order. Have a lovely day from the whole Bella Bay team."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "humain",
+      "vrai",
+      "personne",
+      "conseillere",
+      "parler"
+    ],
+    "a": {
+      "fr": "Je suis Bella IA, l'assistante virtuelle de Bella Bay. Pour parler à une vraie personne, écris-nous à bellabay.coiffure@gmail.com ou en chat : Miraa et son équipe te répondront avec plaisir.",
+      "en": "I am Bella IA, Bella Bay's virtual assistant. To speak to a real person, write to us at bellabay.coiffure@gmail.com or in the chat: Miraa and her team will gladly reply."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "langue",
+      "english",
+      "anglais",
+      "francais",
+      "translate"
+    ],
+    "a": {
+      "fr": "Je peux te répondre en français et en anglais. La boutique bellabay.ca est en français à l'origine et se traduit automatiquement selon ton pays. Dis-moi simplement dans quelle langue tu préfères échanger.",
+      "en": "I can answer you in French and English. The bellabay.ca shop is originally in French and translates automatically according to your country. Just tell me which language you prefer."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "chien",
+      "chat",
+      "animal",
+      "animaux",
+      "pet"
+    ],
+    "a": {
+      "fr": "Pour tes animaux, notre boutique propose des accessoires pour chiens et chats : lits, arbres à chat, enclos et bien plus. Découvre par exemple {{p:bb-aosom-d30-050gy}} ou {{p:bb-aosom-d1-0237}}.",
+      "en": "For your pets, our shop offers accessories for dogs and cats: beds, cat trees, playpens and much more. Discover for example {{p:bb-aosom-d30-050gy}} or {{p:bb-aosom-d1-0237}}."
+    },
+    "p": [
+      "bb-aosom-d30-050gy",
+      "bb-aosom-d1-0237"
+    ]
+  },
+  {
+    "k": [
+      "maison",
+      "decoration",
+      "noel",
+      "sapin",
+      "jardin"
+    ],
+    "a": {
+      "fr": "Pour la maison, notre boutique propose des décorations de Noël, des sapins, des meubles et des accessoires. Découvre {{p:bb-aosom-02-0342}} pour un sapin, ou {{p:bb-aosom-831-220}} pour une armoire à bijoux.",
+      "en": "For the home, our shop offers Christmas decorations, trees, furniture and accessories. Discover {{p:bb-aosom-02-0342}} for a tree, or {{p:bb-aosom-831-220}} for a jewellery armoire."
+    },
+    "p": [
+      "bb-aosom-02-0342",
+      "bb-aosom-831-220"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "extension",
+      "apres",
+      "achat",
+      "conserver"
+    ],
+    "a": {
+      "fr": "Après l'achat de tes extensions, lave-les doucement une à deux fois par semaine, démêle des pointes vers les racines, et hydrate les longueurs avec un soin sans rinçage. Range-les à plat, à l'abri de la poussière. Notre coffret d'entretien regroupe l'essentiel : {{p:bb-excl-entretien-extensions}}.",
+      "en": "After buying your extensions, wash them gently once or twice a week, detangle from the ends toward the roots, and hydrate the lengths with a leave-in care. Store them flat, away from dust. Our care set gathers the essentials: {{p:bb-excl-entretien-extensions}}."
+    },
+    "p": [
+      "bb-excl-entretien-extensions"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "perruque",
+      "wig",
+      "apres",
+      "achat"
+    ],
+    "a": {
+      "fr": "Après l'achat de ta perruque, brosse-la doucement des pointes vers les racines, lave-la avec un shampooing doux quand c'est nécessaire, et range-la sur un support ou dans sa boîte, à l'abri de la poussière. Découvre {{p:bb-ext-wig-straight-13x4}} et {{p:bb-daily-repair-shampoo}}.",
+      "en": "After buying your wig, brush it gently from the ends toward the roots, wash it with a gentle shampoo when needed, and store it on a stand or in its box, away from dust. Discover {{p:bb-ext-wig-straight-13x4}} and {{p:bb-daily-repair-shampoo}}."
+    },
+    "p": [
+      "bb-ext-wig-straight-13x4",
+      "bb-daily-repair-shampoo"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "cils",
+      "faux",
+      "apres",
+      "achat"
+    ],
+    "a": {
+      "fr": "Après chaque port, nettoie tes faux cils délicatement, retire la colle résiduelle et range-les dans leur boîte d'origine. Évite le mascara direct sur les faux cils pour les réutiliser plus longtemps. Prends soin aussi de tes cils naturels avec {{p:bb-lash-rejuvenator}}.",
+      "en": "After each wear, clean your false lashes gently, remove leftover glue and store them in their original box. Avoid mascara directly on false lashes to reuse them longer. Also care for your natural lashes with {{p:bb-lash-rejuvenator}}."
+    },
+    "p": [
+      "bb-lash-rejuvenator"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "ongles",
+      "press-on",
+      "apres",
+      "achat"
+    ],
+    "a": {
+      "fr": "Après avoir retiré tes press-on, laisse tes ongles respirer, hydrate tes mains et range les press-on réutilisables dans leur boîte. Pour la prochaine pose, prépare bien l'ongle propre et sec. Découvre {{p:siyou-seashell}}.",
+      "en": "After removing your press-ons, let your nails breathe, hydrate your hands and store reusable press-ons in their box. For the next application, prepare a clean, dry nail well. Discover {{p:siyou-seashell}}."
+    },
+    "p": [
+      "siyou-seashell"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "bijoux",
+      "apres",
+      "achat",
+      "plaque"
+    ],
+    "a": {
+      "fr": "Après chaque port, essuie tes bijoux plaqués or 18K avec un chiffon doux et range-les dans leur écrin, à l'abri de l'humidité, de l'eau et du parfum. Ils garderont ainsi leur éclat plus longtemps. Découvre {{p:bb-bijou-ensemble-boheme}}.",
+      "en": "After each wear, wipe your 18K gold-plated jewellery with a soft cloth and store it in its case, away from humidity, water and perfume. It will keep its shine longer. Discover {{p:bb-bijou-ensemble-boheme}}."
+    },
+    "p": [
+      "bb-bijou-ensemble-boheme"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "maquillage",
+      "pinceau",
+      "nettoyer",
+      "apres",
+      "achat"
+    ],
+    "a": {
+      "fr": "Après chaque usage, nettoie ton pinceau avec un savon doux, rince bien et laisse sécher à plat, tête vers le bas. Un pinceau propre donne un teint plus lisse et dure plus longtemps. Découvre {{p:bb-stipple-blend-brush}}.",
+      "en": "After each use, clean your brush with a mild soap, rinse well and let it dry flat, head down. A clean brush gives a smoother complexion and lasts longer. Discover {{p:bb-stipple-blend-brush}}."
+    },
+    "p": [
+      "bb-stipple-blend-brush"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "outil",
+      "fer",
+      "seche",
+      "cheveux",
+      "apres"
+    ],
+    "a": {
+      "fr": "Après chaque usage, laisse refroidir tes outils coiffants avant de les ranger, et nettoie les plaques ou les grilles délicatement. Range-les à l'abri de l'humidité. Découvre nos outils professionnels : {{p:portofino}} et {{p:prima3000}}.",
+      "en": "After each use, let your styling tools cool before storing them, and clean the plates or grilles gently. Store them away from humidity. Discover our professional tools: {{p:portofino}} and {{p:prima3000}}."
+    },
+    "p": [
+      "portofino",
+      "prima3000"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "bougie",
+      "parfum",
+      "apres",
+      "achat"
+    ],
+    "a": {
+      "fr": "Après chaque usage, laisse refroidir ta bougie avant de la déplacer, et coupe la mèche avant la prochaine utilisation pour une belle flamme. Ne laisse jamais une bougie sans surveillance. Découvre {{p:bb-candle-bergamot-lemon}}.",
+      "en": "After each use, let your candle cool before moving it, and trim the wick before the next use for a beautiful flame. Never leave a candle unattended. Discover {{p:bb-candle-bergamot-lemon}}."
+    },
+    "p": [
+      "bb-candle-bergamot-lemon"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "cheveux",
+      "colores",
+      "apres",
+      "achat"
+    ],
+    "a": {
+      "fr": "Après une coloration, espace les lavages, utilise de l'eau tiède et un conditioner nourrissant, et protège les longueurs du soleil et de la chaleur. Notre duo doux prolonge l'éclat de ta couleur : {{p:bb-coffret-duo-shampooing-conditioner}}.",
+      "en": "After colouring, space out washes, use lukewarm water and a nourishing conditioner, and protect lengths from sun and heat. Our gentle duo prolongs your colour's radiance: {{p:bb-coffret-duo-shampooing-conditioner}}."
+    },
+    "p": [
+      "bb-coffret-duo-shampooing-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "entretien",
+      "peau",
+      "visage",
+      "apres",
+      "achat",
+      "routine"
+    ],
+    "a": {
+      "fr": "Après l'achat de tes soins visage, applique-les matin et soir avec régularité : nettoyant, sérum puis crème. La constance donne les meilleurs résultats. Notre coffret réunit l'essentiel : {{p:bb-coffret-soin-visage}}.",
+      "en": "After buying your face care, apply it morning and evening with consistency: cleanser, serum, then cream. Consistency gives the best results. Our set gathers the essentials: {{p:bb-coffret-soin-visage}}."
+    },
+    "p": [
+      "bb-coffret-soin-visage"
+    ]
+  },
+  {
+    "k": [
+      "situe",
+      "situes",
+      "situee",
+      "adresse",
+      "ou etes",
+      "laval",
+      "montreal",
+      "salon",
+      "boutique"
+    ],
+    "a": {
+      "fr": "Bella Bay est un service à domicile — il n'y a pas de boutique avec une adresse publique : nos services se font chez toi, à Laval, Montréal et sur la Rive-Nord. La boutique en ligne, elle, est ouverte partout : bellabay.ca.",
+      "en": "Bella Bay is an at-home service — there is no boutique with a public address: our services come to your home, in Laval, Montreal and on the North Shore. The online boutique is open everywhere: bellabay.ca."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "mascara",
+      "appliquer",
+      "application",
+      "brosse",
+      "poser"
+    ],
+    "a": {
+      "fr": "Pour appliquer le Mascara Bella Bay, commence à la racine des cils et remonte en zigzag vers la pointe, puis répète pour une deuxième couche si tu veux plus de volume. Laisse sécher entre les couches et démaquille en douceur le soir. Découvre {{p:bb-mascara}}.",
+      "en": "To apply the Bella Bay Mascara, start at the root of your lashes and sweep upward in a zigzag motion toward the tips, then repeat for a second coat if you want more volume. Let it dry between coats and remove gently in the evening. Discover {{p:bb-mascara}}."
+    },
+    "p": [
+      "bb-mascara"
+    ]
+  }
+];
