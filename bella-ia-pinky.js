@@ -326,7 +326,7 @@
 
     /* ==========================================================================
        2. BEAUTY MATCH — questionnaire (style, produits, budget, accessoires,
-       pays) + selection dans le VRAI catalogue (240 produits, prix reels).
+       pays) + selection dans le VRAI catalogue (243 produits, prix reels).
        Livraison mondiale : tous les produits sont proposes partout, avec la
        note de livraison du pays choisi (section Livraison internationale).
        ========================================================================== */

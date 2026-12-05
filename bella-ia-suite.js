@@ -127,43 +127,22 @@
     });
   }
 
-  /* ---------- Complete My Look (dans la fiche produit) ---------- */
-  var CHAINES = [
-    { si: ["shampooing"], alors: ["conditioner", "sérum", "masque"] },
-    { si: ["conditioner", "revitalisant"], alors: ["shampooing", "sérum", "huile"] },
-    { si: ["extension", "mèche", "meche"], alors: ["shampooing", "sérum", "brosse"] },
-    { si: ["sèche-cheveux", "seche-cheveux", "fer à", "fer a"], alors: ["sérum", "protecteur", "thermo"] },
-    { si: ["fond de teint"], alors: ["poudre", "éponge", "eponge", "fixateur"] },
-    { si: ["rouge à lèvres", "rouge a levres"], alors: ["crayon", "gloss", "baume"] },
-    { si: ["vernis"], alors: ["lampe", "base", "top coat"] },
-    { si: ["cire"], alors: ["bande", "huile", "apais"] }
-  ];
-  function completerLook() {
-    var boite = document.getElementById("bbProductModalContent");
-    if (!boite || boite.querySelector(".bb-look-box")) return;
-    var titreVue = (boite.textContent || "").toLowerCase();
-    var courant = null;
-    produits().forEach(function (p) { if (!courant && titreVue.indexOf((p.title || "").toLowerCase()) !== -1 && p.title.length > 6) courant = p; });
-    if (!courant) return;
-    var t = texte(courant), mots = [];
-    CHAINES.forEach(function (c) { if (c.si.some(function (m) { return t.indexOf(m) !== -1; })) mots = mots.concat(c.alors); });
-    if (!mots.length) return;
-    var suggestions = produits().filter(function (p) { return p.id !== courant.id && noter(p, mots) > 0; }).slice(0, 3);
-    if (!suggestions.length) return;
-    var div = document.createElement("div");
-    div.className = "bb-look-box";
-    div.style.cssText = "margin:14px 0;padding:12px;border:1px solid #c9a227;border-radius:12px;background:#fdf2f5";
-    div.innerHTML = "<strong>✨ Complete My Look — va parfaitement avec :</strong>" + rangCartes(suggestions);
-    boite.appendChild(div);
-    brancherBoutons(div);
-  }
+  /* ---------- Complete My Look (dans la fiche produit) ----------
+     Lot 2 (P1-9) : UNE SEULE implémentation — celle de Pinky
+     (bella-ia-pinky.js : PINKY_LOOK + bbPinkyComplements, règles vérifiées
+     produit par produit, 38 suggestions toutes existantes au catalogue).
+     L'implémentation de la suite est DÉSACTIVÉE : ses règles par mots-clés
+     suggéraient une « brosse » pour les extensions (0 brosse à cheveux au
+     catalogue — le mot ne matchait que des coffrets/paniers à 100-250 $) et
+     pouvaient doublonner l'encart de Pinky sur la même fiche. */
+  function completerLook() { /* Désactivé Lot 2 — voir Pinky (bella-ia-pinky.js). */ }
 
   /* ---------- BB Kids : choix par âge (3 / 4 / 5 ans) ---------- */
   /* Les niveaux existent déjà dans bb-kids-ai.html (Petit poussin 3 ans,
      Explorateur 4 ans, Super héros 5 ans) ; on ne fait que lier vers eux.
      Aucun prix, aucun bouton d'achat : seulement des liens vers les jeux
-     gratuits. Le correctif 01 (liens profonds) doit être appliqué pour que
-     #niveau= et #jeu= ouvrent directement le bon jeu au bon niveau. */
+     gratuits. Les liens profonds #niveau= et #jeu= sont en place dans
+     bb-kids-ai.html : ils ouvrent directement le bon jeu au bon niveau. */
   function ouvrirKids() {
     var f = fenetre("🎮 BB Kids AI — jeux gratuits, 3 à 5 ans",
       '<p style="margin-top:4px">9 jeux éducatifs et la Zone Squishy aux 266 modèles — 100 % gratuits, sans aucun achat, sans publicité.</p>' +
@@ -189,7 +168,7 @@
     sec.id = "bbIaSuite"; sec.className = "section";
     sec.style.background = "#fdf2f5";
     sec.innerHTML = '<div class="container"><div class="section-title"><small>BELLA IA — MORE THAN AN ASSISTANT</small><h2>L\'Expérience Beauté Bella IA</h2>' +
-      "<p>Sept spécialistes beauté, branchées sur le vrai catalogue Bella Bay, prêtes à vous conseiller jour et nuit.</p></div>" +
+      "<p>Sept outils beauté, branchés sur le vrai catalogue Bella Bay, prêts à vous conseiller jour et nuit.</p></div>" +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">' +
       tuile("💇‍♀️", "Bella Hair Studio", "Diagnostic capillaire et routine sur mesure selon votre souci.", "hair") +
       tuile("🛍️", "Bella Personal Shopper", "Une sélection composée selon l'occasion et votre budget.", "shopper") +
@@ -208,7 +187,7 @@
         if (a === "hair") ouvrirHairStudio();
         else if (a === "shopper") ouvrirShopper();
         else if (a === "memory") ouvrirMemoire();
-        else if (a === "look") fenetre("✨ Complete My Look", "<p>Ouvrez n'importe quelle fiche produit : Bella IA y ajoute automatiquement les produits complémentaires du catalogue — un shampooing appelle son revitalisant, une extension appelle son soin, un outil appelle son protecteur.</p>");
+        else if (a === "look") fenetre("✨ Complete My Look", "<p>Ouvrez n'importe quelle fiche produit : les compléments vérifiés du catalogue s'y ajoutent automatiquement — un shampooing appelle son revitalisant, une extension appelle son soin, un outil appelle son protecteur.</p>");
         else if (a === "gift") { if (typeof openGiftBuilder === "function") openGiftBuilder(); else fenetre("🎁 Bella Gift Designer", "<p>Le créateur de panier cadeau se trouve dans le menu « 🎁 Panier cadeau » en haut du site.</p>"); }
         else if (a === "vip") fenetre("👑 Bella VIP Concierge", '<p>Services de coiffure à domicile — Montréal, Laval et Rive-Nord.</p><p><a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25d366;color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">Réserver sur WhatsApp</a></p><p>Ou posez votre question à Bella IA, en bas de l\'écran — elle répond et vous redirige, jour et nuit.</p>');
         else if (a === "kids") { ouvrirKids(); }
@@ -217,11 +196,8 @@
   }
   function brancher() {
     construireHub();
-    var cible = document.getElementById("bbProductModalContent");
-    if (cible) {
-      new MutationObserver(function () { setTimeout(completerLook, 250); }).observe(cible, { childList: true, subtree: true });
-      document.addEventListener("click", function () { setTimeout(completerLook, 400); });
-    }
+    /* Lot 2 (P1-9) : plus d'observateur Complete My Look ici — Pinky branche
+       le sien sur bbOpenProduct (bella-ia-pinky.js). */
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher);
   else brancher();

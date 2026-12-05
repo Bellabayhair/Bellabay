@@ -126,21 +126,41 @@
         bbAiAddMsg('ai', esc(t('intro1')) + '<b>' + money(min) + '</b>' + esc(t('intro2')) + '<br>' + esc(t('intro3')) + '<br>' + btns);
     };
 
-    /* --- Détection d'un budget dans le texte libre de la cliente --- */
+    /* --- Détection d'un budget dans le texte libre de la cliente ---
+       Lot 2 (P0-1) : on n'intercepte que les messages qui sont UNIQUEMENT
+       un budget. Un prix mentionné dans une question produit (« le mascara
+       à 19 $ », « rouge à lèvres moins de 25 $ ») n'est plus un budget :
+       il est laissé à la recherche v3, qui sait cibler le produit ET le
+       plafond. Règles : exiger « $ » ou le mot « budget » (ou une formule
+       « moins de / max / je dispose de » SEULE) ; ne jamais capter un
+       nombre après une virgule (19,99 $ -> 19,99, pas 99) ni après
+       « j'ai … ans » (les deux apostrophes ' et ’ sont normalisées). */
     function detecterBudget(q) {
         if (!q) return null;
-        var s = ' ' + String(q).toLowerCase().replace(/\s+/g, ' ') + ' ';
+        var s = ' ' + String(q).toLowerCase().replace(/[\u2019\u2018`\u00b4]/g, "'").replace(/\s+/g, ' ') + ' ';
         /* Ne pas intercepter la puce existante « Moins de 25 $ » (réponse v3 déjà en place). */
         try {
             var cheap = (typeof bbT === 'function') ? String(bbT('ai.cheap')).toLowerCase() : '';
             if (cheap && s.trim() === cheap.trim()) return null;
         } catch (e) {}
-        if (/\bbudget\b/.test(s) && !/\d/.test(s)) return 'menu';
-        var m = s.match(/(\d{1,4})\s*(?:\$|dollars?|bucks?)/) || s.match(/\bbudget\b[^0-9]{0,12}(\d{1,4})/) || s.match(/(?:moins de|maximum|max|environ|autour de|j'ai|je dispose de|il me reste)\s*(\d{1,4})\s*(?:\$|dollars?)?/);
+        /* Un âge n'est jamais un budget : on retire « j'ai N ans » avant tout. */
+        var sansAge = s.replace(/j'ai\s+\d{1,3}\s*ans?\b/g, ' ');
+        if (/\bbudget\b/.test(sansAge) && !/\d/.test(sansAge)) return 'menu';
+        /* Montant : premier nombre qui n'est PAS la partie décimale d'un prix
+           (jamais un nombre précédé d'une virgule ou d'un point). */
+        var m = sansAge.match(/(?:^|[^\d,.])(\d{1,4})(?:[,.](\d{1,2}))?\s*(?:\$|dollars?|bucks?)?/);
         if (!m) return null;
-        var n = parseInt(m[1], 10);
-        if (!(n >= 5 && n <= 999)) return null;
-        return n;
+        var val = parseInt(m[1], 10) + (m[2] ? parseInt(m[2], 10) / Math.pow(10, m[2].length) : 0);
+        /* Le message doit être UNIQUEMENT un budget : on retire les mots de
+           budget, le montant et le symbole $ ; s'il reste un mot (produit,
+           catégorie, longueur…), ce n'est pas un budget seul -> on laisse passer. */
+        var reste = sansAge
+            .replace(/(?:^|[^\d,.])\d{1,4}(?:[,.]\d{1,2})?/g, ' ')
+            .replace(/\b(budget|de|mon|ma|mes|un|une|le|la|les|pour|est|moins|max|maximum|environ|autour|sous|pas|plus|et|j|ai|je|dispose|il|me|reste|dollars?|bucks?)\b/g, ' ')
+            .replace(/[$\u20ac\u00a3]/g, ' ').replace(/[^a-z\u00e0\u00e2\u00e4\u00e9\u00e8\u00ea\u00eb\u00ee\u00ef\u00f4\u00f6\u00f9\u00fb\u00fc\u00e7 ]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (reste) return null;
+        if (!(val >= 5 && val <= 999)) return null;
+        return val;
     }
 
     /* --- Enveloppe sur bbAiAnswer : budget détecté -> réponse budget, sinon réponse d'origine --- */
