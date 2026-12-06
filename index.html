@@ -1111,6 +1111,7 @@
 #bbCartToast button{padding:9px 14px;border-radius:30px;font:700 12px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
 #bbCartToast .bb-cart-toast-see{background:#1c1417;color:#f5d98b;border:none}
 #bbCartToast .bb-cart-toast-close{background:transparent;border:1px solid #c9a45c;color:#5b2333} #bbCartToast[hidden]{display:none}
+#bbCartToast .bb-cart-toast-wa{background:#25D366;color:#fff;border:none}
 </style>
 
 <style>
@@ -2402,7 +2403,7 @@
         <input type="checkbox" id="bbCartReminderConsent" onchange="bbPinkyCartConsentChange(this)" style="accent-color:#8a5a6b;width:18px;height:18px;flex:none;margin-top:2px;">
         <span><strong>Rappel de panier</strong> — Je veux que Bella Bay me rappelle mon panier si je le laisse de côté.</span>
     </label>
-    <p id="bbCartReminderNote" style="display:none;font-size:12.5px;line-height:1.6;color:#5b2333;margin:8px 0 0;">Rappel activé : Bella IA vous rappellera votre panier à votre prochaine visite. Aucun courriel automatique n’est envoyé par le site : c’est Miraa elle-même qui vous recontacte sur WhatsApp.</p>
+    <p id="bbCartReminderNote" style="display:none;font-size:12.5px;line-height:1.6;color:#5b2333;margin:8px 0 0;">Rappel activé : Bella IA vous rappellera votre panier à votre prochaine visite, sur cet appareil. Aucun courriel automatique n’est envoyé par le site et personne ne vous recontacte : pour transmettre votre panier à Bella Bay, utilisez le bouton « Envoyer mon panier sur WhatsApp » du rappel.</p>
 </div>
             <p class="bb-cart-note" style="background:#fdf2f5;border:1px solid #ead9c2;border-radius:10px;padding:10px 12px;"><strong>Après le paiement :</strong> envoyez votre preuve de paiement sur WhatsApp en un toucher (le bouton apparaît juste après le paiement) — Bella Bay confirme alors votre commande et prépare votre colis. Votre commande est aussi gardée sur cet appareil, dans « Mes commandes ».</p>
             <div id="bbPaypalButtons"></div>
@@ -2476,6 +2477,7 @@
 <div id="bbCartToast" hidden>
     <span class="bb-cart-toast-text"></span>
     <button type="button" class="bb-cart-toast-see" onclick="bbCartToastOpen()">Voir mon panier</button>
+    <button type="button" class="bb-cart-toast-wa" onclick="bbCartToastWhatsApp()">Envoyer mon panier sur WhatsApp</button>
     <button type="button" class="bb-cart-toast-close" onclick="bbCartToastClose()">Fermer</button>
 </div>
     <button type="button" id="bbTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Haut de page">↑</button>
@@ -2620,6 +2622,8 @@
     <!-- PayPal : Client ID Live déjà configuré (compte PayPal Business, paiements en $ CAD vers bellabay.coiffure@gmail.com). Aucun frais mensuel, environ 2,9 % + 0,30 $ par vente. La note #bbPaypalNote ne s'affiche que si le SDK PayPal ne se charge pas (connexion ou bloqueur de publicité). -->
     <script src="https://www.paypal.com/sdk/js?client-id=BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q&currency=CAD&intent=capture"></script>
     <script src="bella-commandes.js"></script>
+    <!-- LOT 4 — Mesure e-commerce (dataLayer GA4) : bella-mesure.js -->
+    <script src="bella-mesure.js"></script>
     <script>
         function toggleMenu() {
             document.getElementById('dropdownMenu').classList.toggle('active');
@@ -7092,6 +7096,8 @@
             }
             document.getElementById('bbProductModalContent').innerHTML = html;
             document.getElementById('bbProductModal').classList.add('active');
+            /* LOT 4 — Mesure : fiche produit consultée. */
+            if(typeof bbTrackViewItem === 'function'){ try { bbTrackViewItem(p); } catch(e) {} }
             document.body.classList.add('modal-open');
             if(!noPush){ bbNavPrevState = bbNavCurrent; bbNavPush({v:'modal', id:id}); }
         }
@@ -7358,7 +7364,9 @@
         const bbCustomProducts = {};
         if(typeof bbLoadCustomProducts === 'function'){ bbLoadCustomProducts(bbCustomProducts); }
         function bbFindProduct(id){ return bbProducts.find(p => p.id === id) || bbExtProducts[id] || bbCustomProducts[id] || null; }
-        function addToCart(id){ const p = bbFindProduct(id); if(!p) return; const line = bbCart.find(l => l.id === id); if(line){ line.qty += 1; } else { bbCart.push({id:id, qty:1}); } saveCart(); toggleCart(true); }
+        function addToCart(id){ const p = bbFindProduct(id); if(!p) return; const line = bbCart.find(l => l.id === id); if(line){ line.qty += 1; } else { bbCart.push({id:id, qty:1}); } saveCart(); toggleCart(true);
+            /* LOT 4 — Mesure : ajout au panier (tous les boutons « + Panier » passent ici). */
+            if(typeof bbTrackAddToCart === 'function'){ try { bbTrackAddToCart(p, 1); } catch(e) {} } }
         function addExtToCart(id){ addToCart(id); }
         function saveCart(){ try { localStorage.setItem('bbCart', JSON.stringify(bbCart)); localStorage.setItem('bbPromo', bbPromo); } catch(e){} renderCart(); }
         function changeQty(id, delta){ const line = bbCart.find(l => l.id === id); if(!line) return; line.qty += delta; if(line.qty <= 0){ bbCart = bbCart.filter(l => l.id !== id); } saveCart(); }
@@ -7452,6 +7460,8 @@
                 style: {layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal'},
                 createOrder: function(data, actions){
                     if(bbCart.length === 0){ alert('Votre panier est vide.'); return; }
+                    /* LOT 4 — Mesure : paiement commencé (clic sur le bouton PayPal). */
+                    if(typeof bbTrackBeginCheckout === 'function'){ try { bbTrackBeginCheckout(); } catch(e) {} }
                     if(typeof bbBuildPayPalPayload === 'function'){
                         return actions.order.create(bbBuildPayPalPayload(bbCart, { promo: bbPromo, expectedTotal: cartTotal(), referral: bbReferralLabel() }));
                     }
@@ -7471,6 +7481,11 @@
                         if(typeof bbRecordOrder === 'function'){
                             try { bbOrder = bbRecordOrder(details, bbCart, { promo: bbPromo, referral: bbReferralLabel() }); } catch(e) { bbOrder = null; }
                             if(bbOrder && typeof bbVerifyOrder === 'function'){ try { bbVerifyOrder(bbOrder, details, {persist: true}); } catch(e) {} }
+                            /* LOT 4 — Mesure : commande payée, UNIQUEMENT sur capture confirmée.
+                               bbTrackPurchase vérifie lui-même le statut COMPLETED et le montant
+                               réellement capturé ; il ne se déclenche jamais sur un échec de capture
+                               ni sur le simple enregistrement local. */
+                            if(bbOrder && typeof bbTrackPurchase === 'function'){ try { bbTrackPurchase(bbOrder, details); } catch(e) {} }
                         }
                         /* Enregistrée = vraiment persistée sur cet appareil (bbOrdersV1).
                            Sinon : écran honnête, jamais « commande confirmée ». */
@@ -7785,7 +7800,7 @@
     function bbAiChips(keys){ var box = document.getElementById('bbAiChips'); if(!box) return; box.innerHTML = keys.map(function(k){ return '<button type="button" onclick="bbAiChip(\'' + k + '\')">' + bbEscapeHtml(bbT(k)) + '</button>'; }).join(''); }
     function bbAiChip(key){ if(key === 'ai.cart'){ bbAiClose(); toggleCart(true); return; } if(key === 'ai.quiz'){ bbAiClose(); bbQuizOpen(); return; } bbAiSend(bbT(key)); }
     function bbAiCardHtml(p){ var img = p.img || ''; var title = bbEscapeHtml(bbTranslateTitle(p.title, bbLang)); var price = bbMoney(p.priceCAD); return '<div class="bb-ai-card"><img src="' + bbEscapeHtml(img) + '" alt="" loading="lazy"><div style="flex:1;min-width:0;"><b>' + title + '</b><span>' + price + '</span><div class="bb-ai-card-btns"><button type="button" onclick="bbAiAdd(\'' + p.id + '\', this)">' + bbEscapeHtml(bbT('ai.add')) + '</button><button type="button" onclick="bbAiView(\'' + p.id + '\')">' + bbEscapeHtml(bbT('ai.view')) + '</button></div></div></div>'; }
-    function bbAiAdd(id, btn){ var p = bbFindProduct(id); if(!p) return; var line = bbCart.find(function(l){ return l.id === id; }); if(line){ line.qty += 1; } else { bbCart.push({id:id, qty:1}); } saveCart(); bbAiCartRecap(); if(btn){ btn.textContent = bbT('ai.added'); btn.disabled = true; setTimeout(function(){ btn.textContent = bbT('ai.add'); btn.disabled = false; }, 1800); } }
+    function bbAiAdd(id, btn){ var p = bbFindProduct(id); if(!p) return; var line = bbCart.find(function(l){ return l.id === id; }); if(line){ line.qty += 1; } else { bbCart.push({id:id, qty:1}); } saveCart(); /* LOT 4 (adaptation v4) — Mesure : ajout au panier depuis le chat Bella IA (bbAiAdd ne passe pas par addToCart). */ if(typeof bbTrackAddToCart === 'function'){ try { bbTrackAddToCart(p, 1); } catch(e) {} } bbAiCartRecap(); if(btn){ btn.textContent = bbT('ai.added'); btn.disabled = true; setTimeout(function(){ btn.textContent = bbT('ai.add'); btn.disabled = false; }, 1800); } }
     function bbAiOpenCart(){ bbAiClose(); toggleCart(true); }
     /* Lot 2 (P1-10) : mini-récapitulatif du panier dans le chat après chaque ajout
        (nombre d'articles + total), avec bouton « Voir mon panier / Payer ».
@@ -9081,6 +9096,8 @@ function bbAiCheckout(){
                 style: {layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal'},
                 createOrder: function(data, actions){
                     if(!bbCart.length) return;
+                    /* LOT 4 (adaptation v4) — Mesure : paiement commencé depuis le chat Bella IA. */
+                    if(typeof bbTrackBeginCheckout === 'function'){ try { bbTrackBeginCheckout(); } catch(e) {} }
                     if(typeof bbBuildPayPalPayload === 'function'){
                         return actions.order.create(bbBuildPayPalPayload(bbCart, {promo: bbPromo, expectedTotal: cartTotal(), referral: (typeof bbReferralLabel === 'function' ? bbReferralLabel() : '')}));
                     }
@@ -9095,6 +9112,8 @@ function bbAiCheckout(){
                         var bbOrder = null;
                         try { if(typeof bbRecordOrder === 'function') bbOrder = bbRecordOrder(details, bbCart, {promo: bbPromo, referral: (typeof bbReferralLabel === 'function' ? bbReferralLabel() : '')}); } catch(e){ bbOrder = null; }
                         try { if(bbOrder && typeof bbVerifyOrder === 'function') bbVerifyOrder(bbOrder, details, {persist: true}); } catch(e){}
+                        /* LOT 4 (adaptation v4) — Mesure : commande payée via le chat Bella IA, UNIQUEMENT sur capture confirmée. */
+                        try { if(bbOrder && typeof bbTrackPurchase === 'function') bbTrackPurchase(bbOrder, details); } catch(e){}
                         try { bbCart = []; bbPromo = ''; saveCart(); } catch(e){}
                         var pp = document.getElementById('bbAiPaypal');
                         if(pp) pp.innerHTML = '';

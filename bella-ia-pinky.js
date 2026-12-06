@@ -59,8 +59,8 @@
             lookTitle: 'Complétez votre look',
             lookSub: 'Pour aller avec ce produit, Bella Bay vous suggère :',
             cartReminderTitle: 'Rappel de panier',
-            cartReminderText: 'Cochez cette case si vous voulez que Bella Bay vous rappelle votre panier. Aucun courriel automatique n’est envoyé par le site : c’est Miraa elle-même qui vous recontacte sur WhatsApp.',
-            cartReminderOn: 'Rappel activé : Bella Bay vous rappellera votre panier (WhatsApp, envoyé par Miraa elle-même).',
+            cartReminderText: 'Cochez cette case si vous voulez que Bella IA vous rappelle votre panier à votre prochaine visite, sur cet appareil. Aucun courriel automatique n’est envoyé et personne ne vous recontacte : pour envoyer votre panier à Bella Bay, utilisez le bouton WhatsApp du rappel.',
+            cartReminderOn: 'Rappel activé : Bella IA vous rappellera votre panier à votre prochaine visite, sur cet appareil.',
             cartToast: 'vous avez laissé',
             cartToastEnd: 'article(s) dans votre panier.',
             cartToastSee: 'Voir mon panier',
@@ -91,8 +91,8 @@
             lookTitle: 'Complete your look',
             lookSub: 'To go with this product, Bella Bay suggests:',
             cartReminderTitle: 'Cart reminder',
-            cartReminderText: 'Tick this box if you want Bella Bay to remind you about your cart. No automatic email is sent by the site: Miraa herself contacts you on WhatsApp.',
-            cartReminderOn: 'Reminder on: Bella Bay will remind you about your cart (WhatsApp, sent by Miraa herself).',
+            cartReminderText: 'Tick this box if you want Bella IA to remind you about your cart on your next visit, on this device. No automatic email is sent and nobody contacts you: to send your cart to Bella Bay, use the WhatsApp button in the reminder.',
+            cartReminderOn: 'Reminder on: Bella IA will remind you about your cart on your next visit, on this device.',
             cartToast: 'you left',
             cartToastEnd: 'item(s) in your cart.',
             cartToastSee: 'View my cart',
@@ -642,7 +642,10 @@
        Aucun envoi automatique : le site est statique, il ne peut pas envoyer
        de courriel ni de WhatsApp tout seul. Si la cliente coche la case,
        Bella IA lui rappelle son panier à sa prochaine visite (une fois par jour),
-       et c’est Miraa elle-même qui la recontacte sur WhatsApp.
+       sur cet appareil seulement. Personne ne la recontacte : si elle veut
+       transmettre son panier à Bella Bay, elle touche le bouton WhatsApp du
+       rappel — c'est elle qui envoie, en un toucher. (LOT 4 : texte corrigé,
+       l'ancienne promesse « Miraa vous recontacte » était impossible à tenir.)
        ========================================================================== */
     var CART_CONSENT_KEY = 'bbPinkyCartConsent';
     var CART_REMIND_KEY = 'bbPinkyCartReminded';
@@ -681,6 +684,36 @@
     window.bbCartToastOpen = function () {
         window.bbCartToastClose();
         if (typeof toggleCart === 'function') toggleCart(true);
+    };
+    /* LOT 4 — Paniers abandonnés (avec consentement) : la cliente envoie
+       elle-même son panier sur WhatsApp, en un toucher. Le message est
+       pré-rempli avec le contenu du panier (comme la transmission de
+       commande) ; rien n'est envoyé automatiquement, et Bella Bay reçoit
+       alors le panier + le numéro — Miraa peut relancer manuellement. */
+    window.bbCartToastWhatsApp = function () {
+        var url = '';
+        try {
+            if (typeof bbCartWhatsAppLink === 'function') url = bbCartWhatsAppLink();
+        } catch (e) { url = ''; }
+        if (!url) {
+            /* Repli si bella-mesure.js est absent : message simple, mêmes données. */
+            try {
+                var lines = [];
+                var sub = 0;
+                (typeof bbCart !== 'undefined' ? bbCart : JSON.parse(localStorage.getItem('bbCart') || '[]')).forEach(function (l) {
+                    var p = findProduct(l.id);
+                    if (!p) return;
+                    var q = Math.max(1, parseInt(l.qty, 10) || 1);
+                    var pr = priceOf(p) || 0;
+                    sub += pr * q;
+                    lines.push('• ' + q + ' × ' + titleOf(p) + ' — ' + money(pr * q));
+                });
+                if (!lines.length) return;
+                var txt = 'Bonjour Bella Bay ! Voici mon panier :\n\n' + lines.join('\n') + '\n\nTOTAL : ' + money(sub) + ' CAD\n\nJe voudrais finaliser ma commande — pouvez-vous me confirmer la disponibilité et la livraison ? (bellabay.ca)';
+                url = 'https://wa.me/15145822856?text=' + encodeURIComponent(txt);
+            } catch (e) { return; }
+        }
+        if (url) window.open(url, '_blank', 'noopener');
     };
 
     /* ==========================================================================

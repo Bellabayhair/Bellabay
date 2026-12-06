@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord commercial — Bella Bay</title>
+<style>
+  :root{ --noir:#1c1417; --rose:#d63384; --rose-pale:#fdf2f5; --or:#c9a45c; --or-clair:#f5d98b; --texte:#5b2333; --muted:#766d70; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:Montserrat, Arial, sans-serif; background:#fdf2f5; color:var(--texte); }
+  header{ background:linear-gradient(135deg,#1c1417,#3a2230); color:#f5d98b; padding:28px 20px; text-align:center; }
+  header h1{ font-family:'Cormorant Garamond', Georgia, serif; font-size:34px; margin:0 0 6px; letter-spacing:.5px; }
+  header p{ margin:4px 0; font-size:14px; color:#f5d98b; opacity:.9; }
+  main{ max-width:1060px; margin:0 auto; padding:20px 16px 40px; }
+  .alerte{ background:#fff; border:1.5px solid var(--or); border-radius:12px; padding:16px 18px; margin:0 0 20px; font-size:14px; line-height:1.65; }
+  .alerte strong{ color:var(--rose); }
+  h2{ font-family:'Cormorant Garamond', Georgia, serif; font-size:26px; color:var(--texte); margin:28px 0 10px; border-bottom:2px solid var(--or); padding-bottom:6px; }
+  h3{ font-size:16px; margin:18px 0 6px; }
+  p, li{ font-size:14px; line-height:1.65; }
+  .kpis{ display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+  .kpi{ background:#fff; border:1.5px solid #ead9c2; border-radius:12px; padding:16px; text-align:center; }
+  .kpi .valeur{ font-family:'Cormorant Garamond', Georgia, serif; font-size:38px; font-weight:700; color:var(--texte); }
+  .kpi .nom{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--rose); margin-top:4px; }
+  .kpi .note{ font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .kpi .top{ font-size:13px; color:var(--muted); margin-top:6px; }
+  table{ width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+  th, td{ border:1px solid #ead9c2; padding:7px 8px; text-align:left; }
+  th{ background:#1c1417; color:#f5d98b; font-size:12px; }
+  td.num{ text-align:right; }
+  .wrap-table{ overflow-x:auto; border:1.5px solid var(--or); border-radius:12px; }
+  .regles{ background:#fff; border:1.5px solid var(--or); border-radius:12px; padding:14px 18px; }
+  .regles li{ margin-bottom:8px; }
+  footer{ text-align:center; color:var(--muted); font-size:12px; line-height:1.6; padding:20px; }
+  @media print{ body{ background:#fff; } header{ -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>💗 Tableau de bord commercial — Bella Bay</h1>
+  <p>bellabay.ca · Laval, Québec · Prix en $ CAD · Code BELLA −10 %</p>
+  <p>Préparé le 3 décembre 2026 (Lot 4 — Mesure et tableau de bord) · 0 $ · Aucune donnée inventée</p>
+</header>
+<main>
+
+  <div class="alerte">
+    <strong>État aujourd'hui : 0 vente à ce jour — aucune donnée.</strong>
+    Ce tableau de bord affiche <strong>0 partout</strong> tant qu'aucune vente payée et aucune visite mesurée
+    n'existe. Les chiffres n'apparaîtront qu'après l'installation de la mesure (événements
+    <code>dataLayer</code> du Lot 4 + GA4 dans GTM) et la première commande payée.
+    <strong>Une commande en attente, un paiement échoué et une commande payée ne sont jamais confondus</strong> :
+    seule une capture PayPal au statut COMPLETED compte comme vente.
+  </div>
+
+  <h2>Indicateurs — aujourd'hui</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="valeur">0</div><div class="nom">Visiteurs</div><div class="note">aucune donnée — GA4 à configurer dans GTM</div></div>
+    <div class="kpi"><div class="valeur">0</div><div class="nom">Produits vus</div><div class="note">aucune donnée — événement view_item à installer</div></div>
+    <div class="kpi"><div class="valeur">0</div><div class="nom">Ajouts au panier</div><div class="note">aucune donnée — événement add_to_cart à installer</div></div>
+    <div class="kpi"><div class="valeur">0</div><div class="nom">Paiements commencés</div><div class="note">aucune donnée — événement begin_checkout à installer</div></div>
+    <div class="kpi"><div class="valeur">0</div><div class="nom">Commandes confirmées (payées)</div><div class="note">aucune donnée — seule source aujourd'hui : compte PayPal, à la main</div></div>
+    <div class="kpi"><div class="valeur">0 $</div><div class="nom">Chiffre d'affaires</div><div class="note">aucune donnée — total des captures PayPal COMPLETED</div></div>
+    <div class="kpi"><div class="valeur">0 $</div><div class="nom">Marge nette</div><div class="note">aucune donnée — CA moins frais PayPal (~2,9 % + 0,30 $/vente) et coût fournisseur</div></div>
+    <div class="kpi"><div class="valeur">0 %</div><div class="nom">Taux de conversion</div><div class="note">aucune donnée — commandes payées ÷ visiteurs</div></div>
+    <div class="kpi"><div class="valeur">0</div><div class="nom">Paniers abandonnés (estimés)</div><div class="note">aucune donnée — ajouts au panier moins achats (GA4, agrégé, sans identifier personne)</div></div>
+    <div class="kpi"><div class="valeur">—</div><div class="nom">Top produit</div><div class="top">aucune donnée — aucun produit vendu ni vu (mesuré)</div></div>
+  </div>
+
+  <h2>Sources — aujourd'hui</h2>
+  <div class="wrap-table">
+  <table>
+    <thead><tr><th>Source</th><th>Visites</th><th>Commandes payées</th><th>Chiffre d'affaires</th><th>Comment le savoir</th></tr></thead>
+    <tbody>
+      <tr><td>Facebook</td><td class="num">0</td><td class="num">0</td><td class="num">0 $</td><td>UTM calendrier-365-jour-N + GA4 ; statistiques Meta Business Suite</td></tr>
+      <tr><td>Instagram</td><td class="num">0</td><td class="num">0</td><td class="num">0 $</td><td>UTM calendrier-365-jour-N + GA4 ; statistiques Instagram</td></tr>
+      <tr><td>TikTok</td><td class="num">0</td><td class="num">0</td><td class="num">0 $</td><td>UTM calendrier-365-jour-N + GA4 ; TikTok Analytics</td></tr>
+      <tr><td>WhatsApp</td><td class="num">0</td><td class="num">0</td><td class="num">0 $</td><td>UTM calendrier-365-jour-N + GA4 ; messages reçus au 514-582-2856</td></tr>
+      <tr><td>Google (recherche / Shopping)</td><td class="num">0</td><td class="num">0</td><td class="num">0 $</td><td>GA4 + Google Search Console ; flux Google Shopping (Merchant Center)</td></tr>
+      <tr><td>Direct / autre</td><td class="num">0</td><td class="num">0</td><td class="num">0 $</td><td>GA4 (sessions sans UTM ni référent)</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>0 $</strong></td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="color:#766d70;">Règle d'attribution : une vente ne compte qu'une fois, au canal du dernier clic mesurable (UTM ou référent GA4). Sans UTM, aucune campagne du calendrier 365 jours n'est attribuable.</p>
+
+  <h2>Comment remplir ce tableau de bord</h2>
+  <h3>1. Visites, produits vus, ajouts, paiements commencés — GA4 (gratuit)</h3>
+  <p>GA4 doit être branché dans le conteneur GTM existant (<strong>GTM-WTHHWZRZ</strong>). Une fois les 4 événements
+  <code>dataLayer</code> du Lot 4 installés (<code>view_item</code>, <code>add_to_cart</code>, <code>begin_checkout</code>,
+  <code>purchase</code>), GA4 donne l'entonnoir complet : visiteurs → produits vus → paniers → paiements → commandes.
+  Sans GA4 configuré, ces cases restent à « aucune donnée » — on n'invente rien.</p>
+  <h3>2. Commandes payées et chiffre d'affaires — compte PayPal (manuel)</h3>
+  <p>Chaque semaine, ouvrir le compte PayPal et noter <strong>uniquement les paiements au statut Terminé / Completed</strong> :
+  compter 1 commande par capture, additionner les montants capturés. Ne jamais compter une commande en attente,
+  un paiement échoué ou une commande enregistrée seulement dans le navigateur d'une cliente. Le reçu PayPal et la
+  transmission WhatsApp/courriel de la cliente confirment le détail (articles, adresse).</p>
+  <h3>3. Clics et portée par réseau — statistiques natives (gratuites)</h3>
+  <p>Meta Business Suite (Facebook/Instagram), TikTok Analytics, YouTube Studio : portée et clics par publication,
+  à relever à la main chaque semaine. Ces chiffres ne remplacent pas GA4 : ils disent qui a vu la publicité,
+  GA4 dit qui est venu sur le site.</p>
+  <h3>4. Recherche Google — Search Console (gratuit)</h3>
+  <p>Vérifier la propriété bellabay.ca dans Google Search Console : impressions, clics, requêtes. Le flux Google
+  Shopping se suit dans Merchant Center (produits approuvés / refusés).</p>
+
+  <div class="regles">
+    <h3 style="margin-top:0;">Règles d'or — ne jamais confondre</h3>
+    <ul>
+      <li><strong>Commande payée</strong> = capture PayPal COMPLETED + montant encaissé. C'est la seule qui compte dans le chiffre d'affaires.</li>
+      <li><strong>Commande en attente</strong> = panier créé, paiement non terminé. Elle ne compte ni en vente, ni en CA.</li>
+      <li><strong>Paiement échoué</strong> = capture refusée ou erreur PayPal. Il ne compte nulle part, sauf comme paiement commencé (entonnoir).</li>
+      <li><strong>Panier abandonné</strong> = ajout au panier sans achat ensuite (mesure agrégée GA4). Le toast de rappel du site ne compte pas les abandons : il ne voit que le navigateur de la visiteuse.</li>
+      <li><strong>Marge nette</strong> = CA − frais PayPal (~2,9 % + 0,30 $ par vente) − coût fournisseur réel. Objectif : minimum 20 % par produit.</li>
+      <li><strong>Objectif</strong> : 50 commandes payées par jour, de façon durable et rentable — validé par des commandes payées réelles, pas par des estimations.</li>
+    </ul>
+  </div>
+
+  <h2>Suivi hebdomadaire — une ligne par semaine</h2>
+  <p>Remplir une ligne chaque lundi (semaine du lundi au dimanche). Laisser « — » quand la donnée n'existe pas encore.
+  Le même tableau existe en tableur : <code>tableau-hebdomadaire.csv</code> (Lot 4).</p>
+  <div class="wrap-table">
+  <table>
+    <thead><tr><th>Semaine</th><th>Du – au</th><th>Visites (GA4)</th><th>Produits vus</th><th>Ajouts panier</th><th>Paiements commencés</th><th>Commandes payées</th><th>CA (CAD)</th><th>Marge nette (CAD)</th><th>Paniers abandonnés</th><th>Source principale</th><th>Notes</th></tr></thead>
+    <tbody>
+        <tr><td>S1</td><td>07/12/2026 – 13/12/2026</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S2</td><td>14/12/2026 – 20/12/2026</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S3</td><td>21/12/2026 – 27/12/2026</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S4</td><td>28/12/2026 – 03/01/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S5</td><td>04/01/2027 – 10/01/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S6</td><td>11/01/2027 – 17/01/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S7</td><td>18/01/2027 – 24/01/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S8</td><td>25/01/2027 – 31/01/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S9</td><td>01/02/2027 – 07/02/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S10</td><td>08/02/2027 – 14/02/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S11</td><td>15/02/2027 – 21/02/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S12</td><td>22/02/2027 – 28/02/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S13</td><td>01/03/2027 – 07/03/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S14</td><td>08/03/2027 – 14/03/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S15</td><td>15/03/2027 – 21/03/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S16</td><td>22/03/2027 – 28/03/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S17</td><td>29/03/2027 – 04/04/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S18</td><td>05/04/2027 – 11/04/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S19</td><td>12/04/2027 – 18/04/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S20</td><td>19/04/2027 – 25/04/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S21</td><td>26/04/2027 – 02/05/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S22</td><td>03/05/2027 – 09/05/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S23</td><td>10/05/2027 – 16/05/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S24</td><td>17/05/2027 – 23/05/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S25</td><td>24/05/2027 – 30/05/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S26</td><td>31/05/2027 – 06/06/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S27</td><td>07/06/2027 – 13/06/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S28</td><td>14/06/2027 – 20/06/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S29</td><td>21/06/2027 – 27/06/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S30</td><td>28/06/2027 – 04/07/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S31</td><td>05/07/2027 – 11/07/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S32</td><td>12/07/2027 – 18/07/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S33</td><td>19/07/2027 – 25/07/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S34</td><td>26/07/2027 – 01/08/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S35</td><td>02/08/2027 – 08/08/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S36</td><td>09/08/2027 – 15/08/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S37</td><td>16/08/2027 – 22/08/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S38</td><td>23/08/2027 – 29/08/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S39</td><td>30/08/2027 – 05/09/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S40</td><td>06/09/2027 – 12/09/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S41</td><td>13/09/2027 – 19/09/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S42</td><td>20/09/2027 – 26/09/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S43</td><td>27/09/2027 – 03/10/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S44</td><td>04/10/2027 – 10/10/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S45</td><td>11/10/2027 – 17/10/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S46</td><td>18/10/2027 – 24/10/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S47</td><td>25/10/2027 – 31/10/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S48</td><td>01/11/2027 – 07/11/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S49</td><td>08/11/2027 – 14/11/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S50</td><td>15/11/2027 – 21/11/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S51</td><td>22/11/2027 – 28/11/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>S52</td><td>29/11/2027 – 05/12/2027</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Top produits</h2>
+  <p>Aucune donnée — aucun produit vendu à ce jour. Quand les événements <code>view_item</code> et
+  <code>purchase</code> seront actifs, le top 10 se lira dans GA4 (produits les plus vus, puis les plus vendus).
+  Produits à surveiller en priorité (prix conformes, sans « Valeur » fausse) : Masque Glow 25 $, Mascara 19 $,
+  Cils Bande 3D 19,99 $, Cils Magnétiques 24,99 $, Sérum Cils 33,30 $.</p>
+
+</main>
+<footer>
+  Bella Bay — Tableau de bord commercial · Lot 4 (préparation, 3 décembre 2026) · 0 $ · Aucune donnée inventée.<br>
+  Sources de vérité : compte PayPal (ventes), GA4 via GTM-WTHHWZRZ (trafic et entonnoir, si configuré),
+  statistiques natives des réseaux (portée et clics).<br>
+  Ce fichier est un document de travail : il ne se met pas à jour tout seul.
+</footer>
+</body>
+</html>
