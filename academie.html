@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella Bay Academy — Formations internes en coiffure, esthétique et gestion beauté | Bella Bay</title>
+<meta name="description" content="Bella Bay Academy, division éducative de Bella Bay à Laval (Québec) : 37 cours internes en coiffure, esthétique et gestion beauté. Certifications internes seulement — en démarche de reconnaissance officielle.">
+<style>
+:root{--noir:#14100f;--noir2:#1f181a;--rose:#e75480;--rose-pale:#fdf2f5;--rose-gold:#b76e79;--or:#c9a45c;--or-pale:#ead9c2;--bordeaux:#5b2333;--texte:#2b2126;--gris:#6d5a63}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--texte);background:#fff;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--bordeaux)}
+a{color:var(--rose-gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{background:var(--noir);color:#f6e8ec;padding:10px 0;font-size:13px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+.topbar a{color:var(--or-pale);text-decoration:none;font-weight:600}
+.acadnav{background:var(--noir2);padding:10px 0;border-bottom:2px solid var(--or)}
+.acadnav .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
+.acadnav a{color:#f9e8ed;text-decoration:none;font-size:13.5px;font-weight:600}
+.acadnav a:hover{color:var(--or)}
+.statut{background:#fff3f6;border:2px solid var(--rose-gold);border-left:10px solid var(--rose);padding:16px 18px;margin:22px auto;border-radius:10px;max-width:1080px}
+.statut strong{color:var(--bordeaux)}
+.statut .en{display:block;margin-top:8px;font-size:13px;color:var(--gris)}
+.hero{background:linear-gradient(160deg,var(--noir) 0%,#33202a 60%,#4a2436 100%);color:#fdf6f8;padding:52px 0 44px;text-align:center}
+.hero small{letter-spacing:3px;text-transform:uppercase;color:var(--or);font-weight:700;font-size:11.5px}
+.hero h1{color:#fff;font-size:42px;margin:12px 0 6px}
+.hero h1 span{color:var(--rose)}
+.hero .mission{font-size:20px;font-style:italic;color:var(--or-pale);margin:10px 0}
+.hero p{max-width:760px;margin:10px auto;color:#f3dde4}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;margin:8px 6px 0}
+.btn-or{background:var(--or);color:#241a05}
+.btn-contour{border:1.5px solid var(--rose);color:#ffd9e4}
+section.bloc{padding:42px 0}
+section.alt{background:var(--rose-pale)}
+h2{font-size:29px;margin-bottom:8px}
+h2+p.lead{color:var(--gris);margin-bottom:20px;max-width:820px}
+.dept-cards,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.dept-card,.cours{background:#fff;border:1px solid var(--or-pale);border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(91,35,51,.06)}
+.dept-card h3{font-size:21px}
+.dept{margin-top:34px}
+.dept h3{font-size:24px;border-bottom:2px solid var(--or);padding-bottom:6px}
+.dept .prefixe{color:var(--rose-gold);font-size:17px}
+.dept-desc{color:var(--gris);margin:10px 0 18px;max-width:860px}
+.cours .code{font-weight:800;color:var(--rose);letter-spacing:1px;font-size:13px}
+.cours h4{font-size:18.5px;margin:4px 0 8px}
+.cours p{font-size:14.5px}
+.cours .meta{margin-top:10px;font-size:13.5px;color:var(--gris)}
+.cours .certif{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--bordeaux);background:var(--rose-pale);border:1px solid var(--or-pale);border-radius:8px;padding:6px 9px;display:inline-block}
+.mini-btn{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;background:var(--bordeaux);color:#f9e8ed;text-decoration:none;font-weight:700;font-size:13px}
+.deux-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.encadre{border-radius:14px;padding:20px}
+.encadre.oui{background:#eef7ee;border:1.5px solid #7fae7f}
+.encadre.non{background:#fbeaea;border:1.5px solid #c98a8a}
+.encadre h3{margin-bottom:8px}
+ul.manuels{list-style:none}
+ul.manuels li{padding:7px 0;border-bottom:1px solid #f0dfe4;font-size:14.5px}
+.m-code{font-weight:700;color:var(--rose-gold)}
+span.statut{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px}
+span.statut.ok{background:#e2f2e2;color:#2e6b2e;border:1px solid #7fae7f}
+span.statut.prep{background:#fdf3e3;color:#8c6d2d;border:1px solid var(--or)}
+details{background:#fff;border:1px solid var(--or-pale);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{font-weight:700;cursor:pointer;color:var(--bordeaux)}
+footer{background:var(--noir);color:#e9d8de;padding:36px 0;font-size:14px}
+footer a{color:var(--or-pale)}
+.note{font-size:13px;color:var(--gris)}
+.filtres{margin:14px 0}
+.filtres button{padding:9px 18px;border-radius:999px;border:1.5px solid var(--rose-gold);background:#fff;color:var(--bordeaux);font-weight:700;cursor:pointer;margin:0 6px 8px 0}
+.filtres button.actif{background:var(--bordeaux);color:#f9e8ed}
+@media(max-width:640px){.hero h1{font-size:31px}.deux-col{grid-template-columns:1fr}h2{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🎓 <strong>BELLA BAY ACADEMY</strong> — la division éducative de Bella Bay · Laval, Québec</span>
+    <span><a href="index.html">← Retour à la boutique Bella Bay</a> · <a href="https://bellabay.ca">bellabay.ca</a></span>
+  </div>
+</div>
+
+<nav class="acadnav" aria-label="Navigation Bella Bay Academy">
+  <div class="wrap">
+    <a href="#presentation">Présentation</a>
+    <a href="#formations">Formations</a>
+    <a href="#livres">Livres et manuels</a>
+    <a href="#inscription">Inscription</a>
+    <a href="#espace">Espace étudiant</a>
+    <a href="#examens">Examens</a>
+    <a href="#certificats">Certificats</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#admission">Admission</a>
+    <a href="#calendrier">Calendrier</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="statut" role="note" aria-label="Mention de statut de Bella Bay Academy">
+    <strong>Mention de statut — Bella Bay Academy.</strong>
+    Bella Bay Academy est présentement <strong>en démarche de reconnaissance officielle</strong> auprès des autorités compétentes du Québec. <strong>À ce jour, Bella Bay Academy ne détient aucun permis du ministère de l'Éducation du Québec</strong> et n'est pas un établissement d'enseignement reconnu au sens de la Loi sur l'enseignement privé. Les formations offertes mènent, le cas échéant, à des <strong>certifications internes délivrées par Bella Bay Academy elle-même</strong>. L'obtention d'une reconnaissance officielle et, éventuellement, l'offre de programmes menant à un diplôme gouvernemental reconnu, comme le DEP, constituent un <strong>objectif futur</strong> — ni acquis, ni garanti, ni offert à ce jour.
+    <span class="en" lang="en">Bella Bay Academy is currently seeking official recognition. Internal certifications only: Bella Bay Academy does not currently hold a permit from Québec's Ministère de l'Éducation, and no government-recognized diploma (e.g., DEP) is offered at this time.</span>
+  </div>
+</div>
+
+<header class="hero" id="presentation">
+  <div class="wrap">
+    <small>Bella Bay Academy · Division éducative de Bella Bay</small>
+    <h1>BELLA BAY <span>ACADEMY</span></h1>
+    <p class="mission">« Former la prochaine génération de professionnels de la beauté. »</p>
+    <p>Bella Bay Academy est la division éducative de Bella Bay, boutique beauté canadienne de Laval (Québec). Sa mission : offrir une formation pratique, rigoureuse et accessible en coiffure, en esthétique et en gestion d'entreprise de beauté, arrimée à la réalité du marché québécois, aux normes d'hygiène et de sécurité en vigueur, et à l'expérience concrète d'une boutique beauté en activité — avec des manuels structurés, des techniques étape par étape et les produits réels du catalogue Bella Bay.</p>
+    <p>
+      <a class="btn btn-or" href="#formations">Voir les formations</a>
+      <a class="btn btn-contour" href="#inscription">Manifester mon intérêt</a>
+    </p>
+  </div>
+</header>
+
+<section class="bloc">
+  <div class="wrap">
+    <h2>Nos 3 départements</h2>
+    <p class="lead">37 cours au total, regroupés en trois départements. Les fiches et les manuels sont publiés au fur et à mesure de leur validation — aucun titre de cours n'est inventé : seuls les cours du plan directeur de l'académie figurent ici.</p>
+    <div class="dept-cards">
+      <div class="dept-card">
+        <h3>Coiffure — BBA-COI</h3>
+        <p>13 cours : coiffure professionnelle, coloration, balayage, extensions, perruques et lace wigs, coupes, soins capillaires, appareils professionnels, hygiène et sécurité.</p>
+        <p><a class="mini-btn" href="#coiffure">Voir les cours de coiffure</a></p>
+      </div>
+      <div class="dept-card">
+        <h3>Esthétique — BBA-EST</h3>
+        <p>16 cours : soins du visage et du corps, épilation, ongles, maquillage, cils et sourcils, appareils esthétiques, hygiène, désinfection et sécurité.</p>
+        <p><a class="mini-btn" href="#esthetique">Voir les cours d'esthétique</a></p>
+      </div>
+      <div class="dept-card">
+        <h3>Gestion et entrepreneuriat beauté — BBA-GES</h3>
+        <p>8 cours : ouvrir et gérer son salon, service à la clientèle, marketing, rendez-vous, vente de produits, finances et développement de la clientèle.</p>
+        <p><a class="mini-btn" href="#gestion">Voir les cours de gestion</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloc alt">
+  <div class="wrap">
+    <h2>Ce que nous délivrons — et ce que nous ne délivrons pas (encore)</h2>
+    <p class="lead">La distinction est au cœur de Bella Bay Academy. Elle figure aussi, en version complète, sur chaque certificat interne délivré.</p>
+    <div class="deux-col">
+      <div class="encadre oui">
+        <h3>✓ Certifications internes Bella Bay Academy</h3>
+        <p>Un document (certificat, attestation ou relevé de compétences) délivré par Bella Bay Academy, portant un numéro unique, qui atteste qu'une personne a suivi et, le cas échéant, réussi un cours de Bella Bay Academy selon ses critères internes. Il peut être vérifié auprès de Bella Bay Academy par courriel, à l'aide de son numéro unique. <strong>Il n'est pas un diplôme du gouvernement du Québec.</strong></p>
+      </div>
+      <div class="encadre non">
+        <h3>✕ Diplômes gouvernementaux reconnus (ex. DEP)</h3>
+        <p>Un diplôme gouvernemental reconnu — comme le DEP (diplôme d'études professionnelles) — est délivré dans le cadre d'un programme autorisé, par un établissement titulaire des autorisations requises. <strong>Bella Bay Academy n'offre aucun programme menant à un tel diplôme à ce jour.</strong> C'est un objectif futur, conditionnel à l'obtention effective des autorisations. Toute information contraire, où qu'elle apparaisse, doit être signalée à Bella Bay Academy afin d'être corrigée.</p>
+      </div>
+    </div>
+    <p class="note" lang="en" style="margin-top:12px">An internal Bella Bay Academy certificate confirms completion of a Bella Bay Academy course under its own internal criteria; it is not a Québec government diploma. Government-recognized diplomas (e.g., the DEP) are a future goal and are not offered at this time.</p>
+  </div>
+</section>
+
+<section class="bloc" id="formations">
+  <div class="wrap">
+    <h2>Catalogue des formations — 37 cours</h2>
+    <p class="lead">Tous les cours ci-dessous mènent, le cas échéant, à une <strong>certification interne Bella Bay Academy</strong>. <strong>Aucun ne constitue un diplôme gouvernemental reconnu à ce jour.</strong> Les durées sont des durées indicatives de planification interne pour des formations internes; elles ne correspondent pas aux durées des programmes d'études ministériels. Tarifs : à venir — voir la section Tarifs.</p>
+    <div class="filtres" role="group" aria-label="Filtrer par département">
+      <button type="button" class="actif" data-filtre="tous">Tous les départements</button>
+      <button type="button" data-filtre="BBA-COI">Coiffure</button>
+      <button type="button" data-filtre="BBA-EST">Esthétique</button>
+      <button type="button" data-filtre="BBA-GES">Gestion</button>
+    </div>
+    <section class="dept" id="coiffure" data-dept="BBA-COI">
+      <h3>Département Coiffure <span class="prefixe">— BBA-COI</span></h3>
+      <p class="dept-desc">Coiffure professionnelle, techniques avancées et spécialisations : 13 cours, du cours socle aux techniques spécialisées, avec hygiène et sécurité intégrées dès le départ.</p>
+      <div class="grid">
+      <article class="cours">
+        <p class="code">BBA-COI-101</p>
+        <h4>Coiffure professionnelle</h4>
+        <p>Fondations du métier : consultation cliente, analyse du cheveu et du cuir chevelu, shampooing et soins de base, maniement des outils, organisation du poste de travail et éthique professionnelle. Cours socle du département.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel supervisée<br><strong>Durée indicative :</strong> 60 heures<br><strong>Manuel associé : disponible</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-102</p>
+        <h4>Coloration et décoloration</h4>
+        <p>Colorimétrie de base, hauteurs de ton et reflets; colorations complètes, retouches racines et décolorations contrôlées; tests d&#x27;allergie et de mèche obligatoires; conseils d&#x27;entretien et de risques.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 45 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-103</p>
+        <h4>Balayage et mèches</h4>
+        <p>Techniques d&#x27;éclaircissement partiel : balayage à main levée, mèches au papier et au bonnet, babylights et effets soleil; contrôle de la montée de l&#x27;éclaircissement, patines et gloss, correction des reflets indésirables.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — ateliers pratiques intensifs<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-104</p>
+        <h4>Extensions capillaires</h4>
+        <p>Types d&#x27;extensions et méthodes de pose (bandes adhésives, kératine, tissage, clips); consultation et concordance des couleurs; poses, retraits et entretiens en protégeant le cheveu naturel; soins et coûts d&#x27;entretien expliqués à la cliente.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-105</p>
+        <h4>Perruques et lace wigs</h4>
+        <p>Types de perruques et de lace wigs, bases et densités; mesurer, ajuster et poser une lace wig (collage et pose sans colle); personnaliser la raie et la ligne frontale; entretien, lavage et restauration; conseil avec tact et confidentialité, y compris en perte de cheveux.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-106</p>
+        <h4>Brushing et mise en plis</h4>
+        <p>Séchage dirigé, brushing lisse et volumineux, mise en plis aux rouleaux et finitions au fer; choix des brosses, produits coiffants et températures selon la texture du cheveu; tenue durable en protégeant la fibre de la chaleur.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 20 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-107</p>
+        <h4>Coupes pour femmes</h4>
+        <p>Lignes de coupe fondamentales (carré, dégradé, effilé, frange), géométrie des angles et adaptation à la morphologie du visage et à la texture du cheveu; consultation complète et coupe finie avec mise en forme; précision et symétrie.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique sur têtes d&#x27;entraînement puis sur modèles<br><strong>Durée indicative :</strong> 45 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-108</p>
+        <h4>Coupes pour hommes</h4>
+        <p>Coupes masculines classiques et contemporaines : dégradés (fade) à la tondeuse, coupes aux ciseaux, contours et finitions; utilisation hygiénique des tondeuses, guides et rasoirs; conseils d&#x27;entretien et de finition.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-109</p>
+        <h4>Coiffures événementielles</h4>
+        <p>Coiffures de soirée et de mariage : chignons, tresses, attaches, boucles hollywoodiennes et coiffures structurées; préparation et fixation durable; travail avec accessoires et extensions temporaires; essai, devis et déroulement du jour de l&#x27;événement.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — ateliers créatifs et simulations d&#x27;événements<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-110</p>
+        <h4>Soins et traitements capillaires</h4>
+        <p>Diagnostic de l&#x27;état du cheveu et du cuir chevelu; soins hydratants, réparateurs et traitements du cuir chevelu offerts en salon, avec les soins capillaires Bella Bay du catalogue réel de la boutique; programme d&#x27;entretien à domicile, sans allégations thérapeutiques.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 20 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-111</p>
+        <h4>Lissage et techniques spécialisées</h4>
+        <p>Principes des lissages et de la modification durable de la texture, indications et contre-indications; compatibilité chimique des cheveux traités; protocoles de sécurité, de ventilation et de protection; savoir refuser un service lorsque l&#x27;état du cheveu l&#x27;exige.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel encadrée<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-112</p>
+        <h4>Appareils professionnels</h4>
+        <p>Utilisation et entretien des appareils professionnels de coiffure — séchoirs, fers plats et à friser, tondeuses — notamment les appareils BaBylissPRO vendus à la boutique Bella Bay; températures et vitesses selon les textures; sécurité électrique et protection thermique; pannes simples et usure.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — ateliers pratiques<br><strong>Durée indicative :</strong> 12 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-COI-113</p>
+        <h4>Hygiène et sécurité en coiffure</h4>
+        <p>Nettoyage, désinfection et stérilisation des outils; prévention des infections et des réactions allergiques; manipulation et entreposage sécuritaires des produits chimiques; obligations générales en santé et sécurité et conduite en cas d&#x27;incident. Cours transversal exigé avant la pratique sur modèles.</p>
+        <p class="meta"><strong>Format :</strong> En ligne, avec évaluation pratique en présentiel<br><strong>Durée indicative :</strong> 15 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      </div>
+    </section>
+    <section class="dept" id="esthetique" data-dept="BBA-EST">
+      <h3>Département Esthétique <span class="prefixe">— BBA-EST</span></h3>
+      <p class="dept-desc">Soins du visage et du corps, ongles, cils et sourcils, maquillage : 16 cours, avec un cours transversal d'hygiène, de désinfection et de sécurité exigé avant toute pratique sur modèles.</p>
+      <div class="grid">
+      <article class="cours">
+        <p class="code">BBA-EST-101</p>
+        <h4>Soins du visage</h4>
+        <p>Soin du visage complet : analyse de la peau, démaquillage, nettoyage, exfoliation, extraction douce lorsque indiquée, modelage, masque et hydratation; adaptation aux types et états de peau; routine à domicile réaliste, sans allégations médicales.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 45 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-102</p>
+        <h4>Nettoyage de peau</h4>
+        <p>Nettoyage de peau en profondeur : vapeur ou serviettes chaudes, désincrustation, extraction des comédons dans les limites de la pratique esthétique, apaisement et protection post-soin; reconnaître les lésions qui exigent une référence à un professionnel de la santé.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 20 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-103</p>
+        <h4>Soins anti-acné</h4>
+        <p>Mécanismes généraux des peaux à tendance acnéique et facteurs aggravants; protocoles esthétiques d&#x27;apaisement et de purification adaptés; conseils d&#x27;hygiène et de routine cosmétique sans poser de diagnostic ni promettre de traitement de l&#x27;acné, qui relève du domaine médical.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 20 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-104</p>
+        <h4>Appareils esthétiques</h4>
+        <p>Appareils esthétiques courants en institut, dans leurs indications permises : haute fréquence, brosses rotatives, appareils à ultrasons cosmétiques et vaporisateurs; réglages, entretien des électrodes et accessoires, contre-indications et règles de sécurité propres à chaque appareil.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — ateliers pratiques<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-105</p>
+        <h4>Épilation</h4>
+        <p>Épilations à la cire chaude, tiède et froide, aux bandes et sans bandes, pour les principales zones du visage et du corps; préparation de la peau, gestion de la température de la cire et de la douleur, soins post-épilation; contre-indications et hygiène irréprochable (aucune double immersion de spatule).</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-106</p>
+        <h4>Soins corporels</h4>
+        <p>Soins du corps esthétiques : gommages, enveloppements cosmétiques, hydratation profonde et soins du dos; installation de la cliente dans le respect de sa pudeur et de son confort; conseils de soins à domicile, sans allégations thérapeutiques ni promesses d&#x27;amincissement.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-107</p>
+        <h4>Massages esthétiques (limites autorisées)</h4>
+        <p>Manœuvres de massage esthétique de détente du visage et du corps utilisées en institut (effleurage, pétrissage léger, modelage du visage), dans un but de relaxation et de bien-être. Limite obligatoire : la massothérapie thérapeutique est hors champ de ce cours — aucun traitement de douleur, de blessure ou de condition de santé n&#x27;est enseigné ni pratiqué.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-108</p>
+        <h4>Manucure et pédicure</h4>
+        <p>Manucures et pédicures esthétiques complètes : soin des ongles naturels, cuticules, limage, exfoliation, hydratation et pose de vernis classique; protocoles d&#x27;hygiène des instruments et des bains; reconnaître les affections unguéales qui exigent une référence (mycoses, infections).</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-109</p>
+        <h4>Pose d&#x27;ongles</h4>
+        <p>Préparation de l&#x27;ongle naturel et pose de prothèses unguéales (capsules et formes); adhérence, structure et finition; remplissages et déposes sans endommager l&#x27;ongle naturel; information de la cliente sur l&#x27;entretien et les signes d&#x27;alerte.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique intensive<br><strong>Durée indicative :</strong> 30 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-110</p>
+        <h4>Gel et acrylique</h4>
+        <p>Systèmes gel UV/LED et acrylique (résine et poudre) : ratios, polymérisation, construction de l&#x27;apex, limage technique et finitions; travail en ventilation adéquate et en sécurité chimique; comparaison des systèmes pour conseiller la cliente selon son mode de vie.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 36 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-111</p>
+        <h4>Nail art</h4>
+        <p>Décors d&#x27;ongles : french et ses variantes, dégradés, effets chrome et cat-eye, dessins à main levée, pose de strass et de décalcomanies; gestion du temps de service et de la tarification du décor; portfolio photographique de ses réalisations.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — ateliers créatifs<br><strong>Durée indicative :</strong> 20 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-112</p>
+        <h4>Maquillage professionnel</h4>
+        <p>Techniques de maquillage professionnel : préparation de la peau, teint, correction; maquillage de jour, de soirée, de mariée et pour la photographie; adaptation des couleurs aux carnations et des techniques aux morphologies; trousse professionnelle hygiénique.</p>
+        <p class="meta"><strong>Format :</strong> Hybride — théorie en ligne, pratique en présentiel<br><strong>Durée indicative :</strong> 36 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-113</p>
+        <h4>Extensions de cils</h4>
+        <p>Poses d&#x27;extensions de cils cil à cil et en bouquets : isolation, choix des courbures et longueurs, cartographie du regard; protocoles de sécurité oculaire, tests et contre-indications; remplissages, déposes et conseils d&#x27;entretien.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée sur modèles<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-114</p>
+        <h4>Rehaussement de cils</h4>
+        <p>Rehaussement de cils (lash lift) complet, avec teinture lorsque indiquée : choix des coussinets, temps de pose selon la nature du cil, neutralisation et nourrissage; tests préalables et contre-indications; conseils sur la tenue et l&#x27;entretien.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 12 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-115</p>
+        <h4>Soins des sourcils</h4>
+        <p>Structuration et entretien des sourcils : analyse de la morphologie, épilation à la pince et à la cire, teinture et mise en forme; conseil sur le style adapté au visage; règles d&#x27;hygiène et contre-indications propres à la zone oculaire.</p>
+        <p class="meta"><strong>Format :</strong> Présentiel — pratique supervisée<br><strong>Durée indicative :</strong> 12 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-EST-116</p>
+        <h4>Hygiène, désinfection et sécurité en esthétique</h4>
+        <p>Chaîne complète d&#x27;hygiène en institut : nettoyage, désinfection de bas et haut niveau, stérilisation, gestion des instruments à usage unique, désinfection des surfaces et des appareils; prévention des infections croisées; obligations générales en santé et sécurité et conduite en cas d&#x27;exposition accidentelle. Cours transversal exigé avant toute pratique sur modèles.</p>
+        <p class="meta"><strong>Format :</strong> En ligne, avec évaluation pratique en présentiel<br><strong>Durée indicative :</strong> 15 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      </div>
+    </section>
+    <section class="dept" id="gestion" data-dept="BBA-GES">
+      <h3>Département Gestion et entrepreneuriat beauté <span class="prefixe">— BBA-GES</span></h3>
+      <p class="dept-desc">Ouvrir, gérer et développer une entreprise de beauté au Québec : 8 cours, de l'ouverture du salon au développement de la clientèle.</p>
+      <div class="grid">
+      <article class="cours">
+        <p class="code">BBA-GES-101</p>
+        <h4>Ouvrir son salon</h4>
+        <p>Étapes d&#x27;ouverture d&#x27;un salon ou d&#x27;un institut au Québec : choix de la forme juridique, enregistrement, permis municipaux et zonage, bail commercial, assurances et obligations fiscales de base; plan d&#x27;affaires réaliste et liste de vérification d&#x27;ouverture; démarches qui relèvent d&#x27;un comptable ou d&#x27;un avocat.</p>
+        <p class="meta"><strong>Format :</strong> En ligne, avec ateliers en présentiel<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-102</p>
+        <h4>Gérer une entreprise de beauté</h4>
+        <p>Opérations quotidiennes d&#x27;un salon : organisation du travail, politiques internes, gestion des stocks et des fournisseurs, entretien des locaux et des équipements; procédures simples et écrites; indicateurs de performance de base.</p>
+        <p class="meta"><strong>Format :</strong> Hybride<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-103</p>
+        <h4>Service à la clientèle</h4>
+        <p>Service à la clientèle irréprochable : accueil, écoute, consultation, gestion des attentes et des insatisfactions, suivi après service; communication professionnelle en personne, au téléphone et par écrit; transformer une plainte en occasion de fidélisation, sans promettre ce qui ne peut être tenu.</p>
+        <p class="meta"><strong>Format :</strong> En ligne, avec jeux de rôle en présentiel<br><strong>Durée indicative :</strong> 15 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-104</p>
+        <h4>Marketing et réseaux sociaux</h4>
+        <p>Présence en ligne honnête et régulière : positionnement, calendrier de contenu, photographie de réalisations avec consentement, animation des réseaux sociaux et réponses aux avis; mesure des résultats avec des outils gratuits; respect des règles publicitaires (aucune allégation fausse, aucune promesse de résultat garanti).</p>
+        <p class="meta"><strong>Format :</strong> En ligne<br><strong>Durée indicative :</strong> 20 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-105</p>
+        <h4>Gestion des rendez-vous</h4>
+        <p>Agenda rentable et réaliste : durées de services, réservations, confirmations et rappels, politiques d&#x27;annulation et de retard écrites et communiquées à l&#x27;avance; réduction des absences sans pénaliser abusivement la clientèle; listes d&#x27;attente et imprévus.</p>
+        <p class="meta"><strong>Format :</strong> En ligne<br><strong>Durée indicative :</strong> 10 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-106</p>
+        <h4>Vente de produits</h4>
+        <p>Conseil et vente éthiques des produits de revente en salon : connaissance des produits réellement offerts (notamment le catalogue réel de bellabay.ca), recommandation liée au diagnostic, gestion des objections et conclusion sans pression; marges et rotation des stocks; aucun effet thérapeutique allégué.</p>
+        <p class="meta"><strong>Format :</strong> Hybride<br><strong>Durée indicative :</strong> 15 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-107</p>
+        <h4>Gestion financière</h4>
+        <p>Finances d&#x27;un salon : prix de revient d&#x27;un service, fixation des tarifs, seuil de rentabilité, taxes (TPS/TVQ) et tenue de livres de base, flux de trésorerie et paie; lecture d&#x27;un état des résultats simple; savoir quand consulter un comptable. Aucun conseil fiscal personnalisé.</p>
+        <p class="meta"><strong>Format :</strong> En ligne, avec ateliers de calcul<br><strong>Durée indicative :</strong> 24 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      <article class="cours">
+        <p class="code">BBA-GES-108</p>
+        <h4>Développer sa clientèle</h4>
+        <p>Clientèle durable : bouche-à-oreille structuré, demandes de recommandation, programmes de fidélité simples, partenariats locaux et présence dans la communauté; suivi des taux de rétention et de retour; développement sans publicité mensongère ni achat de faux avis.</p>
+        <p class="meta"><strong>Format :</strong> En ligne<br><strong>Durée indicative :</strong> 15 heures<br><strong>Manuel associé : en préparation</strong></p>
+        <p class="certif">Certification interne Bella Bay Academy</p>
+        <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+      </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="bloc alt" id="livres">
+  <div class="wrap">
+    <h2>Livres pédagogiques — la bibliothèque de l'académie</h2>
+    <p class="lead">Principe directeur : <strong>aucun cours n'est offert sans son manuel complet.</strong> Chaque manuel Bella Bay Academy comprend 15 composantes : page couverture, table des matières, objectifs d'apprentissage, théorie détaillée, étapes pas à pas, illustrations pédagogiques, matériel nécessaire, produits recommandés du catalogue réel de la boutique, techniques professionnelles, exercices pratiques, études de cas, examens théoriques, évaluations pratiques, corrigés (section enseignante), grilles d'évaluation et bibliographie. Aucun manuel complet n'est téléversé publiquement; les manuels sont transmis aux personnes inscrites selon les modalités annoncées au moment de l'inscription.</p>
+    <h3 style="margin:18px 0 6px">Coiffure — BBA-COI</h3>
+    <ul class="manuels">
+        <li><span class="m-code">BBA-COI-101</span> Manuel — Coiffure professionnelle <span class="statut ok">Disponible</span></li>
+        <li><span class="m-code">BBA-COI-102</span> Manuel — Coloration et décoloration <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-103</span> Manuel — Balayage et mèches <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-104</span> Manuel — Extensions capillaires <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-105</span> Manuel — Perruques et lace wigs <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-106</span> Manuel — Brushing et mise en plis <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-107</span> Manuel — Coupes pour femmes <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-108</span> Manuel — Coupes pour hommes <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-109</span> Manuel — Coiffures événementielles <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-110</span> Manuel — Soins et traitements capillaires <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-111</span> Manuel — Lissage et techniques spécialisées <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-112</span> Manuel — Appareils professionnels <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-COI-113</span> Manuel — Hygiène et sécurité en coiffure <span class="statut prep">En préparation</span></li>
+    </ul>
+    <h3 style="margin:18px 0 6px">Esthétique — BBA-EST</h3>
+    <ul class="manuels">
+        <li><span class="m-code">BBA-EST-101</span> Manuel — Soins du visage <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-102</span> Manuel — Nettoyage de peau <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-103</span> Manuel — Soins anti-acné <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-104</span> Manuel — Appareils esthétiques <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-105</span> Manuel — Épilation <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-106</span> Manuel — Soins corporels <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-107</span> Manuel — Massages esthétiques (limites autorisées) <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-108</span> Manuel — Manucure et pédicure <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-109</span> Manuel — Pose d&#x27;ongles <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-110</span> Manuel — Gel et acrylique <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-111</span> Manuel — Nail art <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-112</span> Manuel — Maquillage professionnel <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-113</span> Manuel — Extensions de cils <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-114</span> Manuel — Rehaussement de cils <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-115</span> Manuel — Soins des sourcils <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-EST-116</span> Manuel — Hygiène, désinfection et sécurité en esthétique <span class="statut prep">En préparation</span></li>
+    </ul>
+    <h3 style="margin:18px 0 6px">Gestion et entrepreneuriat beauté — BBA-GES</h3>
+    <ul class="manuels">
+        <li><span class="m-code">BBA-GES-101</span> Manuel — Ouvrir son salon <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-102</span> Manuel — Gérer une entreprise de beauté <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-103</span> Manuel — Service à la clientèle <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-104</span> Manuel — Marketing et réseaux sociaux <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-105</span> Manuel — Gestion des rendez-vous <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-106</span> Manuel — Vente de produits <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-107</span> Manuel — Gestion financière <span class="statut prep">En préparation</span></li>
+        <li><span class="m-code">BBA-GES-108</span> Manuel — Développer sa clientèle <span class="statut prep">En préparation</span></li>
+    </ul>
+    <p class="note">Le manuel BBA-COI-101 — Coiffure professionnelle est le premier manuel livré (vague 1). Les autres manuels sont produits progressivement et validés avant tout usage; leur statut ci-dessus est tenu à jour manuellement.</p>
+  </div>
+</section>
+
+<section class="bloc" id="inscription">
+  <div class="wrap">
+    <h2>Inscription — manifester son intérêt</h2>
+    <p class="lead">À ce stade, il s'agit d'une <strong>manifestation d'intérêt / liste d'attente</strong>. Elle ne constitue ni une admission, ni une inscription confirmée, ni un paiement. Aucune date de cohorte ni aucune place n'est promise.</p>
+    <p><strong>Comment ça fonctionne :</strong></p>
+    <p>1. Consultez le <a href="#formations">catalogue des formations</a> et notez le code du cours qui vous intéresse (ex. BBA-COI-101).<br>
+    2. Écrivez-nous par courriel ou par WhatsApp en indiquant votre nom, le code et le titre du cours visé, et vos questions.<br>
+    3. Nous vous recontacterons pour la suite lorsqu'une session sera confirmée. Aucun délai de réponse n'est garanti.</p>
+    <p style="margin-top:14px">
+      <a class="mini-btn" href="mailto:bellabay.coiffure@gmail.com?subject=Manifestation%20d%27int%C3%A9r%C3%AAt%20%E2%80%94%20Bella%20Bay%20Academy&amp;body=Bonjour%20Bella%20Bay%20Academy%2C%0A%0AJe%20manifeste%20mon%20int%C3%A9r%C3%AAt%20pour%20le%20cours%20suivant%20%3A%0ACode%20du%20cours%20%3A%20%0ATitre%20du%20cours%20%3A%20%0A%0AMon%20nom%20%3A%20%0AMon%20message%20%3A%20%0A%0AJe%20comprends%20que%20Bella%20Bay%20Academy%20d%C3%A9livre%20des%20certifications%20internes%20et%20ne%20d%C3%A9tient%20pas%2C%20%C3%A0%20ce%20jour%2C%20de%20permis%20du%20minist%C3%A8re%20de%20l%27%C3%89ducation%20du%20Qu%C3%A9bec.">✉️ Manifester mon intérêt par courriel</a>
+      <a class="mini-btn" href="https://wa.me/15145822856" target="_blank" rel="noopener">💬 WhatsApp : 514-582-2856</a>
+    </p>
+    <p class="note" style="margin-top:12px">En nous écrivant, vous confirmez comprendre que Bella Bay Academy délivre des certifications internes et ne détient pas, à ce jour, de permis du ministère de l'Éducation du Québec. Vos coordonnées ne sont pas recueillies par cette page : elles ne sont transmises que par le courriel ou le message que vous choisissez d'envoyer.</p>
+  </div>
+</section>
+
+<section class="bloc alt" id="espace">
+  <div class="wrap">
+    <h2>Espace étudiant</h2>
+    <p class="lead">L'espace étudiant en ligne n'est pas encore disponible. Les étudiantes inscrites reçoivent leurs documents, leurs manuels et leurs communications <strong>par courriel</strong>. Il n'y a donc aucun mot de passe à créer pour Bella Bay Academy à ce jour — méfiez-vous de tout site qui vous en demanderait un en notre nom.</p>
+  </div>
+</section>
+
+<section class="bloc" id="examens">
+  <div class="wrap">
+    <h2>Examens et évaluations</h2>
+    <p class="lead">Chaque cours est évalué selon son manuel : examens théoriques internes, évaluations pratiques supervisées, exercices et études de cas, avec des grilles d'évaluation critériées. Ces évaluations sont <strong>internes</strong> : elles sont préparées et corrigées par Bella Bay Academy. <strong>Aucun examen gouvernemental ou d'organisme officiel n'est administré par Bella Bay Academy à ce jour</strong>, et les corrigés ne sont jamais publiés sur le site public.</p>
+  </div>
+</section>
+
+<section class="bloc alt" id="certificats">
+  <div class="wrap">
+    <h2>Certificats et vérification d'authenticité</h2>
+    <p class="lead">À la réussite d'un cours, Bella Bay Academy peut délivrer, selon le cours : un <strong>certificat interne</strong>, une <strong>attestation interne</strong> ou un <strong>relevé de compétences interne</strong>. Chaque document porte un <strong>numéro unique</strong>, le nom de la personne, le cours et son code, la date de délivrance, et la mention imprimée « Certification interne Bella Bay Academy — ne constitue pas un diplôme gouvernemental reconnu ». Un registre interne, tenu par Bella Bay Academy hors du site public, conserve la trace de chaque document délivré. Les diplômées et diplômés y sont inscrits; aucune liste nominative n'est publiée.</p>
+    <div class="encadre oui" style="margin-top:14px">
+      <h3>Vérifier un certificat interne</h3>
+      <p>Écrivez au courriel public de Bella Bay en indiquant le <strong>nom figurant sur le certificat</strong>, le <strong>code du cours</strong> et le <strong>numéro unique</strong> du document. Bella Bay Academy confirmera ou infirmera l'authenticité à partir de son registre interne. Aucun délai de réponse n'est garanti. Cette vérification confirme uniquement qu'un certificat interne a été délivré par Bella Bay Academy; elle ne transforme pas ce certificat en diplôme gouvernemental reconnu.</p>
+      <p style="margin-top:10px"><a class="mini-btn" href="mailto:bellabay.coiffure@gmail.com?subject=V%C3%A9rification%20de%20certificat%20%E2%80%94%20n%C2%B0%20">✉️ Vérifier un certificat par courriel</a></p>
+      <p class="note" lang="en" style="margin-top:10px">To verify an internal certificate, email Bella Bay with the name on the certificate, the course code, and the document's unique number. Verification confirms only that Bella Bay Academy issued the internal certificate; it does not make it a government-recognized diploma.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="tarifs">
+  <div class="wrap">
+    <h2>Tarification</h2>
+    <div class="encadre non">
+      <h3>Tarifs à venir</h3>
+      <p>Les tarifs des formations, des manuels et des certifications internes de Bella Bay Academy sont <strong>à définir par la fondatrice</strong> et seront publiés sur cette page dès leur adoption. <strong>Aucun montant affiché ailleurs, estimé ou mentionné verbalement ne constitue un tarif officiel</strong>, et aucun paiement de scolarité n'est accepté tant que la grille tarifaire officielle et ses conditions (inclusions, annulation et remboursement, taxes, reçus) ne sont pas publiées. Pour être avisée de leur publication, manifestez votre intérêt via la section <a href="#inscription">Inscription</a>.</p>
+      <p class="note" lang="en" style="margin-top:8px">Fees coming soon — to be set by the founder. No tuition payment is being accepted at this time.</p>
+    </div>
+    <p style="margin-top:14px">Structure prévue de la grille, lorsqu'elle sera adoptée — chaque montant indiquera, par cours (code) : les frais de formation, si le manuel est inclus ou séparé, les frais de certification interne et les modalités de paiement réellement acceptées à ce moment-là. Le paiement PayPal de la boutique concerne uniquement les achats de produits; il n'est pas un moyen de payer une scolarité.</p>
+  </div>
+</section>
+
+<section class="bloc alt" id="admission">
+  <div class="wrap">
+    <h2>Conditions d'admission générales</h2>
+    <p class="lead">Conditions internes de Bella Bay Academy, à confirmer par écrit pour chaque cours avant tout engagement.</p>
+    <p>• <strong>Préalables :</strong> chaque cours indique ses préalables dans le catalogue (cours préalables par code, ou « aucun préalable technique » pour les cours d'entrée). Les cours d'hygiène et de sécurité (BBA-COI-113 et BBA-EST-116) sont obligatoires dès le début de leur parcours respectif, avant toute pratique sur modèles.<br>
+    • <strong>Langue d'enseignement :</strong> français.<br>
+    • <strong>Matériel :</strong> le matériel requis est décrit dans le manuel de chaque cours (fourni, à se procurer ou optionnel, selon le cours).<br>
+    • <strong>Processus :</strong> manifestation d'intérêt → contact → confirmation écrite des modalités avant tout engagement financier.<br>
+    • <strong>Besoins particuliers :</strong> écrivez-nous au contact ci-dessous pour discuter de vos besoins; nous verrons ensemble ce qui est possible, sans promesse générique.</p>
+    <div class="encadre non" style="margin-top:14px">
+      <p><strong>Clarté obligatoire :</strong> l'admission à un cours Bella Bay Academy ne requiert pas et ne confère pas les préalables, crédits ou équivalences d'un programme gouvernemental. <strong>Les cours ne sont pas des programmes menant à un DEP à ce jour.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="calendrier">
+  <div class="wrap">
+    <h2>Calendrier des formations</h2>
+    <p class="lead">Le calendrier des sessions sera publié dès la confirmation des premières cohortes. <strong>Aucune date de session n'est annoncée pour le moment</strong> : nous préférons un calendrier vide et honnête à des dates inventées. Vous pouvez manifester votre intérêt dès maintenant pour être avisée en premier.</p>
+    <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
+    <p class="note" style="margin-top:10px">Statut des sessions, tous départements : « Inscriptions d'intérêt ouvertes — sessions à venir ». Dernière mise à jour de cette page : 6 décembre 2026.</p>
+  </div>
+</section>
+
+<section class="bloc alt" id="faq">
+  <div class="wrap">
+    <h2>Foire aux questions</h2>
+    <details>
+      <summary>Bella Bay Academy est-elle une école reconnue par le gouvernement?</summary>
+      <p>Non, pas à ce jour. Bella Bay Academy est en démarche de reconnaissance officielle et délivre uniquement des certifications internes. Voir la mention de statut en haut de cette page.</p>
+    </details>
+    <details>
+      <summary>Vais-je recevoir un DEP en suivant un cours?</summary>
+      <p>Non. Le DEP (diplôme d'études professionnelles) est un objectif futur de l'académie; aucun programme menant à un DEP n'est offert actuellement.</p>
+    </details>
+    <details>
+      <summary>Que vais-je recevoir à la fin d'un cours?</summary>
+      <p>Selon le cours : un certificat interne, une attestation interne ou un relevé de compétences interne Bella Bay Academy, portant un numéro unique et la mention de son caractère interne.</p>
+    </details>
+    <details>
+      <summary>Un employeur peut-il vérifier mon certificat?</summary>
+      <p>Oui, par courriel, avec le nom sur le certificat, le code du cours et le numéro unique du document. Voir la section <a href="#certificats">Certificats</a>.</p>
+    </details>
+    <details>
+      <summary>Combien coûte un cours?</summary>
+      <p>Les tarifs sont à venir : ils seront définis par la fondatrice et publiés dans la section <a href="#tarifs">Tarifs</a>. Aucun paiement de scolarité n'est accepté pour le moment.</p>
+    </details>
+    <details>
+      <summary>Les cours sont-ils en présence ou en ligne?</summary>
+      <p>Selon le cours : le format (présentiel, en ligne ou hybride) est indiqué sur chaque carte du <a href="#formations">catalogue</a>. La pratique se fait en présentiel supervisé à Laval, selon le cours.</p>
+    </details>
+    <details>
+      <summary>Les manuels sont-ils inclus?</summary>
+      <p>Chaque cours a son manuel; selon le cours et la grille tarifaire à venir, il sera inclus ou séparé. Voir la section <a href="#livres">Livres et manuels</a>.</p>
+    </details>
+    <details>
+      <summary>Puis-je travailler comme coiffeuse ou esthéticienne avec une certification interne?</summary>
+      <p>Une certification interne atteste qu'une formation a été suivie chez Bella Bay Academy, selon ses critères internes. Elle ne remplace pas un diplôme ou une qualification exigée, le cas échéant, par la loi ou par un employeur; les exigences pour exercer varient et il vous revient de les vérifier pour votre situation.</p>
+    </details>
+    <details>
+      <summary>Comment s'inscrire?</summary>
+      <p>À ce stade, par une manifestation d'intérêt : voir la section <a href="#inscription">Inscription</a>.</p>
+    </details>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p><strong style="color:#fff">BELLA BAY ACADEMY</strong> — division éducative de Bella Bay · Laval, Québec, Canada</p>
+    <p style="margin-top:8px">Contact : <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · WhatsApp : <a href="https://wa.me/15145822856" target="_blank" rel="noopener">514-582-2856</a> · Sujets : formations, manuels, vérification de certificat, partenariats écoles.</p>
+    <p style="margin-top:10px"><a href="index.html">← Retour à la boutique Bella Bay</a> · <a href="https://bellabay.ca">bellabay.ca</a></p>
+    <p style="margin-top:14px;font-size:12.5px;color:#b9a3ad">Bella Bay Academy — en démarche de reconnaissance. Certifications internes seulement : aucun permis du ministère de l'Éducation du Québec à ce jour; aucun diplôme gouvernemental reconnu (ex. DEP) n'est offert actuellement.</p>
+    <p lang="en" style="font-size:12.5px;color:#b9a3ad">Bella Bay Academy is currently seeking official recognition. Internal certifications only: no Québec Ministère de l'Éducation permit at this time, and no government-recognized diploma (e.g., DEP) is offered.</p>
+  </div>
+</footer>
+
+<script>
+// Filtre local par département (amélioration progressive : le catalogue reste entièrement lisible sans JavaScript).
+(function(){
+  var boutons = document.querySelectorAll('.filtres button');
+  var sections = document.querySelectorAll('section.dept');
+  boutons.forEach(function(b){
+    b.addEventListener('click', function(){
+      boutons.forEach(function(x){ x.classList.remove('actif'); });
+      b.classList.add('actif');
+      var f = b.getAttribute('data-filtre');
+      sections.forEach(function(s){
+        s.style.display = (f === 'tous' || s.getAttribute('data-dept') === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
