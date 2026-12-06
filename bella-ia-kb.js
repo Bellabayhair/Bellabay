@@ -1768,7 +1768,11 @@ var BB_AI_KB = [
       "levres",
       "coffret",
       "cadeau"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Pour les amoureuses des lèvres, nos Coffrets Lèvres et Lèvres Luxe réunissent rouges, gloss et crayons en harmonie. Un beau cadeau à offrir ou à s'offrir. Découvre {{p:bb-coffret-levres}} et {{p:bb-coffret-levres-luxe}}.",
       "en": "For lip lovers, our Lip Sets and Luxe Lip Sets bring together lipsticks, glosses and liners in harmony. A lovely gift to give or to treat yourself. Discover {{p:bb-coffret-levres}} and {{p:bb-coffret-levres-luxe}}."
@@ -2609,7 +2613,11 @@ var BB_AI_KB = [
       "fleurs",
       "cadeau",
       "corps"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Notre Coffret Savons Fleurs réunit nos savons naturels dans un bel écrin : un cadeau doux et parfumé, parfait pour offrir. Découvre {{p:bb-coffret-savons-fleurs}}.",
       "en": "Our Flower Soaps Set gathers our natural soaps in a beautiful case: a soft, fragrant gift, perfect for giving. Discover {{p:bb-coffret-savons-fleurs}}."
@@ -2885,7 +2893,11 @@ var BB_AI_KB = [
       "cadeau",
       "offrir",
       "parure"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Nos coffrets bijoux sont de beaux cadeaux : Coffret Bijoux Coquillage, Coffret Bijoux Perle, Coffret Bijoux Doré, Coffret Parure Complète et Coffret Bijoux Cadeau. Découvre {{p:bb-coffret-bijoux-coquillage}} et {{p:bb-coffret-bijoux-perle}}.",
       "en": "Our jewellery sets make beautiful gifts: Seashell Jewellery Set, Pearl Jewellery Set, Golden Jewellery Set, Complete Parure Set and Jewellery Gift Set. Discover {{p:bb-coffret-bijoux-coquillage}} and {{p:bb-coffret-bijoux-perle}}."
@@ -3101,7 +3113,11 @@ var BB_AI_KB = [
       "capillaire",
       "shampooing",
       "cadeau"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Notre Coffret Cadeau Trio Capillaire contient le Shampooing Daily Repair, le Conditioner Daily Repair et le Conditioner sans rinçage Luxe, dans une belle boîte rose doublée de soie. C'est le cadeau signature Bella Bay. Découvre {{p:bb-coffret-trio}}.",
       "en": "Our Hair Trio Gift Set contains the Daily Repair Shampoo, Daily Repair Conditioner and Luxe Leave-In Conditioner, in a beautiful pink silk-lined box. It is the signature Bella Bay gift. Discover {{p:bb-coffret-trio}}."
@@ -3150,7 +3166,11 @@ var BB_AI_KB = [
       "meres",
       "maman",
       "mothers"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Pour la Fête des Mères, notre Coffret Fête des Mères est le cadeau parfait pour dire merci avec élégance. Découvre {{p:bb-coffret-fete-des-meres}}.",
       "en": "For Mother's Day, our Mother's Day Set is the perfect gift to say thank you with elegance. Discover {{p:bb-coffret-fete-des-meres}}."
@@ -3166,7 +3186,11 @@ var BB_AI_KB = [
       "valentin",
       "amour",
       "couple"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Pour la Saint-Valentin, notre Coffret Saint-Valentin est un cadeau romantique et élégant, parfait pour célébrer l'amour. Découvre {{p:bb-coffret-saint-valentin}}.",
       "en": "For Valentine's Day, our Valentine's Day Set is a romantic, elegant gift, perfect to celebrate love. Discover {{p:bb-coffret-saint-valentin}}."
@@ -3182,7 +3206,11 @@ var BB_AI_KB = [
       "birthday",
       "fete",
       "cadeau"
-    ],
+    ,
+      "gift",
+      "set",
+      "sets",
+      "idea"],
     "a": {
       "fr": "Pour un anniversaire, notre Coffret Anniversaire est un cadeau festif et attentionné, prêt à offrir. Découvre {{p:bb-coffret-anniversaire}}.",
       "en": "For a birthday, our Birthday Set is a festive, thoughtful gift, ready to give. Discover {{p:bb-coffret-anniversaire}}."
@@ -3406,7 +3434,7 @@ var BB_AI_KB = [
       "gratuit"
     ],
     "a": {
-      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 7 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
+      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 9 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
       "en": "The Baby Kids world is a free, safe space for children: 7 free, fun games, with no purchase, no advertising and no personal information ever requested. The games are designed for phones and tablets. Head to the Baby Kids area of the site."
     },
     "p": []
@@ -3468,8 +3496,8 @@ var BB_AI_KB = [
       "ans"
     ],
     "a": {
-      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 7 jeux gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
-      "en": "The Bella Baby section, for ages 0 to 3, is still being created: it does not exist on the site yet. The Baby Kids world, with its 7 free games and Squishy Zone, is already available for older children."
+      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 9 jeux gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
+      "en": "The Bella Baby section, for ages 0 to 3, is still being created: it does not exist on the site yet. The Baby Kids world, with its 9 free games and Squishy Zone, is already available for older children."
     },
     "p": []
   },
@@ -3563,7 +3591,11 @@ var BB_AI_KB = [
       "paypal",
       "carte",
       "credit"
-    ],
+    ,
+      "pay",
+      "payment",
+      "card",
+      "visa"],
     "a": {
       "fr": "Le paiement se fait par PayPal seulement, en dollars canadiens. Tu peux payer avec ta carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
       "en": "Payment is by PayPal only, in Canadian dollars. You can pay with your credit or debit card via PayPal, without needing a PayPal account. It is simple and secure."
@@ -3592,7 +3624,11 @@ var BB_AI_KB = [
       "shipping",
       "expedition",
       "commande"
-    ],
+    ,
+      "how",
+      "long",
+      "delivery",
+      "time"],
     "a": {
       "fr": "La livraison est gratuite partout dans le monde. Compte 7 à 15 jours en livraison normale, et 3 à 5 jours en express. Le délai exact est indiqué sur chaque fiche produit, car certains articles sur commande prennent 7 à 15 jours.",
       "en": "Delivery is free worldwide. Allow 7 to 15 days for standard delivery, and 3 to 5 days for express. The exact delay is shown on each product page, as some made-to-order items take 7 to 15 days."
@@ -3606,7 +3642,10 @@ var BB_AI_KB = [
       "monde",
       "international",
       "pays"
-    ],
+    ,
+      "free",
+      "shipping",
+      "delivery"],
     "a": {
       "fr": "Oui, la livraison est gratuite partout dans le monde, et les prix sont en dollars canadiens, convertis par PayPal au moment du paiement. Les droits de douane et taxes éventuels sont à la charge de la cliente et payables à la livraison.",
       "en": "Yes, delivery is free worldwide, and prices are in Canadian dollars, converted by PayPal at payment. Any customs duties and taxes are the customer's responsibility and payable on delivery."
@@ -3620,7 +3659,11 @@ var BB_AI_KB = [
       "rapide",
       "urgent",
       "3"
-    ],
+    ,
+      "how",
+      "long",
+      "delivery",
+      "time"],
     "a": {
       "fr": "La livraison express prend 3 à 5 jours. Choisis-la au moment de ta commande si tu es pressée. La livraison normale prend 7 à 15 jours, et elle est gratuite partout dans le monde.",
       "en": "Express delivery takes 3 to 5 days. Choose it when you place your order if you are in a hurry. Standard delivery takes 7 to 15 days, and it is free worldwide."
@@ -3650,7 +3693,10 @@ var BB_AI_KB = [
       "retourner",
       "14",
       "jours"
-    ],
+    ,
+      "return",
+      "refund",
+      "exchange"],
     "a": {
       "fr": "Tu as 14 jours après la réception pour retourner un article non utilisé, non porté, dans son emballage d'origine. Les frais de retour sont à la charge de l'acheteuse. Pour un changement d'idée, aucun argent n'est remis : tu reçois un crédit du même montant, valable en boutique.",
       "en": "You have 14 days after delivery to return an item unused, unworn, in its original packaging. Return shipping is at the buyer's expense. For a change of mind, no money is refunded: you receive a credit for the same amount, valid in the shop."
@@ -3664,7 +3710,10 @@ var BB_AI_KB = [
       "defectueux",
       "casse",
       "erreur"
-    ],
+    ,
+      "return",
+      "refund",
+      "exchange"],
     "a": {
       "fr": "Si ton article arrive endommagé, défectueux, ou s'il y a une erreur de notre part, écris-nous à bellabay.coiffure@gmail.com avec une photo du problème. Tu pourras choisir entre un échange, un crédit complet ou un remboursement. Nous réglerons ça avec toi.",
       "en": "If your item arrives damaged, defective, or if we made a mistake, write to us at bellabay.coiffure@gmail.com with a photo of the issue. You can choose between an exchange, a full credit or a refund. We will sort it out with you."
@@ -3763,7 +3812,8 @@ var BB_AI_KB = [
       "cad",
       "euro",
       "conversion"
-    ],
+    ,
+      "currency"],
     "a": {
       "fr": "Tous nos prix sont en dollars canadiens. Au paiement, PayPal convertit le montant dans ta devise si tu paies depuis un autre pays. La livraison reste gratuite partout dans le monde.",
       "en": "All our prices are in Canadian dollars. At payment, PayPal converts the amount into your currency if you pay from another country. Delivery stays free worldwide."
@@ -3879,7 +3929,11 @@ var BB_AI_KB = [
       "balayage",
       "ombre",
       "service"
-    ],
+    ,
+      "domicile",
+      "home",
+      "price",
+      "much"],
     "a": {
       "fr": "Nos mèches et balayages à domicile : mèches au bonnet dès 120 $, bonnet + couleur fantaisie 180 $, autres mèches dès 180 $, ombré et balayage dès 160 $, contouring 90 $. Le transport est inclus. Écris-nous en chat pour réserver, avec confirmation par courriel.",
       "en": "Our home highlights and balayage: cap highlights from $120, cap + fantasy colour $180, other highlights from $180, ombré and balayage from $160, contouring $90. Transport is included. Write to us in the chat to book, with confirmation by email."
@@ -3893,7 +3947,11 @@ var BB_AI_KB = [
       "botox",
       "traitement",
       "service"
-    ],
+    ,
+      "domicile",
+      "home",
+      "price",
+      "much"],
     "a": {
       "fr": "Nos soins lissage à domicile : traitement capillaire 80 $, Botox capillaire dès 195 $, lissage kératine 180 $ sur demande. Le transport est inclus, à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver, avec confirmation par courriel.",
       "en": "Our home smoothing treatments: hair treatment $80, hair Botox from $195, keratin smoothing $180 on request. Transport is included, in Laval, Montreal and the North Shore. Write to us in the chat to book, with confirmation by email."
@@ -4009,7 +4067,11 @@ var BB_AI_KB = [
       "145",
       "promo",
       "prix"
-    ],
+    ,
+      "domicile",
+      "home",
+      "price",
+      "much"],
     "a": {
       "fr": "La promotion Botox capillaire à 145 $ est terminée : le Botox capillaire est désormais proposé dès 195 $ en service à domicile. Écris-nous en chat pour réserver, avec confirmation par courriel.",
       "en": "The $145 hair Botox promotion has ended: hair Botox is now offered from $195 as a home service. Write to us in the chat to book, with confirmation by email."
@@ -4052,7 +4114,9 @@ var BB_AI_KB = [
       "tirage",
       "decembre",
       "bella"
-    ],
+    ,
+      "contest",
+      "enter"],
     "a": {
       "fr": "Notre concours : 250 $ à gagner, en service gratuit au choix et/ou en produits, avec tirage le 25 décembre 2026. Il est ouvert à tout le monde, partout dans le monde. Pour participer : suis, aime et commente « Bella » sur Instagram @bella.bay.beauty.",
       "en": "Our contest: $250 to win, as a free service of your choice and/or products, with the draw on 25 December 2026. It is open to everyone, everywhere in the world. To enter: follow, like and comment 'Bella' on Instagram @bella.bay.beauty."
@@ -4066,7 +4130,9 @@ var BB_AI_KB = [
       "comment",
       "instagram",
       "regle"
-    ],
+    ,
+      "contest",
+      "enter"],
     "a": {
       "fr": "Pour participer au concours, suis notre Instagram @bella.bay.beauty, aime la publication du concours et commente « Bella ». Le tirage de 250 $ aura lieu le 25 décembre 2026, ouvert à tout le monde, partout dans le monde.",
       "en": "To enter the contest, follow our Instagram @bella.bay.beauty, like the contest post and comment 'Bella'. The $250 draw will take place on 25 December 2026, open to everyone, everywhere in the world."
@@ -4095,10 +4161,11 @@ var BB_AI_KB = [
       "email",
       "courriel",
       "telephone"
-    ],
+    ,
+      "whatsapp"],
     "a": {
-      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
-      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
+      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Le plus rapide : WhatsApp au 514-582-2856. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
+      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. The fastest way: WhatsApp at 514-582-2856. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
     },
     "p": []
   },
@@ -4451,17 +4518,557 @@ var BB_AI_KB = [
       "bb-mascara"
     ]
   },
+/* === OPTIMISATION BELLA IA — 5 DÉC. 2026 : 27 NOUVELLES ENTRÉES ===
+   Lot 1 (21) : teintes et produits jamais proposés. Lot 2 (6) : monde,
+   Squishy « bientôt », Coquille, Complete My Look, paiement, taxes. */
+
+  {
+    "k": [
+      "crayon",
+      "levres",
+      "contour",
+      "lip",
+      "liner",
+      "apple",
+      "raspberry",
+      "tropical",
+      "cinnamon",
+      "coral",
+      "vermouth",
+      "black",
+      "berry",
+      "brown",
+      "misty",
+      "honeybun"
+    ],
+    "a": {
+      "fr": "Nos crayons contour des lèvres Bella Bay existent en 10 teintes, à 19,99 $ chacun : Apple, Raspberry, Tropical Pink, Cinnamon, Deep Coral, Vermouth, Black Berry, Berry Brown, Misty Brown et Honeybun. Ils dessinent le contour, empêchent le rouge de filer et prolongent sa tenue. Dis-moi ta teinte et je te montre le bon crayon.",
+      "en": "Our Bella Bay lip liner pencils come in 10 shades, at $19.99 each: Apple, Raspberry, Tropical Pink, Cinnamon, Deep Coral, Vermouth, Black Berry, Berry Brown, Misty Brown and Honeybun. They define the lip line, stop lipstick from feathering and make it last longer. Tell me your shade and I will show you the right pencil."
+    },
+    "p": [
+      "bb-lip-liner-apple",
+      "bb-lip-liner-raspberry",
+      "bb-lip-liner-tropical-pink",
+      "bb-lip-liner-cinnamon",
+      "bb-lip-liner-deep-coral",
+      "bb-lip-liner-vermouth",
+      "bb-lip-liner-black-berry",
+      "bb-lip-liner-berry-brown",
+      "bb-lip-liner-misty-brown",
+      "bb-lip-liner-honeybun"
+    ]
+  },
+  {
+    "k": [
+      "correcteur",
+      "anti",
+      "cernes",
+      "concealer",
+      "cerne",
+      "almond",
+      "butter",
+      "choco",
+      "oak",
+      "chai"
+    ],
+    "a": {
+      "fr": "Le Correcteur crème en bâton Bella Bay existe en 5 teintes, à 24,99 $ chacun : Almond, Butter, Choco, Oak et Chai. Il camoufle les cernes et les petites imperfections, avec un fini naturel. Choisis la teinte la plus proche de ta peau — je te guide si tu veux.",
+      "en": "The Bella Bay cream concealer stick comes in 5 shades, at $24.99 each: Almond, Butter, Choco, Oak and Chai. It hides dark circles and small imperfections with a natural finish. Pick the shade closest to your skin — I can guide you if you like."
+    },
+    "p": [
+      "bb-concealer-almond",
+      "bb-concealer-butter",
+      "bb-concealer-choco",
+      "bb-concealer-oak",
+      "bb-concealer-chai"
+    ]
+  },
+  {
+    "k": [
+      "fard",
+      "paupieres",
+      "eyeshadow",
+      "ombre",
+      "toffee",
+      "dawn",
+      "coconut",
+      "blossom",
+      "robin",
+      "egg",
+      "spruce"
+    ],
+    "a": {
+      "fr": "Nos fards à paupières Bella Bay existent en 6 teintes simples, à 19,99 $ chacun : Toffee, Dawn, Coconut, Blossom, Robin Egg et Spruce. Ils s'estompent facilement, seuls ou en duo, pour un regard naturel ou plus intense.",
+      "en": "Our Bella Bay single eyeshadows come in 6 shades, at $19.99 each: Toffee, Dawn, Coconut, Blossom, Robin Egg and Spruce. They blend easily, alone or layered, for a natural or more intense eye look."
+    },
+    "p": [
+      "bb-eyeshadow-single-toffee",
+      "bb-eyeshadow-single-dawn",
+      "bb-eyeshadow-single-coconut",
+      "bb-eyeshadow-single-blossom",
+      "bb-eyeshadow-single-robin-egg",
+      "bb-eyeshadow-single-spruce"
+    ]
+  },
+  {
+    "k": [
+      "gloss",
+      "brillant",
+      "levres",
+      "lavender",
+      "dripping",
+      "gold",
+      "rouge",
+      "chestnut",
+      "shine"
+    ],
+    "a": {
+      "fr": "Nos gloss à lèvres Bella Bay existent en 5 teintes, à 19,99 $ chacun : Lavender, Dripping Gold, Rouge, Chestnut et Shine. Ils donnent brillance et volume, seuls ou par-dessus un rouge à lèvres.",
+      "en": "Our Bella Bay lip glosses come in 5 shades, at $19.99 each: Lavender, Dripping Gold, Rouge, Chestnut and Shine. They add shine and volume, alone or over a lipstick."
+    },
+    "p": [
+      "bb-lip-gloss-lavender",
+      "bb-lip-gloss-dripping-gold",
+      "bb-lip-gloss-rouge",
+      "bb-lip-gloss-chestnut",
+      "bb-lip-gloss-shine"
+    ]
+  },
+  {
+    "k": [
+      "fond",
+      "de",
+      "teint",
+      "foundation",
+      "couvrant",
+      "mellow",
+      "cream",
+      "bali",
+      "butter",
+      "spiced",
+      "honey"
+    ],
+    "a": {
+      "fr": "Le Fond de teint couvrant Bella Bay existe en 4 teintes, à 29,99 $ chacun : Mellow, Cream, Bali et Butter — et le Fond de teint Bella Bay Spiced Honey, aussi à 29,99 $. Une couvrance complète au fini lisse, pour un teint uniforme toute la journée.",
+      "en": "The Bella Bay full-cover foundation comes in 4 shades, at $29.99 each: Mellow, Cream, Bali and Butter — plus the Bella Bay Foundation in Spiced Honey, also $29.99. Full coverage with a smooth finish, for an even complexion all day."
+    },
+    "p": [
+      "bb-full-cover-foundation-mellow",
+      "bb-full-cover-foundation-cream",
+      "bb-full-cover-foundation-bali",
+      "bb-full-cover-foundation-butter",
+      "bb-foundation-spiced-honey"
+    ]
+  },
+  {
+    "k": [
+      "bb",
+      "creme",
+      "cream",
+      "teint",
+      "leger",
+      "terra",
+      "cotta",
+      "beachy",
+      "sienna",
+      "love",
+      "pearly"
+    ],
+    "a": {
+      "fr": "La BB Crème Bella Bay existe en 4 teintes, à 29,99 $ chacune : Terra Cotta, Beachy, Sienna Love et Pearly. Elle hydrate, unifie et illumine le teint en un seul geste — parfaite pour tous les jours.",
+      "en": "The Bella Bay BB Cream comes in 4 shades, at $29.99 each: Terra Cotta, Beachy, Sienna Love and Pearly. It moisturises, evens out and brightens the complexion in one step — perfect for every day."
+    },
+    "p": [
+      "bb-bb-cream-terra-cotta",
+      "bb-bb-cream-beachy",
+      "bb-bb-cream-sienna-love",
+      "bb-bb-cream-pearly"
+    ]
+  },
+  {
+    "k": [
+      "blush",
+      "liquide",
+      "joues",
+      "cloud",
+      "pinch",
+      "cuties"
+    ],
+    "a": {
+      "fr": "Le Blush liquide Bella Bay existe en 3 teintes, à 22,99 $ chacun : Cloud, Pinch et Cuties. Une goutte suffit pour un teint frais et lumineux, à estomper au doigt ou au pinceau.",
+      "en": "The Bella Bay liquid blush comes in 3 shades, at $22.99 each: Cloud, Pinch and Cuties. One drop is enough for a fresh, glowing complexion — blend with your finger or a brush."
+    },
+    "p": [
+      "bb-liquid-blush-cloud",
+      "bb-liquid-blush-pinch",
+      "bb-liquid-blush-cuties"
+    ]
+  },
+  {
+    "k": [
+      "khol",
+      "crayon",
+      "yeux",
+      "eye",
+      "pencil",
+      "white",
+      "dark",
+      "brown",
+      "emerald"
+    ],
+    "a": {
+      "fr": "Le Crayon khôl Bella Bay existe en 3 teintes, à 19,99 $ chacun : White, Dark Brown et Emerald. Il souligne le regard, en trait fin ou estompé, pour un effet naturel ou plus marqué.",
+      "en": "The Bella Bay khôl pencil comes in 3 shades, at $19.99 each: White, Dark Brown and Emerald. It lines the eyes, in a fine line or smudged, for a natural or bolder look."
+    },
+    "p": [
+      "bb-khol-white",
+      "bb-khol-dark-brown",
+      "bb-khol-emerald"
+    ]
+  },
+  {
+    "k": [
+      "poudre",
+      "pailletee",
+      "paillettes",
+      "glitter",
+      "silver",
+      "aquamarine"
+    ],
+    "a": {
+      "fr": "La Poudre pailletée Bella Bay existe en 2 teintes, à 29,99 $ chacune : Silver et Aquamarine. Elle illumine le visage, les yeux ou le corps, pour une touche de lumière en soirée comme au quotidien.",
+      "en": "The Bella Bay glitter powder comes in 2 shades, at $29.99 each: Silver and Aquamarine. It lights up the face, eyes or body, for a touch of sparkle in the evening or every day."
+    },
+    "p": [
+      "bb-glitter-dust-silver",
+      "bb-glitter-dust-aquamarine"
+    ]
+  },
+  {
+    "k": [
+      "palette",
+      "fards",
+      "blush",
+      "la",
+      "creme",
+      "sweet",
+      "almond",
+      "dark",
+      "storm"
+    ],
+    "a": {
+      "fr": "Nos palettes Bella Bay sont à 27,99 $ : La Creme, Sweet Almond et Dark Storm pour les fards à paupières — et la Palette de blush Pinch à 24,99 $. Plusieurs teintes réunies pour créer ton look complet en une seule palette.",
+      "en": "Our Bella Bay palettes are $27.99: La Creme, Sweet Almond and Dark Storm eyeshadow palettes — plus the Pinch blush palette at $24.99. Several shades in one palette to create your full look."
+    },
+    "p": [
+      "bb-eyeshadow-palette-la-creme",
+      "bb-eyeshadow-palette-sweet-almond",
+      "bb-eyeshadow-palette-dark-storm",
+      "bb-blush-palette-pinch"
+    ]
+  },
+  {
+    "k": [
+      "eyeliner",
+      "gel",
+      "eggplant",
+      "trait"
+    ],
+    "a": {
+      "fr": "L'Eyeliner gel Bella Bay existe en 2 teintes, à 29,99 $ chacun : Eggplant et White. Un trait précis et longue tenue, pour un regard défini du matin au soir.",
+      "en": "The Bella Bay gel eyeliner comes in 2 shades, at $29.99 each: Eggplant and White. A precise, long-wearing line, for defined eyes from morning to night."
+    },
+    "p": [
+      "bb-gel-eyeliner-eggplant",
+      "bb-gel-eyeliner-white"
+    ]
+  },
+  {
+    "k": [
+      "crayon",
+      "couleur",
+      "color",
+      "rich",
+      "yeux",
+      "double",
+      "eye",
+      "definer",
+      "black",
+      "brown"
+    ],
+    "a": {
+      "fr": "Pour les yeux, nous avons le Crayon yeux double embout Bella Bay Black à 19,99 $ et le Crayon Color Rich Pro Brown à 19,99 $ : deux outils précis pour définir le regard, en trait fin ou estompé.",
+      "en": "For the eyes, we have the Bella Bay double-ended eye pencil in Black at $19.99 and the Color Rich Pro pencil in Brown at $19.99: two precise tools to define the eyes, in a fine line or smudged."
+    },
+    "p": [
+      "bb-eye-definer-black",
+      "bb-color-rich-brown"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "levres",
+      "lipstick",
+      "brandy",
+      "rose",
+      "plum",
+      "wine",
+      "sparkling",
+      "spicy",
+      "rum",
+      "raspberry",
+      "satin"
+    ],
+    "a": {
+      "fr": "Nos rouges à lèvres classiques Bella Bay sont à 19,99 $ chacun, en 14 teintes. Parmi elles : Brandy Rose, Plum Wine, Sparkling Wine, Spicy Rum et Raspberry Satin. Dis-moi la teinte que tu cherches et je te montre le bon rouge.",
+      "en": "Our classic Bella Bay lipsticks are $19.99 each, in 14 shades. Among them: Brandy Rose, Plum Wine, Sparkling Wine, Spicy Rum and Raspberry Satin. Tell me the shade you are looking for and I will show you the right lipstick."
+    },
+    "p": [
+      "bb-lipstick-brandy-rose",
+      "bb-lipstick-plum-wine",
+      "bb-lipstick-sparkling-wine",
+      "bb-lipstick-spicy-rum",
+      "bb-lipstick-raspberry-satin"
+    ]
+  },
+  {
+    "k": [
+      "rouge",
+      "luxe",
+      "luxury",
+      "magical",
+      "mauve",
+      "creme"
+    ],
+    "a": {
+      "fr": "Le Rouge à lèvres crème luxe Bella Bay Magical Mauve est à 27,99 $ : une couleur riche au fini velours, pour un effet premium. Nos 3 rouges crème luxe sont à 27,99 $ chacun.",
+      "en": "The Bella Bay luxury cream lipstick in Magical Mauve is $27.99: a rich colour with a velvet finish, for a premium effect. Our 3 luxury cream lipsticks are $27.99 each."
+    },
+    "p": [
+      "bb-luxury-lipstick-magical-mauve"
+    ]
+  },
+  {
+    "k": [
+      "parfum",
+      "solide",
+      "solid",
+      "fragrance",
+      "cedar",
+      "tobacco",
+      "speakeasy"
+    ],
+    "a": {
+      "fr": "Nos parfums solides Bella Bay sont à 19,99 $ chacun : Cedar Tobacco, Speakeasy, Rose Sandalwood et Vanilla Sandalwood. Ils se glissent dans le sac et se posent au doigt, sur les poignets et le cou.",
+      "en": "Our Bella Bay solid perfumes are $19.99 each: Cedar Tobacco, Speakeasy, Rose Sandalwood and Vanilla Sandalwood. They slip into your bag and apply with a fingertip, on wrists and neck."
+    },
+    "p": [
+      "bb-solid-fragrance-cedar-tobacco",
+      "bb-solid-fragrance-speakeasy"
+    ]
+  },
+  {
+    "k": [
+      "savon",
+      "naturel",
+      "soap",
+      "sunflower",
+      "goddess",
+      "tournesol"
+    ],
+    "a": {
+      "fr": "Le Savon naturel Bella Bay Sunflower Goddess est à 19,99 $ : un savon doux et parfumé, pour une peau propre et nourrie. Nous avons aussi les savons Citron, Charcoal et Rose & Honey, à 19,99 $ chacun.",
+      "en": "The Bella Bay Sunflower Goddess natural soap is $19.99: a gentle, fragrant soap for clean, nourished skin. We also have the Citron, Charcoal and Rose & Honey soaps, at $19.99 each."
+    },
+    "p": [
+      "bb-soap-sunflower-goddess",
+      "bb-soap-citron",
+      "bb-soap-charcoal"
+    ]
+  },
+  {
+    "k": [
+      "huile",
+      "barbe",
+      "beard",
+      "homme",
+      "unscented"
+    ],
+    "a": {
+      "fr": "Nos huiles à barbe Bella Bay sont à 22,99 $ chacune : Classic, Unscented et Speakeasy. Elles adoucissent la barbe et nourrissent la peau en dessous. Un beau cadeau pour homme, aussi.",
+      "en": "Our Bella Bay beard oils are $22.99 each: Classic, Unscented and Speakeasy. They soften the beard and nourish the skin underneath. A lovely gift for men, too."
+    },
+    "p": [
+      "bb-beard-oil-unscented",
+      "bb-beard-oil-classic",
+      "bb-beard-oil-speakeasy"
+    ]
+  },
+  {
+    "k": [
+      "bougie",
+      "parfumee",
+      "candle",
+      "sandalwood",
+      "tobacco"
+    ],
+    "a": {
+      "fr": "Nos bougies parfumées Bella Bay sont à 49,99 $ chacune : Bergamot + Lemon, Sandalwood + Tobacco et Lilac + Driftwood. Coulées à la main, pour une ambiance douce et apaisante à la maison.",
+      "en": "Our Bella Bay scented candles are $49.99 each: Bergamot + Lemon, Sandalwood + Tobacco and Lilac + Driftwood. Hand-poured, for a soft, soothing atmosphere at home."
+    },
+    "p": [
+      "bb-candle-sandalwood-tobacco",
+      "bb-candle-bergamot-lemon",
+      "bb-candle-lilac-driftwood"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "250",
+      "panier",
+      "maquillage",
+      "gros",
+      "cadeau"
+    ],
+    "a": {
+      "fr": "Le Coffret Cadeau Maquillage 250 $ Bella Bay est à 249,99 $ : le plus beau cadeau beauté de la boutique, pour offrir ou s'offrir. Nous avons aussi les paniers maquillage à 49,99 $ et 99,99 $, et 51 coffrets au total, de 34,99 $ à 249,99 $.",
+      "en": "The Bella Bay $250 Makeup Gift Set is $249.99: the most beautiful beauty gift in the boutique, to give or to treat yourself. We also have makeup baskets at $49.99 and $99.99, and 51 gift sets in total, from $34.99 to $249.99."
+    },
+    "p": [
+      "bb-panier-maquillage-250",
+      "bb-panier-maquillage-100",
+      "bb-panier-maquillage-50"
+    ]
+  },
+  {
+    "k": [
+      "coffret",
+      "bijoux",
+      "parure",
+      "cadeau",
+      "dore"
+    ],
+    "a": {
+      "fr": "Nos coffrets bijoux Bella Bay : le Coffret Bijoux Doré à 59,99 $, le Coffret Bijoux Cadeau à 59,99 $ et le Coffret Parure Complète à 49,99 $. Des bijoux prêts à offrir, dans une belle boîte cadeau.",
+      "en": "Our Bella Bay jewellery gift sets: the Gold Jewellery Set at $59.99, the Jewellery Gift Set at $59.99 and the Complete Parure Set at $49.99. Jewellery ready to give, in a beautiful gift box."
+    },
+    "p": [
+      "bb-coffret-bijoux-dore",
+      "bb-coffret-bijoux-cadeau",
+      "bb-coffret-parure-complete"
+    ]
+  },
+  {
+    "k": [
+      "extension",
+      "28",
+      "pouces",
+      "longue",
+      "tres",
+      "meche",
+      "straight"
+    ],
+    "a": {
+      "fr": "La Mèche Straight 28 pouces Bella Bay est à 179,99 $ : notre plus longue mèche, en 100 % cheveux humains, pour un effet longueur spectaculaire. Nos mèches existent de 16 à 32 pouces, en Straight, Body Wave et Deep Wave.",
+      "en": "The Bella Bay Straight 28-inch weft is $179.99: our longest weft, in 100% human hair, for a spectacular length effect. Our wefts come from 16 to 32 inches, in Straight, Body Wave and Deep Wave."
+    },
+    "p": [
+      "bb-ext-weft-straight-28"
+    ]
+  },
+  {
+    "k": [
+      "livrer",
+      "livrez",
+      "france",
+      "europe",
+      "usa",
+      "etats",
+      "unis",
+      "america",
+      "dubai",
+      "emirats",
+      "canada",
+      "international",
+      "pays",
+      "ship",
+      "worldwide"
+    ],
+    "a": {
+      "fr": "Oui, nous livrons en France, partout en Europe, aux États-Unis, au Canada, à Dubaï et partout dans le monde. La livraison est gratuite : 7 à 15 jours en standard, 3 à 5 jours en express. Les prix sont en dollars canadiens, convertis par PayPal au moment du paiement. Les droits de douane et taxes éventuels sont à la charge de la cliente.",
+      "en": "Yes, we deliver to France, all over Europe, the United States, Canada, Dubai and worldwide. Delivery is free: 7 to 15 days standard, 3 to 5 days express. Prices are in Canadian dollars, converted by PayPal at payment. Any customs duties and taxes are the customer's responsibility."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "squishy",
+      "coquillage",
+      "mascotte"
+    ],
+    "a": {
+      "fr": "Le Squishy Coquillage BB, le jouet de notre mascotte Coquille, arrive bientôt — il n'est pas encore en vente. En attendant, les 9 jeux gratuits BB Kids et la Zone Squishy virtuelle avec 266 modèles sont ouverts à tous, sans achat.",
+      "en": "The BB Shell Squishy, the toy of our mascot Coquille, is coming soon — it is not for sale yet. Meanwhile, the 9 free BB Kids games and the virtual Squishy Zone with 266 models are open to everyone, no purchase needed."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "coquille",
+      "cheffe",
+      "video",
+      "youtube"
+    ],
+    "a": {
+      "fr": "« Coquille, la petite cheffe » est notre dessin animé pour les 3 à 5 ans, avec notre mascotte Coquille qui devient petite cheffe. Retrouve nos histoires animées sur notre chaîne YouTube @BB_Kids_story, et joue gratuitement aux 9 jeux BB Kids sur bellabay.ca.",
+      "en": "« Coquille, the Little Chef » is our cartoon for ages 3 to 5, starring our mascot Coquille as a little chef. Find our animated stories on our YouTube channel @BB_Kids_story, and play the 9 free BB Kids games on bellabay.ca."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "completer",
+      "look",
+      "assorti",
+      "suggestions",
+      "ensemble"
+    ],
+    "a": {
+      "fr": "Pour compléter ton look, regarde « Vous aimerez aussi » sur chaque fiche produit, ou essaie Beauty Match — « Trouve ton look idéal » — qui te propose 3 produits assortis. Dis-moi ce que tu as déjà, et je te suggère ce qui va avec.",
+      "en": "To complete your look, check 'You may also like' on each product page, or try Beauty Match — 'Find your ideal look' — which suggests 3 matching products. Tell me what you already have, and I will suggest what goes with it."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "virement",
+      "especes",
+      "cash",
+      "interac",
+      "cheque"
+    ],
+    "a": {
+      "fr": "Nous acceptons PayPal seulement — tu peux payer par carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. Nous n'acceptons pas les virements, Interac, les espèces ni les chèques.",
+      "en": "We accept PayPal only — you can pay by credit or debit card via PayPal, without needing a PayPal account. We do not accept bank transfers, Interac, cash or cheques."
+    },
+    "p": []
+  },
   {
     "k": [
       "taxe",
       "taxes",
+      "douane",
       "tps",
-      "tvq"
+      "tvq",
+      "tva"
     ],
     "a": {
-      "fr": "Les prix affichés sur les fiches sont avant taxes. Au panier, on ajoute la TPS (5 %) puis la TVQ (9,975 %, calculée sur le montant incluant la TPS, comme au Québec), sur le montant après le code BELLA. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais, TPS, TVQ et total — dans ton panier avant de payer.",
-      "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay."
+      "fr": "Les prix sont en dollars canadiens et aucune taxe n'est facturée sur le site aujourd'hui. Les droits de douane et taxes éventuels à l'arrivée dans ton pays sont à la charge de la cliente et payables à la livraison.",
+      "en": "Prices are in Canadian dollars and no tax is charged on the site today. Any customs duties and taxes on arrival in your country are the customer's responsibility and payable on delivery."
     },
     "p": []
   }
+
 ];
