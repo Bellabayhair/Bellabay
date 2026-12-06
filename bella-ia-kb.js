@@ -1,3 +1,4 @@
+/* Lot 7 (2026-12-06) — fusion : base 300 entrées du commit 8ae3cbd + entrée taxes du Lot 5 (TPS/TVQ), corrections #203 (EN 7->9 jeux), #293 (superlatif 28 pouces retiré), #291 (51->58 coffrets), contact #250 sans la phrase « Le plus rapide » (décision parent en attente ; mot-clé conservé). */
 var BB_AI_KB = [
   {
     "k": [
@@ -3400,12 +3401,13 @@ var BB_AI_KB = [
       "eclat"
     ],
     "a": {
-      "fr": "Nos trois paniers Sephora — Teint Frais, Lèvres & Regard et Rituel Éclat — ne sont pas encore en ligne sur le site. Ils arrivent bientôt : en attendant, nos coffrets Teint, Lèvres et Éclat Visage sont disponibles. Découvre {{p:bb-coffret-teint-parfait}} et {{p:bb-coffret-levres}}.",
-      "en": "Our three Sephora baskets — Teint Frais, Lèvres & Regard and Rituel Éclat — are not online on the site yet. They are coming soon: meanwhile, our Complexion, Lips and Face Radiance sets are available. Discover {{p:bb-coffret-teint-parfait}} and {{p:bb-coffret-levres}}."
+      "fr": "Nos trois paniers Sephora sont en ligne : Teint Frais 72,97 $, Lèvres & Regard 58,98 $ et Rituel Éclat 99,98 $. Découvre {{p:bb-panier-teint-frais}}, {{p:bb-panier-levres-regard}} et {{p:bb-panier-rituel-eclat}}.",
+      "en": "Our three Sephora baskets are online: Teint Frais $72.97, Lèvres & Regard $58.98 and Rituel Éclat $99.98. Discover {{p:bb-panier-teint-frais}}, {{p:bb-panier-levres-regard}} and {{p:bb-panier-rituel-eclat}}."
     },
     "p": [
-      "bb-coffret-teint-parfait",
-      "bb-coffret-levres"
+      "bb-panier-teint-frais",
+      "bb-panier-levres-regard",
+      "bb-panier-rituel-eclat"
     ]
   },
   {
@@ -3435,7 +3437,7 @@ var BB_AI_KB = [
     ],
     "a": {
       "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 9 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
-      "en": "The Baby Kids world is a free, safe space for children: 7 free, fun games, with no purchase, no advertising and no personal information ever requested. The games are designed for phones and tablets. Head to the Baby Kids area of the site."
+      "en": "The Baby Kids world is a free, safe space for children: 9 free, fun games, with no purchase, no advertising and no personal information ever requested. The games are designed for phones and tablets. Head to the Baby Kids area of the site."
     },
     "p": []
   },
@@ -4164,8 +4166,8 @@ var BB_AI_KB = [
     ,
       "whatsapp"],
     "a": {
-      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Le plus rapide : WhatsApp au 514-582-2856. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
-      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. The fastest way: WhatsApp at 514-582-2856. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
+      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
+      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
     },
     "p": []
   },
@@ -4933,8 +4935,8 @@ var BB_AI_KB = [
       "cadeau"
     ],
     "a": {
-      "fr": "Le Coffret Cadeau Maquillage 250 $ Bella Bay est à 249,99 $ : le plus beau cadeau beauté de la boutique, pour offrir ou s'offrir. Nous avons aussi les paniers maquillage à 49,99 $ et 99,99 $, et 51 coffrets au total, de 34,99 $ à 249,99 $.",
-      "en": "The Bella Bay $250 Makeup Gift Set is $249.99: the most beautiful beauty gift in the boutique, to give or to treat yourself. We also have makeup baskets at $49.99 and $99.99, and 51 gift sets in total, from $34.99 to $249.99."
+      "fr": "Le Coffret Cadeau Maquillage 250 $ Bella Bay est à 249,99 $ : le plus beau cadeau beauté de la boutique, pour offrir ou s'offrir. Nous avons aussi les paniers maquillage à 49,99 $ et 99,99 $, et 58 coffrets au total, de 34,99 $ à 249,99 $.",
+      "en": "The Bella Bay $250 Makeup Gift Set is $249.99: the most beautiful beauty gift in the boutique, to give or to treat yourself. We also have makeup baskets at $49.99 and $99.99, and 58 gift sets in total, from $34.99 to $249.99."
     },
     "p": [
       "bb-panier-maquillage-250",
@@ -4971,8 +4973,8 @@ var BB_AI_KB = [
       "straight"
     ],
     "a": {
-      "fr": "La Mèche Straight 28 pouces Bella Bay est à 179,99 $ : notre plus longue mèche, en 100 % cheveux humains, pour un effet longueur spectaculaire. Nos mèches existent de 16 à 32 pouces, en Straight, Body Wave et Deep Wave.",
-      "en": "The Bella Bay Straight 28-inch weft is $179.99: our longest weft, in 100% human hair, for a spectacular length effect. Our wefts come from 16 to 32 inches, in Straight, Body Wave and Deep Wave."
+      "fr": "La Mèche Straight 28 pouces Bella Bay est à 179,99 $, en 100 % cheveux humains, pour un effet longueur spectaculaire. Nos mèches existent de 16 à 32 pouces, en Straight, Body Wave et Deep Wave.",
+      "en": "The Bella Bay Straight 28-inch weft is $179.99, in 100% human hair, for a spectacular length effect. Our wefts come from 16 to 32 inches, in Straight, Body Wave and Deep Wave."
     },
     "p": [
       "bb-ext-weft-straight-28"
@@ -5065,8 +5067,8 @@ var BB_AI_KB = [
       "tva"
     ],
     "a": {
-      "fr": "Les prix sont en dollars canadiens et aucune taxe n'est facturée sur le site aujourd'hui. Les droits de douane et taxes éventuels à l'arrivée dans ton pays sont à la charge de la cliente et payables à la livraison.",
-      "en": "Prices are in Canadian dollars and no tax is charged on the site today. Any customs duties and taxes on arrival in your country are the customer's responsibility and payable on delivery."
+      "fr": "Les prix affichés sur les fiches sont avant taxes. Au panier, on ajoute la TPS (5 %) puis la TVQ (9,975 %, calculée sur le montant incluant la TPS, comme au Québec), sur le montant après le code BELLA. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais, TPS, TVQ et total — dans ton panier avant de payer.",
+      "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay."
     },
     "p": []
   }
