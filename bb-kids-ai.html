@@ -1443,9 +1443,9 @@ LANCEURS.mer = function(){
     + '<div class="mer-vague" style="top:44%"></div>'
     + '<div class="mer-vague" style="top:49%;opacity:.55"></div>'
     + '<div style="position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(#f9e2a8,#eecf87)"></div>'
-    + '<div id="mer-bb" style="position:absolute;bottom:8px;left:46%;width:92px;height:92px;z-index:3;filter:drop-shadow(0 6px 8px rgba(91,35,51,.3))">'
-    + '<img src="img/mascotte-coquillage-bb-finale.webp" alt="BB, la coquille de nacre" style="width:100%;height:100%;object-fit:contain;border-radius:50%" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'
-    + '<span style="display:none;font-size:84px;line-height:92px">🐚</span></div>'
+    + '<div id="mer-bb" style="position:absolute;bottom:8px;left:46%;width:110px;height:110px;z-index:3;filter:drop-shadow(0 6px 8px rgba(91,35,51,.3))">'
+    + '<img src="img/mascotte-bb-sans-fond.webp" alt="BB, la coquille de nacre" style="width:100%;height:100%;object-fit:contain;transform-origin:50% 100%" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'
+    + '<span style="display:none;font-size:100px;line-height:110px">🐚</span></div>'
     + '<div id="mer-tresor" style="position:absolute;font-size:38px;line-height:1;z-index:2"></div></div>'
     + '<div id="mer-progres" style="font-size:18px;font-weight:700;margin:10px 0 4px">⭐ 0 / 10 trésors</div>'
     + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">'
@@ -1453,12 +1453,14 @@ LANCEURS.mer = function(){
     + '<button type="button" class="btn-action" id="mer-saut" aria-label="Sauter" style="min-width:120px;font-size:1.15rem">⬆ Sauter</button>'
     + '<button type="button" class="btn-action" id="mer-droite" aria-label="Courir à droite" style="min-width:84px;font-size:1.3rem">▶</button></div>';
   var bb = document.getElementById("mer-bb");
+  var bbImg = bb.querySelector("img");
   var tresorEl = document.getElementById("mer-tresor");
   var progresEl = document.getElementById("mer-progres");
-  var x = 46, y = 0, vy = 0, auSol = true, dir = 0, score = 0, fini = false, tresorX = 70, tresorHaut = false;
+  var x = 46, y = 0, vy = 0, auSol = true, dir = 0, score = 0, fini = false, tresorX = 70, tresorHaut = false, phase = 0;
+  function maxX(){ var sc = document.getElementById("mer-scene"); if(!sc || !sc.clientWidth) return 86; return Math.max(20, 100 - (bb.offsetWidth / sc.clientWidth) * 100 - 1); }
   function placerTresor(){
     tresorHaut = (score % 3 === 2);
-    tresorX = 8 + Math.random() * 78;
+    tresorX = 8 + Math.random() * Math.max(10, maxX() - 10);
     tresorEl.textContent = TRESORS[score % TRESORS.length];
     tresorEl.style.left = tresorX + "%";
     tresorEl.style.bottom = (tresorHaut ? 118 : 18) + "px";
@@ -1467,9 +1469,14 @@ LANCEURS.mer = function(){
   function boucle(){
     if(!document.getElementById("mer-scene")){ retirerClavierMer(); return; }
     if(fini) return;
-    x += dir * 0.9; if(x < 2) x = 2; if(x > 86) x = 86;
+    x += dir * 0.9; if(x < 2) x = 2; var mx = maxX(); if(x > mx) x = mx;
     if(!auSol){ y += vy; vy -= 1.6; if(y <= 0){ y = 0; vy = 0; auSol = true; } }
     bb.style.left = x + "%"; bb.style.bottom = (8 + y) + "px";
+    if(bbImg){
+      if(!auSol){ bbImg.style.transform = "rotate(" + (dir * 4) + "deg)"; }
+      else if(dir !== 0){ phase += 0.35; bbImg.style.transform = "translateY(" + (-Math.abs(Math.sin(phase)) * 5).toFixed(1) + "px) rotate(" + (Math.sin(phase) * 3).toFixed(2) + "deg)"; }
+      else if(bbImg.style.transform){ bbImg.style.transform = ""; }
+    }
     if(Math.abs(tresorX - x) < 9 && (!tresorHaut || y > 45)){
       score++; SONS.pop();
       progresEl.textContent = "⭐ " + score + " / " + TOTAL + " trésors";
