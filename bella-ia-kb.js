@@ -4450,5 +4450,18 @@ var BB_AI_KB = [
     "p": [
       "bb-mascara"
     ]
+  },
+  {
+    "k": [
+      "taxe",
+      "taxes",
+      "tps",
+      "tvq"
+    ],
+    "a": {
+      "fr": "Les prix affichés sur les fiches sont avant taxes. Au panier, on ajoute la TPS (5 %) puis la TVQ (9,975 %, calculée sur le montant incluant la TPS, comme au Québec), sur le montant après le code BELLA. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais, TPS, TVQ et total — dans ton panier avant de payer.",
+      "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay."
+    },
+    "p": []
   }
 ];

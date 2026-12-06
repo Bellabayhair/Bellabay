@@ -30,11 +30,11 @@
         registre des produits personnalisés dans localStorage
         (clé bbCustomProductsV1).
 
-   TAXES : aucune taxe n'est ajoutée. Le champ tax_total est présent à 0,00
-   dans la ventilation PayPal, comme EMPLACEMENT documenté : la question
-   TPS/TVQ est une décision commerciale de Bella, pas un choix du module.
-   L'enregistrement porte le champ « taxesApplicables » à 0, marqué
-   « en attente de décision de Bella (TPS/TVQ) » — jamais inventé.
+   TAXES (5 déc. 2026, décision de Bella) : TPS 5 % + TVQ 9,975 % ajoutées
+   au panier, calculées sur le montant après rabais BELLA, chaque taxe
+   arrondie au cent près. Le champ tax_total de la ventilation PayPal porte
+   le total des deux taxes ; l'enregistrement détaille TPS et TVQ
+   séparément (champs tps / tvq / taxesApplicables). Livraison gratuite : 0 $.
 
    VÉRIFICATION : chaque enregistrement est comparé aux détails réellement
    capturés par PayPal (montant, devise, statut, identifiants) et porte un
@@ -106,6 +106,8 @@
         (cart || []).forEach(function (l) {
             var p = find(l.id);
             if (!p) { unresolved.push(l.id); return; }
+            /* Sur demande (contactOnly, ex. BaBylissPRO) : jamais dans un paiement PayPal — exclu silencieusement (panier conservé d'avant le retrait). */
+            if (p.contactOnly) { return; }
             lines.push({ id: l.id, qty: Math.max(1, parseInt(l.qty, 10) || 1), product: p });
         });
         return { lines: lines, unresolved: unresolved };
@@ -114,11 +116,16 @@
     /* ---------- Totaux : réplique exacte de la logique du site -------------
        Site : cartSubtotal() = Σ priceCAD × qty (flottant)
               cartDiscount() = bbPromo === 'BELLA' ? sous-total × 0,10 : 0
-              cartTotal()    = sous-total − rabais ; livraison 0 ; taxe 0.
-       On calcule en cents pour la ventilation, et on réconcilie avec le
-       total flottant du site (ou opts.expectedTotal = cartTotal() réel) :
-       en cas d'écart d'arrondi d'un cent, c'est la ligne « rabais » qui
-       absorbe la différence — la ventilation tombe alors TOUJOURS juste.   */
+              cartTotal()    = (sous-total − rabais) + TPS 5 % + TVQ 9,975 %,
+                               TPS sur la base après rabais, TVQ sur le montant incluant la TPS
+                               (règle Revenu Québec), arrondies au
+                               cent près ; livraison gratuite (0 $).
+       On calcule en cents pour la ventilation ; en cas d'écart d'arrondi
+       d'un cent sur le flottant du site, c'est la ligne « rabais » qui
+       absorbe la différence — la ventilation tombe alors TOUJOURS juste.
+       Si opts.expectedTotal (cartTotal() du site) diffère du total calculé,
+       on signale l'écart par onWarning, sans forcer la ventilation : le
+       montant PayPal doit égaler la somme de sa ventilation.               */
     function computeTotals(lines, opts) {
         opts = opts || {};
         var promo = (opts.promo != null ? opts.promo : (opts.promoCode || '')).toString().toUpperCase() === 'BELLA';
@@ -128,27 +135,39 @@
             subtotalFloat += l.product.priceCAD * l.qty;
         });
         var discountFloat = promo ? subtotalFloat * 0.10 : 0;
-        var siteTotalStr = (typeof opts.expectedTotal === 'number')
-            ? opts.expectedTotal.toFixed(2)
-            : (subtotalFloat - discountFloat).toFixed(2);
-        var targetCents = toCents(parseFloat(siteTotalStr));
+        var baseCents = toCents(subtotalFloat - discountFloat);  /* base taxable, après rabais */
         var discountCents = 0;
         if (promo && itemTotalCents > 0) {
-            discountCents = itemTotalCents - targetCents;   /* réconciliation exacte */
-            if (discountCents < 0) {                        /* garde-fou théorique */
+            discountCents = itemTotalCents - baseCents;         /* réconciliation exacte */
+            if (discountCents < 0) {                            /* garde-fou théorique */
                 discountCents = Math.round(itemTotalCents * 0.10);
-                targetCents = itemTotalCents - discountCents;
+                baseCents = itemTotalCents - discountCents;
             }
         } else {
-            targetCents = itemTotalCents;                   /* sans promo : somme exacte en cents */
+            baseCents = itemTotalCents;                         /* sans promo : somme exacte en cents */
+        }
+        /* TPS 5 % sur la base après rabais ; TVQ 9,975 % sur le montant incluant
+           la TPS (règle Revenu Québec), arrondies au cent
+           près, ligne par ligne. Livraison gratuite : 0 $ (aucun montant à taxer). */
+        var tpsCents = Math.round(baseCents * 0.05);
+        var tvqCents = Math.round((baseCents + tpsCents) * 0.09975);
+        var taxCents = tpsCents + tvqCents;
+        var totalCents = baseCents + taxCents;                  /* livraison 0 */
+        if (typeof opts.expectedTotal === 'number') {
+            var expectedCents = toCents(opts.expectedTotal);
+            if (expectedCents !== totalCents) {
+                warn(opts, 'Total du panier du site (' + fmtFR(expectedCents) + ' CAD) ≠ total calculé (' + fmtFR(totalCents) + ' CAD) — écart d’arrondi possible.');
+            }
         }
         return {
             promo: promo,
             itemTotalCents: itemTotalCents,
             discountCents: discountCents,
             shippingCents: 0,                               /* livraison gratuite affichée */
-            taxCents: 0,                                    /* emplacement TPS/TVQ : décision de Bella */
-            totalCents: targetCents
+            tpsCents: tpsCents,
+            tvqCents: tvqCents,
+            taxCents: taxCents,
+            totalCents: totalCents
         };
     }
 
@@ -373,7 +392,9 @@
             codePromo: totals.promo ? 'BELLA' : '',
             livraison: fromCents(totals.shippingCents),
             taxe: fromCents(totals.taxCents),
-            taxesApplicables: { montant: 0, statut: 'en attente de décision de Bella (TPS/TVQ)' },
+            tps: fromCents(totals.tpsCents),
+            tvq: fromCents(totals.tvqCents),
+            taxesApplicables: { tps: fromCents(totals.tpsCents), tvq: fromCents(totals.tvqCents), montant: fromCents(totals.taxCents), statut: 'TPS 5 % + TVQ 9,975 % sur le montant après rabais (TVQ sur le montant incluant la TPS)' },
             total: fromCents(totalPayeCents),
             totalPanierCalcule: fromCents(totals.totalCents),
             ecartMontant: totalPayeCents !== totals.totalCents,
@@ -444,7 +465,13 @@
         L.push('Sous-total : ' + fmtFR(toCents(order.sousTotal)) + ' CAD');
         if (order.rabais > 0) { L.push('Rabais' + (order.codePromo ? ' (' + order.codePromo + ' -10 %)' : '') + ' : −' + fmtFR(toCents(order.rabais)) + ' CAD'); }
         L.push('Livraison : Gratuite');
-        if (order.taxe > 0) { L.push('Taxes : ' + fmtFR(toCents(order.taxe)) + ' CAD'); }
+        if (order.taxe > 0) {
+            if (order.tps != null && order.tvq != null) {
+                L.push('TPS (5 %) : ' + fmtFR(toCents(order.tps)) + ' CAD');
+                L.push('TVQ (9,975 %) : ' + fmtFR(toCents(order.tvq)) + ' CAD');
+            }
+            L.push('Taxes : ' + fmtFR(toCents(order.taxe)) + ' CAD');
+        }
         L.push('TOTAL PAYÉ : ' + fmtFR(toCents(order.total)) + ' ' + order.devise);
         L.push('');
         L.push('PRÉPARATION :');
@@ -487,6 +514,15 @@
         var rabaisRow = order.rabais > 0
             ? '<p style="margin:2px 0;font-size:14px;color:#5b2333;">Rabais' + (order.codePromo ? ' (' + escapeHtml(order.codePromo) + ' −10 %)' : '') + ' : −' + escapeHtml(fmtFR(toCents(order.rabais))) + '</p>'
             : '';
+        var taxesRow = '';
+        if (order.taxe > 0) {
+            if (order.tps != null && order.tvq != null) {
+                taxesRow = '<p style="margin:2px 0;font-size:14px;">TPS (5 %) : ' + escapeHtml(fmtFR(toCents(order.tps))) + '</p>'
+                    + '<p style="margin:2px 0;font-size:14px;">TVQ (9,975 %) : ' + escapeHtml(fmtFR(toCents(order.tvq))) + '</p>';
+            } else {
+                taxesRow = '<p style="margin:2px 0;font-size:14px;">Taxes : ' + escapeHtml(fmtFR(toCents(order.taxe))) + '</p>';
+            }
+        }
         return '<div style="background:linear-gradient(135deg,#fdf2f5,#fffaf0);border:1.5px solid #c9a45c;border-radius:14px;padding:20px 16px;margin-top:14px;color:#5b2333;">'
             + '<div style="font-size:34px;line-height:1;text-align:center;">\uD83D\uDC1A\u2728</div>'
             + '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:24px;margin:8px 0 4px;text-align:center;">Paiement reçu — merci !</h3>'
@@ -498,6 +534,7 @@
             + '<div style="margin-top:10px;">'
             + '<p style="margin:2px 0;font-size:14px;">Sous-total : ' + escapeHtml(fmtFR(toCents(order.sousTotal))) + '</p>'
             + rabaisRow
+            + taxesRow
             + '<p style="margin:2px 0;font-size:14px;">Livraison : Gratuite</p>'
             + '<p style="margin:2px 0;font-size:16px;"><strong>Total payé : ' + escapeHtml(fmtFR(toCents(order.total))) + ' ' + escapeHtml(order.devise) + '</strong></p>'
             + '</div>'
