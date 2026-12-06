@@ -5927,7 +5927,6 @@
                 price: "91,97 $ CAD",
                 img: bbImgs.img8
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -5954,7 +5953,6 @@
                 price: "72,97 $ CAD (Code BELLA)",
                 img: bbImgs.img29
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -5968,7 +5966,6 @@
                 price: "58,98 $ CAD (Code BELLA)",
                 img: bbImgs.img8
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -5995,7 +5992,6 @@
                 price: "42,98 $ CAD (Code BELLA)",
                 img: "https://bellabay.ca/img/img50.jpg"
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -6009,7 +6005,6 @@
                 price: "49,98 $ CAD (Code BELLA)",
                 img: "https://bellabay.ca/img/img53.jpg"
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -6023,7 +6018,6 @@
                 price: "192,92 $ CAD (Code BELLA)",
                 img: "https://bellabay.ca/img/img56.jpg"
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -6037,7 +6031,6 @@
                 price: "47,98 $ CAD (Code BELLA)",
                 img: "https://bellabay.ca/img/img49.jpg"
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -6051,7 +6044,6 @@
                 price: "44,98 $ CAD (Code BELLA)",
                 img: "https://bellabay.ca/img/img55.jpg"
             },
-,
             {
                 brand: "BELLA BAY",
                 category: "bella-bay",
@@ -7705,11 +7697,11 @@
         let bbCart = [];
         try { bbCart = JSON.parse(localStorage.getItem('bbCart') || '[]'); } catch(e) { bbCart = []; }
         /* BaBylissPRO sur demande (contactOnly) : retirer du panier tout article ajouté avant le retrait (panier conservé d'une visite précédente). */
-        try { bbCart = bbCart.filter(function(l){ var pp = null; try { pp = bbProducts.find(function(x){ return x.id === l.id; }); } catch(e){} return !pp || !pp.contactOnly; }); } catch(e){}
+        try { bbCart = bbCart.filter(function(l){ var pp = null; try { pp = bbProducts.find(function(x){ return x && x.id === l.id; }); } catch(e){} return !pp || !pp.contactOnly; }); } catch(e){}
         function bbMoney(n){ return n.toFixed(2).replace('.', ',') + ' $ CAD'; }
         const bbCustomProducts = {};
         if(typeof bbLoadCustomProducts === 'function'){ bbLoadCustomProducts(bbCustomProducts); }
-        function bbFindProduct(id){ return bbProducts.find(p => p.id === id) || bbExtProducts[id] || bbCustomProducts[id] || null; }
+        function bbFindProduct(id){ return bbProducts.find(p => p && p.id === id) || bbExtProducts[id] || bbCustomProducts[id] || null; }
         function addToCart(id){ const p = bbFindProduct(id); if(!p || p.contactOnly) return; /* contactOnly (BaBylissPRO, sur demande) : jamais au panier */ const line = bbCart.find(l => l.id === id); if(line){ line.qty += 1; } else { bbCart.push({id:id, qty:1}); } saveCart(); toggleCart(true);
             /* LOT 4 — Mesure : ajout au panier (tous les boutons « + Panier » passent ici). */
             if(typeof bbTrackAddToCart === 'function'){ try { bbTrackAddToCart(p, 1); } catch(e) {} } }
