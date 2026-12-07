@@ -1282,11 +1282,11 @@
   <p style="letter-spacing:3px;text-transform:uppercase;color:#c9a45c;font-weight:700;font-size:11.5px;margin:0 0 10px;">🎓 Bella Bay Academy · Québec, Canada</p>
   <h2 style="font-family:Georgia,'Times New Roman',serif;color:#fff;font-size:30px;margin:0 0 8px;">Apprends le métier. <span style="color:#e75480;">Deviens professionnelle.</span></h2>
   <p style="font-style:italic;color:#ead9c2;font-size:18px;margin:0 0 12px;">« Former la prochaine génération de professionnels de la beauté. »</p>
-  <p style="max-width:760px;margin:0 auto 8px;color:#f3dde4;font-size:15px;">32 cours en coiffure, esthétique et gestion d'entreprise de beauté — 884 heures de formation interne, avec manuels complets et trousses de matériel. Manuels PDF dès 49&nbsp;$.</p>
+  <p style="max-width:760px;margin:0 auto 8px;color:#f3dde4;font-size:15px;">32 cours en coiffure, esthétique et maquillage — programme complet de 500 heures de formation en ligne, avec manuels complets et trousses de matériel. Manuels PDF dès 69&nbsp;$.</p>
   <p style="max-width:760px;margin:0 auto 18px;color:#f3dde4;font-size:13px;">Certifications internes Bella Bay Academy seulement — aucun permis du ministère de l'Éducation du Québec à ce jour, aucun diplôme gouvernemental reconnu (ex.&nbsp;DEP) offert pour le moment.</p>
   <p style="margin:0;">
     <a href="academie.html" style="display:inline-block;padding:13px 26px;border-radius:999px;background:#c9a45c;color:#241a05;font-weight:700;text-decoration:none;margin:4px 6px;">Voir les formations</a>
-    <a href="academie.html#manuels-licences" style="display:inline-block;padding:13px 26px;border-radius:999px;border:1.5px solid #e75480;color:#ffd9e4;font-weight:700;text-decoration:none;margin:4px 6px;">Acheter un manuel — dès 49&nbsp;$</a>
+    <a href="academie.html#manuels-licences" style="display:inline-block;padding:13px 26px;border-radius:999px;border:1.5px solid #e75480;color:#ffd9e4;font-weight:700;text-decoration:none;margin:4px 6px;">Acheter un manuel — dès 69&nbsp;$</a>
   </p>
 </section>
 
@@ -2108,7 +2108,7 @@
                 <p><strong>Délais confirmés :</strong> livraison normale 7 à 15 jours, express 3 à 5 jours. Stock au Canada : 1 à 9 jours. Expéditions depuis la Chine : 10 à 25 jours à titre indicatif.</p>
                 <p><strong>Frais :</strong> le tarif de la livraison express est confirmé au panier avant le paiement.</p>
                 <p><strong>Suivi :</strong> le suivi se fait par courriel et sur WhatsApp (514-582-2856), avec votre numéro de commande PayPal.</p>
-                <p><strong>Taxes :</strong> TPS (5 %) et TVQ (9,975 %) calculées au panier, sur le montant après le rabais BELLA.</p>
+                <p><strong>Taxes :</strong> aucune taxe ajoutée : Bella Bay est présentement un petit fournisseur sans numéros de TPS ni de TVQ — aucune TPS ni TVQ n'est facturée pour l'instant.</p>
                 <p><strong>Douane :</strong> les droits de douane et les taxes de votre pays, s'il y en a, sont à votre charge et sont payables à la livraison. Vérifiez la réglementation de votre pays avant de commander.</p>
                 <p><strong>Produits sur commande :</strong> certains produits (bijoux, produits CJ) prennent 7 à 15 jours — le délai exact est indiqué sur chaque fiche produit.</p>
             </div>
@@ -2377,7 +2377,7 @@
             <div style="max-width:720px;margin:0 auto;color:#5b2333;font-size:15px;line-height:1.8;">
                 <p><strong>Vendeur :</strong> Bella Bay, entreprise enregistrée au Québec, boutique en ligne bellabay.ca, Québec, Canada. Contact : bellabay.coiffure@gmail.com, WhatsApp 514-582-2856.</p>
                 <p><strong>Prix :</strong> tous les prix sont affichés en dollars canadiens (CAD). Le code BELLA donne −10 % sur tout le panier.</p>
-                <p><strong>Taxes :</strong> TPS (5 %) et TVQ (9,975 %) calculées au panier, sur le montant après le rabais BELLA (le cas échéant). Le total affiché au panier inclut les taxes. La livraison est gratuite.</p>
+                <p><strong>Taxes :</strong> aucune taxe ajoutée : Bella Bay est présentement un petit fournisseur sans numéros de TPS ni de TVQ — aucune TPS ni TVQ n'est facturée pour l'instant. Le total affiché au panier est le montant à payer. La livraison est gratuite.</p>
                 <p><strong>Commande et paiement :</strong> le paiement se fait par PayPal (carte de crédit ou de débit acceptée via PayPal, sans compte PayPal nécessaire). Le paiement n'est jamais marqué comme payé s'il échoue. Après le paiement, votre commande est confirmée automatiquement : le paiement PayPal est capturé et votre commande est enregistrée. Une question ? Écrivez-nous sur WhatsApp au 514-582-2856 — Bella Bay prépare ensuite votre colis.</p>
                 <p><strong>Disponibilité :</strong> les produits sont vendus sans stock, en expédition directe. Certains produits sur commande prennent 7 à 15 jours — le délai exact est indiqué sur chaque fiche produit.</p>
                 <p><strong>Retours et remboursements :</strong> voir la politique de retours — 14 jours après réception. Pour un changement d'idée : crédit en boutique du même montant, aucun argent remis. Pour un article endommagé, défectueux ou une erreur de notre part : échange, crédit complet ou remboursement, selon votre choix. Les boucles d'oreilles (hygiène) et les articles personnalisés ne sont ni repris ni échangés.</p>
@@ -7746,20 +7746,24 @@
         let bbPromo = '';
         try { if(localStorage.getItem('bbPromo') === 'BELLA'){ bbPromo = 'BELLA'; } } catch(e) {}
         function cartDiscount(){ return bbPromo === 'BELLA' ? cartSubtotal() * 0.10 : 0; }
-        /* ---- Taxes TPS (5 %) + TVQ (9,975 %) — ajoutées au panier seulement (5 déc. 2026).
-           Base taxable = sous-total moins rabais BELLA ; TPS (5 %) sur la base, TVQ (9,975 %) sur le montant incluant la TPS (regle Revenu Quebec) ; chaque taxe est arrondie
-           au cent près, en cents entiers (pas d'erreur de flottant). Les prix des
-           fiches produits ne changent pas. Livraison gratuite : aucun montant à taxer. */
-        var BB_TPS_RATE = 0.05;
-        var BB_TVQ_RATE = 0.09975;
+        /* ---- Taxes — petit fournisseur (7 déc. 2026) : AUCUNE TPS ni TVQ facturée
+           en attendant l'inscription aux fichiers de TPS/TVQ. Taux à 0 : le total
+           à payer = sous-total moins rabais BELLA, sans aucune taxe ajoutée.
+           Formules officielles Revenu Québec (aide-mémoire IN-256) pour la
+           réactivation, quand Bella Bay détiendra des numéros de TPS/TVQ :
+           TPS = base × 5 % ; TVQ = base × 9,975 % (TVQ sur le montant EXCLUANT
+           la TPS — l'ancienne mention « TVQ sur le montant incluant la TPS »
+           était fausse). Ne pas réactiver sans l'autorisation de Bella. */
+        var BB_TPS_RATE = 0;
+        var BB_TVQ_RATE = 0;
         function cartBaseCents(){ return Math.round((cartSubtotal() - cartDiscount()) * 100); }
         function cartTPSCents(){ return Math.round(cartBaseCents() * BB_TPS_RATE); }
-        function cartTVQCents(){ return Math.round((cartBaseCents() + cartTPSCents()) * BB_TVQ_RATE); }
+        function cartTVQCents(){ return Math.round(cartBaseCents() * BB_TVQ_RATE); }
         function cartTaxCents(){ return cartTPSCents() + cartTVQCents(); }
         function cartTPS(){ return cartTPSCents() / 100; }
         function cartTVQ(){ return cartTVQCents() / 100; }
         function cartTaxes(){ return cartTaxCents() / 100; }
-        function cartTotal(){ return (cartBaseCents() + cartTaxCents()) / 100; }
+        function cartTotal(){ return cartBaseCents() / 100; } /* zéro taxe : total = base après rabais */
         function applyPromo(){
             const input = document.getElementById('bbPromoInput');
             const msg = document.getElementById('bbPromoMsg');
@@ -7840,7 +7844,7 @@
             const tvqRow = document.getElementById('bbCartTvqRow');
             const tpsEl = document.getElementById('bbCartTps');
             const tvqEl = document.getElementById('bbCartTvq');
-            const showTaxes = cartSubtotal() > 0;
+            const showTaxes = false; /* petit fournisseur : aucune taxe facturée en attendant l'inscription TPS/TVQ (7 déc. 2026) */
             if(tpsRow){ tpsRow.style.display = showTaxes ? 'flex' : 'none'; }
             if(tvqRow){ tvqRow.style.display = showTaxes ? 'flex' : 'none'; }
             if(tpsEl){ tpsEl.textContent = bbMoney(cartTPS()); }
@@ -8220,9 +8224,9 @@
             var n = 0, sub = 0;
             bbCart.forEach(function(l){ var p = bbFindProduct(l.id); if(p){ n += l.qty; sub += p.priceCAD * l.qty; } });
             /* Lot 7 (fusion Lot 6 + Optimisation Bella IA 5 déc. 2026) : le total
-               annoncé est le total À PAYER du panier — cartTotal() inclut la
-               remise BELLA puis TPS (5 %) et TVQ (9,975 %). Avant, le chat
-               annonçait 17,10 $ (hors taxes) au lieu de 19,75 $. */
+               annoncé est le total À PAYER du panier — cartTotal() = sous-total
+               moins remise BELLA, aucune taxe ajoutée (petit fournisseur,
+               7 déc. 2026). */
             var disc = 0, tps = 0, tvq = 0;
             try { disc = (typeof cartDiscount === 'function') ? cartDiscount() : (bbPromo === 'BELLA' ? sub * 0.10 : 0); } catch(e){ disc = (bbPromo === 'BELLA' ? sub * 0.10 : 0); }
             try { tps = (typeof cartTPS === 'function') ? cartTPS() : 0; } catch(e){ tps = 0; }
@@ -9695,10 +9699,10 @@ bbAiCartRecap = function(){
            pour un panier a 17,10 $. */
         var total = sub;
         try { total = cartTotal(); } catch(e){}
-        /* Lot 7 : remise et taxes lues sur le panier (cartDiscount / cartTPS /
-           cartTVQ) — le total reste cartTotal(), taxes incluses. Avant, la
-           remise calculée (sous-total − total TTC) était négative et le
-           détail ne s'affichait jamais. */
+        /* Lot 7 : remise lue sur le panier (cartDiscount) — le total reste
+           cartTotal(), sans aucune taxe ajoutée (petit fournisseur,
+           7 déc. 2026). Les lignes TPS/TVQ ne s'affichent que si
+           cartTPS()/cartTVQ() > 0. */
         var disc = 0, tps = 0, tvq = 0;
         try { disc = (typeof cartDiscount === 'function') ? cartDiscount() : (bbPromo === 'BELLA' ? sub * 0.10 : 0); } catch(e){ disc = (bbPromo === 'BELLA' ? sub * 0.10 : 0); }
         try { tps = (typeof cartTPS === 'function') ? cartTPS() : 0; } catch(e){ tps = 0; }
