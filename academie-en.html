@@ -1222,7 +1222,7 @@ footer a{color:var(--or-pale)}
 <section class="bloc" id="tarifs">
   <div class="wrap">
     <h2>Fees</h2>
-    <p class="lead">Our official fees. GST and QST included — prices shown in Canadian dollars (CAD), taxes included. Payment by PayPal. Manuals are delivered as PDFs by email after payment confirmation. Enrol in the programme or a single training via the <a href="#inscription">Enrolment</a> section.</p>
+    <p class="lead">Our official fees. Prices shown in Canadian dollars (CAD), taxes not included for now — Bella Bay is a small supplier without GST/QST numbers at this time. Payment by PayPal. Manuals are delivered as PDFs by email after payment confirmation. Enrol in the programme or a single training via the <a href="#inscription">Enrolment</a> section.</p>
     <div class="grid">
       <article class="cours encadre or">
         <span class="badge-star">⭐ Featured offer — save $500</span>
@@ -1284,8 +1284,59 @@ footer a{color:var(--or-pale)}
         </ul>
         <p class="vente-prix">$997 <small>CAD</small></p>
         <p class="note">💎 The 21 modules at $69 would be $1,449 — the complete programme at $997 saves you $452.</p>
-        <p><a class="mini-btn" href="#inscription">⭐ Enrol — Video Training</a></p>
+        <p><a class="mini-btn" href="#acheter-video">🔒 Buy the video training</a></p>
       </article>
+    </div>
+    <div class="encadre or" id="acheter-video" style="margin-top:14px">
+      <h3>🔒 Buy the video training — Locked access 💎⭐</h3>
+      <p><strong>🔒 Locked access — payment is required to unlock the training.</strong> Without payment, the full videos stay locked: only the free excerpts are visible on YouTube.</p>
+      <p>21 video modules, well explained and easy to understand: every category is explained with visuals — a mannequin head showing the procedures, techniques and angles — so you can <strong>watch, listen and practise at the same time</strong>. Video theory, gestures shown in close-up, guided practice at home on a mannequin head and on a model, assessment by video. 100% online training, in French.</p>
+      <ul class="tarif-inclus">
+        <li>Complete programme: 21 modules — <strong>$997 CAD</strong></li>
+        <li>Single module: <strong>$69 CAD</strong> — choose your module below</li>
+        <li>The 21 modules at $69 would be $1,449 — the complete programme at $997 <strong>saves you $452</strong></li>
+        <li>Fixed prices — the BELLA code does not apply to the video training</li>
+        <li>Taxes not included for now — Bella Bay is a small supplier without GST/QST numbers (registration in progress)</li>
+        <li>Bella Bay Academy internal certification at the end of the complete programme</li>
+      </ul>
+      <p style="margin-top:12px"><strong>🔒 Buy the complete programme — $997 CAD</strong></p>
+      <div id="bbPaypalVideoComplet"></div>
+      <p id="bbPaypalVideoCompletNote" class="note" style="display:none">The PayPal button did not load. You can order on WhatsApp at <a href="https://wa.me/15145822856" target="_blank" rel="noopener">514-582-2856</a> — mention “Complete video training — $997”.</p>
+      <p style="margin-top:16px"><strong>🔒 Buy a single module — $69 CAD</strong></p>
+      <p><label for="bbVideoModuleSelect"><strong>Choose your module:</strong></label></p>
+      <p><select id="bbVideoModuleSelect" style="max-width:100%;padding:10px 12px;border:1.5px solid #c9a45c;border-radius:10px;font-size:15px;background:#fff;color:#5b2333;">
+        <option value="1">Module 1 — Le métier de la beauté</option>
+        <option value="2">Module 2 — Hygiène, sécurité et SIMDUT</option>
+        <option value="3">Module 3 — Observer avant de toucher</option>
+        <option value="4">Module 4 — Shampooing, soins et traitements</option>
+        <option value="5">Module 5 — La coupe : femme et homme, les bases</option>
+        <option value="6">Module 6 — Brushing, mise en plis et mise en forme</option>
+        <option value="7">Module 7 — Coloration, décoloration et balayage : les bases</option>
+        <option value="8">Module 8 — Permanente : survol</option>
+        <option value="9">Module 9 — Extensions, perruques et lissage : survol</option>
+        <option value="10">Module 10 — De la marotte au modèle</option>
+        <option value="11">Module 11 — Soins du visage : le soin de base en 12 étapes</option>
+        <option value="12">Module 12 — Modelage du visage : 6 gestes de détente</option>
+        <option value="13">Module 13 — Épilation à la cire : jambes et aisselles</option>
+        <option value="14">Module 14 — Mains, pieds et ongles : manucure et pédicure de base</option>
+        <option value="15">Module 15 — Soins corporels, modelage et appareils</option>
+        <option value="16">Module 16 — Cils et sourcils : forme, épilation et maquillage</option>
+        <option value="17">Module 17 — Maquillage : jour et soirée</option>
+        <option value="18">Module 18 — La peau et les produits : lire une étiquette, comprendre l'INCI</option>
+        <option value="19">Module 19 — Sécurité, vente-conseil et réglementation</option>
+        <option value="20">Module 20 — Pratique finale guidée à la maison</option>
+        <option value="21">Module 21 — Examen final et attestation</option>
+      </select></p>
+      <p class="note">Training language: French — module titles are shown in French.</p>
+      <div id="bbPaypalVideoModule"></div>
+      <p id="bbPaypalVideoModuleNote" class="note" style="display:none">The PayPal button did not load. You can order on WhatsApp at <a href="https://wa.me/15145822856" target="_blank" rel="noopener">514-582-2856</a> — mention the number of the module you chose (“Module — $69”).</p>
+      <div id="bbVideoSuccess" style="display:none"></div>
+      <p style="margin-top:14px"><strong>🔓 How access is unlocked after payment:</strong></p>
+      <p>1. You pay with PayPal (card accepted, no PayPal account needed).<br>
+      2. PayPal confirms your payment and emails you a receipt.<br>
+      3. Bella Bay then emails you the <strong>private links</strong> to your training (complete programme or chosen module) after payment confirmation.<br>
+      4. You watch, listen and practise at the same time, at your own pace.</p>
+      <p class="note">💎 There is <strong>no instant automatic unlock</strong>: the site does not create an account and unlocks nothing by itself. Private links are only sent after payment confirmation. Keep your PayPal order number. Links are personal: please do not share them. Questions? WhatsApp: <a href="https://wa.me/15145822856" target="_blank" rel="noopener">514-582-2856</a> — email: <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a>.</p>
     </div>
     <p style="margin-top:14px">💎 The 3 trainings bought separately: $4,500 + $3,500 + $2,500 = <strong>$10,500</strong>. The complete programme at <strong>$10,000</strong> therefore <strong>saves you $500</strong>. ⭐</p>
     <div class="encadre or" style="margin-top:14px">
@@ -1394,6 +1445,111 @@ footer a{color:var(--or-pale)}
       });
     });
   });
+})();
+</script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q&currency=CAD&intent=capture"></script>
+<script>
+// Buying the Bella Bay Academy video training — direct PayPal, same merchant account as the site cart.
+// Fixed prices: complete programme $997, single module $69 — taxes not included for now
+// (small supplier, GST/QST registration in progress). The BELLA code does not apply to the
+// video training. Manual delivery: private links are emailed after payment confirmation —
+// no instant automatic unlock.
+(function(){
+  var CAD = 'CAD';
+  var WHATSAPP = 'https://wa.me/15145822856';
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function showSuccess(html){ var box = document.getElementById('bbVideoSuccess'); if(!box) return; box.style.display = 'block'; box.innerHTML = html; box.scrollIntoView({behavior:'smooth', block:'center'}); }
+  function successHtml(orderId, label, email){
+    var h = '<div style="background:linear-gradient(135deg,#fdf2f5,#fffaf0);border:1.5px solid #c9a45c;border-radius:14px;padding:20px 16px;text-align:center;margin-top:14px;">'
+      + '<div style="font-size:34px;line-height:1;">&#128275;&#128142;</div>'
+      + '<h3 style="font-family:\'Cormorant Garamond\',serif;color:#5b2333;font-size:24px;margin:8px 0 4px;">Payment received — thank you!</h3>'
+      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">Your PayPal payment was received for: <strong>' + esc(label) + '</strong>.</p>'
+      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">PayPal order: <strong>' + esc(orderId) + '</strong>' + (email ? ' &middot; PayPal email: <strong>' + esc(email) + '</strong>' : '') + '</p>'
+      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">Bella Bay will email you the <strong>private links</strong> to your training after payment confirmation. There is no instant automatic unlock: keep your order number.</p>'
+      + '<p style="color:#766d70;font-size:13px;line-height:1.6;margin:0;">If the email on your PayPal account is not where you want to receive the links, write to us right away on <a href="' + WHATSAPP + '" target="_blank" rel="noopener" style="color:#d63384;font-weight:600;">WhatsApp: 514-582-2856</a> with your PayPal order number.</p>'
+      + '</div>';
+    return h;
+  }
+  function saveRecord(rec){
+    try {
+      var list = JSON.parse(localStorage.getItem('bbVideoOrdersV1') || '[]');
+      list.push(rec);
+      localStorage.setItem('bbVideoOrdersV1', JSON.stringify(list));
+    } catch(e){}
+  }
+  function failHtml(msg){
+    showSuccess('<div style="background:#fdf2f5;border:1.5px solid #c9a45c;border-radius:14px;padding:20px 16px;text-align:center;margin-top:14px;">'
+      + '<h3 style="font-family:\'Cormorant Garamond\',serif;color:#5b2333;font-size:22px;margin:0 0 6px;">The payment did not go through</h3>'
+      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">' + esc(msg) + ' <strong>No amount was charged and your access is not unlocked.</strong></p>'
+      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0;"><a href="' + WHATSAPP + '" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#ffffff;padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;">Ask for help on WhatsApp</a></p>'
+      + '</div>');
+  }
+  function renderButtons(){
+    if(!window.paypal){
+      var n1 = document.getElementById('bbPaypalVideoCompletNote');
+      var n2 = document.getElementById('bbPaypalVideoModuleNote');
+      if(n1) n1.style.display = 'block';
+      if(n2) n2.style.display = 'block';
+      return;
+    }
+    paypal.Buttons({
+      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+      createOrder: function(data, actions){
+        return actions.order.create({
+          application_context: { shipping_preference: 'NO_SHIPPING' },
+          purchase_units: [{
+            description: 'Bella Bay Academy YouTube video training \u2014 21 modules',
+            custom_id: 'VIDEO-COMPLET-21',
+            items: [{ name: 'Bella Bay Academy YouTube video training \u2014 21 modules', unit_amount: { currency_code: CAD, value: '997.00' }, quantity: '1' }],
+            amount: { currency_code: CAD, value: '997.00', breakdown: { item_total: { currency_code: CAD, value: '997.00' }, tax_total: { currency_code: CAD, value: '0.00' } } }
+          }]
+        });
+      },
+      onApprove: function(data, actions){
+        return actions.order.capture().then(function(details){
+          var email = (details.payer && details.payer.email_address) || '';
+          saveRecord({ orderId: details.id, type: 'complet', label: 'Video training \u2014 21 modules (complete programme)', amount: 997, email: email, date: new Date().toISOString() });
+          showSuccess(successHtml(details.id, 'Video training \u2014 21 modules (complete programme) \u2014 $997 CAD', email));
+        }).catch(function(){ failHtml('PayPal could not complete the payment.'); });
+      },
+      onCancel: function(){ failHtml('Payment cancelled.'); },
+      onError: function(){ failHtml('An error happened during the payment.'); }
+    }).render('#bbPaypalVideoComplet');
+    paypal.Buttons({
+      style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+      createOrder: function(data, actions){
+        var sel = document.getElementById('bbVideoModuleSelect');
+        var opt = sel ? sel.options[sel.selectedIndex] : null;
+        var num = opt ? opt.value : '1';
+        var title = opt ? opt.text : 'Module 1';
+        var name = 'Bella Bay Academy YouTube video training \u2014 ' + title;
+        if(name.length > 127){ name = name.slice(0, 127); }
+        return actions.order.create({
+          application_context: { shipping_preference: 'NO_SHIPPING' },
+          purchase_units: [{
+            description: name,
+            custom_id: 'VIDEO-MODULE-' + ('0' + num).slice(-2),
+            items: [{ name: name, unit_amount: { currency_code: CAD, value: '69.00' }, quantity: '1' }],
+            amount: { currency_code: CAD, value: '69.00', breakdown: { item_total: { currency_code: CAD, value: '69.00' }, tax_total: { currency_code: CAD, value: '0.00' } } }
+          }]
+        });
+      },
+      onApprove: function(data, actions){
+        return actions.order.capture().then(function(details){
+          var sel = document.getElementById('bbVideoModuleSelect');
+          var opt = sel ? sel.options[sel.selectedIndex] : null;
+          var title = opt ? opt.text : 'Module 1';
+          var email = (details.payer && details.payer.email_address) || '';
+          saveRecord({ orderId: details.id, type: 'module', label: 'Video training \u2014 ' + title, amount: 69, email: email, date: new Date().toISOString() });
+          showSuccess(successHtml(details.id, 'Video training \u2014 ' + title + ' \u2014 $69 CAD', email));
+        }).catch(function(){ failHtml('PayPal could not complete the payment.'); });
+      },
+      onCancel: function(){ failHtml('Payment cancelled.'); },
+      onError: function(){ failHtml('An error happened during the payment.'); }
+    }).render('#bbPaypalVideoModule');
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', renderButtons); }
+  else { renderButtons(); }
 })();
 </script>
 </body>
