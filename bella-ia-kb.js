@@ -1746,7 +1746,7 @@ var BB_AI_KB = [
       "bb-coffret-yeux-glamour"
     ]
   },
-  {
+    {
     "k": [
       "maquillage",
       "teint",
@@ -1755,12 +1755,13 @@ var BB_AI_KB = [
       "coffret"
     ],
     "a": {
-      "fr": "Pour un teint parfait, nos coffrets Teint Parfait et Teint Complet réunissent fond de teint, correcteur et poudre en harmonie. Découvre {{p:bb-coffret-teint-parfait}} et {{p:bb-coffret-teint-complet}}.",
-      "en": "For a flawless complexion, our Perfect Complexion and Complete Complexion sets bring together foundation, concealer and powder in harmony. Discover {{p:bb-coffret-teint-parfait}} and {{p:bb-coffret-teint-complet}}."
+      "fr": "Pour un teint parfait, nos coffrets Teint Parfait et Teint Complet réunissent fond de teint, correcteur et poudre en harmonie. Découvre {{p:bb-coffret-teint-parfait}} et {{p:bb-coffret-teint-complet}}. Le Coffret Maquillage Complet à 91,97 $ réunit tout le maquillage en un seul coffret : {{p:bb-coffret-maquillage-complet}}.",
+      "en": "For a flawless complexion, our Perfect Complexion and Complete Complexion sets bring together foundation, concealer and powder in harmony. Discover {{p:bb-coffret-teint-parfait}} and {{p:bb-coffret-teint-complet}}. The Complete Makeup Set at $91.97 brings all your makeup together in one set: {{p:bb-coffret-maquillage-complet}}."
     },
     "p": [
       "bb-coffret-teint-parfait",
-      "bb-coffret-teint-complet"
+      "bb-coffret-teint-complet",
+      "bb-coffret-maquillage-complet"
     ]
   },
   {
@@ -3103,24 +3104,25 @@ var BB_AI_KB = [
       "bb-coffret-trio"
     ]
   },
-  {
+    {
     "k": [
       "coffret",
       "trio",
       "capillaire",
       "shampooing",
-      "cadeau"
-    ,
+      "cadeau",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
-      "fr": "Notre Coffret Cadeau Trio Capillaire contient le Shampooing Daily Repair, le Conditioner Daily Repair et le Conditioner sans rinçage Luxe, dans une belle boîte rose doublée de soie. C'est le cadeau signature Bella Bay. Découvre {{p:bb-coffret-trio}}.",
-      "en": "Our Hair Trio Gift Set contains the Daily Repair Shampoo, Daily Repair Conditioner and Luxe Leave-In Conditioner, in a beautiful pink silk-lined box. It is the signature Bella Bay gift. Discover {{p:bb-coffret-trio}}."
+      "fr": "Notre Coffret Cadeau Trio Capillaire contient le Shampooing Daily Repair, le Conditioner Daily Repair et le Conditioner sans rinçage Luxe, dans une belle boîte rose doublée de soie. C'est le cadeau signature Bella Bay. Découvre {{p:bb-coffret-trio}}. Le Coffret Duo Capillaire à 69,98 $ réunit deux soins capillaires essentiels : {{p:bb-coffret-duo-capillaire}}.",
+      "en": "Our Hair Trio Gift Set contains the Daily Repair Shampoo, Daily Repair Conditioner and Luxe Leave-In Conditioner, in a beautiful pink silk-lined box. It is the signature Bella Bay gift. Discover {{p:bb-coffret-trio}}. The Duo Hair Set at $69.98 brings together two essential hair care products: {{p:bb-coffret-duo-capillaire}}."
     },
     "p": [
-      "bb-coffret-trio"
+      "bb-coffret-trio",
+      "bb-coffret-duo-capillaire"
     ]
   },
   {
@@ -3432,7 +3434,7 @@ var BB_AI_KB = [
       "gratuit"
     ],
     "a": {
-      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 9 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
+      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 26 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
       "en": "The Baby Kids world is a free, safe space for children: 9 free, fun games, with no purchase, no advertising and no personal information ever requested. The games are designed for phones and tablets. Head to the Baby Kids area of the site."
     },
     "p": []
@@ -3494,7 +3496,7 @@ var BB_AI_KB = [
       "ans"
     ],
     "a": {
-      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 9 jeux gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
+      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 26 jeux gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
       "en": "The Bella Baby section, for ages 0 to 3, is still being created: it does not exist on the site yet. The Baby Kids world, with its 9 free games and Squishy Zone, is already available for older children."
     },
     "p": []
@@ -4152,18 +4154,18 @@ var BB_AI_KB = [
     },
     "p": []
   },
-  {
+    {
     "k": [
       "contact",
       "joindre",
       "email",
       "courriel",
-      "telephone"
-    ,
-      "whatsapp"],
+      "telephone",
+      "whatsapp"
+    ],
     "a": {
-      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
-      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
+      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82. Sur WhatsApp : 514-582-2856.",
+      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82. On WhatsApp: 514-582-2856."
     },
     "p": []
   },
@@ -4939,7 +4941,7 @@ var BB_AI_KB = [
       "bb-panier-maquillage-50"
     ]
   },
-  {
+    {
     "k": [
       "coffret",
       "bijoux",
@@ -4948,13 +4950,19 @@ var BB_AI_KB = [
       "dore"
     ],
     "a": {
-      "fr": "Nos coffrets bijoux Bella Bay : le Coffret Bijoux Doré à 59,99 $, le Coffret Bijoux Cadeau à 59,99 $ et le Coffret Parure Complète à 49,99 $. Des bijoux prêts à offrir, dans une belle boîte cadeau.",
-      "en": "Our Bella Bay jewellery gift sets: the Gold Jewellery Set at $59.99, the Jewellery Gift Set at $59.99 and the Complete Parure Set at $49.99. Jewellery ready to give, in a beautiful gift box."
+      "fr": "Nos coffrets bijoux Bella Bay : le Coffret Bijoux Doré à 59,99 $, le Coffret Bijoux Cadeau à 59,99 $ et le Coffret Parure Complète à 49,99 $. Des bijoux prêts à offrir, dans une belle boîte cadeau. Nouveautés : Coffret Perle Douce 42,98 $, Coffret Doré Duo 49,98 $, Grand Luxe Bijoux 192,92 $, Coffret Duo Élégance 47,98 $, Coffret Bohème Complet 44,98 $ et Coffret Trio Signature 67,97 $.",
+      "en": "Our Bella Bay jewellery gift sets: the Gold Jewellery Set at $59.99, the Jewellery Gift Set at $59.99 and the Complete Parure Set at $49.99. Jewellery ready to give, in a beautiful gift box. New: Gentle Pearl Set $42.98, Gold Duo Set $49.98, Grand Luxe Jewellery $192.92, Elegance Duo Set $47.98, Bohemian Complete Set $44.98 and Signature Trio Set $67.97."
     },
     "p": [
       "bb-coffret-bijoux-dore",
       "bb-coffret-bijoux-cadeau",
-      "bb-coffret-parure-complete"
+      "bb-coffret-parure-complete",
+      "bb-coffret-bijoux-perle-douce",
+      "bb-coffret-bijoux-dore-duo",
+      "bb-coffret-bijoux-grand-luxe",
+      "bb-coffret-bijoux-duo-elegance",
+      "bb-coffret-bijoux-boheme-complet",
+      "bb-coffret-bijoux-trio-6797"
     ]
   },
   {
@@ -5006,7 +5014,7 @@ var BB_AI_KB = [
       "mascotte"
     ],
     "a": {
-      "fr": "Le Squishy Coquillage BB, le jouet de notre mascotte Coquille, arrive bientôt — il n'est pas encore en vente. En attendant, les 9 jeux gratuits BB Kids et la Zone Squishy virtuelle avec 266 modèles sont ouverts à tous, sans achat.",
+      "fr": "Le Squishy Coquillage BB, le jouet de notre mascotte Coquille, arrive bientôt — il n'est pas encore en vente. En attendant, les 26 jeux gratuits BB Kids et la Zone Squishy virtuelle avec 266 modèles sont ouverts à tous, sans achat.",
       "en": "The BB Shell Squishy, the toy of our mascot Coquille, is coming soon — it is not for sale yet. Meanwhile, the 9 free BB Kids games and the virtual Squishy Zone with 266 models are open to everyone, no purchase needed."
     },
     "p": []
@@ -5019,7 +5027,7 @@ var BB_AI_KB = [
       "youtube"
     ],
     "a": {
-      "fr": "« Coquille, la petite cheffe » est notre dessin animé pour les 3 à 5 ans, avec notre mascotte Coquille qui devient petite cheffe. Retrouve nos histoires animées sur notre chaîne YouTube @BB_Kids_story, et joue gratuitement aux 9 jeux BB Kids sur bellabay.ca.",
+      "fr": "« Coquille, la petite cheffe » est notre dessin animé pour les 3 à 5 ans, avec notre mascotte Coquille qui devient petite cheffe. Retrouve nos histoires animées sur notre chaîne YouTube @BB_Kids_story, et joue gratuitement aux 26 jeux BB Kids sur bellabay.ca.",
       "en": "« Coquille, the Little Chef » is our cartoon for ages 3 to 5, starring our mascot Coquille as a little chef. Find our animated stories on our YouTube channel @BB_Kids_story, and play the 9 free BB Kids games on bellabay.ca."
     },
     "p": []
@@ -5062,8 +5070,8 @@ var BB_AI_KB = [
       "tva"
     ],
     "a": {
-      "fr": "Bonne nouvelle : aucune TPS ni TVQ n'est facturée sur tes achats — Bella Bay est un petit fournisseur. Les prix sont en dollars canadiens, convertis par PayPal au moment du paiement. La livraison standard est gratuite (7 à 15 jours). Si tu commandes hors Canada, les droits de douane et les taxes de ton pays sont à ta charge, payables à la livraison. Tu vois le détail exact — sous-total, rabais et total — dans ton panier avant de payer.",
-      "en": "Good news: no GST or QST is charged on your purchases — Bella Bay is a small supplier. Prices are in Canadian dollars, converted by PayPal at payment. Standard shipping is free (7 to 15 days). If you order from outside Canada, your country's customs duties and taxes are your responsibility, payable on delivery. You see the exact breakdown — subtotal, discount and total — in your cart before you pay."
+      "fr": "Les prix affichés sur les fiches sont avant taxes. Au panier, on ajoute la TPS (5 %) puis la TVQ (9,975 %, calculée sur le montant incluant la TPS, comme au Québec), sur le montant après le code BELLA. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais, TPS, TVQ et total — dans ton panier avant de payer. Les droits de douane et taxes éventuels à l'arrivée dans ton pays sont à la charge de la cliente et payables à la livraison.",
+      "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay. Any customs duties and taxes on arrival in your country are the customer's responsibility and payable on delivery."
     },
     "p": []
   },
