@@ -5071,6 +5071,195 @@ var BB_AI_KB = [
       "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay."
     },
     "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "academie",
+      "formation",
+      "ecole",
+      "apprendre",
+      "cours",
+      "coiffure",
+      "esthetique",
+      "etudes"
+    ],
+    "a": {
+      "fr": "Bella Bay Academy est la division éducative de Bella Bay, à Laval (Québec) : 32 cours en coiffure (13 cours, 385 h), esthétique (11 cours, 352 h) et gestion d'entreprise de beauté (8 cours, 147 h) — 884 heures au total, en 3 modules progressifs par département. Les formations mènent à des certifications internes Bella Bay Academy. Découvre tout sur bellabay.ca/academie.html.",
+      "en": "Bella Bay Academy is Bella Bay's education division, in Laval (Quebec): 32 courses in hairdressing (13 courses, 385 h), aesthetics (11 courses, 352 h) and beauty business management (8 courses, 147 h) — 884 hours in total, in 3 progressive modules per department. Courses lead to internal Bella Bay Academy certifications. See everything at bellabay.ca/academie.html."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "diplome",
+      "dep",
+      "reconnu",
+      "gouvernement",
+      "permis",
+      "ministere"
+    ],
+    "a": {
+      "fr": "Bella Bay Academy est en démarche de reconnaissance officielle et ne détient aucun permis du ministère de l'Éducation du Québec à ce jour : ses formations mènent à des certifications internes Bella Bay Academy seulement, pas à un diplôme gouvernemental reconnu comme le DEP. Le DEP est un objectif futur, ni acquis, ni garanti. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "Bella Bay Academy is seeking official recognition and does not currently hold a permit from Québec's Ministère de l'Éducation: its courses lead to internal Bella Bay Academy certifications only, not to a government-recognized diploma such as the DEP. The DEP is a future goal, neither achieved nor guaranteed. Full details at bellabay.ca/academie.html."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "manuel",
+      "manuels",
+      "livre",
+      "pdf",
+      "acheter",
+      "prix"
+    ],
+    "a": {
+      "fr": "Nos manuels de formation Bella Bay Academy sont vendus en PDF : 49 $, 69 $ ou 89 $ selon la durée du cours, et 99 $ pour chaque manuel de programme (Coiffure ou Esthétique). Commande par courriel depuis bellabay.ca/academie.html : nous t'envoyons les instructions de paiement PayPal (carte acceptée, sans compte PayPal nécessaire), et le PDF t'est envoyé par courriel après confirmation du paiement. Le code BELLA ne s'applique pas aux manuels, qui se commandent hors du panier de la boutique.",
+      "en": "Our Bella Bay Academy training manuals are sold as PDFs: $49, $69 or $89 depending on the course length, and $99 for each programme manual (Hairdressing or Aesthetics). Order by email from bellabay.ca/academie.html: we send you the PayPal payment instructions (card accepted, no PayPal account needed), and the PDF is emailed to you after payment confirmation. The BELLA code does not apply to manuals, which are ordered outside the shop basket."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "manuel",
+      "lot",
+      "collection",
+      "departement",
+      "programme"
+    ],
+    "a": {
+      "fr": "Tu peux aussi acheter les manuels en lots : département Coiffure (13 manuels) 499 $, département Esthétique (11 manuels) 429 $, département Gestion (8 manuels) 299 $, ou la Collection complète (32 manuels) 999 $ — les manuels de programme y sont inclus sans frais. Commande par courriel depuis bellabay.ca/academie.html, paiement par PayPal, PDF envoyés par courriel après confirmation du paiement.",
+      "en": "You can also buy the manuals in bundles: Hairdressing department (13 manuals) $499, Aesthetics department (11 manuals) $429, Management department (8 manuals) $299, or the Complete Collection (32 manuals) $999 — the programme manuals are included free. Order by email from bellabay.ca/academie.html, pay by PayPal, PDFs emailed after payment confirmation."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "licence",
+      "ecole",
+      "salon",
+      "etablissement",
+      "enseignant"
+    ],
+    "a": {
+      "fr": "Pour les écoles et les salons, Bella Bay Academy offre des licences annuelles d'utilisation des 32 manuels : licence école 1 495 $ par an, licence salon 795 $ par an. Demande par courriel depuis bellabay.ca/academie.html — nous te recontactons pour la suite.",
+      "en": "For schools and salons, Bella Bay Academy offers annual licences to use the 32 manuals: school licence $1,495 per year, salon licence $795 per year. Ask by email from bellabay.ca/academie.html — we will get back to you."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "trousse",
+      "trousses",
+      "materiel",
+      "kit",
+      "equipement"
+    ],
+    "a": {
+      "fr": "Chaque formation Bella Bay Academy a sa trousse de matériel. Les trousses complètes ne sont pas encore en vente : elles le seront quand tous leurs articles auront un prix réel. En attendant, tu peux acheter la trousse de démarrage de chaque formation — les articles déjà en vente, listés exactement — ou manifester ton intérêt par courriel. Le prix d'une trousse est la somme des prix réels de ses articles, moins 10 % d'avantage trousse quand la marge le permet. Voir bellabay.ca/academie.html, section Trousses.",
+      "en": "Each Bella Bay Academy course has its own kit. The complete kits are not for sale yet: they will be once every item in them has a real price. Meanwhile, you can buy each course's starter kit — the items already for sale, listed exactly — or express your interest by email. A kit's price is the sum of the real prices of its items, less a 10% kit advantage when the margin allows it. See bellabay.ca/academie.html, Kits section."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "trousse",
+      "louer",
+      "location",
+      "emprunter"
+    ],
+    "a": {
+      "fr": "La location des trousses de formation est possible sur demande : écris-nous depuis bellabay.ca/academie.html en précisant la trousse et la durée souhaitée (4 semaines). Disponibilité, frais de location et dépôt de garantie — égal au prix de la trousse, remboursable au retour en bon état — sont confirmés par courriel avant tout paiement, et le retour est à ta charge.",
+      "en": "Training kit rental is available on request: write to us from bellabay.ca/academie.html with the kit and the rental length you want (4 weeks). Availability, rental fee and security deposit — equal to the kit price, refundable when returned in good condition — are confirmed by email before any payment, and return shipping is at your cost."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "inscription",
+      "inscrire",
+      "admission",
+      "session",
+      "cohorte",
+      "quand",
+      "commence"
+    ],
+    "a": {
+      "fr": "Pour l'instant, l'inscription à Bella Bay Academy se fait par manifestation d'intérêt : écris-nous depuis bellabay.ca/academie.html en indiquant le code du cours qui t'intéresse (par exemple BBA-COI-101). Aucune date de cohorte n'est annoncée pour le moment, et aucun paiement de frais de scolarité n'est accepté tant que la grille des tarifs de formation n'est pas publiée. Les frais de scolarité seront définis par la fondatrice.",
+      "en": "For now, enrolment at Bella Bay Academy is by expressing interest: write to us from bellabay.ca/academie.html with the code of the course you want (for example BBA-COI-101). No cohort dates are announced yet, and no tuition payment is accepted until the tuition fee schedule is published. Tuition fees will be set by the founder."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "certificat",
+      "attestation",
+      "certification",
+      "verifier",
+      "diplome"
+    ],
+    "a": {
+      "fr": "À la réussite d'un cours, Bella Bay Academy délivre un certificat, une attestation ou un relevé de compétences interne, avec un numéro unique et la mention « Certification interne Bella Bay Academy — ne constitue pas un diplôme gouvernemental reconnu ». Un employeur peut le faire vérifier par courriel, avec le nom, le code du cours et le numéro unique. Voir bellabay.ca/academie.html, section Certificats.",
+      "en": "On passing a course, Bella Bay Academy issues an internal certificate, attestation or skills record, with a unique number and the note 'Internal Bella Bay Academy certification — not a government-recognized diploma'. An employer can have it verified by email, with the name, the course code and the unique number. See bellabay.ca/academie.html, Certificates section."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "duree",
+      "heures",
+      "module",
+      "programme",
+      "combien",
+      "temps"
+    ],
+    "a": {
+      "fr": "Nos formations totalisent 884 heures : Coiffure 385 h, Esthétique 352 h, Gestion 147 h, en 3 modules progressifs par département. Il faut réussir chaque module (seuil de 70 %, assiduité minimale de 80 %) pour passer au suivant. Les cours durent de 10 h à 60 h chacun. Tout le détail est sur bellabay.ca/academie.html.",
+      "en": "Our courses total 884 hours: Hairdressing 385 h, Aesthetics 352 h, Management 147 h, in 3 progressive modules per department. You must pass each module (70% pass mark, minimum 80% attendance) to move to the next. Courses last from 10 h to 60 h each. Full details at bellabay.ca/academie.html."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "en",
+      "ligne",
+      "presentiel",
+      "format",
+      "distance",
+      "laval"
+    ],
+    "a": {
+      "fr": "Nos cours sont en ligne, en présentiel ou hybrides selon le cours — le format est indiqué sur chaque cours sur bellabay.ca/academie.html. La pratique se fait en présentiel supervisé à Laval. La langue d'enseignement est le français; les manuels Coiffure professionnelle, Ongles et prothèses ongulaires, et Créer son entreprise de beauté existent aussi en anglais et en italien.",
+      "en": "Our courses are online, in person or hybrid depending on the course — the format is shown on each course at bellabay.ca/academie.html. Practical work is done in supervised in-person sessions in Laval. The teaching language is French; the Hairdressing, Nails and Starting your beauty business manuals are also available in English and Italian."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "academy",
+      "commander",
+      "comment",
+      "acheter",
+      "payer",
+      "paypal",
+      "taxes"
+    ],
+    "a": {
+      "fr": "Pour commander un manuel ou une trousse : choisis-le sur bellabay.ca/academie.html, clique sur Acheter — un courriel pré-rempli s'ouvre — puis envoie-le. Nous te répondons avec les instructions de paiement PayPal (carte acceptée, sans compte PayPal nécessaire) et, pour les manuels, le PDF t'est envoyé par courriel après confirmation du paiement. Les taxes applicables, s'il y a lieu, sont précisées dans le courriel de confirmation avant le paiement. Pour une trousse, l'expédition suit la confirmation du paiement.",
+      "en": "To order a manual or a kit: choose it at bellabay.ca/academie.html, click Buy — a pre-filled email opens — then send it. We reply with the PayPal payment instructions (card accepted, no PayPal account needed) and, for manuals, the PDF is emailed to you after payment confirmation. Any applicable taxes are stated in the confirmation email before payment. For a kit, shipping follows payment confirmation."
+    },
+    "p": []
   }
 
 ];
