@@ -184,8 +184,8 @@
         { host: 'tiktok.com', path: '/@bella.bay82' },
         { host: 'ca.pinterest.com', path: '/bellabaybeauty/' },
         { host: 'www.pinterest.com', path: '/bellabaybeauty/' },
-        { host: 'www.google.com', path: '/maps/search/Bella+Bay+Laval' },
-        { host: 'google.com', path: '/maps/search/Bella+Bay+Laval' },
+        { host: 'www.google.com', path: '/maps/search/Bella+Bay' },
+        { host: 'google.com', path: '/maps/search/Bella+Bay' },
         { host: 'www.youtube.com', path: '/@BB_Kids_story' },
         { host: 'youtube.com', path: '/@BB_Kids_story' },
         { host: 'www.paypal.com', path: null },
@@ -395,7 +395,7 @@
     };
     var BM_ACCESSORY_KW = {
         bijoux: ['collier', 'boucle', 'bague', 'bracelet', 'coffret perle', 'ensemble bohème'],
-        outils: ['pinceau', 'prima3000', 'portofino', 'rapido', 'styleswitch'],
+        outils: ['pinceau', 'prima3000', 'styleswitch'],
         coffrets: ['coffret', 'panier'],
         aucun: []
     };
