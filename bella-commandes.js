@@ -30,11 +30,13 @@
         registre des produits personnalisés dans localStorage
         (clé bbCustomProductsV1).
 
-   TAXES (5 déc. 2026, décision de Bella) : TPS 5 % + TVQ 9,975 % ajoutées
-   au panier, calculées sur le montant après rabais BELLA, chaque taxe
-   arrondie au cent près. Le champ tax_total de la ventilation PayPal porte
-   le total des deux taxes ; l'enregistrement détaille TPS et TVQ
-   séparément (champs tps / tvq / taxesApplicables). Livraison gratuite : 0 $.
+   TAXES (7 déc. 2026) : Bella Bay est présentement un petit fournisseur
+   sans numéros de TPS ni de TVQ — AUCUNE TPS NI TVQ N'EST FACTURÉE pour
+   le moment. Les taux sont à 0 ; le champ tax_total de la ventilation
+   PayPal porte donc 0 et l'enregistrement détaille TPS et TVQ à 0
+   (champs tps / tvq / taxesApplicables). Remettre les taux officiels
+   (TPS 5 % + TVQ 9,975 %) seulement quand Bella Bay détiendra des
+   numéros de TPS/TVQ, avec l'autorisation de Bella. Livraison gratuite : 0 $.
 
    VÉRIFICATION : chaque enregistrement est comparé aux détails réellement
    capturés par PayPal (montant, devise, statut, identifiants) et porte un
@@ -116,10 +118,9 @@
     /* ---------- Totaux : réplique exacte de la logique du site -------------
        Site : cartSubtotal() = Σ priceCAD × qty (flottant)
               cartDiscount() = bbPromo === 'BELLA' ? sous-total × 0,10 : 0
-              cartTotal()    = (sous-total − rabais) + TPS 5 % + TVQ 9,975 %,
-                               TPS sur la base après rabais, TVQ sur le montant incluant la TPS
-                               (règle Revenu Québec), arrondies au
-                               cent près ; livraison gratuite (0 $).
+              cartTotal()    = sous-total − rabais (aucune taxe facturée —
+                               petit fournisseur, 7 déc. 2026 ; les taux
+                               TPS/TVQ sont à 0) ; livraison gratuite (0 $).
        On calcule en cents pour la ventilation ; en cas d'écart d'arrondi
        d'un cent sur le flottant du site, c'est la ligne « rabais » qui
        absorbe la différence — la ventilation tombe alors TOUJOURS juste.
@@ -146,11 +147,13 @@
         } else {
             baseCents = itemTotalCents;                         /* sans promo : somme exacte en cents */
         }
-        /* TPS 5 % sur la base après rabais ; TVQ 9,975 % sur le montant incluant
-           la TPS (règle Revenu Québec), arrondies au cent
-           près, ligne par ligne. Livraison gratuite : 0 $ (aucun montant à taxer). */
-        var tpsCents = Math.round(baseCents * 0.05);
-        var tvqCents = Math.round((baseCents + tpsCents) * 0.09975);
+        /* TAXES — petit fournisseur : aucune TPS ni TVQ facturée pour le moment
+           (7 déc. 2026). Taux à 0 ; les remettre aux taux officiels (TPS 5 % sur
+           la base après rabais ; TVQ 9,975 % sur le montant incluant la TPS,
+           règle Revenu Québec) seulement quand Bella Bay détiendra des numéros
+           de TPS/TVQ. Livraison gratuite : 0 $ (aucun montant à taxer). */
+        var tpsCents = Math.round(baseCents * 0);
+        var tvqCents = Math.round((baseCents + tpsCents) * 0);
         var taxCents = tpsCents + tvqCents;
         var totalCents = baseCents + taxCents;                  /* livraison 0 */
         if (typeof opts.expectedTotal === 'number') {
@@ -394,7 +397,7 @@
             taxe: fromCents(totals.taxCents),
             tps: fromCents(totals.tpsCents),
             tvq: fromCents(totals.tvqCents),
-            taxesApplicables: { tps: fromCents(totals.tpsCents), tvq: fromCents(totals.tvqCents), montant: fromCents(totals.taxCents), statut: 'TPS 5 % + TVQ 9,975 % sur le montant après rabais (TVQ sur le montant incluant la TPS)' },
+            taxesApplicables: { tps: fromCents(totals.tpsCents), tvq: fromCents(totals.tvqCents), montant: fromCents(totals.taxCents), statut: 'Aucune TPS/TVQ facturée — petit fournisseur (taux à 0 en attendant l\'inscription aux fichiers de TPS/TVQ)' },
             total: fromCents(totalPayeCents),
             totalPanierCalcule: fromCents(totals.totalCents),
             ecartMontant: totalPayeCents !== totals.totalCents,
