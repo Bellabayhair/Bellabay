@@ -19,7 +19,7 @@ a{color:var(--rose-gold)}
 .acadnav .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
 .acadnav a{color:#f9e8ed;text-decoration:none;font-size:13.5px;font-weight:600}
 .acadnav a:hover{color:var(--or)}
-.statut{background:#fff3f6;border:2px solid var(--rose-gold);border-left:10px solid var(--rose);padding:16px 18px;margin:22px auto;border-radius:10px;max-width:1080px}
+.statut{background:linear-gradient(160deg,#fff9f0,#fdf2f5);border:2px solid var(--or);border-left:10px solid var(--or);padding:16px 18px;margin:22px auto;border-radius:10px;max-width:1080px}
 .statut strong{color:var(--bordeaux)}
 .statut .en{display:block;margin-top:8px;font-size:13px;color:var(--gris)}
 .hero{background:linear-gradient(160deg,var(--noir) 0%,#33202a 60%,#4a2436 100%);color:#fdf6f8;padding:52px 0 44px;text-align:center}
@@ -52,6 +52,13 @@ h2+p.lead{color:var(--gris);margin-bottom:20px;max-width:820px}
 .encadre{border-radius:14px;padding:20px}
 .encadre.oui{background:#eef7ee;border:1.5px solid #7fae7f}
 .encadre.non{background:#fbeaea;border:1.5px solid #c98a8a}
+.encadre.or{background:linear-gradient(160deg,#fff9f0,#fdf2f5);border:2px solid var(--or);box-shadow:0 4px 18px rgba(201,164,92,.28)}
+.encadre.or h3{color:var(--bordeaux)}
+.encadre.or .vente-prix{font-size:30px}
+.tarif-inclus{list-style:none;margin:10px 0;font-size:14.5px}
+.tarif-inclus li{padding:3px 0}
+.tarif-inclus li::before{content:"💎 "}
+.badge-star{display:inline-block;background:var(--or);color:#241a05;font-weight:800;border-radius:999px;padding:2px 12px;font-size:12.5px;margin-bottom:8px}
 .encadre h3{margin-bottom:8px}
 ul.manuels{list-style:none}
 ul.manuels li{padding:7px 0;border-bottom:1px solid #f0dfe4;font-size:14.5px}
@@ -100,7 +107,7 @@ footer a{color:var(--or-pale)}
 
 <div class="wrap">
   <div class="statut" role="note" aria-label="Mention de statut de Bella Bay Academy">
-    <strong>Mention de statut — Bella Bay Academy.</strong>
+    <strong>💎 Mention de statut — Bella Bay Academy ⭐</strong>
     Certification interne Bella Bay Academy. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.
     <span class="en" lang="en">Internal Bella Bay Academy certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required.</span>
   </div>
@@ -160,7 +167,7 @@ footer a{color:var(--or-pale)}
 <section class="bloc" id="formations">
   <div class="wrap">
     <h2>Catalogue des formations — 32 cours</h2>
-    <p class="lead">Tous les cours ci-dessous mènent, le cas échéant, à une <strong>certification interne Bella Bay Academy</strong>. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Les durées sont des durées indicatives de planification interne pour des formations internes; elles ne correspondent pas aux durées des programmes d'études ministériels. Tarifs : à venir — voir la section Tarifs.</p>
+    <p class="lead">Tous les cours ci-dessous mènent, le cas échéant, à une <strong>certification interne Bella Bay Academy</strong>. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Les durées sont des durées indicatives de planification interne pour des formations internes; elles ne correspondent pas aux durées des programmes d'études ministériels. Tarifs officiels : voir la section Tarifs.</p>
     <div class="filtres" role="group" aria-label="Filtrer par département">
       <button type="button" class="actif" data-filtre="tous">Tous les départements</button>
       <button type="button" data-filtre="BBA-COI">Coiffure</button>
@@ -1171,13 +1178,14 @@ footer a{color:var(--or-pale)}
 
 <section class="bloc" id="inscription">
   <div class="wrap">
-    <h2>Inscription — manifester son intérêt</h2>
-    <p class="lead">À ce stade, il s'agit d'une <strong>manifestation d'intérêt / liste d'attente</strong>. Elle ne constitue ni une admission, ni une inscription confirmée, ni un paiement. Aucune date de cohorte ni aucune place n'est promise.</p>
+    <h2>Inscription 💎</h2>
+    <p class="lead">Inscrivez-vous au <strong>programme complet (10 000 $ CAD)</strong> ou à une <strong>formation seule</strong> — Coiffure 4 500 $, Esthétique 3 500 $, Maquillage 2 500 $. Le paiement se fait par PayPal, après confirmation écrite des modalités.</p>
     <p><strong>Comment ça fonctionne :</strong></p>
-    <p>1. Consultez le <a href="#formations">catalogue des formations</a> et notez le code du cours qui vous intéresse (ex. BBA-COI-101).<br>
-    2. Écrivez-nous par courriel ou par WhatsApp en indiquant votre nom, le code et le titre du cours visé, et vos questions.<br>
-    3. Nous vous recontacterons pour la suite lorsqu'une session sera confirmée. Aucun délai de réponse n'est garanti.</p>
+    <p>1. Choisissez votre offre dans la section <a href="#tarifs">Tarifs</a> (programme complet ou formation seule).<br>
+    2. Écrivez-nous par courriel ou par WhatsApp en indiquant votre nom, l'offre choisie et vos questions.<br>
+    3. Nous vous confirmons les modalités par écrit, puis le paiement PayPal. Votre trousse et vos manuels vous sont confirmés à l'inscription.</p>
     <p style="margin-top:14px">
+      <a class="mini-btn" href="mailto:bellabay.coiffure@gmail.com?subject=Inscription%20%E2%80%94%20Programme%20complet%20Bella%20Bay%20Academy%20(10%20000%20%24)&amp;body=Bonjour%20Bella%20Bay%20Academy%2C%0A%0AJe%20souhaite%20m%27inscrire%20au%20programme%20suivant%20%3A%0AOffre%20%3A%20Programme%20complet%20%E2%80%94%20Coiffure%20%2B%20Esth%C3%A9tique%20%2B%20Maquillage%20(500%20h%2C%209%20mois%2C%2010%20000%20%24%20CAD)%0A%0AMon%20nom%20%3A%20%0AMon%20message%20%3A%20%0A%0AJe%20comprends%20que%20Bella%20Bay%20Academy%20d%C3%A9livre%20une%20certification%20interne.%20Pour%20un%20certificat%20reconnu%20au%20Qu%C3%A9bec%2C%20un%20examen%20final%20de%20validation%20au%20minist%C3%A8re%20sera%20exig%C3%A9.">⭐ S'inscrire au programme complet</a>
       <a class="mini-btn" href="mailto:bellabay.coiffure@gmail.com?subject=Manifestation%20d%27int%C3%A9r%C3%AAt%20%E2%80%94%20Bella%20Bay%20Academy&amp;body=Bonjour%20Bella%20Bay%20Academy%2C%0A%0AJe%20manifeste%20mon%20int%C3%A9r%C3%AAt%20pour%20le%20cours%20suivant%20%3A%0ACode%20du%20cours%20%3A%20%0ATitre%20du%20cours%20%3A%20%0A%0AMon%20nom%20%3A%20%0AMon%20message%20%3A%20%0A%0AJe%20comprends%20que%20Bella%20Bay%20Academy%20d%C3%A9livre%20une%20certification%20interne.%20Pour%20un%20certificat%20reconnu%20au%20Qu%C3%A9bec%2C%20un%20examen%20final%20de%20validation%20au%20minist%C3%A8re%20sera%20exig%C3%A9.">✉️ Manifester mon intérêt par courriel</a>
       <a class="mini-btn" href="https://wa.me/15145822856" target="_blank" rel="noopener">💬 WhatsApp : 514-582-2856</a>
     </p>
@@ -1215,12 +1223,66 @@ footer a{color:var(--or-pale)}
 <section class="bloc" id="tarifs">
   <div class="wrap">
     <h2>Tarification</h2>
-    <div class="encadre non">
-      <h3>Tarifs des formations : à venir — manuels et licences : prix officiels ci-dessous</h3>
-      <p>Les tarifs des <strong>formations et des certifications internes</strong> (frais de scolarité) sont <strong>à définir par la fondatrice</strong> et seront publiés sur cette page dès leur adoption; aucun paiement de scolarité n'est accepté tant que cette grille et ses conditions (inclusions, annulation et remboursement, taxes, reçus) ne sont pas publiées. <strong>Les manuels et les licences, eux, ont dès maintenant leurs prix officiels</strong>, adoptés par la fondatrice et affichés dans la section <a href="#manuels-licences">Manuels et licences</a> ci-dessous — ce sont les seuls montants officiels de cette page. Pour être avisée de leur publication, manifestez votre intérêt via la section <a href="#inscription">Inscription</a>.</p>
-      <p class="note" lang="en" style="margin-top:8px">Fees coming soon — to be set by the founder. No tuition payment is being accepted at this time.</p>
+    <p class="lead">Nos tarifs officiels, en dollars canadiens (CAD). Paiement par PayPal. Les manuels sont livrés en PDF par courriel après confirmation du paiement. Inscription au programme ou à une formation via la section <a href="#inscription">Inscription</a>.</p>
+    <div class="grid">
+      <article class="cours encadre or">
+        <span class="badge-star">⭐ Offre vedette — économisez 500 $</span>
+        <h4>💎 Programme complet — Coiffure + Esthétique + Maquillage</h4>
+        <p>500 h · 9 mois · les trois mondes de la beauté en un seul programme condensé.</p>
+        <ul class="tarif-inclus">
+          <li>Trousse complète incluse</li>
+          <li>3 manuels inclus : Tome 1 Coiffure, Tome 2 Esthétique et spa, Tome 3 Cosmétologie</li>
+          <li>Certification interne Bella Bay Academy</li>
+        </ul>
+        <p class="vente-prix">10 000 $ <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">⭐ S'inscrire au programme complet</a></p>
+      </article>
+      <article class="cours encadre or">
+        <h4>💎 Coiffure seule</h4>
+        <p>La formation coiffure, complète et condensée.</p>
+        <ul class="tarif-inclus">
+          <li>Tome 1 Coiffure inclus</li>
+          <li>Trousse de base coiffure incluse</li>
+          <li>Certification interne Bella Bay Academy</li>
+        </ul>
+        <p class="vente-prix">4 500 $ <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">S'inscrire — Coiffure</a></p>
+      </article>
+      <article class="cours encadre or">
+        <h4>💎 Esthétique seule</h4>
+        <p>La formation esthétique et spa, complète et condensée.</p>
+        <ul class="tarif-inclus">
+          <li>Tome 2 Esthétique et spa inclus</li>
+          <li>Trousse de base esthétique incluse</li>
+          <li>Certification interne Bella Bay Academy</li>
+        </ul>
+        <p class="vente-prix">3 500 $ <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">S'inscrire — Esthétique</a></p>
+      </article>
+      <article class="cours encadre or">
+        <h4>💎 Maquillage seul</h4>
+        <p>La formation maquillage et cosmétologie, complète et condensée.</p>
+        <ul class="tarif-inclus">
+          <li>Tome 3 Cosmétologie inclus</li>
+          <li>Trousse de base maquillage incluse</li>
+          <li>Certification interne Bella Bay Academy</li>
+        </ul>
+        <p class="vente-prix">2 500 $ <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">S'inscrire — Maquillage</a></p>
+      </article>
     </div>
-    <p style="margin-top:14px">Structure prévue de la grille, lorsqu'elle sera adoptée — chaque montant indiquera, par cours (code) : les frais de formation, si le manuel est inclus ou séparé, les frais de certification interne et les modalités de paiement réellement acceptées à ce moment-là. Le paiement PayPal de la boutique concerne uniquement les achats de produits; il n'est pas un moyen de payer une scolarité.</p>
+    <p style="margin-top:14px">💎 Les 3 formations achetées séparément : 4 500 $ + 3 500 $ + 2 500 $ = <strong>10 500 $</strong>. Le programme complet à <strong>10 000 $</strong> fait donc <strong>économiser 500 $</strong>. ⭐</p>
+    <div class="encadre or" style="margin-top:14px">
+      <h3>💎 Manuels seuls — prix officiels ⭐</h3>
+      <ul class="tarif-inclus">
+        <li>Tome 1 — Coiffure : <strong>89 $ CAD</strong></li>
+        <li>Tome 2 — Esthétique et spa : <strong>89 $ CAD</strong></li>
+        <li>Tome 3 — Cosmétologie : <strong>69 $ CAD</strong></li>
+        <li>Les 3 tomes ensemble : <strong>229 $ CAD</strong></li>
+      </ul>
+      <p>Manuels livrés en PDF par courriel après confirmation du paiement PayPal. Voir aussi la section <a href="#manuels-licences">Manuels et licences</a>.</p>
+      <p style="margin-top:8px">🏫 <strong>Licence école : 1 495 $ CAD / an + 19 $ / élève / cours</strong> — pour les écoles et centres de formation. Voir la section <a href="#manuels-licences">Manuels et licences</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1233,8 +1295,8 @@ footer a{color:var(--or-pale)}
     • <strong>Matériel :</strong> le matériel requis est décrit dans le manuel de chaque cours (fourni, à se procurer ou optionnel, selon le cours).<br>
     • <strong>Processus :</strong> manifestation d'intérêt → contact → confirmation écrite des modalités avant tout engagement financier.<br>
     • <strong>Besoins particuliers :</strong> écrivez-nous au contact ci-dessous pour discuter de vos besoins; nous verrons ensemble ce qui est possible, sans promesse générique.</p>
-    <div class="encadre non" style="margin-top:14px">
-      <p><strong>Clarté obligatoire :</strong> l'admission à un cours Bella Bay Academy ne requiert pas et ne confère pas les préalables, crédits ou équivalences d'un programme gouvernemental. <strong>Les cours ne sont pas des programmes menant à un DEP à ce jour.</strong></p>
+    <div class="encadre or" style="margin-top:14px">
+      <p>💎 <strong>Certification interne Bella Bay Academy.</strong> Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. ⭐</p>
     </div>
   </div>
 </section>
@@ -1244,7 +1306,7 @@ footer a{color:var(--or-pale)}
     <h2>Calendrier des formations</h2>
     <p class="lead">Le calendrier des sessions sera publié dès la confirmation des premières cohortes. <strong>Aucune date de session n'est annoncée pour le moment</strong> : nous préférons un calendrier vide et honnête à des dates inventées. Vous pouvez manifester votre intérêt dès maintenant pour être avisée en premier.</p>
     <p><a class="mini-btn" href="#inscription">Manifester mon intérêt</a></p>
-    <p class="note" style="margin-top:10px">Statut des sessions, tous départements : « Inscriptions d'intérêt ouvertes — sessions à venir ». Dernière mise à jour de cette page : 6 décembre 2026.</p>
+    <p class="note" style="margin-top:10px">Statut des sessions, tous départements : « Inscriptions ouvertes — premières sessions en préparation ». Dernière mise à jour de cette page : 6 décembre 2026.</p>
   </div>
 </section>
 
@@ -1256,7 +1318,7 @@ footer a{color:var(--or-pale)}
       <p>Certification interne Bella Bay Academy. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.</p>
     </details>
     <details>
-      <summary>Vais-je recevoir un DEP en suivant un cours?</summary>
+      <summary>Vais-je recevoir un certificat reconnu au Québec en suivant un cours?</summary>
       <p>Certification interne Bella Bay Academy. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.</p>
     </details>
     <details>
@@ -1269,7 +1331,7 @@ footer a{color:var(--or-pale)}
     </details>
     <details>
       <summary>Combien coûte un cours?</summary>
-      <p>Les tarifs sont à venir : ils seront définis par la fondatrice et publiés dans la section <a href="#tarifs">Tarifs</a>. Aucun paiement de scolarité n'est accepté pour le moment.</p>
+      <p>Le programme complet (500 h, 9 mois) est à <strong>10 000 $ CAD</strong>. Les formations se vendent aussi séparément : Coiffure <strong>4 500 $</strong>, Esthétique <strong>3 500 $</strong>, Maquillage <strong>2 500 $</strong>. Voir la section <a href="#tarifs">Tarifs</a> pour les détails et les manuels.</p>
     </details>
     <details>
       <summary>Les cours sont-ils en présence ou en ligne?</summary>
@@ -1277,7 +1339,7 @@ footer a{color:var(--or-pale)}
     </details>
     <details>
       <summary>Les manuels sont-ils inclus?</summary>
-      <p>Chaque cours a son manuel; selon le cours et la grille tarifaire à venir, il sera inclus ou séparé. Voir la section <a href="#livres">Livres et manuels</a>.</p>
+      <p>Oui : chaque formation inclut son manuel et sa trousse de base. Les manuels se vendent aussi seuls : Tome 1 — 89 $, Tome 2 — 89 $, Tome 3 — 69 $, les 3 ensemble — 229 $ (PDF, livrés par courriel après paiement). Voir la section <a href="#livres">Livres et manuels</a>.</p>
     </details>
     <details>
       <summary>Puis-je travailler comme coiffeuse ou esthéticienne avec une certification interne?</summary>

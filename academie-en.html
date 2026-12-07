@@ -19,7 +19,7 @@ a{color:var(--rose-gold)}
 .acadnav .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
 .acadnav a{color:#f9e8ed;text-decoration:none;font-size:13.5px;font-weight:600}
 .acadnav a:hover{color:var(--or)}
-.statut{background:#fff3f6;border:2px solid var(--rose-gold);border-left:10px solid var(--rose);padding:16px 18px;margin:22px auto;border-radius:10px;max-width:1080px}
+.statut{background:linear-gradient(160deg,#fff9f0,#fdf2f5);border:2px solid var(--or);border-left:10px solid var(--or);padding:16px 18px;margin:22px auto;border-radius:10px;max-width:1080px}
 .statut strong{color:var(--bordeaux)}
 .statut .en{display:block;margin-top:8px;font-size:13px;color:var(--gris)}
 .hero{background:linear-gradient(160deg,var(--noir) 0%,#33202a 60%,#4a2436 100%);color:#fdf6f8;padding:52px 0 44px;text-align:center}
@@ -52,6 +52,13 @@ h2+p.lead{color:var(--gris);margin-bottom:20px;max-width:820px}
 .encadre{border-radius:14px;padding:20px}
 .encadre.oui{background:#eef7ee;border:1.5px solid #7fae7f}
 .encadre.non{background:#fbeaea;border:1.5px solid #c98a8a}
+.encadre.or{background:linear-gradient(160deg,#fff9f0,#fdf2f5);border:2px solid var(--or);box-shadow:0 4px 18px rgba(201,164,92,.28)}
+.encadre.or h3{color:var(--bordeaux)}
+.encadre.or .vente-prix{font-size:30px}
+.tarif-inclus{list-style:none;margin:10px 0;font-size:14.5px}
+.tarif-inclus li{padding:3px 0}
+.tarif-inclus li::before{content:"💎 "}
+.badge-star{display:inline-block;background:var(--or);color:#241a05;font-weight:800;border-radius:999px;padding:2px 12px;font-size:12.5px;margin-bottom:8px}
 .encadre h3{margin-bottom:8px}
 ul.manuels{list-style:none}
 ul.manuels li{padding:7px 0;border-bottom:1px solid #f0dfe4;font-size:14.5px}
@@ -100,7 +107,7 @@ footer a{color:var(--or-pale)}
 
 <div class="wrap">
   <div class="statut" role="note" aria-label="Mention de statut de Bella Bay Academy">
-    <strong>Status notice — Bella Bay Academy.</strong>
+    <strong>💎 Status notice — Bella Bay Academy ⭐</strong>
     Internal Bella Bay Academy certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required.
     <span class="en" lang="en">Certification interne Bella Bay Academy. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.</span>
   </div>
@@ -160,7 +167,7 @@ footer a{color:var(--or-pale)}
 <section class="bloc" id="formations">
   <div class="wrap">
     <h2>Training catalogue — 32 courses</h2>
-    <p class="lead">All courses below lead, where applicable, to a <strong>Bella Bay Academy internal certification</strong>. For a certificate recognized in Québec, a final validation exam at the Ministère will be required. Durations are indicative internal planning durations for internal training; they do not correspond to the durations of ministerial study programs. Fees: coming soon — see the Fees section.</p>
+    <p class="lead">All courses below lead, where applicable, to a <strong>Bella Bay Academy internal certification</strong>. For a certificate recognized in Québec, a final validation exam at the Ministère will be required. Durations are indicative internal planning durations for internal training; they do not correspond to the durations of ministerial study programs. Official fees: see the Fees section.</p>
     <div class="filtres" role="group" aria-label="Filter by department">
       <button type="button" class="actif" data-filtre="tous">All departments</button>
       <button type="button" data-filtre="BBA-COI">Hairdressing</button>
@@ -1170,13 +1177,14 @@ footer a{color:var(--or-pale)}
 
 <section class="bloc" id="inscription">
   <div class="wrap">
-    <h2>Enrolment — express your interest</h2>
-    <p class="lead">At this stage, this is an <strong>expression of interest / waiting list</strong>. It is neither an admission, nor a confirmed enrolment, nor a payment. No cohort date and no place is promised.</p>
+    <h2>Enrolment 💎</h2>
+    <p class="lead">Enrol in the <strong>complete programme ($10,000 CAD)</strong> or in a <strong>single training</strong> — Hairdressing $4,500, Esthetics $3,500, Makeup $2,500. Payment is by PayPal, after written confirmation of the terms.</p>
     <p><strong>How it works:</strong></p>
-    <p>1. Browse the <a href="#formations">training catalogue</a> and note the code of the course you are interested in (e.g. BBA-COI-101).<br>
-    2. Write to us by email or WhatsApp, stating your name, the code and title of the course you are interested in, and your questions.<br>
-    3. We will contact you about next steps once a session is confirmed. No response time is guaranteed.</p>
+    <p>1. Choose your offer in the <a href="#tarifs">Fees</a> section (complete programme or single training).<br>
+    2. Write to us by email or WhatsApp, stating your name, the offer you chose and your questions.<br>
+    3. We confirm the terms in writing, then the PayPal payment. Your kit and manuals are confirmed at enrolment.</p>
     <p style="margin-top:14px">
+      <a class="mini-btn" href="mailto:bellabay.coiffure@gmail.com?subject=Enrolment%20%E2%80%94%20Complete%20Programme%20Bella%20Bay%20Academy%20(%2410%2C000)&amp;body=Hello%20Bella%20Bay%20Academy%2C%0A%0AI%20would%20like%20to%20enrol%20in%20the%20following%20programme%3A%0AOffer%3A%20Complete%20Programme%20%E2%80%94%20Hairdressing%20%2B%20Esthetics%20%2B%20Makeup%20(500%20h%2C%209%20months%2C%20%2410%2C000%20CAD)%0A%0AMy%20name%3A%20%0AMy%20message%3A%20%0A%0AI%20understand%20that%20Bella%20Bay%20Academy%20issues%20an%20internal%20certification.%20For%20a%20certificate%20recognized%20in%20Qu%C3%A9bec%2C%20a%20final%20validation%20exam%20at%20the%20Minist%C3%A8re%20will%20be%20required.">⭐ Enrol in the complete programme</a>
       <a class="mini-btn" href="mailto:bellabay.coiffure@gmail.com?subject=Manifestation%20d%27int%C3%A9r%C3%AAt%20%E2%80%94%20Bella%20Bay%20Academy&amp;body=Bonjour%20Bella%20Bay%20Academy%2C%0A%0AJe%20manifeste%20mon%20int%C3%A9r%C3%AAt%20pour%20le%20cours%20suivant%20%3A%0ACode%20du%20cours%20%3A%20%0ATitre%20du%20cours%20%3A%20%0A%0AMon%20nom%20%3A%20%0AMon%20message%20%3A%20%0A%0AJe%20comprends%20que%20Bella%20Bay%20Academy%20d%C3%A9livre%20une%20certification%20interne.%20Pour%20un%20certificat%20reconnu%20au%20Qu%C3%A9bec%2C%20un%20examen%20final%20de%20validation%20au%20minist%C3%A8re%20sera%20exig%C3%A9.">✉️ Express my interest by email</a>
       <a class="mini-btn" href="https://wa.me/15145822856" target="_blank" rel="noopener">💬 WhatsApp: 514-582-2856</a>
     </p>
@@ -1214,12 +1222,66 @@ footer a{color:var(--or-pale)}
 <section class="bloc" id="tarifs">
   <div class="wrap">
     <h2>Fees</h2>
-    <div class="encadre non">
-      <h3>Training fees: coming soon — manuals and licences: official prices below</h3>
-      <p>Training <strong>and internal certification fees</strong> (tuition fees) are <strong>to be set by the founder</strong> and will be published on this page as soon as they are adopted; no tuition payment is accepted until this fee schedule and its terms (inclusions, cancellation and refund, taxes, receipts) are published. <strong>Manuals and licences, for their part, already have their official prices</strong>, adopted by the founder and shown in the <a href="#manuels-licences">Manuals and licences</a> section below — these are the only official amounts on this page. To be notified when they are published, express your interest via the <a href="#inscription">Enrolment</a>.</p>
-      <p class="note" lang="en" style="margin-top:8px">Fees coming soon — to be set by the founder. No tuition payment is being accepted at this time.</p>
+    <p class="lead">Our official fees, in Canadian dollars (CAD). Payment by PayPal. Manuals are delivered as PDFs by email after payment confirmation. Enrol in the programme or a single training via the <a href="#inscription">Enrolment</a> section.</p>
+    <div class="grid">
+      <article class="cours encadre or">
+        <span class="badge-star">⭐ Featured offer — save $500</span>
+        <h4>💎 Complete Programme — Hairdressing + Esthetics + Makeup</h4>
+        <p>500 h · 9 months · the three worlds of beauty in one condensed programme.</p>
+        <ul class="tarif-inclus">
+          <li>Complete kit included</li>
+          <li>3 manuals included: Volume 1 Hairdressing, Volume 2 Esthetics and Spa, Volume 3 Cosmetology</li>
+          <li>Bella Bay Academy internal certification</li>
+        </ul>
+        <p class="vente-prix">$10,000 <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">⭐ Enrol in the complete programme</a></p>
+      </article>
+      <article class="cours encadre or">
+        <h4>💎 Hairdressing only</h4>
+        <p>The hairdressing training, complete and condensed.</p>
+        <ul class="tarif-inclus">
+          <li>Volume 1 Hairdressing included</li>
+          <li>Basic hairdressing kit included</li>
+          <li>Bella Bay Academy internal certification</li>
+        </ul>
+        <p class="vente-prix">$4,500 <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">Enrol — Hairdressing</a></p>
+      </article>
+      <article class="cours encadre or">
+        <h4>💎 Esthetics only</h4>
+        <p>The esthetics and spa training, complete and condensed.</p>
+        <ul class="tarif-inclus">
+          <li>Volume 2 Esthetics and Spa included</li>
+          <li>Basic esthetics kit included</li>
+          <li>Bella Bay Academy internal certification</li>
+        </ul>
+        <p class="vente-prix">$3,500 <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">Enrol — Esthetics</a></p>
+      </article>
+      <article class="cours encadre or">
+        <h4>💎 Makeup only</h4>
+        <p>The makeup and cosmetology training, complete and condensed.</p>
+        <ul class="tarif-inclus">
+          <li>Volume 3 Cosmetology included</li>
+          <li>Basic makeup kit included</li>
+          <li>Bella Bay Academy internal certification</li>
+        </ul>
+        <p class="vente-prix">$2,500 <small>CAD</small></p>
+        <p><a class="mini-btn" href="#inscription">Enrol — Makeup</a></p>
+      </article>
     </div>
-    <p style="margin-top:14px">Planned structure of the fee schedule, once adopted — each amount will state, per course (code): the training fee, whether the manual is included or separate, the internal certification fee and the payment methods actually accepted at that time. The shop's PayPal payment covers product purchases only; it is not a way to pay tuition.</p>
+    <p style="margin-top:14px">💎 The 3 trainings bought separately: $4,500 + $3,500 + $2,500 = <strong>$10,500</strong>. The complete programme at <strong>$10,000</strong> therefore <strong>saves you $500</strong>. ⭐</p>
+    <div class="encadre or" style="margin-top:14px">
+      <h3>💎 Manuals only — official prices ⭐</h3>
+      <ul class="tarif-inclus">
+        <li>Volume 1 — Hairdressing: <strong>$89 CAD</strong></li>
+        <li>Volume 2 — Esthetics and Spa: <strong>$89 CAD</strong></li>
+        <li>Volume 3 — Cosmetology: <strong>$69 CAD</strong></li>
+        <li>All 3 volumes together: <strong>$229 CAD</strong></li>
+      </ul>
+      <p>Manuals are delivered as PDFs by email after PayPal payment confirmation. See also the <a href="#manuels-licences">Manuals and licences</a> section.</p>
+      <p style="margin-top:8px">🏫 <strong>School licence: $1,495 CAD / year + $19 / student / course</strong> — for schools and training centres. See the <a href="#manuels-licences">Manuals and licences</a> section.</p>
+    </div>
   </div>
 </section>
 
@@ -1232,8 +1294,8 @@ footer a{color:var(--or-pale)}
     • <strong>Materials:</strong> the required materials are described in each course's manual (supplied, to be obtained, or optional, depending on the course).<br>
     • <strong>Process:</strong> expression of interest → contact → written confirmation of terms before any financial commitment.<br>
     • <strong>Special needs:</strong> write to us at the contact below to discuss your needs; we will see together what is possible, without generic promises.</p>
-    <div class="encadre non" style="margin-top:14px">
-      <p><strong>Mandatory clarity:</strong> admission to a Bella Bay Academy course neither requires nor confers the prerequisites, credits or equivalences of a government program. <strong>The courses are not programs leading to a DEP at this time.</strong></p>
+    <div class="encadre or" style="margin-top:14px">
+      <p>💎 <strong>Internal Bella Bay Academy certification.</strong> For a certificate recognized in Québec, a final validation exam at the Ministère will be required. ⭐</p>
     </div>
   </div>
 </section>
@@ -1243,7 +1305,7 @@ footer a{color:var(--or-pale)}
     <h2>Training calendar</h2>
     <p class="lead">The session calendar will be published as soon as the first cohorts are confirmed. <strong>No session date is announced at this time</strong> : we prefer an empty, honest calendar to invented dates. You can express your interest now to be notified first.</p>
     <p><a class="mini-btn" href="#inscription">Express my interest</a></p>
-    <p class="note" style="margin-top:10px">Session status, all departments: “Expressions of interest open — sessions to come”. Last update of this page: December 6, 2026.</p>
+    <p class="note" style="margin-top:10px">Session status, all departments: “Enrolment open — first sessions in preparation”. Last update of this page: December 6, 2026.</p>
   </div>
 </section>
 
@@ -1255,7 +1317,7 @@ footer a{color:var(--or-pale)}
       <p>Internal Bella Bay Academy certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required.</p>
     </details>
     <details>
-      <summary>Will I receive a DEP by taking a course?</summary>
+      <summary>Will I receive a certificate recognized in Québec by taking a course?</summary>
       <p>Internal Bella Bay Academy certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required.</p>
     </details>
     <details>
@@ -1268,7 +1330,7 @@ footer a{color:var(--or-pale)}
     </details>
     <details>
       <summary>How much does a course cost?</summary>
-      <p>Fees are coming soon: they will be set by the founder and published in the <a href="#tarifs">Fees</a> section. No tuition payment is accepted at this time.</p>
+      <p>The complete programme (500 h, 9 months) is <strong>$10,000 CAD</strong>. Trainings are also sold separately: Hairdressing <strong>$4,500</strong>, Esthetics <strong>$3,500</strong>, Makeup <strong>$2,500</strong>. See the <a href="#tarifs">Fees</a> section for details and manuals.</p>
     </details>
     <details>
       <summary>Are the courses in person or online?</summary>
@@ -1276,7 +1338,7 @@ footer a{color:var(--or-pale)}
     </details>
     <details>
       <summary>Are the manuals included?</summary>
-      <p>Each course has its manual; depending on the course and the fee schedule to come, it will be included or separate. See the <a href="#livres">Books and manuals</a>.</p>
+      <p>Yes: each training includes its manual and its basic kit. Manuals are also sold separately: Volume 1 — $89, Volume 2 — $89, Volume 3 — $69, all 3 together — $229 (PDF, delivered by email after payment). See the <a href="#livres">Books and manuals</a> section.</p>
     </details>
     <details>
       <summary>Can I work as a hairdresser or esthetician with an internal certification?</summary>
@@ -1291,7 +1353,7 @@ footer a{color:var(--or-pale)}
 
 <footer id="contact">
   <div class="wrap">
-    <p><strong style="color:#fff">BELLA BAY ACADEMY</strong> — Bella Bay's educational division · Québec, Canada, Canada</p>
+    <p><strong style="color:#fff">BELLA BAY ACADEMY</strong> — Bella Bay's educational division · Québec, Canada</p>
     <p style="margin-top:8px">Contact: <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · WhatsApp: <a href="https://wa.me/15145822856" target="_blank" rel="noopener">514-582-2856</a> · Subjects: training, manuals, certificate verification, school partnerships.</p>
     <p style="margin-top:10px"><a href="index.html">← Back to the Bella Bay shop</a> · <a href="https://bellabay.ca">bellabay.ca</a></p>
     <p style="margin-top:14px;font-size:12.5px;color:#b9a3ad">Bella Bay Academy — internal certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required.</p>
