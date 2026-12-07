@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bellabay.ca/</loc></url>
-  <url><loc>https://bellabay.ca/academie.html</loc></url>
-  <url><loc>https://bellabay.ca/academie-en.html</loc></url>
+  <url><loc>https://bellabay.ca/academie.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://bellabay.ca/academie-en.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://bellabay.ca/noel.html</loc></url>
   <url><loc>https://bellabay.ca/animaux.html</loc></url>
   <url><loc>https://bellabay.ca/enfants.html</loc></url>
