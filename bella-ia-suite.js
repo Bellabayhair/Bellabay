@@ -189,7 +189,7 @@
         else if (a === "memory") ouvrirMemoire();
         else if (a === "look") fenetre("✨ Complete My Look", "<p>Ouvrez n'importe quelle fiche produit : les compléments vérifiés du catalogue s'y ajoutent automatiquement — un shampooing appelle son revitalisant, une extension appelle son soin, un outil appelle son protecteur.</p>");
         else if (a === "gift") { if (typeof openGiftBuilder === "function") openGiftBuilder(); else fenetre("🎁 Bella Gift Designer", "<p>Le créateur de panier cadeau se trouve dans le menu « 🎁 Panier cadeau » en haut du site.</p>"); }
-        else if (a === "vip") fenetre("👑 Bella VIP Concierge", '<p>Services de coiffure à domicile — Montréal, Laval et Rive-Nord.</p><p><a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25d366;color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">Réserver sur WhatsApp</a></p><p>Ou posez votre question à Bella IA, en bas de l\'écran — elle répond et vous redirige, jour et nuit.</p>');
+        else if (a === "vip") fenetre("👑 Bella VIP Concierge", '<p>Services de coiffure à domicile — au Québec, Canada.</p><p><a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#25d366;color:#fff;font-weight:700;padding:11px 20px;border-radius:999px;text-decoration:none">Réserver sur WhatsApp</a></p><p>Ou pose ta question à Bella IA, en bas de l\'écran — elle répond et te redirige, jour et nuit.</p>');
         else if (a === "kids") { ouvrirKids(); }
       });
     });

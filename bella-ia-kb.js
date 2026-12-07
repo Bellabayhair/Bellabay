@@ -1096,8 +1096,8 @@ var BB_AI_KB = [
       "salon"
     ],
     "a": {
-      "fr": "En plus des soins à la maison, nous proposons un traitement capillaire à domicile à 80 $, et un Botox capillaire dès 195 $. Ces soins professionnels sont réalisés par Miraa à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver ton moment.",
-      "en": "In addition to at-home care, we offer a home hair treatment for $80, and a hair Botox from $195. These professional treatments are done by Miraa in Laval, Montreal and the North Shore. Write to us in the chat to book your moment."
+      "fr": "En plus des soins à la maison, nous proposons un traitement capillaire à domicile à 80 $, et un Botox capillaire dès 195 $. Ces soins professionnels sont réalisés par Miraa au Québec, Canada. Écris-nous en chat pour réserver ton moment.",
+      "en": "In addition to at-home care, we offer a home hair treatment for $80, and a hair Botox from $195. These professional treatments are done by Miraa in Quebec, Canada. Write to us in the chat to book your moment."
     },
     "p": []
   },
@@ -2983,13 +2983,10 @@ var BB_AI_KB = [
       "rapido"
     ],
     "a": {
-      "fr": "Nos sèche-cheveux BaBylissPRO Portofino et Rapido 2.0 sont des outils professionnels pour un séchage rapide et un beau fini. Découvre {{p:portofino}} et {{p:rapido}}.",
-      "en": "Our BaBylissPRO Portofino and Rapido 2.0 hair dryers are professional tools for fast drying and a beautiful finish. Discover {{p:portofino}} and {{p:rapido}}."
+      "fr": "Le sèche-cheveux Portofino (BaBylissPRO) est un outil professionnel sur demande — il n'est pas ajoutable au panier comme les autres produits. Son prix affiché est de 120,00 $. Si tu le veux, écris-nous sur WhatsApp au 514-582-2856 en disant « Portofino » : on te confirme la disponibilité et le délai avant tout paiement. Tu peux aussi le voir sur Amazon.ca (achat et livraison par Amazon, pas par Bella Bay). Le Rapido 2.0 suit le même principe : outil professionnel sur demande, 219,99 $ — écris-nous sur WhatsApp au 514-582-2856 pour confirmer la disponibilité et le délai avant tout paiement. Sinon, pour sécher et coiffer au quotidien, je peux te proposer un soin qui protège tes cheveux de la chaleur — dis-moi ce que tu cherches. 💗",
+      "en": "The Portofino hair dryer (BaBylissPRO) is a professional tool available on request — it can't be added to the cart like other products. Its listed price is $120.00. If you want it, write to us on WhatsApp at 514-582-2856 saying “Portofino”: we'll confirm availability and delivery time before any payment. You can also see it on Amazon.ca (purchase and delivery by Amazon, not by Bella Bay). The Rapido 2.0 works the same way: professional tool on request, $219.99 — write to us on WhatsApp at 514-582-2856 to confirm availability and delivery time before any payment. Otherwise, for everyday drying and styling, I can suggest a care product that protects your hair from heat — tell me what you're looking for. 💗"
     },
-    "p": [
-      "portofino",
-      "rapido"
-    ]
+    "p": []
   },
   {
     "k": [
@@ -3082,11 +3079,10 @@ var BB_AI_KB = [
       "pro"
     ],
     "a": {
-      "fr": "Nos outils BaBylissPRO sont des outils professionnels : sèche-cheveux, fers à lisser et à boucler, et air styler. Ils complètent parfaitement nos soins et nos extensions. Découvre {{p:portofino}}, {{p:prima3000}} et {{p:spring-curling}}.",
-      "en": "Our BaBylissPRO tools are professional tools: hair dryers, straightening and curling irons, and air styler. They perfectly complement our care and extensions. Discover {{p:portofino}}, {{p:prima3000}} and {{p:spring-curling}}."
+      "fr": "Nos outils BaBylissPRO sont des outils professionnels : sèche-cheveux, fers à lisser et à boucler, et air styler. Ils complètent parfaitement nos soins et nos extensions. Découvre {{p:prima3000}} et {{p:spring-curling}}. Le sèche-cheveux Portofino, lui, est un outil professionnel sur demande (120,00 $) : écris-nous sur WhatsApp au 514-582-2856 pour confirmer la disponibilité et le délai avant tout paiement.",
+      "en": "Our BaBylissPRO tools are professional tools: hair dryers, straightening and curling irons, and air styler. They perfectly complement our care and extensions. Discover {{p:prima3000}} and {{p:spring-curling}}. The Portofino hair dryer is a professional tool available on request ($120.00): write to us on WhatsApp at 514-582-2856 to confirm availability and delivery time before any payment."
     },
     "p": [
-      "portofino",
       "prima3000",
       "spring-curling"
     ]
@@ -3877,8 +3873,8 @@ var BB_AI_KB = [
       "service"
     ],
     "a": {
-      "fr": "Pour réserver un service à domicile, écris-nous en chat en précisant le service souhaité, ta ville et tes disponibilités. Nous te confirmerons par courriel : la réservation n'est jamais instantanée, elle est toujours confirmée par courriel. Nos services sont offerts à Laval, Montréal et sur la Rive-Nord.",
-      "en": "To book a home service, write to us in the chat, telling us the service you want, your city and your availability. We will confirm by email: booking is never instant, it is always confirmed by email. Our services are offered in Laval, Montreal and the North Shore."
+      "fr": "Pour réserver un service à domicile, écris-nous en chat en précisant le service souhaité, ta ville et tes disponibilités. Nous te confirmerons par courriel : la réservation n'est jamais instantanée, elle est toujours confirmée par courriel. Nos services sont offerts au Québec, Canada.",
+      "en": "To book a home service, write to us in the chat, telling us the service you want, your city and your availability. We will confirm by email: booking is never instant, it is always confirmed by email. Our services are offered in Quebec, Canada."
     },
     "p": []
   },
@@ -3905,8 +3901,8 @@ var BB_AI_KB = [
       "service"
     ],
     "a": {
-      "fr": "Nos coupes à domicile : coupe + brushing 95 $, coupe seulement 75 $, coupe stylisée 100 $. Le transport est inclus, à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver, avec confirmation par courriel.",
-      "en": "Our home haircuts: cut + blow-dry $95, cut only $75, styled cut $100. Transport is included, in Laval, Montreal and the North Shore. Write to us in the chat to book, with confirmation by email."
+      "fr": "Nos coupes à domicile : coupe + brushing 95 $, coupe seulement 75 $, coupe stylisée 100 $. Le transport est inclus, au Québec, Canada. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "Our home haircuts: cut + blow-dry $95, cut only $75, styled cut $100. Transport is included, in Quebec, Canada. Write to us in the chat to book, with confirmation by email."
     },
     "p": []
   },
@@ -3955,8 +3951,8 @@ var BB_AI_KB = [
       "price",
       "much"],
     "a": {
-      "fr": "Nos soins lissage à domicile : traitement capillaire 80 $, Botox capillaire dès 195 $, lissage kératine 180 $ sur demande. Le transport est inclus, à Laval, Montréal et sur la Rive-Nord. Écris-nous en chat pour réserver, avec confirmation par courriel.",
-      "en": "Our home smoothing treatments: hair treatment $80, hair Botox from $195, keratin smoothing $180 on request. Transport is included, in Laval, Montreal and the North Shore. Write to us in the chat to book, with confirmation by email."
+      "fr": "Nos soins lissage à domicile : traitement capillaire 80 $, Botox capillaire dès 195 $, lissage kératine 180 $ sur demande. Le transport est inclus, au Québec, Canada. Écris-nous en chat pour réserver, avec confirmation par courriel.",
+      "en": "Our home smoothing treatments: hair treatment $80, hair Botox from $195, keratin smoothing $180 on request. Transport is included, in Quebec, Canada. Write to us in the chat to book, with confirmation by email."
     },
     "p": []
   },
@@ -3986,8 +3982,8 @@ var BB_AI_KB = [
       "ville"
     ],
     "a": {
-      "fr": "Nos services à domicile sont offerts à Laval, Montréal et sur la Rive-Nord, avec le transport inclus. Si tu es ailleurs, écris-nous quand même en chat : nous te dirons ce qui est possible.",
-      "en": "Our home services are offered in Laval, Montreal and the North Shore, with transport included. If you are elsewhere, write to us in the chat anyway: we will tell you what is possible."
+      "fr": "Nos services à domicile sont offerts au Québec, Canada, avec le transport inclus. Si tu es ailleurs, écris-nous quand même en chat : nous te dirons ce qui est possible.",
+      "en": "Our home services are offered in Quebec, Canada, with transport included. If you are elsewhere, write to us in the chat anyway: we will tell you what is possible."
     },
     "p": []
   },
@@ -4057,8 +4053,8 @@ var BB_AI_KB = [
       "experience"
     ],
     "a": {
-      "fr": "Bella Bay, c'est Miraa, coiffeuse mobile à Laval, Montréal et sur la Rive-Nord depuis 2014. Entreprise enregistrée au Québec. Elle se déplace chez toi avec le transport inclus, pour des coupes, couleurs, lissages et extensions.",
-      "en": "Bella Bay is Miraa, a mobile hairdresser in Laval, Montreal and the North Shore since 2014. A business registered in Quebec. She comes to your home with transport included, for cuts, colour, smoothing and extensions."
+      "fr": "Bella Bay, c'est Miraa, coiffeuse au Québec, Canada, depuis 2014. Entreprise enregistrée au Québec. Elle se déplace chez toi avec le transport inclus, pour des coupes, couleurs, lissages et extensions.",
+      "en": "Bella Bay is Miraa, a hairdresser in Quebec, Canada, since 2014. A business registered in Quebec. She comes to your home with transport included, for cuts, colour, smoothing and extensions."
     },
     "p": []
   },
@@ -4151,8 +4147,8 @@ var BB_AI_KB = [
       "qui"
     ],
     "a": {
-      "fr": "Bella Bay, c'est Miraa, coiffeuse mobile depuis 2014 à Laval, Montréal et sur la Rive-Nord, et une boutique en ligne de beauté : extensions en cheveux humains, soins, maquillage, cils, ongles, bijoux et coffrets cadeaux. Entreprise enregistrée au Québec. Notre devise : la beauté sans frontières.",
-      "en": "Bella Bay is Miraa, a mobile hairdresser since 2014 in Laval, Montreal and the North Shore, and an online beauty shop: human-hair extensions, care, makeup, lashes, nails, jewellery and gift sets. A business registered in Quebec. Our motto: beauty without borders."
+      "fr": "Bella Bay, c'est Miraa, coiffeuse mobile au Québec, Canada, depuis 2014, et une boutique en ligne de beauté : extensions en cheveux humains, soins, maquillage, cils, ongles, bijoux et coffrets cadeaux. Entreprise enregistrée au Québec. Notre devise : la beauté sans frontières.",
+      "en": "Bella Bay is Miraa, a mobile hairdresser in Quebec, Canada, since 2014, and an online beauty shop: human-hair extensions, care, makeup, lashes, nails, jewellery and gift sets. A business registered in Quebec. Our motto: beauty without borders."
     },
     "p": []
   },
@@ -4429,11 +4425,10 @@ var BB_AI_KB = [
       "apres"
     ],
     "a": {
-      "fr": "Après chaque usage, laisse refroidir tes outils coiffants avant de les ranger, et nettoie les plaques ou les grilles délicatement. Range-les à l'abri de l'humidité. Découvre nos outils professionnels : {{p:portofino}} et {{p:prima3000}}.",
-      "en": "After each use, let your styling tools cool before storing them, and clean the plates or grilles gently. Store them away from humidity. Discover our professional tools: {{p:portofino}} and {{p:prima3000}}."
+      "fr": "Après chaque usage, laisse refroidir tes outils coiffants avant de les ranger, et nettoie les plaques ou les grilles délicatement. Range-les à l'abri de l'humidité. Découvre nos outils professionnels : {{p:prima3000}}. Le sèche-cheveux Portofino est disponible sur demande (120,00 $) — écris-nous sur WhatsApp au 514-582-2856 pour confirmer la disponibilité avant tout paiement.",
+      "en": "After each use, let your styling tools cool before storing them, and clean the plates or grilles gently. Store them away from humidity. Discover our professional tools: {{p:prima3000}}. The Portofino hair dryer is available on request ($120.00) — write to us on WhatsApp at 514-582-2856 to confirm availability before any payment."
     },
     "p": [
-      "portofino",
       "prima3000"
     ]
   },
@@ -4499,8 +4494,8 @@ var BB_AI_KB = [
       "boutique"
     ],
     "a": {
-      "fr": "Bella Bay est un service à domicile — il n'y a pas de boutique avec une adresse publique : nos services se font chez toi, à Laval, Montréal et sur la Rive-Nord. La boutique en ligne, elle, est ouverte partout : bellabay.ca.",
-      "en": "Bella Bay is an at-home service — there is no boutique with a public address: our services come to your home, in Laval, Montreal and on the North Shore. The online boutique is open everywhere: bellabay.ca."
+      "fr": "Bella Bay est un service à domicile — il n'y a pas de boutique avec une adresse publique : nos services se font chez toi, au Québec, Canada. La boutique en ligne, elle, est ouverte partout : bellabay.ca.",
+      "en": "Bella Bay is an at-home service — there is no boutique with a public address: our services come to your home, in Quebec, Canada. The online boutique is open everywhere: bellabay.ca."
     },
     "p": []
   },
@@ -5067,8 +5062,8 @@ var BB_AI_KB = [
       "tva"
     ],
     "a": {
-      "fr": "Les prix affichés sur les fiches sont avant taxes. Au panier, on ajoute la TPS (5 %) puis la TVQ (9,975 %, calculée sur le montant incluant la TPS, comme au Québec), sur le montant après le code BELLA. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais, TPS, TVQ et total — dans ton panier avant de payer.",
-      "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay."
+      "fr": "Bonne nouvelle : aucune TPS ni TVQ n'est facturée sur tes achats — Bella Bay est un petit fournisseur. Les prix sont en dollars canadiens, convertis par PayPal au moment du paiement. La livraison standard est gratuite (7 à 15 jours). Si tu commandes hors Canada, les droits de douane et les taxes de ton pays sont à ta charge, payables à la livraison. Tu vois le détail exact — sous-total, rabais et total — dans ton panier avant de payer.",
+      "en": "Good news: no GST or QST is charged on your purchases — Bella Bay is a small supplier. Prices are in Canadian dollars, converted by PayPal at payment. Standard shipping is free (7 to 15 days). If you order from outside Canada, your country's customs duties and taxes are your responsibility, payable on delivery. You see the exact breakdown — subtotal, discount and total — in your cart before you pay."
     },
     "p": []
   },
@@ -5085,8 +5080,8 @@ var BB_AI_KB = [
       "etudes"
     ],
     "a": {
-      "fr": "Bella Bay Academy est la division éducative de Bella Bay, à Laval (Québec) : 32 cours en coiffure (13 cours, 385 h), esthétique (11 cours, 352 h) et gestion d'entreprise de beauté (8 cours, 147 h) — 884 heures au total, en 3 modules progressifs par département. Les formations mènent à des certifications internes Bella Bay Academy. Découvre tout sur bellabay.ca/academie.html.",
-      "en": "Bella Bay Academy is Bella Bay's education division, in Laval (Quebec): 32 courses in hairdressing (13 courses, 385 h), aesthetics (11 courses, 352 h) and beauty business management (8 courses, 147 h) — 884 hours in total, in 3 progressive modules per department. Courses lead to internal Bella Bay Academy certifications. See everything at bellabay.ca/academie.html."
+      "fr": "Bella Bay Academy est la division éducative de Bella Bay, au Québec, Canada : 32 cours en coiffure (13 cours, 385 h), esthétique (11 cours, 352 h) et gestion d'entreprise de beauté (8 cours, 147 h) — 884 heures au total, en 3 modules progressifs par département. Les formations mènent à des certifications internes Bella Bay Academy. Découvre tout sur bellabay.ca/academie.html.",
+      "en": "Bella Bay Academy is Bella Bay's education division, in Quebec, Canada: 32 courses in hairdressing (13 courses, 385 h), aesthetics (11 courses, 352 h) and beauty business management (8 courses, 147 h) — 884 hours in total, in 3 progressive modules per department. Courses lead to internal Bella Bay Academy certifications. See everything at bellabay.ca/academie.html."
     },
     "p": []
   },
@@ -5240,8 +5235,8 @@ var BB_AI_KB = [
       "laval"
     ],
     "a": {
-      "fr": "Nos cours sont en ligne, en présentiel ou hybrides selon le cours — le format est indiqué sur chaque cours sur bellabay.ca/academie.html. La pratique se fait en présentiel supervisé à Laval. La langue d'enseignement est le français; les manuels Coiffure professionnelle, Ongles et prothèses ongulaires, et Créer son entreprise de beauté existent aussi en anglais et en italien.",
-      "en": "Our courses are online, in person or hybrid depending on the course — the format is shown on each course at bellabay.ca/academie.html. Practical work is done in supervised in-person sessions in Laval. The teaching language is French; the Hairdressing, Nails and Starting your beauty business manuals are also available in English and Italian."
+      "fr": "Nos cours sont en ligne, en présentiel ou hybrides selon le cours — le format est indiqué sur chaque cours sur bellabay.ca/academie.html. La pratique se fait en présentiel supervisé au Québec, Canada. La langue d'enseignement est le français; les manuels Coiffure professionnelle, Ongles et prothèses ongulaires, et Créer son entreprise de beauté existent aussi en anglais et en italien.",
+      "en": "Our courses are online, in person or hybrid depending on the course — the format is shown on each course at bellabay.ca/academie.html. Practical work is done in supervised in-person sessions in Quebec, Canada. The teaching language is French; the Hairdressing, Nails and Starting your beauty business manuals are also available in English and Italian."
     },
     "p": []
   },
@@ -5258,6 +5253,34 @@ var BB_AI_KB = [
     "a": {
       "fr": "Pour commander un manuel ou une trousse : choisis-le sur bellabay.ca/academie.html, clique sur Acheter — un courriel pré-rempli s'ouvre — puis envoie-le. Nous te répondons avec les instructions de paiement PayPal (carte acceptée, sans compte PayPal nécessaire) et, pour les manuels, le PDF t'est envoyé par courriel après confirmation du paiement. Les taxes applicables, s'il y a lieu, sont précisées dans le courriel de confirmation avant le paiement. Pour une trousse, l'expédition suit la confirmation du paiement.",
       "en": "To order a manual or a kit: choose it at bellabay.ca/academie.html, click Buy — a pre-filled email opens — then send it. We reply with the PayPal payment instructions (card accepted, no PayPal account needed) and, for manuals, the PDF is emailed to you after payment confirmation. Any applicable taxes are stated in the confirmation email before payment. For a kit, shipping follows payment confirmation."
+    },
+    "p": []
+  },
+  {
+    "k": [
+      "colorant",
+      "oxydant",
+      "teinture",
+      "decolorant",
+      "décolorant",
+      "peroxyde"
+    ],
+    "a": {
+      "fr": "Pour la coloration, je ne peux pas encore te proposer de produit en boutique — la gamme est en préparation, et nous ne vendons pas de colorant, d'oxydant ni de décolorant pour le moment. Ce que je peux faire : te proposer le service Coloration de base + brushing à domicile (99 $, soit 89,10 $ avec le code BELLA, brushing inclus), ou te guider vers un soin pour cheveux colorés. Qu'est-ce qui t'aiderait le plus ? Notre duo doux est idéal pour garder la couleur lumineuse plus longtemps : {{p:bb-coffret-duo-shampooing-conditioner}}.",
+      "en": "For colouring, I can't offer you a product in the shop yet — the range is in preparation, and we don't sell hair dye, developer or bleach for now. What I can do: offer you the at-home Base colour + blow-dry service ($99, or $89.10 with the BELLA code, blow-dry included), or guide you to a care product for coloured hair. What would help you most? Our gentle duo is ideal to keep colour luminous longer: {{p:bb-coffret-duo-shampooing-conditioner}}."
+    },
+    "p": [
+      "bb-coffret-duo-shampooing-conditioner"
+    ]
+  },
+  {
+    "k": [
+      "ciseaux",
+      "cisaille"
+    ],
+    "a": {
+      "fr": "Nous n'avons pas encore de ciseaux en vente sur le site : la gamme d'outils de coiffure est en préparation. En attendant, nos coupes à domicile sont réalisées par Miraa avec ses outils professionnels — coupe + brushing 95 $, coupe seulement 75 $, coupe stylisée 100 $, transport inclus. Écris-nous en chat pour réserver.",
+      "en": "We don't sell scissors on the site yet: the hairdressing tools range is in preparation. In the meantime, our at-home haircuts are done by Miraa with her professional tools — cut + blow-dry $95, cut only $75, styled cut $100, travel included. Write to us in the chat to book."
     },
     "p": []
   }
