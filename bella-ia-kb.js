@@ -5096,8 +5096,8 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Bella Bay Academy est en démarche de reconnaissance officielle et ne détient aucun permis du ministère de l'Éducation du Québec à ce jour : ses formations mènent à des certifications internes Bella Bay Academy seulement, pas à un diplôme gouvernemental reconnu comme le DEP. Le DEP est un objectif futur, ni acquis, ni garanti. Tous les détails sur bellabay.ca/academie.html.",
-      "en": "Bella Bay Academy is seeking official recognition and does not currently hold a permit from Québec's Ministère de l'Éducation: its courses lead to internal Bella Bay Academy certifications only, not to a government-recognized diploma such as the DEP. The DEP is a future goal, neither achieved nor guaranteed. Full details at bellabay.ca/academie.html."
+      "fr": "Certification interne Bella Bay Academy. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "Internal Bella Bay Academy certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required. Full details at bellabay.ca/academie.html."
     },
     "p": []
   },
@@ -5203,8 +5203,8 @@ var BB_AI_KB = [
       "diplome"
     ],
     "a": {
-      "fr": "À la réussite d'un cours, Bella Bay Academy délivre un certificat, une attestation ou un relevé de compétences interne, avec un numéro unique et la mention « Certification interne Bella Bay Academy — ne constitue pas un diplôme gouvernemental reconnu ». Un employeur peut le faire vérifier par courriel, avec le nom, le code du cours et le numéro unique. Voir bellabay.ca/academie.html, section Certificats.",
-      "en": "On passing a course, Bella Bay Academy issues an internal certificate, attestation or skills record, with a unique number and the note 'Internal Bella Bay Academy certification — not a government-recognized diploma'. An employer can have it verified by email, with the name, the course code and the unique number. See bellabay.ca/academie.html, Certificates section."
+      "fr": "À la réussite d'un cours, Bella Bay Academy délivre un certificat, une attestation ou un relevé de compétences interne, avec un numéro unique et la mention « Certification interne Bella Bay Academy ». Un employeur peut le faire vérifier par courriel, avec le nom, le code du cours et le numéro unique. Voir bellabay.ca/academie.html, section Certificats.",
+      "en": "On passing a course, Bella Bay Academy issues an internal certificate, attestation or skills record, with a unique number and the note 'Internal Bella Bay Academy certification'. An employer can have it verified by email, with the name, the course code and the unique number. See bellabay.ca/academie.html, Certificates section."
     },
     "p": []
   },
