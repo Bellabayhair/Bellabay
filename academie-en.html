@@ -1466,20 +1466,128 @@ footer a{color:var(--or-pale)}
 // Buying the Bella Bay Academy video training — direct PayPal, same merchant account as the site cart.
 // Fixed prices: complete programme $997, single module $69 — taxes not included for now
 // (small supplier, GST/QST registration in progress). The BELLA code does not apply to the
-// video training. Manual delivery: private links are emailed after payment confirmation —
-// no instant automatic unlock.
+// video training. After the payment is captured, the confirmation screen shows the purchased
+// links DIRECTLY (private YouTube videos + included PDF manuals); the same links are also
+// emailed after payment confirmation. No unlock without payment.
 (function(){
   var CAD = 'CAD';
   var WHATSAPP = 'https://wa.me/15145822856';
+  // ================================================================
+  // CONFIG — UNLOCK AFTER PAYMENT (the lock)
+  // This is where the real links go — and nowhere else. The rest of
+  // the code reads these tables; nothing else needs to change when a
+  // video is published or a PDF goes online.
+  //
+  // 1) PRIVATE YOUTUBE LINKS (unlisted), one per module (1 to 21).
+  //    TODAY: no video has been filmed, so every link is null. While
+  //    a link is null, the confirmation screen says so honestly:
+  //    "link emailed as soon as the video is published". NEVER invent
+  //    a link, never leave an empty href. Format of a real link:
+  //    'https://youtu.be/XXXXXXXXXXX'
+  //
+  // 2) PDF MANUAL LINKS (direct download, included in the purchase).
+  //    Expected convention from the manuals workstream: manuels/
+  //    folder at the site root. ⚠ TO CONFIRM: as of 2026-12-07, no PDF
+  //    is in the repository yet — check that each file really exists
+  //    on bellabay.ca before presenting it as final.
+  //
+  // HONEST LIMIT (static site): these links live in the page code,
+  // visible to anyone who reads the source. The lock is therefore a
+  // payment gate, not server-side access control: the confirmation
+  // screen only appears after a PayPal capture, and emailing the links
+  // after verifying the payment remains the safety net for the
+  // private links.
+  // ================================================================
+  var BB_SITE = 'https://bellabay.ca/';
+  var BB_YOUTUBE = {
+    1: null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null,
+    8: null, 9: null, 10: null, 11: null, 12: null, 13: null, 14: null,
+    15: null, 16: null, 17: null, 18: null, 19: null, 20: null, 21: null
+  };
+  var BB_MANUELS = {
+    1: BB_SITE + 'manuels/tome-1-coiffure-en.pdf',
+    2: BB_SITE + 'manuels/tome-2-esthetique-en.pdf',
+    3: BB_SITE + 'manuels/tome-3-cosmetologie-en.pdf'
+  };
+  var BB_MANUEL_TITRES = {
+    1: 'Volume 1 — Hairdressing (PDF)',
+    2: 'Volume 2 — Aesthetics and spa (PDF)',
+    3: 'Volume 3 — Cosmetology (PDF)'
+  };
+  var BB_MODULE_TITRES = {
+    1: 'Module 1 — Le métier de la beauté',
+    2: 'Module 2 — Hygiène, sécurité et SIMDUT',
+    3: 'Module 3 — Observer avant de toucher',
+    4: 'Module 4 — Shampooing, soins et traitements',
+    5: 'Module 5 — La coupe : femme et homme, les bases',
+    6: 'Module 6 — Brushing, mise en plis et mise en forme',
+    7: 'Module 7 — Coloration, décoloration et balayage : les bases',
+    8: 'Module 8 — Permanente : survol',
+    9: 'Module 9 — Extensions, perruques et lissage : survol',
+    10: 'Module 10 — De la marotte au modèle',
+    11: 'Module 11 — Soins du visage : le soin de base en 12 étapes',
+    12: 'Module 12 — Modelage du visage : 6 gestes de détente',
+    13: 'Module 13 — Épilation à la cire : jambes et aisselles',
+    14: 'Module 14 — Mains, pieds et ongles : manucure et pédicure de base',
+    15: 'Module 15 — Soins corporels, modelage et appareils',
+    16: 'Module 16 — Cils et sourcils : forme, épilation et maquillage',
+    17: 'Module 17 — Maquillage : jour et soirée',
+    18: 'Module 18 — La peau et les produits : lire une étiquette, comprendre l\'INCI',
+    19: 'Module 19 — Sécurité, vente-conseil et réglementation',
+    20: 'Module 20 — Pratique finale guidée à la maison',
+    21: 'Module 21 — Examen final et attestation'
+  };
+  // Volume matching each module (Academy YouTube plan):
+  // modules 1 to 10 → Volume 1 Hairdressing; 11 to 16 → Volume 2
+  // Aesthetics; 17 to 19 → Volume 3 Cosmetology; 20 and 21 (guided
+  // final practice and final exam) cover the whole programme →
+  // 0 = all 3 volumes.
+  var BB_MODULE_TOME = {
+    1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1,
+    11: 2, 12: 2, 13: 2, 14: 2, 15: 2, 16: 2,
+    17: 3, 18: 3, 19: 3, 20: 0, 21: 0
+  };
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function showSuccess(html){ var box = document.getElementById('bbVideoSuccess'); if(!box) return; box.style.display = 'block'; box.innerHTML = html; box.scrollIntoView({behavior:'smooth', block:'center'}); }
-  function successHtml(orderId, label, email){
+  // ---------- Links shown on the confirmation screen ----------
+  function moduleLinksHtml(nums){
+    var rows = '';
+    nums.forEach(function(n){
+      var link = BB_YOUTUBE[n];
+      var titre = BB_MODULE_TITRES[n] || ('Module ' + n);
+      if(link){
+        rows += '<li style="margin:6px 0;">' + esc(titre) + ' — <a href="' + esc(link) + '" target="_blank" rel="noopener" style="color:#d63384;font-weight:700;">Watch the private video</a></li>';
+      } else {
+        rows += '<li style="margin:6px 0;">' + esc(titre) + ' — <em>link emailed as soon as the video is published</em></li>';
+      }
+    });
+    return rows;
+  }
+  function manuelLinksHtml(tomes){
+    var rows = '';
+    tomes.forEach(function(t){
+      rows += '<li style="margin:6px 0;"><a href="' + esc(BB_MANUELS[t]) + '" target="_blank" rel="noopener" style="color:#d63384;font-weight:700;">' + esc(BB_MANUEL_TITRES[t]) + '</a></li>';
+    });
+    return rows;
+  }
+  function linksBlockHtml(nums, tomes){
+    var h = '<div style="text-align:left;background:#ffffff;border:1px solid #f0dfe4;border-radius:10px;padding:14px 16px;margin:10px 0;">'
+      + '<h4 style="font-family:\'Cormorant Garamond\',serif;color:#5b2333;font-size:19px;margin:0 0 6px;">&#127916; Your private videos</h4>'
+      + '<ul style="list-style:none;margin:0 0 10px;padding:0;color:#5b2333;font-size:14px;line-height:1.6;">' + moduleLinksHtml(nums) + '</ul>'
+      + '<h4 style="font-family:\'Cormorant Garamond\',serif;color:#5b2333;font-size:19px;margin:0 0 6px;">&#128213; Your manuals (PDF)</h4>'
+      + '<ul style="list-style:none;margin:0;padding:0;color:#5b2333;font-size:14px;line-height:1.6;">' + manuelLinksHtml(tomes) + '</ul>'
+      + '<p style="color:#766d70;font-size:13px;line-height:1.6;margin:10px 0 0;">The same links will also be emailed to you after payment confirmation. If a manual link does not open yet, the PDF will be emailed to you.</p>'
+      + '</div>';
+    return h;
+  }
+  function successHtml(orderId, label, email, extraHtml){
     var h = '<div style="background:linear-gradient(135deg,#fdf2f5,#fffaf0);border:1.5px solid #c9a45c;border-radius:14px;padding:20px 16px;text-align:center;margin-top:14px;">'
       + '<div style="font-size:34px;line-height:1;">&#128275;&#128142;</div>'
       + '<h3 style="font-family:\'Cormorant Garamond\',serif;color:#5b2333;font-size:24px;margin:8px 0 4px;">Payment received — thank you!</h3>'
       + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">Your PayPal payment was received for: <strong>' + esc(label) + '</strong>.</p>'
       + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">PayPal order: <strong>' + esc(orderId) + '</strong>' + (email ? ' &middot; PayPal email: <strong>' + esc(email) + '</strong>' : '') + '</p>'
-      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">Bella Bay will email you the <strong>private links</strong> to your training after payment confirmation. There is no instant automatic unlock: keep your order number.</p>'
+      + '<p style="color:#5b2333;font-size:14px;line-height:1.6;margin:0 0 6px;">Your links are shown below. They will also be emailed to you <strong>after payment confirmation</strong>. There is no unlock without payment: keep your order number.</p>'
+      + (extraHtml || '')
       + '<p style="color:#766d70;font-size:13px;line-height:1.6;margin:0;">If the email on your PayPal account is not where you want to receive the links, write to us right away on <a href="' + WHATSAPP + '" target="_blank" rel="noopener" style="color:#d63384;font-weight:600;">WhatsApp: 514-582-2856</a> with your PayPal order number.</p>'
       + '</div>';
     return h;
@@ -1522,8 +1630,9 @@ footer a{color:var(--or-pale)}
       onApprove: function(data, actions){
         return actions.order.capture().then(function(details){
           var email = (details.payer && details.payer.email_address) || '';
+          var nums = []; for(var i = 1; i <= 21; i++){ nums.push(i); }
           saveRecord({ orderId: details.id, type: 'complet', label: 'Video training \u2014 21 modules (complete programme)', amount: 997, email: email, date: new Date().toISOString() });
-          showSuccess(successHtml(details.id, 'Video training \u2014 21 modules (complete programme) \u2014 $997 CAD', email));
+          showSuccess(successHtml(details.id, 'Video training \u2014 21 modules (complete programme) \u2014 $997 CAD', email, linksBlockHtml(nums, [1, 2, 3])));
         }).catch(function(){ failHtml('PayPal could not complete the payment.'); });
       },
       onCancel: function(){ failHtml('Payment cancelled.'); },
@@ -1553,9 +1662,12 @@ footer a{color:var(--or-pale)}
           var sel = document.getElementById('bbVideoModuleSelect');
           var opt = sel ? sel.options[sel.selectedIndex] : null;
           var title = opt ? opt.text : 'Module 1';
+          var num = parseInt(opt ? opt.value : '1', 10) || 1;
+          var tome = BB_MODULE_TOME[num] || 1;
+          var tomes = (tome === 0) ? [1, 2, 3] : [tome];
           var email = (details.payer && details.payer.email_address) || '';
           saveRecord({ orderId: details.id, type: 'module', label: 'Video training \u2014 ' + title, amount: 69, email: email, date: new Date().toISOString() });
-          showSuccess(successHtml(details.id, 'Video training \u2014 ' + title + ' \u2014 $69 CAD', email));
+          showSuccess(successHtml(details.id, 'Video training \u2014 ' + title + ' \u2014 $69 CAD', email, linksBlockHtml([num], tomes)));
         }).catch(function(){ failHtml('PayPal could not complete the payment.'); });
       },
       onCancel: function(){ failHtml('Payment cancelled.'); },
