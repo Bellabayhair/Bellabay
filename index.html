@@ -1140,6 +1140,19 @@
   #lashModal .modal-box>div[style*="repeat(3,1fr)"]{grid-template-columns:1fr !important;}
 }
 </style>
+<style>
+/* Menu par univers Bella Bay — 9 déc. 2026 (ajout seulement, aucun style existant modifié) */
+header nav{flex-wrap:wrap;justify-content:flex-end;gap:10px 14px}
+.bb-dropdown-btn{color:#fff;font-size:11px;font-weight:500;letter-spacing:.3px}
+.bb-dropdown-btn:hover{color:var(--gold-light)}
+.bb-panel-right{left:auto;right:0}
+.bb-panel-enfants{border-color:#e9b8c6;background:#2a1a20}
+.bb-panel-enfants a:hover{background:#f9e8ed;color:#5b2333}
+.bb-nav-enfants{color:#f9c9d8}
+.bb-nav-enfants:hover{color:#f9e8ed}
+.bb-acc-enfants .bb-acc-head{color:#f9c9d8}
+#dropdownMenu .bb-acc-body a{padding-left:32px;text-transform:none;letter-spacing:.5px}
+</style>
 </head>
 <body>
     <div class="bb-fond-rose" aria-hidden="true"></div>
@@ -1162,31 +1175,69 @@
             </a>
             <nav>
                 <a href="#boutique" data-i18n="nav.boutique">Boutique</a>
-      <div class="bb-dropdown">
-        <button type="button" class="bb-dropdown-btn" aria-haspopup="true">Catégories ▾</button>
+      <span class="bb-dropdown"><a href="hair.html">💇 Coiffure</a> <button type="button" class="bb-dropdown-btn" aria-haspopup="true" aria-label="Sous-catégories 💇 Coiffure">▾</button>
         <div class="bb-dropdown-panel">
-          <a href="javascript:void(0)" onclick="bbMenuSearch('perruque');">B.B Wigs</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('extensions');">B.B Extensions</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('capillaire');">B.B Haircare</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('outils');">B.B Tools</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('accessoires');">B.B Accessories</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('epilation-machines');">B.B Beauty Devices</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('ongles');">B.B Nails</a>
-          <a href="javascript:void(0)" onclick="bbMenuSearch('BaBylissPRO');">B.B Professional</a>
-          <a href="javascript:void(0)" onclick="bbMenuCategory('maquillage');">B.B Beauty</a>
-        </div>
-      </div>
-                <a href="#boutique" onclick="openGiftBuilder();" data-i18n="nav.gift">🎁 Panier cadeau</a>
-                <a href="cils.html" data-i18n="nav.cils">Cils 👁️</a>
-                <a href="bijoux.html" data-i18n="nav.bijoux">Bijoux 💎</a> <a href="enfants.html" data-i18n="nav.enfants">🧒 Enfants</a>
-                <a href="#services" data-i18n="nav.services">Services</a>
-                <a href="#mobile" data-i18n="nav.mobile">Service mobile</a>
-                <a href="#histoire" data-i18n="nav.story">Histoire</a>
-                <a href="#bb-academie" data-i18n="nav.academie">🎓 Académie</a>
-                <a href="hair.html" data-i18n="nav.extensions">Extensions</a>
-                <a href="#salon" data-i18n="nav.salon">Salon</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('shampooing');">Shampooing</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('conditioner');">Revitalisant</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('masque');">Masque</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('extensions');">Extensions et perruques</a>
+          <a href="hair.html">Page Extensions</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('coloration');">Coloration</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('capillaire');">Produits capillaires</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('accessoire');">Accessoires</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('outils');">Outils</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('BaBylissPRO');">Professionnel BaBylissPRO</a>
+          <a href="academie.html#trousses">Trousses (Academy)</a>
+        </div></span>
+      <span class="bb-dropdown"><a href="beauty.html">💄 Esthétique</a> <button type="button" class="bb-dropdown-btn" aria-haspopup="true" aria-label="Sous-catégories 💄 Esthétique">▾</button>
+        <div class="bb-dropdown-panel">
+          <a href="javascript:void(0)" onclick="bbMenuCategory('maquillage');">Maquillage</a>
+          <a href="beauty.html">Page Beauté</a>
+          <a href="cils.html">Cils</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('ongles');">Ongles</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('visage');">Visage</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('corps');">Corps</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('cire');">Cire / Épilation</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('epilation-machines');">Machines épilation</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('accessoire');">Accessoires</a>
+          <a href="javascript:void(0)" onclick="bbMenuCategory('piercings');">Piercings</a>
+        </div></span>
+      <span class="bb-dropdown"><a href="enfants.html" class="bb-nav-enfants" data-i18n="nav.enfants">🧒 Enfants</a> <button type="button" class="bb-dropdown-btn" aria-haspopup="true" aria-label="Sous-catégories 🧒 Enfants">▾</button>
+        <div class="bb-dropdown-panel bb-panel-enfants">
+          <a href="enfants.html">🧒 Univers enfants</a>
+          <a href="jeux-enfants.html">🎮 Jeux gratuits</a>
+          <a href="https://www.youtube.com/@BB_Kids_story" target="_blank" rel="noopener noreferrer">📺 Émission du matin BB Kids</a>
+        </div></span>
+                <a href="animaux.html">🐾 Animaux</a>
+                <a href="bijoux.html" data-i18n="nav.bijoux">Bijoux 💎</a>
+      <span class="bb-dropdown"><a href="coffrets.html">🎁 Coffrets</a> <button type="button" class="bb-dropdown-btn" aria-haspopup="true" aria-label="Sous-catégories 🎁 Coffrets">▾</button>
+        <div class="bb-dropdown-panel">
+          <a href="coffrets.html">🎁 Coffrets</a>
+          <a href="noel.html">🎄 Noël</a>
+          <a href="javascript:void(0)" onclick="bbMenuSearch('coffret trio');">Coffret Trio</a>
+          <a href="#boutique" onclick="openGiftBuilder();">🎁 Panier cadeau</a>
+        </div></span>
+      <span class="bb-dropdown"><a href="academie.html" data-i18n="nav.academie">🎓 Academy</a> <button type="button" class="bb-dropdown-btn" aria-haspopup="true" aria-label="Sous-catégories 🎓 Academy">▾</button>
+        <div class="bb-dropdown-panel bb-panel-right">
+          <a href="academie.html">🎓 Page Academy</a>
+          <a href="academie.html#acheter-manuels">Manuels</a>
+          <a href="academie.html#acheter-video">Formation en ligne</a>
+          <a href="academie.html#trousses">Trousses</a>
+        </div></span>
+                <a href="services.html" data-i18n="nav.services">Services</a>
+                <a href="pinky-security.html">🛡️ Pinky Security</a>
                 <a href="#contact" data-i18n="nav.contact">Contact</a>
-                <a class="book" href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" data-i18n="nav.book">Réserver</a>
+      <span class="bb-dropdown"><a href="#boutique">Plus</a> <button type="button" class="bb-dropdown-btn" aria-haspopup="true" aria-label="Sous-catégories Plus">▾</button>
+        <div class="bb-dropdown-panel bb-panel-right">
+          <a href="#boutique">✨ Boutique &amp; Recherche</a>
+          <a href="javascript:void(0)" onclick="bbShowAll();">💎 Tous les produits</a>
+          <a href="#histoire">Histoire</a>
+          <a href="#salon">Salon</a>
+          <a href="#mobile">Service mobile</a>
+          <a href="#livraison">📦 Livraison</a>
+          <a href="#avis-bella-bay">💬 Avis et commentaires</a>
+          <a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer">Réserver</a>
+        </div></span>
                 <button type="button" class="bb-cart-btn" onclick="toggleCart(true)">🛒 <span data-i18n="nav.cart">Panier</span> <span class="bb-cart-count" id="bbCartCount">0</span></button>
         <span class="bb-lang-select" role="group" aria-label="Langue / Language / Lingua"><button type="button" class="bb-lang-btn" data-bb-lang="fr" onclick="bbSetLang('fr')">FR</button><button type="button" class="bb-lang-btn" data-bb-lang="en" onclick="bbSetLang('en')">EN</button><button type="button" class="bb-lang-btn" data-bb-lang="it" onclick="bbSetLang('it')">IT</button><button type="button" class="bb-lang-btn" data-bb-lang="ar" onclick="bbSetLang('ar')">ع</button></span>
         <button type="button" class="bb-audio-btn" id="bbWelcomeBtn" onclick="bbToggleWelcomeAudio()" aria-label="Écouter l'accueil Bella Bay" title="Écouter l'accueil Bella Bay">🔊</button>
@@ -1194,47 +1245,80 @@
             <div class="menu-container">
                 <div class="menu-icon" onclick="toggleMenu()" aria-label="Menu"><i class="fas fa-bars"></i></div>
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <div class="dropdown-header">Navigation</div>
-                    <a href="#boutique" onclick="toggleMenu();">✨ Boutique &amp; Recherche</a>
-                    <a href="#boutique" onclick="toggleMenu();openGiftBuilder();">🎁 Créez votre propre panier cadeau</a>
                     <div class="dropdown-header">Nos univers 💎</div>
-                    <a href="hair.html" onclick="toggleMenu();">💇 Hair — Cheveux &amp; Extensions</a>
-                    <a href="beauty.html" onclick="toggleMenu();">💄 Beauty — Maquillage &amp; Soins</a>
-                    <a href="cils.html" onclick="toggleMenu();">👁️ Cils</a>
-                    <a href="bijoux.html" onclick="toggleMenu();">💎 Bijoux</a>
-                    <a href="coffrets.html" onclick="toggleMenu();">🎁 Coffrets</a>
-                    <a href="services.html" onclick="toggleMenu();">💇‍♀️ Services à domicile</a>
-                    <a href="noel.html" onclick="toggleMenu();">🎄 Noël — Coffrets &amp; concours 250 $</a>
-                    <div class="dropdown-header">Nos grandes sections 💎</div>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('extensions');">✨ Extensions de rêve</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('capillaire');">💇 Produits capillaires</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('visage');">🌸 Visage</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('corps');">🫧 Corps</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('cire');">🕯️ Cire et wax</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('epilation-machines');">⚡ Machines épilation définitive</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('maquillage');">💄 Beauté — Maquillage</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('cils');">👁️ Cils</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('bijoux');">💎 Bijoux</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('piercings');">✨ Piercings</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('ongles');">💅 Ongles</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('accessoires');">🎀 Accessoires</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('enfants');">🧒 Univers Enfants</a>
-                    <a href="animaux.html" onclick="toggleMenu();">🐾 Animaux</a>
+                    <div class="bb-acc-group">
+                    <button type="button" class="bb-acc-head" onclick="bbToggleAcc(this)" aria-expanded="false">💇 Coiffure <span class="bb-acc-chev">▾</span></button>
+                    <div class="bb-acc-body">
+                    <a href="hair.html" onclick="toggleMenu();">Page Extensions — Cheveux</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('shampooing');">Shampooing</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('conditioner');">Revitalisant</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('masque');">Masque</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('extensions');">Extensions et perruques</a>
+                    <a href="hair.html" onclick="toggleMenu();">Page Extensions</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('coloration');">Coloration</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('capillaire');">Produits capillaires</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('accessoire');">Accessoires</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('outils');">Outils</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('BaBylissPRO');">Professionnel BaBylissPRO</a>
+                    <a href="academie.html#trousses" onclick="toggleMenu();">Trousses (Academy)</a>
+                    </div>
+                    </div>
+                    <div class="bb-acc-group">
+                    <button type="button" class="bb-acc-head" onclick="bbToggleAcc(this)" aria-expanded="false">💄 Esthétique <span class="bb-acc-chev">▾</span></button>
+                    <div class="bb-acc-body">
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('maquillage');">Maquillage</a>
+                    <a href="beauty.html" onclick="toggleMenu();">Page Beauté</a>
+                    <a href="cils.html" onclick="toggleMenu();">Cils</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('ongles');">Ongles</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('visage');">Visage</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('corps');">Corps</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('cire');">Cire / Épilation</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('epilation-machines');">Machines épilation</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('accessoire');">Accessoires</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('piercings');">Piercings</a>
+                    </div>
+                    </div>
+                    <div class="bb-acc-group bb-acc-enfants">
+                    <button type="button" class="bb-acc-head" onclick="bbToggleAcc(this)" aria-expanded="false">🧒 Enfants <span class="bb-acc-chev">▾</span></button>
+                    <div class="bb-acc-body">
+                    <a href="enfants.html" onclick="toggleMenu();">🧒 Univers enfants</a>
                     <a href="jeux-enfants.html" onclick="toggleMenu();">🎮 Jeux gratuits</a>
-                    <a href="panier.html" onclick="toggleMenu();">🛍️ Mon panier</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuCategory('coffret-trio');">🎁 Coffret Trio</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();bbShowAll();">💎 Tous les produits Bella Bay</a>
-                    <a href="#livraison" onclick="toggleMenu();">📦 Livraison</a>
-                    <div class="dropdown-subheader">Bella Bay</div>
-                    <a href="#services" onclick="toggleMenu();">Services (-10% avec BELLA)</a>
-                    <a href="#mobile" onclick="toggleMenu();">Service mobile</a>
-                    <a href="#histoire" onclick="toggleMenu();">Notre Histoire</a>
-                    <a href="#bb-academie" onclick="toggleMenu();">🎓 Académie</a>
-                    <a href="#salon" onclick="toggleMenu();">Salon</a>
+                    <a href="https://www.youtube.com/@BB_Kids_story" onclick="toggleMenu();" target="_blank" rel="noopener noreferrer">📺 Émission du matin BB Kids</a>
+                    </div>
+                    </div>
+                    <a href="animaux.html" onclick="toggleMenu();">🐾 Animaux</a>
+                    <a href="bijoux.html" onclick="toggleMenu();">💎 Bijoux</a>
+                    <div class="bb-acc-group">
+                    <button type="button" class="bb-acc-head" onclick="bbToggleAcc(this)" aria-expanded="false">🎁 Coffrets <span class="bb-acc-chev">▾</span></button>
+                    <div class="bb-acc-body">
+                    <a href="coffrets.html" onclick="toggleMenu();">🎁 Coffrets</a>
+                    <a href="noel.html" onclick="toggleMenu();">🎄 Noël</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbMenuSearch('coffret trio');">Coffret Trio</a>
+                    <a href="#boutique" onclick="toggleMenu();openGiftBuilder();">🎁 Panier cadeau</a>
+                    </div>
+                    </div>
+                    <div class="bb-acc-group">
+                    <button type="button" class="bb-acc-head" onclick="bbToggleAcc(this)" aria-expanded="false">🎓 Academy <span class="bb-acc-chev">▾</span></button>
+                    <div class="bb-acc-body">
+                    <a href="academie.html" onclick="toggleMenu();">🎓 Page Academy</a>
+                    <a href="academie.html#acheter-manuels" onclick="toggleMenu();">Manuels</a>
+                    <a href="academie.html#acheter-video" onclick="toggleMenu();">Formation en ligne</a>
+                    <a href="academie.html#trousses" onclick="toggleMenu();">Trousses</a>
+                    </div>
+                    </div>
+                    <a href="services.html" onclick="toggleMenu();">💇‍♀️ Services</a>
+                    <a href="pinky-security.html" onclick="toggleMenu();">🛡️ Pinky Security</a>
                     <a href="#contact" onclick="toggleMenu();">Contact &amp; Zones</a>
+                    <div class="dropdown-subheader">Bella Bay</div>
+                    <a href="#boutique" onclick="toggleMenu();">✨ Boutique &amp; Recherche</a>
+                    <a href="javascript:void(0)" onclick="toggleMenu();bbShowAll();">💎 Tous les produits Bella Bay</a>
+                    <a href="panier.html" onclick="toggleMenu();">🛍️ Mon panier</a>
+                    <a href="#livraison" onclick="toggleMenu();">📦 Livraison</a>
+                    <a href="#histoire" onclick="toggleMenu();">Notre Histoire</a>
+                    <a href="#salon" onclick="toggleMenu();">Salon</a>
+                    <a href="#mobile" onclick="toggleMenu();">Service mobile</a>
                     <a href="#avis-bella-bay" onclick="toggleMenu();">💬 Avis et commentaires</a>
-                    <a href="javascript:void(0)" onclick="toggleMenu();toggleCart(true);">🛒 Mon panier</a>
-                    <a href="https://wa.me/15145822856" target="_blank" class="whatsapp-link">WhatsApp <i class="fab fa-whatsapp"></i></a>
+                    <a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" class="whatsapp-link">WhatsApp <i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>
         </div>
