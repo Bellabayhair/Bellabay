@@ -5104,8 +5104,8 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Certification interne Bella Bay Academy. Bella Bay Academy délivre une attestation interne ; aucun examen ministériel n'est promis. Tous les détails sur bellabay.ca/academie.html.",
-      "en": "Internal Bella Bay Academy certification. Bella Bay Academy issues an internal attestation; no ministerial exam is promised, and no government diploma is issued. Full details at bellabay.ca/academie.html."
+      "fr": "Certification interne Bella Bay Academy. Bella Bay Academy délivre une attestation interne. Formation complète : 21 modules vidéo, 4 manuels, trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires, techniques inspirées de l'Europe, vision internationale (Italie, Dubaï, défilés de mode). Pour une reconnaissance officielle au Québec, la RAC ou la RCMO permet de faire reconnaître vos compétences après la formation. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "Internal Bella Bay Academy certification. Bella Bay Academy issues an internal attestation. Complete training: 21 video modules, 4 manuals, complete kit — hair, esthetics, makeup, nails and hair extensions, techniques inspired by Europe, international vision (Italy, Dubai, fashion shows). For official recognition in Québec, RAC or RCMO lets you have your skills recognized after the training. Full details at bellabay.ca/academie.html."
     },
     "p": []
   },
