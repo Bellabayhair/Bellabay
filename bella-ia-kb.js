@@ -2833,8 +2833,8 @@ var BB_AI_KB = [
       "18k"
     ],
     "a": {
-      "fr": "Notre Coffret Perle est un bel écrin de bijoux fantaisie plaqués or 18K, parfait pour offrir ou pour s'offrir. Découvre {{p:bb-bijou-coffret-perle}}.",
-      "en": "Our Pearl Set is a beautiful case of 18K gold-plated fashion jewellery, perfect as a gift or to treat yourself. Discover {{p:bb-bijou-coffret-perle}}."
+      "fr": "Notre Coffret Perle Classique est un bel écrin de bijoux fantaisie plaqués or 18K, parfait pour offrir ou pour s'offrir. Découvre {{p:bb-bijou-coffret-perle}}.",
+      "en": "Our Classic Pearl Set is a beautiful case of 18K gold-plated fashion jewellery, perfect as a gift or to treat yourself. Discover {{p:bb-bijou-coffret-perle}}."
     },
     "p": [
       "bb-bijou-coffret-perle"
@@ -3134,8 +3134,8 @@ var BB_AI_KB = [
       "prestige"
     ],
     "a": {
-      "fr": "Notre Coffret Grand Luxe est le plus prestigieux de la boutique : il contient le Trio Capillaire, le Coffret Cils, le Coffret Perle, un parfum solide et une bougie, pour près de 20 $ d'économie par rapport à la valeur de son contenu. Découvre {{p:bb-coffret-grand-luxe}}.",
-      "en": "Our Grand Luxe Set is the most prestigious in the shop: it contains the Hair Trio, the Lash Set, the Pearl Set, a solid fragrance and a candle, for nearly $20 in savings compared to the value of its contents. Discover {{p:bb-coffret-grand-luxe}}."
+      "fr": "Notre Coffret Grand Luxe est le plus prestigieux de la boutique : il contient le Trio Capillaire, le Coffret Cils, le Coffret Perle Classique, un parfum solide et une bougie, pour près de 20 $ d'économie par rapport à la valeur de son contenu. Découvre {{p:bb-coffret-grand-luxe}}.",
+      "en": "Our Grand Luxe Set is the most prestigious in the shop: it contains the Hair Trio, the Lash Set, the Classic Pearl Set, a solid fragrance and a candle, for nearly $20 in savings compared to the value of its contents. Discover {{p:bb-coffret-grand-luxe}}."
     },
     "p": [
       "bb-coffret-grand-luxe"
@@ -5070,8 +5070,8 @@ var BB_AI_KB = [
       "tva"
     ],
     "a": {
-      "fr": "Les prix affichés sur les fiches sont avant taxes. Au panier, on ajoute la TPS (5 %) puis la TVQ (9,975 %, calculée sur le montant incluant la TPS, comme au Québec), sur le montant après le code BELLA. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais, TPS, TVQ et total — dans ton panier avant de payer. Les droits de douane et taxes éventuels à l'arrivée dans ton pays sont à la charge de la cliente et payables à la livraison.",
-      "en": "Prices shown on product pages are before taxes. At checkout, GST (5%) is added, then QST (9.975%, calculated on the amount including GST, as in Quebec), on the amount after the BELLA code. Shipping is free. You see the exact breakdown — subtotal, discount, GST, QST and total — in your cart before you pay. Any customs duties and taxes on arrival in your country are the customer's responsibility and payable on delivery."
+      "fr": "Les prix affichés sont les prix finaux : aucune TPS ni TVQ n'est facturée pour l'instant. Bella Bay est un petit fournisseur, sous 30 000 $ de ventes ; l'inscription et la facturation des taxes auront lieu quand on approchera 30 000 $ de ventes. La livraison est gratuite. Tu vois le détail exact — sous-total, rabais et total — dans ton panier avant de payer. Les droits de douane et taxes éventuels à l'arrivée dans ton pays sont à la charge de la cliente et payables à la livraison.",
+      "en": "Prices shown are final prices: no GST or QST is charged for now. Bella Bay is a small supplier, under $30,000 in sales; tax registration and charging will start as sales approach $30,000. Shipping is free. You see the exact breakdown — subtotal, discount and total — in your cart before you pay. Any customs duties and taxes on arrival in your country are the customer's responsibility and payable on delivery."
     },
     "p": []
   },
