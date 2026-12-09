@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace étudiant — Bella Bay Academy</title>
+<meta name="description" content="Espace étudiant Bella Bay Academy : parcours des 21 modules, progression, exercices, examens de révision, Bella IA Education, attestations internes et préparation au marché du travail. Les manuels et vidéos s'achètent sur academie.html et se débloquent après paiement.">
+<meta property="og:title" content="Espace étudiant — Bella Bay Academy">
+<meta property="og:description" content="Parcours étudiant Bella Bay Academy : 21 modules, progression, révisions, attestations internes. Manuels et vidéos payants, accès après achat.">
+<meta property="og:image" content="https://bellabay.ca/logo-bb.png">
+<link rel="icon" href="logo-bb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#f3d3dc;--rose2:#f9e8ec;--or:#b76e79;--or2:#c9a45c;--noir:#080607;--creme:#fffafa;--texte:#2b2124;--gris:#7a6a6e;--ok:#2e7d4f;--warn:#9a6a00}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--creme);color:var(--texte)}
+header{background:var(--noir);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:52px;width:52px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:.2em 0}
+header h1{font-size:30px;color:var(--rose)}header p{margin:0;color:#e8d5d9;font-size:13px}
+.spacer{flex:1}.btn{background:var(--or);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;color:var(--noir);border:1px solid var(--or)}.btn.small{padding:6px 12px;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 18px;background:var(--rose2);border-bottom:1px solid var(--rose);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--or);background:#fff;color:var(--noir);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-weight:600}
+nav button.actif{background:var(--noir);color:var(--rose)}
+main{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+.carte{background:#fff;border:1px solid var(--rose);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(183,110,121,.08)}
+.note{background:var(--rose2);border-left:4px solid var(--or);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.alerte{background:#fff7e0;border-left:4px solid var(--or2);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d8c2c7;border-radius:10px;font-family:inherit;background:#fff}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.prix{font-size:26px;font-weight:700;color:var(--or)}
+.barre{height:14px;background:var(--rose2);border-radius:999px;overflow:hidden}.barre>div{height:100%;background:linear-gradient(90deg,var(--or),var(--or2))}
+.module{display:flex;gap:12px;align-items:flex-start}.module .num{background:var(--noir);color:var(--rose);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.etat{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--rose2)}
+.etat.termine{background:#dff2e5;color:var(--ok)}.etat.encours{background:#fff0c9;color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--rose);padding:8px;text-align:left}
+.q{margin:16px 0}.q label{font-weight:400;display:flex;gap:8px;align-items:flex-start}.q input{width:auto;margin-top:3px}
+.bon{color:var(--ok);font-weight:700}.mauvais{color:#b03030;font-weight:700}
+footer{background:var(--noir);color:#e8d5d9;padding:24px 18px;font-size:13px}footer a{color:var(--rose)}
+a{color:var(--or);font-weight:600}
+#printzone{display:none}
+@media print{body>*{display:none}#printzone{display:block;padding:30px;font-family:Georgia,serif}}
+.attest{border:3px double var(--or2);padding:36px;text-align:center;background:#fff}
+.attest h2{font-size:36px}.attest .nom{font-size:30px;font-family:"Cormorant Garamond",serif}
+</style>
+</head>
+<body>
+<header>
+<img src="logo-bb.png" alt="Logo Bella Bay">
+<div><h1 id="titre">Espace étudiant — Bella Bay Academy</h1><p id="sous">APPRENDRE → COMPRENDRE → OBSERVER → PRATIQUER → ÊTRE ÉVALUÉE → RÉUSSIR</p></div>
+<div class="spacer"></div>
+<button class="btn alt small" id="btnLangue" type="button">EN</button>
+<a class="btn small" href="academie.html" style="text-decoration:none" id="lienAcademie">Acheter une formation</a>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>
+<p><strong>Bella Bay Academy</strong> — formation privée, certification interne. Ce n'est pas un DEP ni un diplôme officiellement reconnu. 5,0/5 — produits, services, formation, technique et image Bella Bay.</p>
+<p>Les manuels et les vidéos Bella Bay Academy sont <strong>payants</strong> : ils s'achètent sur <a href="academie.html">academie.html</a> et l'accès se débloque uniquement après paiement, par code d'activation et liens privés envoyés par courriel. Aucun manuel ne se télécharge gratuitement ici.</p>
+<p><a href="academie.html">Academy</a> · <a href="carrieres.html">Carrières</a> · <a href="bella-ia.html">Bella IA</a> · <a href="index.html">Boutique Bella Bay</a> · <a href="confidentialite.html">Confidentialité</a></p>
+</footer>
+<div id="printzone"></div>
+<script src="bella-ia-kb.js"></script>
+<script id="pure">
+"use strict";
+function sommeControle(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+function progression(modules){if(!modules||!modules.length)return 0;var t=modules.filter(function(m){return m.etat==="termine"}).length;return Math.round(t/modules.length*100)}
+function notation(reponses,questions){var bon=0;questions.forEach(function(q,i){if(reponses[i]===q.bonne)bon++});return{bon:bon,total:questions.length,pourcent:questions.length?Math.round(bon/questions.length*100):0}}
+function codeAcademyValide(code){if(!code)return false;var c=String(code).trim().toUpperCase();var m=c.match(/^ACAD-([0-9A-Z]{4})([0-9A-Z]{2})$/);if(!m)return false;var serie=m[1];var attendu=(sommeControle("BellaBayAcademy2026|"+serie)%1296).toString(36).toUpperCase();while(attendu.length<2)attendu="0"+attendu;return attendu===m[2]}
+function referenceAttestation(nom,formation,date){var base=String(nom||"")+"|"+String(formation||"")+"|"+String(date||"");var n=sommeControle("BBA-ATTEST|"+base).toString(36).toUpperCase();while(n.length<6)n="0"+n;return "BBA-"+n.slice(-6)}
+function referenceValide(ref,nom,formation,date){return String(ref||"").trim().toUpperCase()===referenceAttestation(nom,formation,date)}
+if(typeof module!=="undefined"&&module.exports){module.exports={sommeControle:sommeControle,progression:progression,notation:notation,codeAcademyValide:codeAcademyValide,referenceAttestation:referenceAttestation,referenceValide:referenceValide}}
+</script>
+<script>
+"use strict";
+var MODULES=[
+{n:1,fr:"Le métier de la beauté",en:"The beauty profession",dom:"Fondations"},
+{n:2,fr:"Hygiène, sécurité et SIMDUT",en:"Hygiene, safety and WHMIS",dom:"Santé-sécurité"},
+{n:3,fr:"Observer avant de toucher",en:"Observe before touching",dom:"Fondations"},
+{n:4,fr:"Shampooing, soins et traitements",en:"Shampooing, care and treatments",dom:"Coiffure"},
+{n:5,fr:"La coupe : femme et homme, les bases",en:"Cutting: women and men, the basics",dom:"Coiffure"},
+{n:6,fr:"Brushing, mise en plis et mise en forme",en:"Blow-drying, setting and styling",dom:"Coiffure"},
+{n:7,fr:"Coloration, décoloration et balayage : les bases",en:"Colour, lightening and balayage: the basics",dom:"Coiffure"},
+{n:8,fr:"Permanente : survol",en:"Perm: overview",dom:"Coiffure"},
+{n:9,fr:"Extensions, perruques et lissage : survol",en:"Extensions, wigs and smoothing: overview",dom:"Coiffure"},
+{n:10,fr:"De la marotte au modèle",en:"From mannequin head to live model",dom:"Pratique"},
+{n:11,fr:"Soins du visage : le soin de base en 12 étapes",en:"Facial care: the basic treatment in 12 steps",dom:"Esthétique"},
+{n:12,fr:"Modelage du visage : 6 gestes de détente",en:"Facial massage: 6 relaxation movements",dom:"Esthétique"},
+{n:13,fr:"Épilation à la cire : jambes et aisselles",en:"Waxing: legs and underarms",dom:"Esthétique"},
+{n:14,fr:"Mains, pieds et ongles : manucure et pédicure de base",en:"Hands, feet and nails: basic manicure and pedicure",dom:"Esthétique"},
+{n:15,fr:"Soins corporels, modelage et appareils",en:"Body care, massage and devices",dom:"Esthétique"},
+{n:16,fr:"Cils et sourcils : forme, épilation et maquillage",en:"Lashes and brows: shaping, hair removal and makeup",dom:"Esthétique"},
+{n:17,fr:"Maquillage : jour et soirée",en:"Makeup: day and evening",dom:"Maquillage"},
+{n:18,fr:"La peau et les produits : lire une étiquette, comprendre l'INCI",en:"Skin and products: reading a label, understanding INCI",dom:"Cosmétologie"},
+{n:19,fr:"Sécurité, vente-conseil et réglementation",en:"Safety, sales advice and regulation",dom:"Santé-sécurité"},
+{n:20,fr:"Pratique finale guidée à la maison",en:"Guided final practice at home",dom:"Pratique"},
+{n:21,fr:"Examen final et attestation",en:"Final exam and attestation",dom:"Évaluation"}];
+var PROGRAMMES=[
+{id:"complet",fr:"Programme complet — Coiffure + Esthétique + Maquillage",en:"Complete program — Hair + Esthetics + Makeup",prix:"10 000 $ CAD",descFr:"500 h de programme guidé · 9 mois · 100 % en ligne · 3 manuels et trousses de base inclus selon les modalités confirmées à l'inscription.",descEn:"500 guided hours · 9 months · 100% online · 3 manuals and base kits included as confirmed at registration."},
+{id:"coiffure",fr:"Coiffure seule",en:"Hair only",prix:"4 500 $ CAD",descFr:"Formation coiffure complète et condensée, Manuel 1 Coiffure et trousse de base inclus selon les modalités.",descEn:"Complete condensed hair training, Manual 1 Hair and base kit included as per terms."},
+{id:"esthetique",fr:"Esthétique seule",en:"Esthetics only",prix:"3 500 $ CAD",descFr:"Formation esthétique et spa complète et condensée, Manuel 2 et trousse de base inclus selon les modalités.",descEn:"Complete condensed esthetics and spa training, Manual 2 and base kit included as per terms."},
+{id:"maquillage",fr:"Maquillage seul — cosmétologie",en:"Makeup only — cosmetology",prix:"2 500 $ CAD",descFr:"Formation maquillage et cosmétologie, Manuel 3 Cosmétologie, vente et gestion inclus selon les modalités.",descEn:"Makeup and cosmetology training, Manual 3 Cosmetology, sales and management included as per terms."},
+{id:"video",fr:"Formation vidéo YouTube — 21 modules",en:"YouTube video training — 21 modules",prix:"997 $ CAD",descFr:"21 modules vidéo, accès réservé, modules débloqués au fur et à mesure. Module individuel : 69 $ CAD. Liens privés envoyés par courriel après confirmation du paiement.",descEn:"21 video modules, reserved access, unlocked progressively. Single module: $69 CAD. Private links sent by email after payment confirmation."},
+{id:"manuels",fr:"Manuels seuls (payants)",en:"Manuals only (paid)",prix:"89 $ / 89 $ / 69 $ CAD",descFr:"Manuel 1 Coiffure 89 $, Manuel 2 Esthétique et spa 89 $, Manuel 3 Cosmétologie 69 $, les 3 ensemble 229 $. PDF livrés après paiement seulement — aucun téléchargement gratuit.",descEn:"Manual 1 Hair $89, Manual 2 Esthetics and spa $89, Manual 3 Cosmetology $69, all 3 for $229. PDFs delivered after payment only — no free download."}];
+var SECURITE=[
+{fr:{q:"Avant de pratiquer une technique sur une cliente ou un modèle, que faut-il vérifier en premier ?",c:["L'hygiène du poste, la désinfection des outils et les contre-indications","La couleur des murs du salon","Le prix du service seulement"],b:0,x:"Hygiène, désinfection et contre-indications passent toujours avant la technique."},
+ en:{q:"Before practising a technique on a client or model, what must be checked first?",c:["Workstation hygiene, tool disinfection and contraindications","The salon wall colour","Only the price of the service"],b:0,x:"Hygiene, disinfection and contraindications always come before technique."}},
+{fr:{q:"Une cliente signale une allergie connue à un ingrédient. Que faire ?",c:["Continuer quand même, doucement","Ne pas utiliser le produit, proposer une alternative sûre ou refuser le service","Diluer le produit avec de l'eau"],b:1,x:"Une allergie connue = produit écarté. La sécurité de la cliente prime."},
+ en:{q:"A client reports a known allergy to an ingredient. What should you do?",c:["Continue anyway, gently","Do not use the product, offer a safe alternative or refuse the service","Dilute the product with water"],b:1,x:"Known allergy = product set aside. Client safety comes first."}},
+{fr:{q:"Le test d'allergie / test de mèche avant une coloration sert à…",c:["Perdre du temps","Vérifier la réaction de la peau et du cheveu avant le service complet","Choisir la musique du salon"],b:1,x:"Les tests préalables protègent la cliente et le résultat."},
+ en:{q:"An allergy / strand test before colouring is used to…",c:["Waste time","Check skin and hair reaction before the full service","Choose salon music"],b:1,x:"Preliminary tests protect the client and the result."}},
+{fr:{q:"Que signifie le consentement éclairé de la cliente ?",c:["Elle comprend le service, les risques, le prix et accepte librement","Elle signe sans lire","Elle accepte tous les services futurs"],b:0,x:"Consentement = information claire et accord libre, service par service."},
+ en:{q:"What does informed client consent mean?",c:["She understands the service, risks and price and agrees freely","She signs without reading","She agrees to all future services"],b:0,x:"Consent = clear information and free agreement, service by service."}},
+{fr:{q:"Un outil tombe au sol pendant un service. Que faire ?",c:["Le ramasser et continuer","Le retirer, le nettoyer et le désinfecter avant réutilisation, ou prendre un outil propre","Le souffler dessus"],b:1,x:"Tout outil contaminé est retiré puis nettoyé et désinfecté."},
+ en:{q:"A tool falls on the floor during a service. What should you do?",c:["Pick it up and continue","Remove it, clean and disinfect before reuse, or take a clean tool","Blow on it"],b:1,x:"Any contaminated tool is removed, then cleaned and disinfected."}},
+{fr:{q:"Devant une lésion, une infection visible ou un doute médical, la professionnelle doit…",c:["Poser un diagnostic","Refuser ou reporter le service et référer à un professionnel de la santé","Appliquer un produit fort"],b:1,x:"Jamais de diagnostic : on réfère au domaine médical."},
+ en:{q:"Faced with a lesion, visible infection or medical doubt, the professional must…",c:["Make a diagnosis","Refuse or postpone the service and refer to a health professional","Apply a strong product"],b:1,x:"Never diagnose: refer to the medical field."}},
+{fr:{q:"Les informations personnelles d'une cliente (santé, photos, coordonnées) doivent être…",c:["Partagées sur les réseaux sociaux","Protégées et utilisées seulement avec son accord","Vendues à d'autres salons"],b:1,x:"Confidentialité et consentement, toujours."},
+ en:{q:"A client's personal information (health, photos, contact details) must be…",c:["Shared on social media","Protected and used only with her agreement","Sold to other salons"],b:1,x:"Confidentiality and consent, always."}},
+{fr:{q:"Réussir un questionnaire théorique prouve-t-il la maîtrise pratique d'une technique ?",c:["Oui, complètement","Non : la pratique doit être observée et évaluée par une personne qualifiée","Oui, si la note est de 100 %"],b:1,x:"Théorie et pratique sont deux évaluations distinctes."},
+ en:{q:"Does passing a theory quiz prove practical mastery of a technique?",c:["Yes, completely","No: practice must be observed and assessed by a qualified person","Yes, if the score is 100%"],b:1,x:"Theory and practice are two separate assessments."}}];
+var T={
+fr:{nav:["Accueil","Programmes","Mes modules","Examens","Bella IA Education","Attestations","Carrières","Paramètres"],
+local:"Données locales seulement : votre profil, votre progression et vos résultats restent dans ce navigateur. Rien n'est envoyé à un serveur. Exportez votre dossier pour le conserver ou changer d'appareil.",
+payant:"Manuels et vidéos payants : aucun contenu de manuel n'est intégré ici et aucun téléchargement gratuit n'existe. Achetez sur academie.html, puis activez votre accès avec le code reçu par courriel après paiement et collez vos liens privés personnels.",
+profil:"Mon profil étudiante",nom:"Nom complet",courriel:"Courriel",ville:"Ville",enregistrer:"Enregistrer",codeAcces:"Code d'accès local (optionnel)",definirCode:"Définir / changer le code",verrouiller:"Verrouiller",deverrouiller:"Déverrouiller",
+bienvenue:"Bienvenue dans votre espace étudiant",progression:"Progression des 21 modules",modulesTermines:"modules terminés",continuer:"Reprendre où je m'étais arrêtée",
+programmes:"Programmes Bella Bay Academy — prix en ligne",acheter:"Voir et acheter sur academie.html",activation:"Activation après achat",codeActivation:"Code d'activation reçu par courriel après paiement",activer:"Activer mon accès",actif:"Accès activé sur cet appareil",inactif:"Accès non activé : parcours en mode découverte, manuels et vidéos verrouillés.",
+mesModules:"Mes 21 modules",afaire:"À faire",encours:"En cours",termine:"Terminé",notes:"Mes notes personnelles",lienPrive:"Mon lien privé personnel (manuel/vidéo reçu par courriel après achat)",ouvrirLien:"Ouvrir mon lien privé",telechargements:"Téléchargements autorisés reçus (notez-les ici)",verrouille:"Verrouillé — achat et activation requis",
+examens:"Examens et questionnaires de révision",choisirModule:"Choisir un module",commencer:"Commencer le questionnaire",corriger:"Corriger",reprise:"Reprendre (reprises illimitées)",resultat:"Résultat",historique:"Historique de mes résultats",final:"Évaluation finale de synthèse (21 modules)",
+avertPratique:"Un questionnaire réussi ne prouve pas la maîtrise pratique. La pratique doit être observée et évaluée par une personne qualifiée, selon les critères de Bella Bay Academy.",
+assistant:"Bella IA Education — assistante pédagogique locale",question:"Posez une question sur vos modules, la révision ou la sécurité",demander:"Demander",planRevision:"Mon plan de révision",exerciceSupp:"Exercice supplémentaire",
+attestations:"Attestations et dossier",participation:"Attestation de participation",reussite:"Attestation de réussite théorique",imprimer:"Imprimer / PDF",releve:"Relevé de progression",exportDossier:"Exporter mon dossier (JSON)",
+mention:"Attestation privée Bella Bay Academy — certification interne. Ce n'est pas un DEP ni un diplôme officiellement reconnu.",
+carrieres:"Marché du travail",cv:"Générateur de CV",portfolio:"Portfolio de compétences",competences:"Compétences des modules terminés",generer:"Générer et imprimer",
+parametres:"Paramètres et données",exporter:"Exporter mes données (JSON)",importer:"Importer mes données",effacer:"Tout effacer sur cet appareil",langue:"Langue / Language"},
+en:{nav:["Home","Programs","My modules","Exams","Bella IA Education","Attestations","Careers","Settings"],
+local:"Local data only: your profile, progress and results stay in this browser. Nothing is sent to a server. Export your file to keep it or move to another device.",
+payant:"Paid manuals and videos: no manual content is included here and no free download exists. Buy on academie.html, then activate access with the code received by email after payment and paste your personal private links.",
+profil:"My student profile",nom:"Full name",courriel:"Email",ville:"City",enregistrer:"Save",codeAcces:"Local access code (optional)",definirCode:"Set / change code",verrouiller:"Lock",deverrouiller:"Unlock",
+bienvenue:"Welcome to your student space",progression:"Progress across the 21 modules",modulesTermines:"modules completed",continuer:"Resume where I left off",
+programmes:"Bella Bay Academy programs — online prices",acheter:"View and buy on academie.html",activation:"Activation after purchase",codeActivation:"Activation code received by email after payment",activer:"Activate my access",actif:"Access activated on this device",inactif:"Access not activated: discovery mode, manuals and videos locked.",
+mesModules:"My 21 modules",afaire:"To do",encours:"In progress",termine:"Completed",notes:"My personal notes",lienPrive:"My personal private link (manual/video received by email after purchase)",ouvrirLien:"Open my private link",telechargements:"Authorized downloads received (note them here)",verrouille:"Locked — purchase and activation required",
+examens:"Exams and revision quizzes",choisirModule:"Choose a module",commencer:"Start the quiz",corriger:"Mark my answers",reprise:"Retry (unlimited retries)",resultat:"Result",historique:"My results history",final:"Final synthesis assessment (21 modules)",
+avertPratique:"Passing a quiz does not prove practical mastery. Practice must be observed and assessed by a qualified person, under Bella Bay Academy criteria.",
+assistant:"Bella IA Education — local learning assistant",question:"Ask a question about your modules, revision or safety",demander:"Ask",planRevision:"My revision plan",exerciceSupp:"Extra exercise",
+attestations:"Attestations and file",participation:"Attestation of participation",reussite:"Attestation of theoretical achievement",imprimer:"Print / PDF",releve:"Progress transcript",exportDossier:"Export my file (JSON)",
+mention:"Private Bella Bay Academy attestation — internal certification. This is not a DEP or an officially recognized diploma.",
+carrieres:"Job market",cv:"CV generator",portfolio:"Skills portfolio",competences:"Skills from completed modules",generer:"Generate and print",
+parametres:"Settings and data",exporter:"Export my data (JSON)",importer:"Import my data",effacer:"Erase everything on this device",langue:"Langue / Language"}};
+var DEFAUT={langue:"fr",profil:{nom:"",courriel:"",ville:""},codeHash:"",verrouille:false,active:false,programme:"video",
+modules:MODULES.map(function(m){return{n:m.n,etat:"afaire",notes:"",lien:"",telechargements:""}}),
+resultats:[],cv:{titre:"",experience:"",formation:"",telephone:""}};
+var S;
+try{S=JSON.parse(localStorage.getItem("bb-espace-etudiant")||"null")||JSON.parse(JSON.stringify(DEFAUT))}catch(e){S=JSON.parse(JSON.stringify(DEFAUT))}
+if(!S.modules||S.modules.length!==21)S.modules=JSON.parse(JSON.stringify(DEFAUT.modules));
+function sauver(){localStorage.setItem("bb-espace-etudiant",JSON.stringify(S))}
+function t(k){return T[S.langue][k]||k}
+function L(){return S.langue==="en"}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function titreModule(m){var src=MODULES[m.n-1];return "Module "+m.n+" — "+(L()?src.en:src.fr)}
+var vue=0, quiz=null;
+function rendreNav(){document.getElementById("nav").innerHTML=T[S.langue].nav.map(function(x,i){return '<button type="button" class="'+(i===vue?"actif":"")+'" onclick="aller('+i+')">'+esc(x)+"</button>"}).join("");
+document.getElementById("btnLangue").textContent=L()?"FR":"EN";
+document.getElementById("lienAcademie").textContent=L()?"Buy a training":"Acheter une formation";
+document.getElementById("titre").textContent=L()?"Student space — Bella Bay Academy":"Espace étudiant — Bella Bay Academy";}
+function aller(i){vue=i;rendre()}
+function questionsModule(n){
+ var m=MODULES[n-1], titre=L()?m.en:m.fr;
+ var qs=[];
+ qs.push(L()?{q:"What is the main focus of module "+n+" — "+titre+"?",c:["Mastering its stated techniques safely, step by step","Skipping practice","Memorizing prices only"],b:0,x:"Each module targets its stated techniques, practised safely."}
+ :{q:"Quel est l'objectif principal du module "+n+" — "+titre+" ?",c:["Maîtriser ses techniques annoncées, en sécurité, étape par étape","Sauter la pratique","Mémoriser seulement des prix"],b:0,x:"Chaque module vise ses techniques annoncées, pratiquées en sécurité."});
+ qs.push(L()?{q:"Before practising module "+n+" techniques on a model, you must…",c:["Check hygiene, disinfection, allergies and contraindications, and get consent","Start immediately","Use any product at hand"],b:0,x:"Safety checks and consent come first, every time."}
+ :{q:"Avant de pratiquer les techniques du module "+n+" sur un modèle, il faut…",c:["Vérifier hygiène, désinfection, allergies et contre-indications, et obtenir le consentement","Commencer immédiatement","Utiliser n'importe quel produit"],b:0,x:"Vérifications de sécurité et consentement d'abord, chaque fois."});
+ for(var i=0;i<3;i++){var s=SECURITE[(n+i*3)%SECURITE.length];qs.push(L()?s.en:s.fr)}
+ return qs.map(function(q){return{q:q.q,c:q.c,b:q.b,x:q.x}});}
+function questionsFinales(){var qs=[];for(var i=0;i<10;i++){var s=SECURITE[i%SECURITE.length];qs.push(L()?s.en:s.fr)}
+ qs.push(L()?{q:"The Bella Bay Academy attestation is…",c:["An official government diploma","A private internal certification, not a DEP","A medical licence"],b:1,x:"Internal certification only, clearly stated."}
+ :{q:"L'attestation Bella Bay Academy est…",c:["Un diplôme officiel du gouvernement","Une certification interne privée, pas un DEP","Un permis médical"],b:1,x:"Certification interne seulement, clairement indiquée."});
+ return qs.map(function(q){return{q:q.q,c:q.c,b:q.b,x:q.x}})}
+function vueAccueil(){
+ var p=progression(S.modules), term=S.modules.filter(function(m){return m.etat==="termine"}).length;
+ var prochain=S.modules.filter(function(m){return m.etat!=="termine"})[0];
+ return '<div class="note">'+esc(t("local"))+'</div><div class="alerte">'+esc(t("payant"))+'</div>'
+ +'<section class="carte"><h2>'+esc(t("bienvenue"))+(S.profil.nom?", "+esc(S.profil.nom):"")+'</h2>'
+ +'<p>'+esc(t("progression"))+' : <strong>'+p+' %</strong> ('+term+'/21 '+esc(t("modulesTermines"))+')</p><div class="barre"><div style="width:'+p+'%"></div></div>'
+ +(prochain?'<p>'+esc(t("continuer"))+' : <strong>'+esc(titreModule(prochain))+'</strong></p><button class="btn" onclick="aller(2)">'+esc(t("continuer"))+'</button>':"")
+ +'<p>'+(S.active?'<span class="bon">'+esc(t("actif"))+'</span>':'<span class="mauvais">'+esc(t("inactif"))+'</span>')+'</p></section>'
+ +'<section class="carte"><h2>'+esc(t("profil"))+'</h2>'
+ +'<label>'+esc(t("nom"))+'</label><input id="p-nom" value="'+esc(S.profil.nom)+'">'
+ +'<label>'+esc(t("courriel"))+'</label><input id="p-courriel" type="email" value="'+esc(S.profil.courriel)+'">'
+ +'<label>'+esc(t("ville"))+'</label><input id="p-ville" value="'+esc(S.profil.ville)+'">'
+ +'<p><button class="btn" onclick="sauverProfil()">'+esc(t("enregistrer"))+'</button></p>'
+ +'<label>'+esc(t("codeAcces"))+'</label><input id="p-code" type="password" autocomplete="new-password">'
+ +'<p><button class="btn alt" onclick="definirCode()">'+esc(t("definirCode"))+'</button> '
+ +(S.codeHash?'<button class="btn alt" onclick="verrouiller()">'+esc(t("verrouiller"))+'</button>':"")+'</p></section>';}
+function sauverProfil(){S.profil.nom=document.getElementById("p-nom").value.trim();S.profil.courriel=document.getElementById("p-courriel").value.trim();S.profil.ville=document.getElementById("p-ville").value.trim();sauver();rendre()}
+function definirCode(){var c=document.getElementById("p-code").value;if(!c)return;S.codeHash=sommeControle("BBA-ETUDIANTE|"+c).toString(36);sauver();rendre()}
+function verrouiller(){S.verrouille=true;sauver();rendre()}
+function deverrouiller(){var c=document.getElementById("p-code2").value;if(sommeControle("BBA-ETUDIANTE|"+c).toString(36)===S.codeHash){S.verrouille=false;sauver();rendre()}else{alert(L()?"Wrong code":"Code incorrect")}}
+function vueProgrammes(){
+ var h='<div class="alerte">'+esc(t("payant"))+'</div><h2>'+esc(t("programmes"))+'</h2><div class="grille">';
+ PROGRAMMES.forEach(function(p){h+='<section class="carte"><h3>'+esc(L()?p.en:p.fr)+'</h3><p class="prix">'+esc(p.prix)+'</p><p>'+esc(L()?p.descEn:p.descFr)+'</p>'
+ +'<label><input type="radio" name="prog" value="'+p.id+'" '+(S.programme===p.id?"checked":"")+' onchange="choisirProgramme(this.value)" style="width:auto"> '+(L()?"My chosen program":"Mon programme choisi")+'</label>'
+ +'<p><a class="btn" style="text-decoration:none;display:inline-block" href="academie.html">'+esc(t("acheter"))+'</a></p></section>'});
+ h+='</div><section class="carte"><h2>'+esc(t("activation"))+'</h2><p>'+(S.active?'<span class="bon">'+esc(t("actif"))+'</span>':esc(t("inactif")))+'</p>'
+ +'<label>'+esc(t("codeActivation"))+'</label><input id="code-act" placeholder="ACAD-XXXXXX">'
+ +'<p><button class="btn" onclick="activer()">'+esc(t("activer"))+'</button></p>'
+ +'<p style="font-size:13px;color:var(--gris)">'+(L()?"Activation unlocks the private-link fields in My modules on this device. Manuals and videos are never free here: they are bought on academie.html and delivered by email after payment.":"L'activation débloque les champs de liens privés dans Mes modules, sur cet appareil. Manuels et vidéos ne sont jamais gratuits ici : ils s'achètent sur academie.html et sont livrés par courriel après paiement.")+'</p></section>';
+ return h;}
+function choisirProgramme(id){S.programme=id;sauver()}
+function activer(){var c=document.getElementById("code-act").value;if(codeAcademyValide(c)){S.active=true;sauver();rendre()}else{alert(L()?"Invalid activation code. Check the code received by email after payment.":"Code d'activation invalide. Vérifiez le code reçu par courriel après paiement.")}}
+function vueModules(){
+ var p=progression(S.modules);
+ var h='<h2>'+esc(t("mesModules"))+'</h2><p>'+esc(t("progression"))+' : <strong>'+p+' %</strong></p><div class="barre"><div style="width:'+p+'%"></div></div>'
+ +'<div class="alerte">'+esc(t("payant"))+'</div>';
+ S.modules.forEach(function(m){var src=MODULES[m.n-1];
+  h+='<section class="carte"><div class="module"><div class="num">'+m.n+'</div><div style="flex:1"><h3>'+esc(titreModule(m))+'</h3><p style="margin:2px 0;color:var(--gris)">'+esc(src.dom)+'</p>'
+  +'<span class="etat '+(m.etat==="termine"?"termine":m.etat==="encours"?"encours":"")+'">'+esc(t(m.etat))+'</span> '
+  +'<select onchange="etatModule('+m.n+',this.value)" style="width:auto;display:inline-block"><option value="afaire"'+(m.etat==="afaire"?" selected":"")+'>'+esc(t("afaire"))+'</option><option value="encours"'+(m.etat==="encours"?" selected":"")+'>'+esc(t("encours"))+'</option><option value="termine"'+(m.etat==="termine"?" selected":"")+'>'+esc(t("termine"))+'</option></select>'
+  +'<label>'+esc(t("notes"))+'</label><textarea rows="2" onchange="noteModule('+m.n+',this.value)">'+esc(m.notes)+'</textarea>';
+  if(S.active){h+='<label>'+esc(t("lienPrive"))+'</label><input value="'+esc(m.lien)+'" placeholder="https://…" onchange="lienModule('+m.n+',this.value)">'
+   +(m.lien?'<p><a href="'+esc(m.lien)+'" target="_blank" rel="noopener">'+esc(t("ouvrirLien"))+'</a></p>':"")
+   +'<label>'+esc(t("telechargements"))+'</label><input value="'+esc(m.telechargements)+'" onchange="teleModule('+m.n+',this.value)">';
+  }else{h+='<p class="mauvais">'+esc(t("verrouille"))+' — <a href="academie.html">'+esc(t("acheter"))+'</a></p>'}
+  h+='</div></div></section>'});
+ return h;}
+function etatModule(n,v){S.modules[n-1].etat=v;sauver();rendre()}
+function noteModule(n,v){S.modules[n-1].notes=v;sauver()}
+function lienModule(n,v){S.modules[n-1].lien=v.trim();sauver();rendre()}
+function teleModule(n,v){S.modules[n-1].telechargements=v;sauver()}
+function vueExamens(){
+ var h='<h2>'+esc(t("examens"))+'</h2><div class="alerte">'+esc(t("avertPratique"))+'</div>'
+ +'<section class="carte"><label>'+esc(t("choisirModule"))+'</label><select id="quiz-module">'
+ +MODULES.map(function(m){return '<option value="'+m.n+'">Module '+m.n+' — '+esc(L()?m.en:m.fr)+'</option>'}).join("")
+ +'<option value="final">'+esc(t("final"))+'</option></select>'
+ +'<p><button class="btn" onclick="commencerQuiz()">'+esc(t("commencer"))+'</button></p><div id="quiz-zone"></div></section>'
+ +'<section class="carte"><h3>'+esc(t("historique"))+'</h3>';
+ if(!S.resultats.length)h+='<p>—</p>';else{h+='<table><tr><th>Date</th><th>Module</th><th>'+esc(t("resultat"))+'</th></tr>'
+  +S.resultats.slice().reverse().map(function(r){return '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.module)+'</td><td>'+r.bon+'/'+r.total+' ('+r.pourcent+' %)</td></tr>'}).join("")+'</table>'}
+ return h+'</section>';}
+function commencerQuiz(){
+ var v=document.getElementById("quiz-module").value;
+ quiz={module:v==="final"?(L()?"Final synthesis":"Synthèse finale"):("Module "+v),questions:v==="final"?questionsFinales():questionsModule(parseInt(v,10))};
+ var h=quiz.questions.map(function(q,i){return '<div class="q"><p><strong>'+(i+1)+'.</strong> '+esc(q.q)+'</p>'
+  +q.c.map(function(c,j){return '<label><input type="radio" name="q'+i+'" value="'+j+'"> '+esc(c)+'</label>'}).join("")+'</div>'}).join("");
+ h+='<p><button class="btn" onclick="corrigerQuiz()">'+esc(t("corriger"))+'</button></p><div id="quiz-resultat"></div>';
+ document.getElementById("quiz-zone").innerHTML=h;}
+function corrigerQuiz(){
+ if(!quiz)return;
+ var rep=quiz.questions.map(function(q,i){var el=document.querySelector('input[name="q'+i+'"]:checked');return el?parseInt(el.value,10):-1});
+ var r=notation(rep,quiz.questions);
+ S.resultats.push({date:new Date().toISOString().slice(0,10),module:quiz.module,bon:r.bon,total:r.total,pourcent:r.pourcent});sauver();
+ var h='<h3>'+esc(t("resultat"))+' : '+r.bon+'/'+r.total+' ('+r.pourcent+' %)</h3>'
+ +quiz.questions.map(function(q,i){var ok=rep[i]===q.b;return '<p class="'+(ok?"bon":"mauvais")+'">'+(i+1)+'. '+(ok?"✓":"✗")+' '+esc(q.c[q.b])+'<br><span style="color:var(--texte);font-weight:400">'+esc(q.x)+'</span></p>'}).join("")
+ +'<div class="alerte">'+esc(t("avertPratique"))+'</div><p><button class="btn alt" onclick="commencerQuiz()">'+esc(t("reprise"))+'</button></p>';
+ document.getElementById("quiz-resultat").innerHTML=h;}
+var PEDAGO=[
+{k:["hygiène","hygiene","désinfection","disinfection","sécurité","safety","allergie","allergy","simdut","whmis"],
+ fr:"Règle d'or Bella Bay Academy : hygiène du poste, nettoyage puis désinfection des outils, vérification des allergies et contre-indications, consentement éclairé, puis seulement la technique. En cas de doute médical, on refuse ou on reporte et on réfère à un professionnel de la santé. Révisez le Module 2 — Hygiène, sécurité et SIMDUT et le Module 19 — Sécurité, vente-conseil et réglementation dans votre manuel acheté.",
+ en:"Bella Bay Academy golden rule: workstation hygiene, cleaning then disinfection of tools, allergy and contraindication checks, informed consent, then technique. With any medical doubt, refuse or postpone and refer to a health professional. Review Module 2 and Module 19 in your purchased manual."},
+{k:["réviser","revision","révision","examen","exam","étudier","study"],
+ fr:"Méthode de révision : relisez le chapitre du module dans votre manuel acheté, refaites le questionnaire du module ici, notez vos erreurs dans Mes notes, puis pratiquez sur marotte avant tout modèle. Demandez-moi un plan de révision pour cibler vos modules faibles.",
+ en:"Revision method: reread the module chapter in your purchased manual, redo the module quiz here, note mistakes in My notes, then practise on a mannequin head before any model. Ask me for a revision plan to target weak modules."},
+{k:["manuel","manual","vidéo","video","télécharger","download","gratuit","free"],
+ fr:"Les manuels et vidéos Bella Bay Academy sont payants : ils s'achètent sur academie.html (manuels 89 $ / 89 $ / 69 $, lot 229 $ ; formation vidéo 21 modules 997 $, module 69 $). Après paiement, vous recevez par courriel votre code d'activation et vos liens privés personnels. Aucun téléchargement gratuit n'existe.",
+ en:"Bella Bay Academy manuals and videos are paid: buy them on academie.html (manuals $89 / $89 / $69, bundle $229; 21-module video training $997, single module $69). After payment you receive your activation code and personal private links by email. No free download exists."},
+{k:["attestation","certificat","certificate","dep","diplôme","diploma"],
+ fr:"Bella Bay Academy délivre une attestation privée avec certification interne. Ce n'est pas un DEP ni un diplôme officiellement reconnu. Votre attestation de participation ou de réussite théorique se génère dans l'onglet Attestations, avec numéro de référence. La maîtrise pratique exige une évaluation par une personne qualifiée.",
+ en:"Bella Bay Academy issues a private attestation with internal certification. It is not a DEP or an officially recognized diploma. Generate your participation or theoretical achievement attestation in the Attestations tab, with a reference number. Practical mastery requires assessment by a qualified person."},
+{k:["emploi","job","cv","portfolio","carrière","career","salon"],
+ fr:"Préparez votre CV et votre portfolio dans l'onglet Carrières : vos compétences viennent des modules terminés. Consultez ensuite Bella Bay Carrières et Bella IA Business. Aucun frais ne doit être facturé aux candidates pour une affectation.",
+ en:"Prepare your CV and portfolio in the Careers tab: skills come from completed modules. Then visit Bella Bay Careers and Bella IA Business. No fee may be charged to candidates for a placement."}];
+function chercherKB(q){
+ var kb=(typeof BB_AI_KB!=="undefined")?BB_AI_KB:[];
+ var mots=q.toLowerCase().split(/[^a-zàâäéèêëîïôöùûüç0-9]+/).filter(function(w){return w.length>3});
+ var best=null,bestScore=0;
+ kb.forEach(function(e){var texte=((e.k||"")+" "+((e.a&&(e.a.fr||e.a.en))||"")).toLowerCase();var sc=0;
+  mots.forEach(function(w){if(texte.indexOf(w)>=0)sc++});if(sc>bestScore){bestScore=sc;best=e}});
+ if(best&&bestScore>=2&&best.a)return best.a[S.langue]||best.a.fr||best.a.en;
+ return null;}
+function vueAssistant(){
+ var faibles=S.modules.filter(function(m){return m.etat!=="termine"}).slice(0,5);
+ return '<h2>'+esc(t("assistant"))+'</h2><div class="note">'
+ +(L()?"Local learning assistant: it searches the Bella Bay knowledge base and built-in pedagogy answers on this device. It is not a generative AI, does not replace your purchased manuals or a qualified teacher, and never invents professional rules.":"Assistante pédagogique locale : elle cherche dans la base de connaissances Bella Bay et les réponses pédagogiques intégrées, sur cet appareil. Ce n'est pas une IA générative, elle ne remplace ni vos manuels achetés ni une enseignante qualifiée, et elle n'invente jamais de règles professionnelles.")
+ +'</div><section class="carte"><label>'+esc(t("question"))+'</label><input id="a-q" onkeydown="if(event.key===\'Enter\')demander()">'
+ +'<p><button class="btn" onclick="demander()">'+esc(t("demander"))+'</button></p><div id="a-reponse"></div></section>'
+ +'<section class="carte"><h3>'+esc(t("planRevision"))+'</h3>'
+ +(faibles.length?'<ol>'+faibles.map(function(m){return '<li>'+esc(titreModule(m))+' — '+(L()?"reread the purchased manual chapter, redo the quiz, practise on a mannequin head.":"relire le chapitre du manuel acheté, refaire le questionnaire, pratiquer sur marotte.")+'</li>'}).join("")+'</ol>'
+ :'<p>'+(L()?"All 21 modules are marked completed. Prepare the final synthesis assessment and your practical evaluation.":"Les 21 modules sont marqués terminés. Préparez l'évaluation finale de synthèse et votre évaluation pratique.")+'</p>')
+ +'<p><button class="btn alt" onclick="exerciceSupp()">'+esc(t("exerciceSupp"))+'</button></p><div id="a-exercice"></div></section>';}
+function demander(){
+ var q=document.getElementById("a-q").value.trim();if(!q)return;
+ var bas=q.toLowerCase(),rep=null;
+ PEDAGO.forEach(function(p){if(!rep&&p.k.some(function(k){return bas.indexOf(k)>=0}))rep=L()?p.en:p.fr});
+ if(!rep)rep=chercherKB(q);
+ if(!rep)rep=L()?"I do not have a verified answer in my local base. Check the relevant chapter of your purchased manual, or write to bellabay.coiffure@gmail.com. I will not invent a professional rule."
+ :"Je n'ai pas de réponse vérifiée dans ma base locale. Consultez le chapitre correspondant de votre manuel acheté, ou écrivez à bellabay.coiffure@gmail.com. Je n'inventerai pas de règle professionnelle.";
+ document.getElementById("a-reponse").innerHTML='<div class="note">'+esc(rep)+'</div>';}
+function exerciceSupp(){
+ var restants=S.modules.filter(function(m){return m.etat!=="termine"});
+ var m=restants.length?restants[Math.floor(Math.random()*restants.length)]:S.modules[20];
+ var txt=L()?("Extra exercise — "+titreModule(m)+": 1) Write the safety checks before this technique. 2) List the material needed. 3) Describe the steps from memory, then compare with your purchased manual. 4) Practise on a mannequin head and note two frequent mistakes to avoid.")
+ :("Exercice supplémentaire — "+titreModule(m)+" : 1) Écrivez les vérifications de sécurité avant cette technique. 2) Listez le matériel nécessaire. 3) Décrivez les étapes de mémoire, puis comparez avec votre manuel acheté. 4) Pratiquez sur marotte et notez deux erreurs fréquentes à éviter.");
+ document.getElementById("a-exercice").innerHTML='<div class="note">'+esc(txt)+'</div>';}
+function programmeChoisi(){return PROGRAMMES.filter(function(p){return p.id===S.programme})[0]||PROGRAMMES[4]}
+function vueAttestations(){
+ var p=progression(S.modules),term=S.modules.filter(function(m){return m.etat==="termine"});
+ var moy=S.resultats.length?Math.round(S.resultats.reduce(function(a,r){return a+r.pourcent},0)/S.resultats.length):null;
+ return '<h2>'+esc(t("attestations"))+'</h2><div class="alerte">'+esc(t("mention"))+' '+esc(t("avertPratique"))+'</div>'
+ +'<section class="carte"><p>'+esc(t("progression"))+' : <strong>'+p+' %</strong> ('+term.length+'/21)'+(moy!==null?' · '+(L()?"average quiz score":"moyenne des questionnaires")+' : <strong>'+moy+' %</strong>':"")+'</p>'
+ +'<p><button class="btn" onclick="imprimerAttestation(\'participation\')">'+esc(t("participation"))+'</button> '
+ +'<button class="btn" onclick="imprimerAttestation(\'reussite\')">'+esc(t("reussite"))+'</button> '
+ +'<button class="btn alt" onclick="imprimerReleve()">'+esc(t("releve"))+'</button> '
+ +'<button class="btn alt" onclick="exporter()">'+esc(t("exportDossier"))+'</button></p></section>'
+ +'<section class="carte"><h3>'+esc(t("releve"))+'</h3><table><tr><th>Module</th><th>'+(L()?"State":"État")+'</th></tr>'
+ +S.modules.map(function(m){return '<tr><td>'+esc(titreModule(m))+'</td><td>'+esc(t(m.etat))+'</td></tr>'}).join("")+'</table></section>';}
+function imprimerAttestation(type){
+ var prog=programmeChoisi(),formation=L()?prog.en:prog.fr,date=new Date().toISOString().slice(0,10);
+ var nom=S.profil.nom||(L()?"Student name":"Nom de l'étudiante");
+ var ref=referenceAttestation(nom,formation,date);
+ var term=S.modules.filter(function(m){return m.etat==="termine"});
+ var moy=S.resultats.length?Math.round(S.resultats.reduce(function(a,r){return a+r.pourcent},0)/S.resultats.length):null;
+ var titre=type==="reussite"?(L()?"Attestation of theoretical achievement":"Attestation de réussite théorique"):(L()?"Attestation of participation":"Attestation de participation");
+ document.getElementById("printzone").innerHTML='<div class="attest"><img src="logo-bb.png" style="height:70px" alt="Bella Bay">'
+ +'<h2>Bella Bay Academy</h2><h3>'+esc(titre)+'</h3><p>'+(L()?"Awarded to":"Décernée à")+'</p><p class="nom">'+esc(nom)+'</p>'
+ +'<p>'+(L()?"Training":"Formation")+' : <strong>'+esc(formation)+'</strong></p>'
+ +'<p>'+(L()?"Modules completed":"Modules terminés")+' : '+term.length+'/21 ('+progression(S.modules)+' %)'
+ +(moy!==null?' · '+(L()?"average quiz score":"moyenne des questionnaires")+' : '+moy+' %':"")+'</p>'
+ +'<p>'+(L()?"Skills assessed: theory quizzes and revision exercises completed in the student space. Practical mastery requires separate assessment by a qualified person.":"Compétences évaluées : questionnaires théoriques et exercices de révision réalisés dans l'espace étudiant. La maîtrise pratique exige une évaluation distincte par une personne qualifiée.")+'</p>'
+ +'<p>Date : '+date+' · '+(L()?"Reference":"Référence")+' : <strong>'+ref+'</strong></p>'
+ +'<p><em>'+esc(t("mention"))+'</em></p><p>BELLA BAY – BEAUTY WITHOUT BORDERS</p></div>';
+ window.print();}
+function imprimerReleve(){
+ var nom=S.profil.nom||(L()?"Student name":"Nom de l'étudiante");
+ document.getElementById("printzone").innerHTML='<h2>Bella Bay Academy — '+esc(t("releve"))+'</h2><p>'+esc(nom)+' · '+new Date().toISOString().slice(0,10)+'</p>'
+ +'<p>'+esc(t("progression"))+' : '+progression(S.modules)+' %</p><table border="1" cellspacing="0" cellpadding="6">'
+ +S.modules.map(function(m){return '<tr><td>'+esc(titreModule(m))+'</td><td>'+esc(t(m.etat))+'</td></tr>'}).join("")+'</table>'
+ +'<h3>'+esc(t("historique"))+'</h3>'+(S.resultats.length?'<table border="1" cellspacing="0" cellpadding="6">'+S.resultats.map(function(r){return '<tr><td>'+esc(r.date)+'</td><td>'+esc(r.module)+'</td><td>'+r.bon+'/'+r.total+' ('+r.pourcent+' %)</td></tr>'}).join("")+'</table>':'<p>—</p>')
+ +'<p><em>'+esc(t("mention"))+'</em></p>';
+ window.print();}
+function vueCarrieres(){
+ var term=S.modules.filter(function(m){return m.etat==="termine"});
+ return '<h2>'+esc(t("carrieres"))+'</h2><div class="note">'
+ +(L()?"Prepare your CV and portfolio here, then visit Bella Bay Careers and Bella IA Business. No fee may be charged to candidates for a placement; employer services follow Québec rules.":"Préparez votre CV et votre portfolio ici, puis consultez Bella Bay Carrières et Bella IA Business. Aucun frais ne doit être facturé aux candidates pour une affectation ; les services employeurs suivent les règles du Québec.")
+ +'</div><section class="carte"><h3>'+esc(t("cv"))+'</h3>'
+ +'<label>'+(L()?"Professional title sought":"Titre professionnel visé")+'</label><input id="cv-titre" value="'+esc(S.cv.titre)+'">'
+ +'<label>'+(L()?"Phone":"Téléphone")+'</label><input id="cv-tel" value="'+esc(S.cv.telephone)+'">'
+ +'<label>'+(L()?"Experience":"Expérience")+'</label><textarea id="cv-exp" rows="3">'+esc(S.cv.experience)+'</textarea>'
+ +'<label>'+(L()?"Training":"Formation")+'</label><textarea id="cv-form" rows="2">'+esc(S.cv.formation)+'</textarea>'
+ +'<h3>'+esc(t("competences"))+'</h3>'+(term.length?'<ul>'+term.map(function(m){return '<li>'+esc(titreModule(m))+'</li>'}).join("")+'</ul>':'<p>—</p>')
+ +'<p><button class="btn" onclick="imprimerCV()">'+esc(t("generer"))+'</button></p>'
+ +'<p><a href="carrieres.html">Bella Bay Carrières</a> · <a href="bella-ia.html">Bella IA Business</a> · <a href="academie.html">Bella Bay Academy</a></p></section>';}
+function imprimerCV(){
+ S.cv.titre=document.getElementById("cv-titre").value;S.cv.telephone=document.getElementById("cv-tel").value;
+ S.cv.experience=document.getElementById("cv-exp").value;S.cv.formation=document.getElementById("cv-form").value;sauver();
+ var term=S.modules.filter(function(m){return m.etat==="termine"});
+ document.getElementById("printzone").innerHTML='<h2>'+esc(S.profil.nom||"")+'</h2><p><strong>'+esc(S.cv.titre)+'</strong></p>'
+ +'<p>'+esc(S.profil.ville)+' · '+esc(S.profil.courriel)+' · '+esc(S.cv.telephone)+'</p>'
+ +'<h3>'+esc(t("competences"))+'</h3><ul>'+term.map(function(m){return '<li>'+esc(titreModule(m))+'</li>'}).join("")+'</ul>'
+ +'<h3>'+(L()?"Experience":"Expérience")+'</h3><p>'+esc(S.cv.experience)+'</p>'
+ +'<h3>'+(L()?"Training":"Formation")+'</h3><p>'+esc(S.cv.formation)+'</p>'
+ +'<p><em>Bella Bay Academy — '+esc(t("mention"))+'</em></p>';
+ window.print();}
+function vueParametres(){
+ return '<h2>'+esc(t("parametres"))+'</h2><div class="note">'+esc(t("local"))+'</div>'
+ +'<section class="carte"><label>'+esc(t("langue"))+'</label><select onchange="changerLangue(this.value)"><option value="fr"'+(!L()?" selected":"")+'>Français</option><option value="en"'+(L()?" selected":"")+'>English</option></select>'
+ +'<p><button class="btn" onclick="exporter()">'+esc(t("exporter"))+'</button></p>'
+ +'<label>'+esc(t("importer"))+'</label><input type="file" accept="application/json" onchange="importer(this)">'
+ +'<p><button class="btn alt" onclick="effacer()">'+esc(t("effacer"))+'</button></p></section>';}
+function changerLangue(v){S.langue=v;sauver();rendre()}
+function exporter(){
+ var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bella-bay-academy-dossier-etudiante.json";a.click();URL.revokeObjectURL(a.href);}
+function importer(input){
+ var f=input.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{var d=JSON.parse(r.result);if(d&&d.modules&&d.modules.length===21){S=d;sauver();rendre()}else alert(L()?"Invalid file":"Fichier invalide")}catch(e){alert(L()?"Invalid file":"Fichier invalide")}};
+ r.readAsText(f);}
+function effacer(){if(confirm(L()?"Erase all local student data on this device?":"Effacer toutes les données étudiantes locales sur cet appareil ?")){localStorage.removeItem("bb-espace-etudiant");S=JSON.parse(JSON.stringify(DEFAUT));sauver();rendre()}}
+function rendre(){
+ rendreNav();
+ var app=document.getElementById("app");
+ if(S.verrouille&&S.codeHash){app.innerHTML='<section class="carte"><h2>'+esc(t("deverrouiller"))+'</h2><label>'+esc(t("codeAcces"))+'</label><input id="p-code2" type="password"><p><button class="btn" onclick="deverrouiller()">'+esc(t("deverrouiller"))+'</button></p></section>';return}
+ var vues=[vueAccueil,vueProgrammes,vueModules,vueExamens,vueAssistant,vueAttestations,vueCarrieres,vueParametres];
+ app.innerHTML=vues[vue]();}
+document.getElementById("btnLangue").onclick=function(){changerLangue(L()?"fr":"en")};
+rendre();
+</script>
+</body>
+</html>
