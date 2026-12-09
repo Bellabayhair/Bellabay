@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella IA pour salons — Démonstration Bella Bay</title>
+<meta name="description" content="Démonstration Bella IA pour propriétaires de salons : réponses aux clientes, promotions, rendez-vous, tarification et contenu réseaux sociaux. Essai local et gratuit.">
+<link rel="icon" href="img/pinky-protection-securite.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#f3d3dc;--rose2:#fbeef2;--or:#b76e79;--noir:#080607;--creme:#fffafa;--gris:#6b5f63;--bord:#ecd9de}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--creme);color:var(--noir)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:.2em 0}
+header{background:linear-gradient(135deg,var(--noir),#2a1a1e);color:#fff;padding:28px 16px;text-align:center}
+header .sub{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+header h1{font-size:2.3rem}
+main{max-width:880px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(183,110,121,.08)}
+.card.rose{background:var(--rose2)}
+.btn{display:inline-block;background:var(--or);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+.btn.secondaire{background:#fff;color:var(--or);border:1.5px solid var(--or)}
+label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid var(--bord);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff}
+.resultat{background:var(--rose2);border:1px solid var(--bord);border-radius:12px;padding:14px;margin-top:12px;white-space:pre-wrap;display:none}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.prix{font-family:"Cormorant Garamond",serif;font-size:2rem}
+.petit-texte{font-size:.83rem;color:var(--gris)}
+footer{text-align:center;padding:24px 16px;color:var(--gris);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="sub">Bella Bay · Intelligence artificielle beauté</div>
+  <h1>Bella IA pour les salons</h1>
+  <p>Essayez-la ici, gratuitement, sans inscription.<br>Réponses aux clientes, promotions, rendez-vous, tarification, réseaux sociaux.</p>
+</header>
+<main>
+<p class="petit-texte">Cette démonstration fonctionne <strong>entièrement sur votre appareil</strong> à partir de modèles Bella Bay : aucun envoi, aucune donnée conservée. La version complète de Bella IA ajoutera la génération intelligente personnalisée. Bella IA accompagne ; elle ne remplace ni comptable, ni avocate, ni professionnelle de la santé.</p>
+
+<div class="card">
+  <label for="nom-salon">Nom de votre salon</label>
+  <input id="nom-salon" type="text" placeholder="Ex. : Salon Éclat" value="votre salon">
+  <label for="ville">Ville</label>
+  <input id="ville" type="text" placeholder="Ex. : Laval">
+</div>
+
+<div class="card">
+  <h2>1. Répondre à une cliente</h2>
+  <label for="cliente-nom">Prénom de la cliente</label><input id="cliente-nom" type="text" placeholder="Ex. : Marie">
+  <label for="cliente-service">Service demandé</label>
+  <select id="cliente-service">
+    <option>une coloration</option><option>un balayage</option><option>une coupe et mise en plis</option>
+    <option>des extensions</option><option>une pose d'ongles</option><option>un soin du visage</option><option>un rendez-vous</option>
+  </select>
+  <label for="cliente-dispo">Disponibilités à proposer</label><input id="cliente-dispo" type="text" placeholder="Ex. : jeudi 10 h ou vendredi 14 h">
+  <p><button class="btn" id="btn-reponse">Générer la réponse</button></p>
+  <div class="resultat" id="res-reponse"></div>
+</div>
+
+<div class="card">
+  <h2>2. Créer une promotion</h2>
+  <label for="promo-service">Service en promotion</label><input id="promo-service" type="text" placeholder="Ex. : Balayage + soin">
+  <label for="promo-rabais">Offre</label><input id="promo-rabais" type="text" placeholder="Ex. : 20 % de rabais">
+  <label for="promo-date">Jusqu'au</label><input id="promo-date" type="text" placeholder="Ex. : 31 décembre">
+  <p><button class="btn" id="btn-promo">Générer la promotion</button></p>
+  <div class="resultat" id="res-promo"></div>
+</div>
+
+<div class="card">
+  <h2>3. Organiser les rendez-vous de la journée</h2>
+  <label for="rdv-liste">Rendez-vous (un par ligne : heure, cliente, service)</label>
+  <textarea id="rdv-liste" rows="5" placeholder="9 h, Marie, coloration&#10;11 h, Sophie, coupe&#10;14 h, Léa, balayage"></textarea>
+  <p><button class="btn" id="btn-rdv">Organiser ma journée</button></p>
+  <div class="resultat" id="res-rdv"></div>
+  <p class="petit-texte">Pour la réservation en ligne complète, Bella Bay recommande les outils spécialisés existants (ex. Square Rendez-vous, gratuit pour un emplacement) : Bella IA travaille au-dessus, pas à leur place.</p>
+</div>
+
+<div class="card">
+  <h2>4. Calculer un prix rentable</h2>
+  <label for="tarif-produits">Coût des produits utilisés ($)</label><input id="tarif-produits" type="number" min="0" step="0.01" placeholder="Ex. : 18">
+  <label for="tarif-temps">Temps du service (minutes)</label><input id="tarif-temps" type="number" min="0" step="5" placeholder="Ex. : 90">
+  <label for="tarif-taux">Votre taux horaire visé ($/h)</label><input id="tarif-taux" type="number" min="0" step="1" placeholder="Ex. : 45">
+  <label for="tarif-marge">Marge pour frais du salon et bénéfice (%)</label><input id="tarif-marge" type="number" min="0" step="1" placeholder="Ex. : 25">
+  <p><button class="btn" id="btn-tarif">Calculer le prix suggéré</button></p>
+  <div class="resultat" id="res-tarif"></div>
+  <p class="petit-texte">Outil d'accompagnement seulement : vérifiez vos prix avec votre comptable et votre marché local. Taxes en sus selon votre situation.</p>
+</div>
+
+<div class="card">
+  <h2>5. Contenu réseaux sociaux</h2>
+  <label for="social-sujet">Sujet de la publication</label><input id="social-sujet" type="text" placeholder="Ex. : nouvelle collection d'extensions">
+  <label for="social-ton">Ton</label>
+  <select id="social-ton"><option value="chaleureux">Chaleureux</option><option value="luxe">Luxe et élégant</option><option value="dynamique">Dynamique</option></select>
+  <p><button class="btn" id="btn-social">Générer la publication</button></p>
+  <div class="resultat" id="res-social"></div>
+</div>
+
+<div class="card rose">
+  <h2>Les offres Bella IA — bientôt disponibles</h2>
+  <div class="grille">
+    <div class="card"><h3>Simplifiée</h3><p class="prix">9,99 $ <small>/ mois</small></p><p>ou 99 $ / an</p>
+      <ul><li>Assistant Bella IA beauté et entrepreneuriat</li><li>Réponses clientes et modèles de documents</li><li>Conseils marketing et contenu</li><li>Orientation formations Academy</li></ul></div>
+    <div class="card"><h3>Professionnelle</h3><p class="prix">24,99 $ <small>/ mois</small></p><p>ou 249 $ / an</p>
+      <ul><li>Tout Simplifiée, quotas élevés</li><li>Plans marketing et promotions complets</li><li>Aide recrutement et descriptions de poste</li><li>Assistance prioritaire</li></ul></div>
+  </div>
+  <p>Prix en dollars canadiens, taxes en sus. Aucun contrat à long terme, annulation en ligne sans pénalité, rappel avant renouvellement annuel. Les fonctions annoncées seront celles réellement disponibles au lancement : rien de vendu avant d'exister.</p>
+  <p><a class="btn" href="mailto:bellabay.coiffure@gmail.com?subject=Liste%20d%27attente%20Bella%20IA%20salons&body=Bonjour%2C%20je%20veux%20%C3%AAtre%20avis%C3%A9e%20au%20lancement%20de%20Bella%20IA%20pour%20les%20salons.">Rejoindre la liste d'attente</a></p>
+</div>
+
+<div class="card">
+  <h2>Le réseau Bella Bay, connecté</h2>
+  <p>Une seule plateforme, chaque division vendable indépendamment :</p>
+  <p>
+    <a class="btn secondaire" href="index.html">Boutique Bella Bay</a>
+    <a class="btn secondaire" href="academie.html">Bella Bay Academy</a>
+    <a class="btn secondaire" href="carrieres.html">Carrières et recrutement</a>
+    <a class="btn secondaire" href="pinky-security.html">Pinky Sécurité</a>
+    <a class="btn secondaire" href="services.html">Services</a>
+  </p>
+  <p class="petit-texte">Découvrir la beauté → se former → trouver un emploi → créer son entreprise, accompagnée par Bella IA à chaque étape.</p>
+</div>
+</main>
+<footer>Bella Bay — entreprise du Québec, NEQ 2281537615, 213-1795 boul. Cartier E, Laval (Québec) · bellabay.ca<br>
+Démonstration locale : aucun envoi de données, aucun traqueur publicitaire.</footer>
+
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+function val(id,defaut){var v=$(id).value.trim();return v||defaut;}
+function afficher(id,texte){
+ var zone=$(id);zone.style.display="block";zone.textContent=texte;
+ var btn=document.createElement("button");btn.className="btn secondaire";btn.textContent="Copier le texte";
+ btn.style.display="block";btn.style.marginTop="12px";
+ btn.addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texte).then(function(){btn.textContent="Copié !";});}
+  else{var ta=document.createElement("textarea");ta.value=texte;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();btn.textContent="Copié !";}
+ });
+ zone.appendChild(btn);
+}
+$("btn-reponse").addEventListener("click",function(){
+ var salon=val("nom-salon","votre salon"),ville=val("ville",""),cliente=val("cliente-nom",""),service=$("cliente-service").value,dispo=val("cliente-dispo","cette semaine");
+ afficher("res-reponse",
+  "Bonjour"+(cliente?" "+cliente:"")+" ! Merci pour votre message et votre confiance envers "+salon+(ville?" ("+ville+")":"")+".\n\n"+
+  "Avec plaisir pour "+service+". Voici nos prochaines disponibilités : "+dispo+". Laquelle vous convient le mieux ?\n\n"+
+  "Dès votre confirmation, je vous réserve la place et je vous envoie un rappel avant le rendez-vous. Si vous avez des questions sur la préparation ou l'entretien à la maison, écrivez-moi, je suis là pour vous.\n\n"+
+  "Au plaisir de vous accueillir,\nL'équipe de "+salon);
+});
+$("btn-promo").addEventListener("click",function(){
+ var salon=val("nom-salon","votre salon"),ville=val("ville",""),service=val("promo-service","nos services"),rabais=val("promo-rabais","une offre spéciale"),date=val("promo-date","bientôt");
+ afficher("res-promo",
+  "✨ Offre spéciale chez "+salon+(ville?" — "+ville:"")+" ✨\n\n"+
+  service+" : "+rabais+", jusqu'au "+date+" seulement.\n\n"+
+  "Les places partent vite : réservez votre moment dès maintenant en nous écrivant ici même. Offrez-vous le soin que vous méritez, dans une ambiance chaleureuse et professionnelle.\n\n"+
+  "À très bientôt,\nL'équipe de "+salon+"\n\n#beauté #salon #promo"+(ville?" #"+ville.replace(/\s+/g,""):""));
+});
+$("btn-rdv").addEventListener("click",function(){
+ var lignes=$("rdv-liste").value.split("\n").map(function(l){return l.trim();}).filter(Boolean);
+ if(!lignes.length){afficher("res-rdv","Écrivez vos rendez-vous, un par ligne (heure, cliente, service), puis cliquez à nouveau.");return;}
+ var texte="Votre journée chez "+val("nom-salon","votre salon")+" — "+lignes.length+" rendez-vous\n\n";
+ lignes.forEach(function(l,i){texte+=(i+1)+". "+l+"\n   → Préparer le poste, vérifier les produits, confirmer avec la cliente.\n";});
+ texte+="\nConseils Bella IA :\n• Gardez 10 minutes de battement entre chaque cliente pour le nettoyage et les imprévus.\n• Confirmez les rendez-vous de demain en fin de journée.\n• Notez les produits utilisés pour chaque cliente : fidélité et revente naturelle.\n• Un trou dans l'horaire ? Publiez la disponibilité en story avec une offre du jour.";
+ afficher("res-rdv",texte);
+});
+$("btn-tarif").addEventListener("click",function(){
+ var produits=parseFloat($("tarif-produits").value)||0,temps=parseFloat($("tarif-temps").value)||0,
+     taux=parseFloat($("tarif-taux").value)||0,marge=parseFloat($("tarif-marge").value)||0;
+ if(temps<=0||taux<=0){afficher("res-tarif","Indiquez au moins le temps du service et votre taux horaire visé.");return;}
+ var mainOeuvre=temps/60*taux,sousTotal=produits+mainOeuvre,prix=sousTotal*(1+marge/100);
+ var arrondi=Math.ceil(prix)-0.01;if(arrondi<prix)arrondi=Math.ceil(prix)+0.99;
+ afficher("res-tarif",
+  "Calcul Bella IA\n\n"+
+  "• Produits utilisés : "+produits.toFixed(2)+" $\n"+
+  "• Votre temps ("+temps+" min à "+taux+" $/h) : "+mainOeuvre.toFixed(2)+" $\n"+
+  "• Sous-total : "+sousTotal.toFixed(2)+" $\n"+
+  "• Marge salon et bénéfice ("+marge+" %) : "+(prix-sousTotal).toFixed(2)+" $\n\n"+
+  "Prix suggéré : "+prix.toFixed(2)+" $ (affichage conseillé : "+arrondi.toFixed(2)+" $), taxes en sus selon votre situation.\n\n"+
+  "Vérifiez avec votre marché local et votre comptable : Bella IA accompagne, elle ne remplace pas les professionnels.");
+});
+$("btn-social").addEventListener("click",function(){
+ var salon=val("nom-salon","votre salon"),ville=val("ville",""),sujet=val("social-sujet","nos nouveautés"),ton=$("social-ton").value;
+ var ouvertures={chaleureux:"Bonjour belles clientes ! 💗",luxe:"L'élégance a une nouvelle adresse. ✨",dynamique:"C'est le moment de briller ! 🔥"};
+ var corps={chaleureux:"On avait tellement hâte de vous présenter "+sujet+". Passez nous voir, on s'occupe de vous avec le sourire, comme toujours.",
+  luxe:"Découvrez "+sujet+", pensé pour les femmes qui ne laissent rien au hasard. Réservation recommandée, places limitées.",
+  dynamique:""+sujet.charAt(0).toUpperCase()+sujet.slice(1)+" débarque chez nous et ça va partir vite ! Écrivez-nous maintenant pour réserver votre place."};
+ afficher("res-social",
+  ouvertures[ton]+"\n\n"+corps[ton]+"\n\n📍 "+salon+(ville?", "+ville:"")+"\n📩 Réservation par message privé\n\n"+
+  "#beauté #coiffure #salon"+(ville?" #"+ville.replace(/\s+/g,""):"")+" #BellaBay");
+});
+</script>
+</body>
+</html>

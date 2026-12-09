@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinky Sécurité — Application Bella Bay</title>
+<meta name="description" content="Application Pinky Sécurité de Bella Bay : tableau de bord, vérification de messages suspects, alertes arnaques, rapports d'incidents et contacts d'urgence. Vos données restent sur votre appareil.">
+<meta name="theme-color" content="#080607">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pinky Sécurité">
+<link rel="apple-touch-icon" href="img/pinky-protection-securite.png">
+<link rel="icon" href="img/pinky-protection-securite.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#f3d3dc;--rose2:#fbeef2;--or:#b76e79;--or2:#c9a45c;--noir:#080607;--creme:#fffafa;--gris:#6b5f63;--ok:#1e7d4f;--warn:#b26a00;--bad:#b3261e;--bord:#ecd9de}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--creme);color:var(--noir);padding-bottom:84px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:.2em 0}
+header{background:linear-gradient(135deg,var(--noir),#2a1a1e);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:20}
+header img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--or)}
+header h1{font-size:1.55rem;line-height:1.05}
+header .sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.badge{margin-left:auto;background:var(--or);color:#fff;border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:700;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:16px}
+section.page{display:none}
+section.page.actif{display:block}
+.card{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(183,110,121,.08)}
+.card.rose{background:var(--rose2)}
+.btn{display:inline-block;background:var(--or);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-family:inherit;font-weight:600;font-size:.92rem;cursor:pointer;text-decoration:none;margin:4px 4px 4px 0}
+.btn.secondaire{background:#fff;color:var(--or);border:1.5px solid var(--or)}
+.btn.noir{background:var(--noir)}
+.btn.danger{background:var(--bad)}
+.btn.petit{padding:7px 14px;font-size:.82rem}
+label{display:block;font-weight:600;font-size:.85rem;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:11px;border:1.5px solid var(--bord);border-radius:10px;font-family:inherit;font-size:1rem;background:#fff}
+textarea{min-height:96px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--rose2);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:1.7rem;display:block;font-family:"Cormorant Garamond",serif}
+.stat span{font-size:.75rem;color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
+nav.barre{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bord);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.barre button{flex:1;background:none;border:0;padding:9px 2px 7px;font-family:inherit;font-size:.66rem;font-weight:600;color:var(--gris);cursor:pointer}
+nav.barre button .ico{display:block;font-size:1.25rem;line-height:1.2}
+nav.barre button.actif{color:var(--or)}
+.verdict{border-radius:14px;padding:14px;margin-top:12px;font-weight:600}
+.verdict.ok{background:#e6f4ec;color:var(--ok)}
+.verdict.warn{background:#fdf0dc;color:var(--warn)}
+.verdict.bad{background:#fbe7e5;color:var(--bad)}
+ul.signaux{margin:8px 0 0;padding-left:20px;font-weight:400}
+.item{border:1px solid var(--bord);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
+.item .meta{font-size:.78rem;color:var(--gris)}
+.verrou{opacity:.85;border-style:dashed}
+.petit-texte{font-size:.83rem;color:var(--gris)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--rose2)}
+.check input{width:auto;margin-top:3px;transform:scale(1.25)}
+.interrupteur{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--rose2)}
+.interrupteur input{width:auto;transform:scale(1.4)}
+#ecran-code{position:fixed;inset:0;background:linear-gradient(160deg,var(--noir),#3a2229);color:#fff;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#ecran-code .boite{max-width:340px;width:100%;text-align:center}
+#ecran-code img{width:96px;height:96px;border-radius:50%;border:3px solid var(--or);object-fit:cover}
+#ecran-code input{text-align:center;font-size:1.4rem;letter-spacing:.4em}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td,th{border-bottom:1px solid var(--rose2);padding:8px 6px;text-align:left;vertical-align:top}
+details{margin:8px 0}
+summary{font-weight:600;cursor:pointer;padding:6px 0}
+@media print{body{padding:0}header,nav.barre,.noprint{display:none!important}section.page{display:none!important}#zone-impression{display:block!important}}
+#zone-impression{display:none}
+</style>
+</head>
+<body>
+<div id="ecran-code" role="dialog" aria-label="Code d'accès Pinky">
+  <div class="boite">
+    <img src="img/pinky-protection-securite.png" alt="Pinky Sécurité">
+    <h2>Pinky Sécurité</h2>
+    <p class="petit-texte" style="color:var(--rose)">Entrez votre code d'accès local pour ouvrir l'application sur cet appareil.</p>
+    <input id="code-saisi" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code d'accès">
+    <p><button class="btn" id="btn-deverrouiller">Ouvrir</button></p>
+    <p id="code-erreur" style="color:#ffb4ab;font-weight:600"></p>
+    <p class="petit-texte" style="color:var(--rose)">Code oublié ? Il protège seulement cet appareil. Vous pouvez réinitialiser l'application dans les réglages de votre navigateur (effacer les données du site) — vos données locales seront alors effacées.</p>
+  </div>
+</div>
+
+<header>
+  <img src="img/pinky-protection-securite.png" alt="Logo Pinky Sécurité Bella Bay">
+  <div>
+    <div class="sub">Bella Bay · Protection &amp; Sécurité B.B.</div>
+    <h1>Pinky Sécurité</h1>
+  </div>
+  <span class="badge" id="badge-mode">Mode découverte</span>
+</header>
+
+<main>
+<p class="petit-texte">Vos données restent <strong>sur cet appareil seulement</strong> (stockage local du navigateur) : rien n'est envoyé à un serveur, aucun traqueur publicitaire. Pinky ne fait <strong>aucune surveillance en direct</strong>, aucune détection automatique, aucun suivi de déplacements : c'est votre outil de protection numérique et d'accompagnement. Pour installer : menu du navigateur → « Ajouter à l'écran d'accueil ».</p>
+
+<!-- TABLEAU DE BORD -->
+<section class="page actif" id="page-accueil">
+  <h2>Tableau de bord de sécurité</h2>
+  <div class="grille">
+    <div class="stat"><b id="stat-profil">—</b><span>Profil</span></div>
+    <div class="stat"><b id="stat-contacts">0</b><span>Contacts d'urgence</span></div>
+    <div class="stat"><b id="stat-incidents">0</b><span>Rapports d'incidents</span></div>
+    <div class="stat"><b id="stat-check">0/8</b><span>Liste de vérification</span></div>
+  </div>
+  <div class="card">
+    <h3>Accès rapide</h3>
+    <button class="btn" data-aller="verifier">Vérifier un message suspect</button>
+    <button class="btn secondaire" data-aller="contacts">Contacts d'urgence</button>
+    <button class="btn secondaire" data-aller="incidents">Signaler un incident</button>
+    <button class="btn noir" data-aller="aide">Situation préoccupante</button>
+  </div>
+  <div class="card">
+    <h3>Ma liste de vérification Pinky</h3>
+    <div id="liste-check"></div>
+  </div>
+  <div class="card">
+    <h3>Derniers événements</h3>
+    <div id="derniers-evenements"><p class="petit-texte">Aucun événement pour l'instant.</p></div>
+  </div>
+  <div class="card rose" id="carte-activation">
+    <h3>Activer Pinky Base (99 $) ou Pro (306 $)</h3>
+    <p>Paiement unique, sans frais mensuels. Après votre achat sur la page Pinky Sécurité, vous recevez votre code d'activation par courriel, comme les manuels Bella Bay Academy. Entrez-le ici pour débloquer les fonctions de votre forfait sur cet appareil.</p>
+    <label for="code-activation">Code d'activation reçu par courriel</label>
+    <input id="code-activation" type="text" autocomplete="off" placeholder="PINKY99-XXXXXX">
+    <p><button class="btn" id="btn-activer">Activer</button>
+    <a class="btn secondaire" href="pinky-security.html">Voir les forfaits et acheter</a></p>
+    <p class="petit-texte" id="activation-message"></p>
+    <p class="petit-texte">Transparence : l'activation se fait localement sur votre appareil, sans serveur. Elle débloque vos fonctions ; elle ne remplace pas la protection de votre téléphone (verrouillage d'écran recommandé).</p>
+  </div>
+</section>
+
+<!-- VÉRIFIER -->
+<section class="page" id="page-verifier">
+  <h2>Vérifier un message ou un lien suspect</h2>
+  <div class="card">
+    <p>Collez le message ou le lien reçu. L'analyse se fait <strong>sur votre appareil</strong> : aucun envoi. Le résultat est un avis prudent, jamais une garantie.</p>
+    <label for="texte-suspect">Message ou lien à vérifier</label>
+    <textarea id="texte-suspect" placeholder="Exemple : « Votre compte sera fermé aujourd'hui, cliquez ici pour payer… »"></textarea>
+    <p><button class="btn" id="btn-analyser">Analyser</button></p>
+    <div id="resultat-analyse"></div>
+  </div>
+  <div class="card">
+    <h3>Règles d'or</h3>
+    <ul>
+      <li>Aucune entreprise sérieuse ne demande un code de vérification reçu par texto ou courriel. Jamais.</li>
+      <li>Vérifiez l'adresse du site lettre par lettre. Chez nous : <strong>bellabay.ca</strong>, rien d'autre.</li>
+      <li>Urgence + paiement inhabituel (virement, cartes-cadeaux, cryptomonnaie) = arnaque presque certaine.</li>
+      <li>En cas de doute, arrêtez et vérifiez par un autre chemin : site officiel tapé vous-même, numéro au dos de votre carte.</li>
+    </ul>
+    <p class="petit-texte">Cliente Pinky ? Envoyez-nous le message suspect pour une vérification humaine : <a href="mailto:bellabay.coiffure@gmail.com?subject=V%C3%A9rification%20message%20suspect%20Pinky">bellabay.coiffure@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- ALERTES -->
+<section class="page" id="page-alertes">
+  <h2>Alertes arnaques</h2>
+  <div class="card">
+    <h3>Préférences d'alertes</h3>
+    <div class="interrupteur"><span>Alertes arnaques par courriel (clientes Pinky)</span><input type="checkbox" id="pref-alertes-courriel"></div>
+    <div class="interrupteur"><span>Rappels de sécurité dans l'application</span><input type="checkbox" id="pref-rappels"></div>
+    <p class="petit-texte">Les alertes par courriel sont envoyées par l'équipe Bella Bay aux clientes Pinky activées. Aucune notification automatique de surveillance n'existe : Pinky vous informe, elle ne vous surveille pas.</p>
+  </div>
+  <div id="centre-alertes"></div>
+</section>
+
+<!-- INCIDENTS -->
+<section class="page" id="page-incidents">
+  <h2>Rapports d'incidents</h2>
+  <div id="incidents-contenu"></div>
+</section>
+
+<!-- CONTACTS -->
+<section class="page" id="page-contacts">
+  <h2>Contacts d'urgence</h2>
+  <div class="card rose">
+    <h3>Ressources officielles</h3>
+    <p><a class="btn danger" href="tel:911">Appeler le 911 (urgence)</a></p>
+    <p><a class="btn secondaire" href="tel:811">Info-Social / Info-Santé 811 (Québec)</a></p>
+    <p><a class="btn secondaire" href="tel:+18884958501">Centre antifraude du Canada 1-888-495-8501</a></p>
+    <p class="petit-texte">Fraude en cours ou argent perdu : appelez d'abord votre banque ou PayPal au numéro officiel, puis signalez au Centre antifraude du Canada. Au Québec, pour un commerçant : Office de la protection du consommateur.</p>
+  </div>
+  <div class="card">
+    <h3>Mes contacts</h3>
+    <div id="liste-contacts"></div>
+    <h3 id="titre-form-contact">Ajouter un contact</h3>
+    <label for="contact-nom">Nom</label><input id="contact-nom" type="text" autocomplete="off">
+    <label for="contact-tel">Téléphone</label><input id="contact-tel" type="tel" autocomplete="off" placeholder="514-555-1234">
+    <label for="contact-note">Note (lien, rôle…)</label><input id="contact-note" type="text" autocomplete="off">
+    <p><button class="btn" id="btn-contact">Enregistrer le contact</button>
+    <button class="btn secondaire" id="btn-contact-annuler" style="display:none">Annuler la modification</button></p>
+  </div>
+</section>
+
+<!-- PLUS : profil, historique, confidentialité, aide, pro -->
+<section class="page" id="page-plus">
+  <h2>Profil, historique et réglages</h2>
+  <div id="plus-contenu"></div>
+</section>
+
+<section class="page" id="page-aide">
+  <h2>Situation préoccupante : quoi faire</h2>
+  <div class="card"><h3>Message ou appel suspect</h3><ol>
+    <li>Ne cliquez rien, ne rappelez pas le numéro affiché, ne donnez aucun code.</li>
+    <li>Vérifiez le message dans l'onglet « Vérifier » de cette application.</li>
+    <li>Contactez l'entreprise par son site officiel tapé vous-même ou le numéro au dos de votre carte.</li>
+    <li>Signalez au Centre antifraude du Canada : <a href="tel:+18884958501">1-888-495-8501</a>.</li></ol></div>
+  <div class="card"><h3>Compte compromis ou argent prélevé</h3><ol>
+    <li>Changez tout de suite le mot de passe du compte touché, puis celui de votre courriel.</li>
+    <li>Activez la vérification en deux étapes partout.</li>
+    <li>Appelez votre banque ou PayPal au numéro officiel et signalez la transaction.</li>
+    <li>Gardez les preuves : captures d'écran, courriels, numéros de commande. Créez un rapport d'incident dans Pinky.</li></ol></div>
+  <div class="card"><h3>« Proche » en détresse qui demande de l'argent</h3><ol>
+    <li>Arrêtez. Appelez la personne à son vrai numéro, ou un autre membre de la famille.</li>
+    <li>Posez une question que seule la vraie personne connaît.</li>
+    <li>N'envoyez jamais d'argent sous pression, surtout en cartes-cadeaux ou cryptomonnaie.</li></ol></div>
+  <div class="card"><h3>Urgence réelle</h3>
+    <p><a class="btn danger" href="tel:911">Appeler le 911</a> <a class="btn secondaire" href="tel:811">Info-Social 811</a></p>
+    <p class="petit-texte">Pinky n'est pas un service d'urgence ni une centrale d'alarme. En danger immédiat, appelez le 911.</p></div>
+  <div class="card"><h3>Assistance et informations</h3>
+    <p>Guide de sécurité Pinky complet : inclus avec Base et Pro, envoyé par courriel après activation.</p>
+    <p><a class="btn secondaire" href="mailto:bellabay.coiffure@gmail.com?subject=Assistance%20Pinky%20S%C3%A9curit%C3%A9">Écrire à l'assistance Pinky</a>
+    <a class="btn secondaire" href="pinky-security.html">Page Pinky Sécurité</a>
+    <a class="btn secondaire" href="confidentialite.html">Confidentialité Bella Bay</a></p>
+    <details><summary>Pinky surveille-t-elle mon domicile ou mon téléphone ?</summary><p>Non. Aucune surveillance en direct, aucune détection automatique, aucun suivi de déplacements, aucun drone. Pinky est un outil de protection numérique : vérifications, alertes d'information, rapports, guide et accompagnement humain. Pour une vraie alarme télésurveillée au Québec, il faut une firme licenciée par le Bureau de la sécurité privée : partenariat en préparation, annoncé seulement lorsqu'il sera signé.</p></details>
+    <details><summary>Où vont mes données ?</summary><p>Nulle part : tout reste dans le stockage local de votre navigateur, sur cet appareil. Vous pouvez tout exporter ou tout effacer dans « Plus → Confidentialité ». Si vous changez d'appareil, exportez d'abord vos données.</p></details>
+    <details><summary>Base 99 $ ou Pro 306 $ ?</summary><p>Paiement unique, sans frais mensuels, pour les deux. Base : fonctions essentielles complètes pour une personne. Pro : profils multiples, rapports détaillés exportables, historique avancé avec filtres, gestion d'équipe locale, session personnalisée et assistance prioritaire. Détails sur la page Pinky Sécurité.</p></details>
+  </div>
+</section>
+</main>
+
+<div id="zone-impression"></div>
+
+<nav class="barre" aria-label="Navigation Pinky">
+  <button data-page="accueil" class="actif"><span class="ico">⌂</span>Accueil</button>
+  <button data-page="verifier"><span class="ico">🔍</span>Vérifier</button>
+  <button data-page="alertes"><span class="ico">🔔</span>Alertes</button>
+  <button data-page="incidents"><span class="ico">📋</span>Incidents</button>
+  <button data-page="contacts"><span class="ico">☎</span>Contacts</button>
+  <button data-page="plus"><span class="ico">⚙</span>Plus</button>
+</nav>
+<script>
+"use strict";
+/* Pinky Sécurité — application locale Bella Bay. Aucune donnée envoyée : tout reste dans localStorage. */
+var CLE="pinkyAppV1";
+var CHECK_ITEMS=[
+ "Mot de passe unique pour le courriel, la banque et PayPal",
+ "Vérification en deux étapes activée sur le courriel et PayPal",
+ "Mises à jour automatiques activées sur le téléphone",
+ "Écran verrouillé avec code, empreinte ou visage",
+ "Adresse des sites vérifiée avant de payer",
+ "Aucun code de vérification partagé, jamais",
+ "Reçus et numéros de commande conservés",
+ "Comptes de réseaux sociaux en mode privé"];
+var ALERTES=[
+ {titre:"Urgence fabriquée",texte:"« Votre compte sera fermé aujourd'hui », « payez tout de suite » : les fraudeurs pressent pour empêcher de réfléchir. Une vraie entreprise vous laisse vérifier calmement."},
+ {titre:"Fausse adresse de site",texte:"Une lettre changée dans l'adresse suffit à vous voler. Tapez vous-même l'adresse officielle. Chez nous : bellabay.ca, rien d'autre."},
+ {titre:"Paiement inhabituel demandé",texte:"Virement à un inconnu, cartes-cadeaux ou cryptomonnaie pour « débloquer » quelque chose : refusez, c'est une arnaque."},
+ {titre:"Trop beau pour être vrai",texte:"Prix impossible, gain de concours auquel vous n'avez pas participé, remboursement surprise : signaux d'alarme classiques."},
+ {titre:"Faux proche en détresse",texte:"Message d'un « proche » qui demande de l'argent vite : appelez la personne à son vrai numéro avant tout envoi."},
+ {titre:"Code de vérification demandé",texte:"Aucune banque, aucun PayPal, aucune entreprise sérieuse ne demande le code reçu par texto ou courriel. Ne le donnez jamais."},
+ {titre:"Boutique de réseaux sociaux douteuse",texte:"Refus de donner une adresse, pression pour payer hors plateforme, prix impossibles : ne payez pas. Vérifiez nom, adresse, retours et confidentialité."},
+ {titre:"Enfants en ligne",texte:"Comptes privés, jamais d'adresse ni d'école publiés, on ne parle pas aux inconnus, on vient voir un adulte si quelque chose dérange."}];
+
+function etatDefaut(){return{niveau:"decouverte",profil:{nom:"",courriel:""},prefs:{alertesCourriel:true,rappels:true},check:{},contacts:[],incidents:[],journal:[],profils:[],profilActif:0,pinHash:"",pinSalt:""};}
+var etat=etatDefaut();
+try{var brut=localStorage.getItem(CLE);if(brut){var lu=JSON.parse(brut);for(var k in etat){if(lu[k]!==undefined)etat[k]=lu[k];}}}catch(e){}
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify(etat));}catch(e){}}
+function echapper(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+function journaliser(type,detail){etat.journal.unshift({date:new Date().toISOString(),type:type,detail:detail||"",profil:nomProfilActif()});if(etat.journal.length>500)etat.journal.length=500;sauver();}
+function nomProfilActif(){if(etat.niveau==="pro"&&etat.profils[etat.profilActif])return etat.profils[etat.profilActif];return etat.profil.nom||"Principal";}
+function dateLisible(iso){try{return new Date(iso).toLocaleString("fr-CA");}catch(e){return iso;}}
+
+/* ---------- Analyse locale de message/lien suspect ---------- */
+function analyserTexte(texte){
+ var t=" "+String(texte||"").toLowerCase()+" ",signaux=[],score=0;
+ function signal(points,msg){score+=points;signaux.push(msg);}
+ var urls=String(texte||"").match(/https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s<>"']*)?/gi)||[];
+ urls.forEach(function(u){
+  var propre=u.replace(/^https?:\/\//i,"").replace(/^www\./i,"");
+  var hote=propre.split(/[\/?#]/)[0].toLowerCase();
+  if(/^http:\/\//i.test(u))signal(2,"Lien non sécurisé (http au lieu de https) : "+hote);
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(hote))signal(4,"Adresse IP au lieu d'un nom de site : "+hote);
+  if(hote.indexOf("xn--")>-1)signal(4,"Nom de domaine encodé (xn--) pouvant imiter un vrai site : "+hote);
+  if(u.indexOf("@")>-1&&u.indexOf("@")<u.indexOf("/",8))signal(4,"Symbole @ dans le lien : la vraie destination est après le @.");
+  var marques=["bellabay","paypal","desjardins","banque","amazon","apple","microsoft","google","facebook","instagram","netflix","canada","gouv","impot","poste"];
+  marques.forEach(function(m){
+   if(hote.indexOf(m)>-1&&hote!==m+".ca"&&hote!==m+".com"&&hote.indexOf("."+m+".")<0&&hote.indexOf(m+".")!==0)
+     signal(4,"Le domaine « "+hote+" » contient « "+m+" » sans être le site officiel : imitation possible.");
+   if(hote.indexOf(m)>-1&&(hote.indexOf("-")>-1)&&hote!==m+".ca"&&hote!==m+".com")
+     signal(3,"Domaine avec trait d'union autour d'une marque connue : "+hote);
+  });
+  if(/(bit\.ly|tinyurl|t\.co|goo\.gl|rb\.gy|cutt\.ly|shorturl)/.test(hote))signal(3,"Lien raccourci qui cache la vraie destination : "+hote);
+  if(/\.(xyz|top|click|zip|mov|quest|live|online|site|fun|icu)$/.test(hote))signal(2,"Extension de domaine souvent utilisée par les fraudeurs : "+hote);
+  if(hote.split(".").length>=4)signal(2,"Beaucoup de sous-domaines, technique d'imitation fréquente : "+hote);
+ });
+ var regles=[
+  [3,/(compte (sera|va être) (fermé|bloqué|suspendu)|fermeture de (votre|ton) compte|dernier avertissement|action immédiate|urgent|dans les (24|48) ?h|aujourd'hui seulement|expire (aujourd'hui|bientôt))/,"Urgence fabriquée pour vous faire agir sans réfléchir."],
+  [4,/(code de vérification|code reçu|donnez(-| )?(moi|nous) le code|code à (4|6) chiffres)/,"Demande d'un code de vérification : aucune entreprise sérieuse ne fait cela."],
+  [4,/(carte(s)?-cadeau|cartes cadeaux|cryptomonnaie|bitcoin|virement (interac )?à|envoyez de l'argent|payer pour (recevoir|débloquer|libérer))/,"Paiement inhabituel demandé (cartes-cadeaux, crypto, virement) : arnaque classique."],
+  [3,/(vous avez gagné|félicitations|prix à réclamer|remboursement (de|d')|trop-perçu|héritage)/,"Gain ou remboursement surprise : trop beau pour être vrai."],
+  [3,/(mot de passe|identifiants|numéro de carte|nas|numéro d'assurance sociale|date de naissance complète)/,"Demande d'informations sensibles par message."],
+  [2,/(cliquez ici|clique ici|vérifiez (maintenant|votre compte)|confirmez vos informations|mettez à jour vos informations)/,"Invitation à cliquer pour « vérifier » un compte."],
+  [3,/(maman|papa|allo maman|c'est moi|nouveau numéro|téléphone (cassé|perdu|tombé à l'eau))/,"Possible faux proche en détresse : appelez la personne à son vrai numéro."],
+  [2,/(frais de (livraison|douane)|colis (en attente|bloqué)|livraison suspendue)/,"Faux avis de colis ou de frais de livraison, arnaque très fréquente."]];
+ regles.forEach(function(r){if(r[1].test(t))signal(r[0],r[2]);});
+ var verdict,niveau;
+ if(score>=6){verdict="Très suspect : ne cliquez pas, ne payez pas, ne donnez aucun code. Vérifiez par le site officiel tapé vous-même.";niveau="bad";}
+ else if(score>=3){verdict="Suspect : prudence. Ne cliquez pas avant d'avoir vérifié par un autre chemin (site officiel, numéro au dos de votre carte).";niveau="warn";}
+ else if(score>=1){verdict="Quelques signaux faibles. Restez prudente et vérifiez l'expéditeur et l'adresse du site avant tout clic ou paiement.";niveau="warn";}
+ else{verdict="Aucun signal d'arnaque connu détecté dans ce texte. Cela ne garantit rien : vérifiez toujours l'expéditeur et l'adresse du site.";niveau="ok";}
+ return{score:score,signaux:signaux,verdict:verdict,niveau:niveau};
+}
+
+/* ---------- Activation locale (honnête : sans serveur) ---------- */
+function sommeControle(texte){var h=0;for(var i=0;i<texte.length;i++){h=(h*31+texte.charCodeAt(i))>>>0;}return h;}
+function codeActivationValide(code){
+ var c=String(code||"").trim().toUpperCase().replace(/\s+/g,"");
+ var m=c.match(/^PINKY(99|306)-([A-Z0-9]{4})([A-Z0-9]{2})$/);if(!m)return null;
+ var attendu=(sommeControle("BellaBayPinky2026|"+m[1]+"|"+m[2])%1296).toString(36).toUpperCase();
+ while(attendu.length<2)attendu="0"+attendu;
+ if(attendu!==m[3])return null;
+ return m[1]==="306"?"pro":"base";
+}
+
+/* ---------- Navigation ---------- */
+function aller(page){
+ document.querySelectorAll("section.page").forEach(function(s){s.classList.toggle("actif",s.id==="page-"+page);});
+ document.querySelectorAll("nav.barre button").forEach(function(b){b.classList.toggle("actif",b.getAttribute("data-page")===page);});
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("nav.barre button").forEach(function(b){b.addEventListener("click",function(){aller(b.getAttribute("data-page"));});});
+document.querySelectorAll("[data-aller]").forEach(function(b){b.addEventListener("click",function(){aller(b.getAttribute("data-aller"));});});
+
+/* ---------- Rendu ---------- */
+function badgeMode(){$("badge-mode").textContent=etat.niveau==="pro"?"Pinky Pro 306 $":etat.niveau==="base"?"Pinky Base 99 $":"Mode découverte";}
+function rendreCheck(){
+ $("liste-check").innerHTML=CHECK_ITEMS.map(function(item,i){
+  return '<label class="check"><input type="checkbox" data-check="'+i+'" '+(etat.check[i]?"checked":"")+"><span>"+echapper(item)+"</span></label>";}).join("");
+ document.querySelectorAll("[data-check]").forEach(function(c){c.addEventListener("change",function(){
+  etat.check[c.getAttribute("data-check")]=c.checked;sauver();rendreStats();
+  if(c.checked)journaliser("liste","Élément de la liste de vérification coché");rendreEvenements();});});
+}
+function rendreStats(){
+ $("stat-profil").textContent=etat.profil.nom?etat.profil.nom.split(" ")[0]:"À compléter";
+ $("stat-contacts").textContent=etat.contacts.length;
+ $("stat-incidents").textContent=etat.incidents.length;
+ var faits=CHECK_ITEMS.filter(function(_,i){return etat.check[i];}).length;
+ $("stat-check").textContent=faits+"/"+CHECK_ITEMS.length;
+ badgeMode();
+}
+function rendreEvenements(){
+ var zone=$("derniers-evenements");
+ if(!etat.journal.length){zone.innerHTML='<p class="petit-texte">Aucun événement pour l\'instant.</p>';return;}
+ zone.innerHTML=etat.journal.slice(0,5).map(function(e){
+  return '<div class="item"><strong>'+echapper(e.type)+'</strong> — '+echapper(e.detail)+'<div class="meta">'+echapper(dateLisible(e.date))+"</div></div>";}).join("");
+}
+function rendreAlertes(){
+ $("centre-alertes").innerHTML=ALERTES.map(function(a){
+  return '<div class="card"><h3>'+echapper(a.titre)+"</h3><p>"+echapper(a.texte)+"</p></div>";}).join("");
+ $("pref-alertes-courriel").checked=!!etat.prefs.alertesCourriel;
+ $("pref-rappels").checked=!!etat.prefs.rappels;
+}
+var contactEnEdition=-1;
+function rendreContacts(){
+ var zone=$("liste-contacts");
+ if(!etat.contacts.length){zone.innerHTML='<p class="petit-texte">Aucun contact personnel. Ajoutez une personne de confiance ci-dessous.</p>';}
+ else zone.innerHTML=etat.contacts.map(function(c,i){
+  var tel=String(c.tel||"").replace(/[^0-9+]/g,"");
+  return '<div class="item"><strong>'+echapper(c.nom)+'</strong> — '+echapper(c.tel)+
+   (c.note?'<div class="meta">'+echapper(c.note)+"</div>":"")+
+   '<p><a class="btn petit" href="tel:'+echapper(tel)+'">Appeler</a>'+
+   '<a class="btn petit secondaire" href="sms:'+echapper(tel)+'">Texto</a>'+
+   '<button class="btn petit secondaire" data-contact-modifier="'+i+'">Modifier</button>'+
+   '<button class="btn petit danger" data-contact-supprimer="'+i+'">Supprimer</button></p></div>';}).join("");
+ document.querySelectorAll("[data-contact-supprimer]").forEach(function(b){b.addEventListener("click",function(){
+  var i=+b.getAttribute("data-contact-supprimer");etat.contacts.splice(i,1);sauver();journaliser("contact","Contact d'urgence supprimé");rendreContacts();rendreStats();rendreEvenements();});});
+ document.querySelectorAll("[data-contact-modifier]").forEach(function(b){b.addEventListener("click",function(){
+  var i=+b.getAttribute("data-contact-modifier");contactEnEdition=i;
+  $("contact-nom").value=etat.contacts[i].nom;$("contact-tel").value=etat.contacts[i].tel;$("contact-note").value=etat.contacts[i].note||"";
+  $("titre-form-contact").textContent="Modifier le contact";$("btn-contact-annuler").style.display="inline-block";});});
+}
+function carteVerrou(titre,texte){
+ return '<div class="card verrou"><h3>🔒 '+echapper(titre)+"</h3><p>"+echapper(texte)+'</p><p><a class="btn" href="pinky-security.html">Activer Pinky Base 99 $ ou Pro 306 $</a></p><p class="petit-texte">Paiement unique, sans frais mensuels. Code d\'activation envoyé par courriel après l\'achat, à entrer dans l\'accueil de l\'application.</p></div>';
+}
+function rendreIncidents(){
+ var zone=$("incidents-contenu");
+ if(etat.niveau==="decouverte"){zone.innerHTML=carteVerrou("Rapports d'incidents","Créez des rapports d'incidents datés et imprimables (arnaque, compte compromis, message suspect…), gardez vos preuves au même endroit et retrouvez votre historique. Inclus dans Pinky Base et Pro.");return;}
+ var optionsProfils="";
+ if(etat.niveau==="pro"&&etat.profils.length){
+  optionsProfils='<label for="incident-profil">Profil / membre de l\'équipe</label><select id="incident-profil">'+
+   etat.profils.map(function(p){return '<option'+(p===nomProfilActif()?" selected":"")+">"+echapper(p)+"</option>";}).join("")+"</select>";}
+ var liste=etat.incidents.length?etat.incidents.map(function(inc,i){
+  return '<div class="item"><strong>'+echapper(inc.type)+'</strong> — '+echapper(inc.date)+
+   '<div class="meta">'+echapper(inc.profil||"")+" · créé le "+echapper(dateLisible(inc.cree))+"</div>"+
+   "<p>"+echapper(inc.description)+"</p>"+
+   (inc.preuves?'<p class="petit-texte">Preuves notées : '+echapper(inc.preuves)+"</p>":"")+
+   '<p><button class="btn petit" data-incident-imprimer="'+i+'">Imprimer le rapport</button>'+
+   '<button class="btn petit secondaire" data-incident-telecharger="'+i+'">Télécharger</button>'+
+   '<button class="btn petit danger" data-incident-supprimer="'+i+'">Supprimer</button></p></div>';}).join("")
+  :'<p class="petit-texte">Aucun rapport pour l\'instant.</p>';
+ zone.innerHTML='<div class="card"><h3>Nouveau rapport</h3>'+
+  '<label for="incident-type">Type d\'incident</label><select id="incident-type">'+
+  ["Arnaque ou tentative d'arnaque","Message ou appel suspect","Compte compromis","Transaction non reconnue","Usurpation d'identité","Autre situation préoccupante"].map(function(t){return "<option>"+t+"</option>";}).join("")+"</select>"+
+  '<label for="incident-date">Date de l\'incident</label><input id="incident-date" type="date">'+
+  optionsProfils+
+  '<label for="incident-description">Description (quoi, qui, combien, numéros concernés)</label><textarea id="incident-description"></textarea>'+
+  '<label for="incident-preuves">Preuves conservées (captures, courriels, numéros de commande…)</label><textarea id="incident-preuves" style="min-height:64px"></textarea>'+
+  '<p><button class="btn" id="btn-incident">Créer le rapport</button></p>'+
+  '<p class="petit-texte">Le rapport reste sur cet appareil. Imprimez-le ou téléchargez-le pour votre banque, la police ou le Centre antifraude du Canada (1-888-495-8501).</p></div>'+
+  '<div class="card"><h3>Mes rapports ('+etat.incidents.length+")</h3>"+liste+"</div>";
+ $("btn-incident").addEventListener("click",function(){
+  var desc=$("incident-description").value.trim();if(!desc){alert("Décrivez l'incident avant de créer le rapport.");return;}
+  var inc={type:$("incident-type").value,date:$("incident-date").value||new Date().toISOString().slice(0,10),
+   description:desc,preuves:$("incident-preuves").value.trim(),
+   profil:$("incident-profil")?$("incident-profil").value:nomProfilActif(),cree:new Date().toISOString()};
+  etat.incidents.unshift(inc);sauver();journaliser("incident","Rapport créé : "+inc.type);
+  rendreIncidents();rendreStats();rendreEvenements();});
+ document.querySelectorAll("[data-incident-supprimer]").forEach(function(b){b.addEventListener("click",function(){
+  etat.incidents.splice(+b.getAttribute("data-incident-supprimer"),1);sauver();rendreIncidents();rendreStats();});});
+ document.querySelectorAll("[data-incident-imprimer]").forEach(function(b){b.addEventListener("click",function(){
+  imprimerRapport(etat.incidents[+b.getAttribute("data-incident-imprimer")]);});});
+ document.querySelectorAll("[data-incident-telecharger]").forEach(function(b){b.addEventListener("click",function(){
+  telecharger("rapport-incident-pinky.txt",texteRapport(etat.incidents[+b.getAttribute("data-incident-telecharger")]));});});
+}
+function texteRapport(inc){
+ return "RAPPORT D'INCIDENT — PINKY SÉCURITÉ (Bella Bay)\n"+
+ "Créé le : "+dateLisible(inc.cree)+"\nType : "+inc.type+"\nDate de l'incident : "+inc.date+
+ "\nProfil : "+(inc.profil||"")+"\nNom : "+(etat.profil.nom||"")+"\nCourriel : "+(etat.profil.courriel||"")+
+ "\n\nDescription :\n"+inc.description+"\n\nPreuves conservées :\n"+(inc.preuves||"—")+
+ "\n\nRessources : Centre antifraude du Canada 1-888-495-8501 · Urgence 911 · Info-Social 811\n"+
+ "Document généré localement par l'application Pinky Sécurité, bellabay.ca. Aucune donnée transmise à un serveur.";
+}
+function imprimerRapport(inc){
+ $("zone-impression").innerHTML="<h1>Rapport d'incident — Pinky Sécurité</h1><pre style='white-space:pre-wrap;font-family:inherit'>"+echapper(texteRapport(inc))+"</pre>";
+ window.print();
+}
+function telecharger(nom,contenu,type){
+ var blob=new Blob([contenu],{type:type||"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function rendrePlus(){
+ var zone=$("plus-contenu"),html="";
+ if(etat.niveau==="decouverte"){
+  html+=carteVerrou("Profil, historique et réglages complets","Profil et paramètres, historique des événements, export de vos données et code d'accès local sont inclus dans Pinky Base et Pro. En mode découverte, la vérification de messages, les alertes, les contacts d'urgence et les instructions restent gratuits : votre sécurité d'abord.");
+ }else{
+  html+='<div class="card"><h3>Mon profil</h3>'+
+   '<label for="profil-nom">Nom</label><input id="profil-nom" type="text" value="'+echapper(etat.profil.nom)+'">'+
+   '<label for="profil-courriel">Courriel</label><input id="profil-courriel" type="email" value="'+echapper(etat.profil.courriel)+'">'+
+   '<p><button class="btn" id="btn-profil">Enregistrer le profil</button></p></div>';
+  if(etat.niveau==="pro"){
+   html+='<div class="card"><h3>Profils multiples (Pro) — famille ou entreprise</h3>'+
+    '<p class="petit-texte">Plusieurs utilisateurs sur cet appareil, gestion centralisée locale des contacts et incidents d\'équipe. Les données restent locales : ce n\'est pas un compte serveur partagé.</p>'+
+    (etat.profils.length?etat.profils.map(function(p,i){
+      return '<div class="item"><strong>'+echapper(p)+"</strong>"+(i===etat.profilActif?' <span class="meta">(profil actif)</span>':"")+
+      '<p><button class="btn petit secondaire" data-profil-activer="'+i+'">Utiliser ce profil</button>'+
+      '<button class="btn petit danger" data-profil-supprimer="'+i+'">Supprimer</button></p></div>';}).join(""):'<p class="petit-texte">Aucun profil d\'équipe pour l\'instant.</p>')+
+    '<label for="nouveau-profil">Nom du nouveau profil</label><input id="nouveau-profil" type="text">'+
+    '<p><button class="btn" id="btn-profil-ajouter">Ajouter le profil</button></p></div>';
+  }
+  var filtres="";
+  if(etat.niveau==="pro"){
+   filtres='<label for="filtre-journal">Filtrer l\'historique (Pro)</label><select id="filtre-journal"><option value="">Tous les événements</option>'+
+    ["vérification","incident","contact","activation","liste","profil","connexion","export"].map(function(t){return '<option value="'+t+'">'+t+"</option>";}).join("")+"</select>";
+  }
+  html+='<div class="card"><h3>Historique des événements</h3>'+filtres+'<div id="journal-complet"></div></div>';
+  html+='<div class="card"><h3>Code d\'accès local</h3>'+
+   '<p class="petit-texte">Un code pour ouvrir Pinky sur cet appareil. Il est haché localement. Limite honnête : il protège l\'accès occasionnel, pas un appareil volé et déverrouillé — gardez aussi le verrouillage d\'écran de votre téléphone.</p>'+
+   (etat.pinHash?'<p>Code d\'accès : <strong>activé</strong></p><p><button class="btn secondaire" id="btn-pin-retirer">Retirer le code</button></p>'
+    :'<label for="pin-nouveau">Nouveau code (4 à 12 chiffres)</label><input id="pin-nouveau" type="password" inputmode="numeric" maxlength="12"><p><button class="btn" id="btn-pin">Activer le code d\'accès</button></p>')+"</div>";
+  html+='<div class="card"><h3>Confidentialité et vos données</h3>'+
+   '<p>Tout est stocké localement sur cet appareil. Aucun envoi à un serveur, aucun traqueur publicitaire.</p>'+
+   '<p><button class="btn secondaire" id="btn-export">Exporter mes données (JSON)</button>'+
+   (etat.niveau==="pro"?'<button class="btn secondaire" id="btn-export-csv">Exporter incidents et historique (CSV, Pro)</button>':"")+"</p>"+
+   '<p><button class="btn danger" id="btn-effacer">Effacer toutes mes données locales</button></p></div>';
+ }
+ html+='<div class="card"><h3>Pinky Pro : surveillance compatible et intégrations</h3>'+
+  '<p><strong>En préparation, rien de prétendu :</strong> Pinky ne surveille aucun domicile, ne détecte aucune menace en direct, ne suit aucun déplacement et ne contrôle aucun drone. Les outils de surveillance compatibles (alarmes, caméras) relèvent au Québec de firmes licenciées par le Bureau de la sécurité privée : un partenariat d\'affiliation transparent est en préparation et sera annoncé seulement lorsqu\'il sera signé. En attendant, Pinky Pro vous donne profils multiples, rapports détaillés exportables, historique avancé avec filtres et gestion d\'équipe locale.</p>'+
+  '<p><a class="btn secondaire" href="pinky-security.html">Détails des forfaits Base 99 $ et Pro 306 $</a></p></div>';
+ zone.innerHTML=html;
+ if(etat.niveau==="decouverte")return;
+ $("btn-profil").addEventListener("click",function(){
+  etat.profil.nom=$("profil-nom").value.trim();etat.profil.courriel=$("profil-courriel").value.trim();
+  sauver();journaliser("profil","Profil mis à jour");rendreStats();rendreEvenements();alert("Profil enregistré sur cet appareil.");});
+ if(etat.niveau==="pro"){
+  $("btn-profil-ajouter").addEventListener("click",function(){
+   var nom=$("nouveau-profil").value.trim();if(!nom)return;
+   etat.profils.push(nom);sauver();journaliser("profil","Profil d'équipe ajouté : "+nom);rendrePlus();rendreIncidents();});
+  document.querySelectorAll("[data-profil-activer]").forEach(function(b){b.addEventListener("click",function(){
+   etat.profilActif=+b.getAttribute("data-profil-activer");sauver();rendrePlus();rendreIncidents();});});
+  document.querySelectorAll("[data-profil-supprimer]").forEach(function(b){b.addEventListener("click",function(){
+   etat.profils.splice(+b.getAttribute("data-profil-supprimer"),1);etat.profilActif=0;sauver();rendrePlus();rendreIncidents();});});
+ }
+ function rendreJournal(){
+  var f=$("filtre-journal")?$("filtre-journal").value:"";
+  var liste=etat.journal.filter(function(e){return !f||e.type===f;});
+  $("journal-complet").innerHTML=liste.length?liste.slice(0,100).map(function(e){
+   return '<div class="item"><strong>'+echapper(e.type)+'</strong> — '+echapper(e.detail)+'<div class="meta">'+echapper(dateLisible(e.date))+" · "+echapper(e.profil||"")+"</div></div>";}).join("")
+   :'<p class="petit-texte">Aucun événement dans cette catégorie.</p>';
+ }
+ rendreJournal();
+ if($("filtre-journal"))$("filtre-journal").addEventListener("change",rendreJournal);
+ if($("btn-pin"))$("btn-pin").addEventListener("click",function(){
+  var pin=$("pin-nouveau").value.trim();
+  if(!/^\d{4,12}$/.test(pin)){alert("Choisissez un code de 4 à 12 chiffres.");return;}
+  definirPin(pin).then(function(){journaliser("profil","Code d'accès local activé");rendrePlus();alert("Code d'accès activé. Il sera demandé à la prochaine ouverture.");});});
+ if($("btn-pin-retirer"))$("btn-pin-retirer").addEventListener("click",function(){
+  etat.pinHash="";etat.pinSalt="";sauver();rendrePlus();});
+ $("btn-export").addEventListener("click",function(){
+  var copie=JSON.parse(JSON.stringify(etat));delete copie.pinHash;delete copie.pinSalt;
+  telecharger("pinky-mes-donnees.json",JSON.stringify(copie,null,2),"application/json");
+  journaliser("export","Export JSON des données locales");rendreEvenements();});
+ if($("btn-export-csv"))$("btn-export-csv").addEventListener("click",function(){
+  function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+  var lignes=["type;date;profil;detail"];
+  etat.journal.forEach(function(e){lignes.push([e.type,e.date,e.profil,e.detail].map(csvCell).join(";"));});
+  lignes.push("");lignes.push("incident;date;profil;description;preuves");
+  etat.incidents.forEach(function(i){lignes.push([i.type,i.date,i.profil,i.description,i.preuves].map(csvCell).join(";"));});
+  telecharger("pinky-rapports-detail.csv",lignes.join("\n"),"text/csv;charset=utf-8");
+  journaliser("export","Export CSV détaillé (Pro)");rendreEvenements();});
+ $("btn-effacer").addEventListener("click",function(){
+  if(!confirm("Effacer définitivement toutes les données Pinky de cet appareil (profil, contacts, rapports, historique, activation) ?"))return;
+  localStorage.removeItem(CLE);etat=etatDefaut();sauver();toutRendre();aller("accueil");alert("Données locales effacées.");});
+}
+function toutRendre(){rendreStats();rendreCheck();rendreEvenements();rendreAlertes();rendreContacts();rendreIncidents();rendrePlus();}
+
+/* ---------- Actions ---------- */
+$("btn-analyser").addEventListener("click",function(){
+ var texte=$("texte-suspect").value.trim();
+ if(!texte){$("resultat-analyse").innerHTML='<div class="verdict warn">Collez d\'abord le message ou le lien à vérifier.</div>';return;}
+ var r=analyserTexte(texte);
+ $("resultat-analyse").innerHTML='<div class="verdict '+r.niveau+'">'+echapper(r.verdict)+
+  (r.signaux.length?'<ul class="signaux">'+r.signaux.map(function(s){return "<li>"+echapper(s)+"</li>";}).join("")+"</ul>":"")+
+  '<p class="petit-texte" style="font-weight:400">Analyse locale, avis prudent seulement. En cas de doute, vérification humaine Pinky : bellabay.coiffure@gmail.com</p></div>';
+ journaliser("vérification","Message analysé — verdict "+r.niveau+" (score "+r.score+")");rendreEvenements();
+});
+$("btn-activer").addEventListener("click",function(){
+ var niveau=codeActivationValide($("code-activation").value);
+ if(!niveau){$("activation-message").textContent="Code non reconnu. Vérifiez le code reçu par courriel après votre achat (format PINKY99-XXXXXX ou PINKY306-XXXXXX), ou écrivez-nous : bellabay.coiffure@gmail.com";return;}
+ etat.niveau=niveau;sauver();journaliser("activation","Pinky "+(niveau==="pro"?"Pro 306 $":"Base 99 $")+" activé sur cet appareil");
+ $("activation-message").textContent="Activation réussie : bienvenue dans Pinky "+(niveau==="pro"?"Pro":"Base")+" ! Vos fonctions sont débloquées sur cet appareil.";
+ toutRendre();
+});
+$("btn-contact").addEventListener("click",function(){
+ var nom=$("contact-nom").value.trim(),tel=$("contact-tel").value.trim(),note=$("contact-note").value.trim();
+ if(!nom||!tel){alert("Nom et téléphone sont requis.");return;}
+ if(contactEnEdition>=0){etat.contacts[contactEnEdition]={nom:nom,tel:tel,note:note};contactEnEdition=-1;
+  $("titre-form-contact").textContent="Ajouter un contact";$("btn-contact-annuler").style.display="none";}
+ else etat.contacts.push({nom:nom,tel:tel,note:note});
+ $("contact-nom").value="";$("contact-tel").value="";$("contact-note").value="";
+ sauver();journaliser("contact","Contact d'urgence enregistré : "+nom);rendreContacts();rendreStats();rendreEvenements();
+});
+$("btn-contact-annuler").addEventListener("click",function(){
+ contactEnEdition=-1;$("contact-nom").value="";$("contact-tel").value="";$("contact-note").value="";
+ $("titre-form-contact").textContent="Ajouter un contact";$("btn-contact-annuler").style.display="none";});
+$("pref-alertes-courriel").addEventListener("change",function(){etat.prefs.alertesCourriel=this.checked;sauver();});
+$("pref-rappels").addEventListener("change",function(){etat.prefs.rappels=this.checked;sauver();});
+
+/* ---------- Code d'accès local (haché) ---------- */
+function hacher(texte){
+ if(window.crypto&&crypto.subtle&&window.TextEncoder){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(texte)).then(function(buf){
+   return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0");}).join("");});
+ }
+ return Promise.resolve("simple-"+sommeControle(texte).toString(16));
+}
+function definirPin(pin){
+ etat.pinSalt=Math.random().toString(36).slice(2,10);
+ return hacher(etat.pinSalt+"|"+pin).then(function(h){etat.pinHash=h;sauver();});
+}
+function verifierPin(pin){
+ return hacher(etat.pinSalt+"|"+pin).then(function(h){return h===etat.pinHash;});
+}
+$("btn-deverrouiller").addEventListener("click",function(){
+ verifierPin($("code-saisi").value.trim()).then(function(ok){
+  if(ok){$("ecran-code").style.display="none";journaliser("connexion","Application ouverte avec le code d'accès");rendreEvenements();}
+  else $("code-erreur").textContent="Code incorrect. Réessayez calmement.";
+ });});
+$("code-saisi").addEventListener("keydown",function(e){if(e.key==="Enter")$("btn-deverrouiller").click();});
+
+toutRendre();
+if(etat.pinHash)$("ecran-code").style.display="flex";
+</script>
+</body>
+</html>
