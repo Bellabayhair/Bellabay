@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella IA — Application professionnelle | Bella Bay</title>
+<meta name="description" content="Bella IA, application professionnelle Bella Bay pour entrepreneuses, salons et professionnelles de la beauté : clients, rendez-vous, finances, documents, marketing, éducation, recrutement. Données locales sur votre appareil.">
+<link rel="icon" href="logo-bb.png">
+<link rel="apple-touch-icon" href="logo-bb.png">
+<meta name="theme-color" content="#080607">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#f3d3dc;--or:#b76e79;--noir:#080607;--creme:#fffafa;--gris:#6b5a5e;--bord:#ecd9de}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--creme);color:var(--noir)}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;margin:.2em 0}
+header{background:var(--noir);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header img{height:46px;width:46px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+header .titre{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1}
+header .sous{color:var(--rose);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+header .droite{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{background:var(--or);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:600;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+button.secondaire{background:#fff;color:var(--noir);border:1px solid var(--bord)}
+button.petit{padding:5px 11px;font-size:12px}
+button.danger{background:#8c2f39}
+select,input,textarea{font-family:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--bord);border-radius:10px;background:#fff;width:100%}
+label{font-size:12px;font-weight:600;color:var(--gris);display:block;margin:8px 0 4px}
+.layout{display:flex;min-height:calc(100vh - 74px)}
+nav{width:210px;background:#fff;border-right:1px solid var(--bord);padding:14px 10px;flex:none}
+nav button{display:block;width:100%;text-align:left;background:none;color:var(--noir);border-radius:10px;padding:10px 12px;margin:2px 0;font-weight:500}
+nav button.actif{background:var(--rose);font-weight:700}
+nav .verrou{float:right;font-size:11px;color:var(--or)}
+main{flex:1;padding:20px;max-width:1080px;margin:0 auto;width:100%}
+section.module{display:none}section.module.actif{display:block}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+.carte{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(183,110,121,.07)}
+.carte .chiffre{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--or)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bord);text-align:left;font-size:14px;vertical-align:top}
+th{background:var(--rose)}
+.note{background:var(--rose);border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0}
+.alerte{background:#fff3f3;border:1px solid #e5b4ba;border-radius:12px;padding:12px 14px;font-size:13px;margin:12px 0}
+pre.sortie{white-space:pre-wrap;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:16px;font-family:inherit;font-size:14px}
+.chat{max-height:420px;overflow:auto;background:#fff;border:1px solid var(--bord);border-radius:14px;padding:14px}
+.msg{margin:8px 0;padding:10px 13px;border-radius:14px;max-width:88%;font-size:14px;white-space:pre-wrap}
+.msg.moi{background:var(--rose);margin-left:auto}
+.msg.bella{background:#f7eef0}
+footer{padding:22px;text-align:center;color:var(--gris);font-size:13px}
+@media(max-width:760px){.layout{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;padding:8px}nav button{white-space:nowrap;width:auto}main{padding:14px}}
+@media print{header,nav,footer,.noprint{display:none!important}main{max-width:none}section.module{display:none!important}section.module.actif{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+<img src="logo-bb.png" alt="Logo Bella Bay">
+<div><div class="titre">Bella IA</div><div class="sous">Intelligence Without Borders</div></div>
+<div class="droite">
+<span id="niveauBadge" style="font-size:13px;color:var(--rose)"></span>
+<select id="langueSel" style="width:auto" aria-label="Langue / Language"><option value="fr">Français</option><option value="en">English</option></select>
+<a class="btn secondaire" href="bella-ia.html" data-i18n="retour">Présentation</a>
+</div>
+</header>
+<div class="layout">
+<nav id="nav"></nav>
+<main>
+<div class="note" data-i18n="local">Vos données restent sur cet appareil seulement (stockage local du navigateur). Rien n'est envoyé à un serveur. Exportez une sauvegarde régulièrement depuis Paramètres.</div>
+<div id="verrouEcran" style="display:none" class="carte">
+<h2 data-i18n="codeTitre">Code d'accès local</h2>
+<p data-i18n="codeTexte">Cette application est protégée par un code d'accès local sur cet appareil.</p>
+<input id="codeAccesInput" type="password" autocomplete="off">
+<p><button id="codeAccesBtn" data-i18n="ouvrir">Ouvrir</button></p>
+</div>
+<div id="app">
+<section class="module" id="m-dashboard"></section>
+<section class="module" id="m-clients"></section>
+<section class="module" id="m-rdv"></section>
+<section class="module" id="m-equipe"></section>
+<section class="module" id="m-finances"></section>
+<section class="module" id="m-documents"></section>
+<section class="module" id="m-marketing"></section>
+<section class="module" id="m-beaute"></section>
+<section class="module" id="m-education"></section>
+<section class="module" id="m-recrutement"></section>
+<section class="module" id="m-assistant"></section>
+<section class="module" id="m-niveaux"></section>
+<section class="module" id="m-parametres"></section>
+</div>
+</main>
+</div>
+<footer>Bella Bay — Beauty Without Borders · Bella IA — Intelligence Without Borders · <a href="https://bellabay.ca">bellabay.ca</a><br>
+<span data-i18n="pied">Bella IA est un outil d'assistance. Elle ne remplace pas un comptable, un avocat ni un professionnel de la santé.</span></footer>
+<script src="bella-ia-kb.js"></script>
+<script>
+"use strict";
+/* ===== Fonctions pures (testables) ===== */
+function sommeControle(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%1000003}return h}
+function codeValide(code){
+  if(!code)return null;
+  var m=String(code).trim().toUpperCase().match(/^BELLA-(IND|BUS)-([0-9A-Z]{4})([0-9A-Z]{2})$/);
+  if(!m)return null;
+  var attendu=(sommeControle("BellaBayIA2026|"+m[1]+"|"+m[2])%1296).toString(36).toUpperCase();
+  while(attendu.length<2)attendu="0"+attendu;
+  if(attendu!==m[3])return null;
+  return m[1]==="BUS"?"business":"individuelle";
+}
+function marge(prix,cout){prix=+prix||0;cout=+cout||0;var m=prix-cout;return{montant:m,pourcent:prix?Math.round(m/prix*1000)/10:0}}
+function totalLignes(lignes){var st=0;(lignes||[]).forEach(function(l){st+=(+l.qte||0)*(+l.prix||0)});return Math.round(st*100)/100}
+function rapportMensuel(transactions,annee,mois){
+  var rev=0,dep=0,n=0;
+  (transactions||[]).forEach(function(t){
+    var d=new Date(t.date+"T12:00:00");
+    if(d.getFullYear()===annee&&d.getMonth()===mois){n++;if(t.type==="revenu")rev+=+t.montant||0;else dep+=+t.montant||0}
+  });
+  rev=Math.round(rev*100)/100;dep=Math.round(dep*100)/100;
+  return{revenus:rev,depenses:dep,benefice:Math.round((rev-dep)*100)/100,nombre:n};
+}
+function normaliser(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function chercherKB(question,kb,langue){
+  var mots=normaliser(question).split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
+  var meilleur=null,scoreMax=0;
+  (kb||[]).forEach(function(e){
+    var score=0;
+    (e.k||[]).forEach(function(k){var nk=normaliser(k);mots.forEach(function(w){if(nk===w)score+=3;else if(nk.indexOf(w)>=0||w.indexOf(nk)>=0)score+=1})});
+    if(score>scoreMax){scoreMax=score;meilleur=e}
+  });
+  if(!meilleur||scoreMax<2)return null;
+  return meilleur.a[langue]||meilleur.a.fr;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={codeValide:codeValide,marge:marge,totalLignes:totalLignes,rapportMensuel:rapportMensuel,chercherKB:chercherKB,sommeControle:sommeControle}}
+</script>
+<script>
+/* ===== État local ===== */
+var CLE="bellaia_v1";
+var etatDefaut={langue:"fr",niveau:"decouverte",entreprise:{nom:"",courriel:"",tel:"",ville:"",devise:"CAD",fuseau:"America/Toronto"},
+clients:[],rdv:[],employes:[],taches:[],transactions:[],services:[],produits:[],publications:[],programmes:[],eleves:[],candidatures:[],objectifs:[],codeAccesHash:""};
+var S;
+try{S=Object.assign({},etatDefaut,JSON.parse(localStorage.getItem(CLE)||"{}"))}catch(e){S=Object.assign({},etatDefaut)}
+function sauver(){localStorage.setItem(CLE,JSON.stringify(S))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function argent(n){return (Math.round((+n||0)*100)/100).toFixed(2).replace(".",",")+" "+(S.entreprise.devise==="CAD"?"$":S.entreprise.devise)}
+function aujourdhui(){return new Date().toISOString().slice(0,10)}
+var T={
+fr:{retour:"Présentation",local:"Vos données restent sur cet appareil seulement (stockage local du navigateur). Rien n'est envoyé à un serveur. Exportez une sauvegarde régulièrement depuis Paramètres.",codeTitre:"Code d'accès local",codeTexte:"Cette application est protégée par un code d'accès local sur cet appareil.",ouvrir:"Ouvrir",pied:"Bella IA est un outil d'assistance. Elle ne remplace pas un comptable, un avocat ni un professionnel de la santé.",
+dashboard:"Tableau de bord",clients:"Clients",rdv:"Rendez-vous",equipe:"Employés et tâches",finances:"Finances",documents:"Documents",marketing:"Marketing",beaute:"Beauté",education:"Éducation",recrutement:"Recrutement",assistant:"Assistant",niveaux:"Niveaux et activation",parametres:"Paramètres",
+decouverte:"Découverte gratuit",individuelle:"Individuelle",business:"Business",ajouter:"Ajouter",supprimer:"Supprimer",enregistrer:"Enregistrer",rechercher:"Rechercher",nom:"Nom",courriel:"Courriel",tel:"Téléphone",notes:"Notes",date:"Date",heure:"Heure",montant:"Montant",description:"Description",statut:"Statut",actions:"Actions",aucun:"Aucun élément pour le moment.",verrouille:"Ce module fait partie du niveau",voirNiveaux:"Voir les niveaux et activer"},
+en:{retour:"Overview",local:"Your data stays on this device only (browser local storage). Nothing is sent to a server. Export a backup regularly from Settings.",codeTitre:"Local access code",codeTexte:"This app is protected by a local access code on this device.",ouvrir:"Open",pied:"Bella IA is an assistance tool. It does not replace an accountant, a lawyer or a health professional.",
+dashboard:"Dashboard",clients:"Clients",rdv:"Appointments",equipe:"Employees & tasks",finances:"Finances",documents:"Documents",marketing:"Marketing",beaute:"Beauty",education:"Education",recrutement:"Recruitment",assistant:"Assistant",niveaux:"Plans & activation",parametres:"Settings",
+decouverte:"Free discovery",individuelle:"Individual",business:"Business",ajouter:"Add",supprimer:"Delete",enregistrer:"Save",rechercher:"Search",nom:"Name",courriel:"Email",tel:"Phone",notes:"Notes",date:"Date",heure:"Time",montant:"Amount",description:"Description",statut:"Status",actions:"Actions",aucun:"Nothing here yet.",verrouille:"This module is part of the",voirNiveaux:"See plans and activate"}};
+function t(k){return (T[S.langue]||T.fr)[k]||T.fr[k]||k}
+var MODULES=[
+{id:"dashboard",niveau:0},{id:"clients",niveau:0},{id:"rdv",niveau:1},{id:"equipe",niveau:2},
+{id:"finances",niveau:1},{id:"documents",niveau:0},{id:"marketing",niveau:1},{id:"beaute",niveau:1},
+{id:"education",niveau:2},{id:"recrutement",niveau:2},{id:"assistant",niveau:0},{id:"niveaux",niveau:0},{id:"parametres",niveau:0}];
+function niveauNum(){return S.niveau==="business"?2:S.niveau==="individuelle"?1:0}
+var moduleActif="dashboard";
+function rendreNav(){
+  document.getElementById("nav").innerHTML=MODULES.map(function(m){
+    var verrou=m.niveau>niveauNum();
+    return '<button data-mod="'+m.id+'" class="'+(m.id===moduleActif?"actif":"")+'">'+esc(t(m.id))+(verrou?'<span class="verrou">'+(m.niveau===2?"Business":"Individuelle")+"</span>":"")+"</button>";
+  }).join("");
+  document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){ouvrir(b.dataset.mod)}});
+  document.getElementById("niveauBadge").textContent=t(S.niveau);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n)});
+  document.documentElement.lang=S.langue;
+}
+function ouvrir(id){
+  moduleActif=id;
+  MODULES.forEach(function(m){document.getElementById("m-"+m.id).classList.toggle("actif",m.id===id)});
+  rendreNav();RENDUS[id]();
+}
+function verrouHTML(niveau){
+  var nom=niveau===2?"Business (24,99 $/mois ou 249 $/an)":"Individuelle (9,99 $/mois ou 99 $/an)";
+  return '<div class="carte"><h2>'+esc(t(moduleActif))+'</h2><p>'+esc(t("verrouille"))+" <strong>"+nom+"</strong>.</p>"+
+  '<p><button onclick="ouvrir(\'niveaux\')">'+esc(t("voirNiveaux"))+"</button></p></div>";
+}
+function champ(id,label,type,val){return "<div><label>"+esc(label)+'</label><input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val||"")+'"></div>'}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():""}
+function tableHTML(entetes,lignes){
+  if(!lignes.length)return '<p>'+esc(t("aucun"))+"</p>";
+  return "<table><tr>"+entetes.map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr>"+lignes.join("")+"</table>";
+}
+function btnSuppr(collection,id){return '<button class="petit danger" onclick="supprimer(\''+collection+"','"+id+"')\">"+esc(t("supprimer"))+"</button>"}
+window.supprimer=function(collection,id){S[collection]=S[collection].filter(function(x){return x.id!==id});sauver();RENDUS[moduleActif]()};
+window.ouvrir=ouvrir;
+/* ===== Rendus des modules ===== */
+var RENDUS={};
+RENDUS.dashboard=function(){
+  var d=new Date(),r=rapportMensuel(S.transactions,d.getFullYear(),d.getMonth());
+  var rdvJour=S.rdv.filter(function(x){return x.date===aujourdhui()}).length;
+  var taches=S.taches.filter(function(x){return x.statut!=="terminée"}).length;
+  var margeM=r.revenus?Math.round(r.benefice/r.revenus*1000)/10:0;
+  var L=S.langue==="en";
+  document.getElementById("m-dashboard").innerHTML=
+  "<h2>"+esc(t("dashboard"))+(S.entreprise.nom?" — "+esc(S.entreprise.nom):"")+"</h2>"+
+  '<div class="cartes">'+
+  '<div class="carte"><div class="chiffre">'+S.clients.length+"</div>"+esc(t("clients"))+"</div>"+
+  '<div class="carte"><div class="chiffre">'+rdvJour+"</div>"+(L?"Appointments today":"Rendez-vous aujourd'hui")+"</div>"+
+  '<div class="carte"><div class="chiffre">'+taches+"</div>"+(L?"Open tasks":"Tâches ouvertes")+"</div>"+
+  '<div class="carte"><div class="chiffre">'+argent(r.revenus)+"</div>"+(L?"Revenue this month":"Revenus du mois")+"</div>"+
+  '<div class="carte"><div class="chiffre">'+argent(r.depenses)+"</div>"+(L?"Expenses this month":"Dépenses du mois")+"</div>"+
+  '<div class="carte"><div class="chiffre">'+argent(r.benefice)+"</div>"+(L?"Profit (margin ":"Bénéfice (marge ")+margeM+" %)</div></div>"+
+  "<h3>"+(L?"Goals":"Objectifs")+"</h3>"+
+  tableHTML([L?"Goal":"Objectif",L?"Target":"Cible",L?"Current":"Actuel",t("actions")],
+    S.objectifs.map(function(o){return "<tr><td>"+esc(o.nom)+"</td><td>"+esc(o.cible)+"</td><td>"+esc(o.actuel)+"</td><td>"+btnSuppr("objectifs",o.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("objNom",L?"Goal":"Objectif")+champ("objCible",L?"Target":"Cible")+champ("objActuel",L?"Current":"Actuel")+"</div>"+
+  '<p><button onclick="ajoutObjectif()">'+esc(t("ajouter"))+"</button></p>"+
+  '<div class="note">'+(L?"Indicators are calculated from your local data only.":"Indicateurs calculés à partir de vos données locales seulement.")+"</div>";
+};
+window.ajoutObjectif=function(){if(!val("objNom"))return;S.objectifs.push({id:uid(),nom:val("objNom"),cible:val("objCible"),actuel:val("objActuel")});sauver();RENDUS.dashboard()};
+
+RENDUS.clients=function(){
+  var L=S.langue==="en";
+  document.getElementById("m-clients").innerHTML="<h2>"+esc(t("clients"))+"</h2>"+
+  '<input id="cliRech" placeholder="'+esc(t("rechercher"))+'…" oninput="RENDUS.clients()">'+
+  '<div id="cliListe"></div><h3>'+esc(t("ajouter"))+"</h3>"+
+  '<div class="grille">'+champ("cliNom",t("nom"))+champ("cliCourriel",t("courriel"),"email")+champ("cliTel",t("tel"),"tel")+champ("cliNotes",t("notes"))+champ("cliVisite",L?"Last visit":"Dernière visite","date")+"</div>"+
+  '<p><button onclick="ajoutClient()">'+esc(t("ajouter"))+"</button></p>";
+  var q=normaliser(val("cliRech"));
+  var liste=S.clients.filter(function(c){return !q||normaliser(c.nom+" "+c.courriel+" "+c.tel).indexOf(q)>=0});
+  document.getElementById("cliListe").innerHTML=tableHTML([t("nom"),t("courriel"),t("tel"),L?"Last visit":"Dernière visite",t("notes"),t("actions")],
+    liste.map(function(c){return "<tr><td><strong>"+esc(c.nom)+"</strong></td><td>"+esc(c.courriel)+"</td><td>"+esc(c.tel)+"</td><td>"+esc(c.derniereVisite)+"</td><td>"+esc(c.notes)+"</td><td>"+btnSuppr("clients",c.id)+"</td></tr>"}));
+  var r=document.getElementById("cliRech");if(q){r.value=q;r.focus()}
+};
+window.ajoutClient=function(){if(!val("cliNom"))return;S.clients.push({id:uid(),nom:val("cliNom"),courriel:val("cliCourriel"),tel:val("cliTel"),notes:val("cliNotes"),derniereVisite:val("cliVisite")});sauver();RENDUS.clients()};
+
+RENDUS.rdv=function(){
+  if(niveauNum()<1){document.getElementById("m-rdv").innerHTML=verrouHTML(1);return}
+  var L=S.langue==="en";
+  var tries=S.rdv.slice().sort(function(a,b){return(a.date+a.heure)<(b.date+b.heure)?-1:1});
+  document.getElementById("m-rdv").innerHTML="<h2>"+esc(t("rdv"))+"</h2>"+
+  tableHTML([t("date"),t("heure"),t("clients"),"Service",L?"Employee":"Employée",t("statut"),t("actions")],
+    tries.map(function(x){return "<tr><td>"+esc(x.date)+"</td><td>"+esc(x.heure)+"</td><td>"+esc(x.client)+"</td><td>"+esc(x.service)+"</td><td>"+esc(x.employe)+"</td><td>"+esc(x.statut)+"</td><td>"+btnSuppr("rdv",x.id)+"</td></tr>"}))+
+  "<h3>"+esc(t("ajouter"))+"</h3><div class=\"grille\">"+
+  champ("rdvDate",t("date"),"date",aujourdhui())+champ("rdvHeure",t("heure"),"time")+champ("rdvClient",t("clients"))+champ("rdvService","Service")+champ("rdvEmploye",L?"Employee":"Employée")+
+  "<div><label>"+esc(t("statut"))+'</label><select id="rdvStatut"><option>confirmé</option><option>en attente</option><option>terminé</option><option>annulé</option></select></div></div>'+
+  '<p><button onclick="ajoutRdv()">'+esc(t("ajouter"))+"</button></p>"+
+  '<div class="note">'+(L?"Local agenda only: no automatic reminders are sent. For online booking with reminders, Square Appointments has a free plan.":"Agenda local seulement : aucun rappel automatique n'est envoyé. Pour la réservation en ligne avec rappels, Square Appointments offre un forfait gratuit.")+"</div>";
+};
+window.ajoutRdv=function(){if(!val("rdvDate"))return;S.rdv.push({id:uid(),date:val("rdvDate"),heure:val("rdvHeure"),client:val("rdvClient"),service:val("rdvService"),employe:val("rdvEmploye"),statut:val("rdvStatut")});sauver();RENDUS.rdv()};
+
+RENDUS.equipe=function(){
+  if(niveauNum()<2){document.getElementById("m-equipe").innerHTML=verrouHTML(2);return}
+  var L=S.langue==="en";
+  document.getElementById("m-equipe").innerHTML="<h2>"+esc(t("equipe"))+"</h2><h3>"+(L?"Employees":"Employés")+"</h3>"+
+  tableHTML([t("nom"),L?"Role":"Rôle",t("courriel"),t("tel"),t("actions")],
+    S.employes.map(function(e){return "<tr><td>"+esc(e.nom)+"</td><td>"+esc(e.role)+"</td><td>"+esc(e.courriel)+"</td><td>"+esc(e.tel)+"</td><td>"+btnSuppr("employes",e.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("empNom",t("nom"))+champ("empRole",L?"Role":"Rôle")+champ("empCourriel",t("courriel"),"email")+champ("empTel",t("tel"),"tel")+"</div>"+
+  '<p><button onclick="ajoutEmploye()">'+esc(t("ajouter"))+"</button></p><h3>"+(L?"Tasks":"Tâches")+"</h3>"+
+  tableHTML([t("description"),L?"Assigned to":"Assignée à",L?"Due":"Échéance",t("statut"),t("actions")],
+    S.taches.map(function(x){return "<tr><td>"+esc(x.description)+"</td><td>"+esc(x.assigne)+"</td><td>"+esc(x.echeance)+"</td><td>"+esc(x.statut)+"</td><td>"+btnSuppr("taches",x.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("tacDesc",t("description"))+champ("tacAssigne",L?"Assigned to":"Assignée à")+champ("tacEcheance",L?"Due":"Échéance","date")+
+  "<div><label>"+esc(t("statut"))+'</label><select id="tacStatut"><option>à faire</option><option>en cours</option><option>terminée</option></select></div></div>'+
+  '<p><button onclick="ajoutTache()">'+esc(t("ajouter"))+"</button></p>";
+};
+window.ajoutEmploye=function(){if(!val("empNom"))return;S.employes.push({id:uid(),nom:val("empNom"),role:val("empRole"),courriel:val("empCourriel"),tel:val("empTel")});sauver();RENDUS.equipe()};
+window.ajoutTache=function(){if(!val("tacDesc"))return;S.taches.push({id:uid(),description:val("tacDesc"),assigne:val("tacAssigne"),echeance:val("tacEcheance"),statut:val("tacStatut")});sauver();RENDUS.equipe()};
+
+RENDUS.finances=function(){
+  if(niveauNum()<1){document.getElementById("m-finances").innerHTML=verrouHTML(1);return}
+  var L=S.langue==="en",d=new Date(),r=rapportMensuel(S.transactions,d.getFullYear(),d.getMonth());
+  var prev3=[1,2,3].map(function(k){var dd=new Date(d.getFullYear(),d.getMonth()-k,1);return rapportMensuel(S.transactions,dd.getFullYear(),dd.getMonth()).benefice});
+  var prevision=Math.round(prev3.reduce(function(a,b){return a+b},0)/3*100)/100;
+  document.getElementById("m-finances").innerHTML="<h2>"+esc(t("finances"))+"</h2>"+
+  '<div class="cartes"><div class="carte"><div class="chiffre">'+argent(r.revenus)+"</div>"+(L?"Revenue (month)":"Revenus (mois)")+'</div>'+
+  '<div class="carte"><div class="chiffre">'+argent(r.depenses)+"</div>"+(L?"Expenses (month)":"Dépenses (mois)")+'</div>'+
+  '<div class="carte"><div class="chiffre">'+argent(r.benefice)+"</div>"+(L?"Profit (month)":"Bénéfice (mois)")+'</div>'+
+  '<div class="carte"><div class="chiffre">'+argent(prevision)+"</div>"+(L?"Estimate next month (3-month avg)":"Estimation mois prochain (moy. 3 mois)")+"</div></div>"+
+  "<h3>"+(L?"Margin calculator":"Calculateur de marge")+'</h3><div class="grille">'+champ("finPrix",L?"Sale price":"Prix de vente","number")+champ("finCout",L?"Cost":"Coût","number")+"</div>"+
+  '<p><button onclick="calcMarge()">'+(L?"Calculate":"Calculer")+'</button> <strong id="finMargeRes"></strong></p>'+
+  "<h3>Transactions</h3>"+
+  tableHTML([t("date"),"Type",t("description"),t("montant"),t("actions")],
+    S.transactions.slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(x){return "<tr><td>"+esc(x.date)+"</td><td>"+esc(x.type)+"</td><td>"+esc(x.description)+"</td><td>"+argent(x.montant)+"</td><td>"+btnSuppr("transactions",x.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("trDate",t("date"),"date",aujourdhui())+
+  "<div><label>Type</label><select id=\"trType\"><option>revenu</option><option>dépense</option></select></div>"+
+  champ("trDesc",t("description"))+champ("trMontant",t("montant"),"number")+"</div>"+
+  '<p><button onclick="ajoutTransaction()">'+esc(t("ajouter"))+"</button></p>"+
+  '<div class="alerte">'+(L?"Assistance tool only: verify with your accountant for taxes and official books. Estimates are labelled as such.":"Outil d'assistance seulement : vérifiez avec votre comptable pour les taxes et les livres officiels. Les prévisions sont des estimations.")+"</div>";
+};
+window.calcMarge=function(){var m=marge(val("finPrix"),val("finCout"));document.getElementById("finMargeRes").textContent=argent(m.montant)+" ("+m.pourcent+" %)"};
+window.ajoutTransaction=function(){if(!val("trMontant"))return;S.transactions.push({id:uid(),date:val("trDate")||aujourdhui(),type:val("trType"),description:val("trDesc"),montant:+val("trMontant")});sauver();RENDUS.finances()};
+
+function sortieDoc(texte){
+  document.getElementById("docSortie").innerHTML='<pre class="sortie" id="docTexte">'+esc(texte)+"</pre>"+
+  '<p class="noprint"><button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById(\'docTexte\').textContent)">Copier</button> '+
+  '<button class="secondaire" onclick="window.print()">Imprimer / PDF</button></p>';
+}
+RENDUS.documents=function(){
+  var L=S.langue==="en";
+  document.getElementById("m-documents").innerHTML="<h2>"+esc(t("documents"))+"</h2>"+
+  '<div class="grille">'+champ("docClient",t("clients"))+champ("docObjet",L?"Subject / service":"Objet / service")+champ("docDetails",L?"Details":"Détails")+
+  champ("docQte",L?"Quantity":"Quantité","number","1")+champ("docPrix",L?"Unit price":"Prix unitaire","number")+"</div>"+
+  '<p><button onclick="genDoc(\'facture\')">'+(L?"Invoice":"Facture")+'</button> <button onclick="genDoc(\'devis\')">'+(L?"Quote":"Devis")+'</button> '+
+  '<button onclick="genDoc(\'lettre\')">'+(L?"Professional letter":"Lettre professionnelle")+'</button> '+
+  '<button onclick="genDoc(\'description\')">'+(L?"Service/product description":"Description service/produit")+'</button> '+
+  '<button onclick="genDoc(\'publication\')">'+(L?"Social post":"Publication réseaux sociaux")+"</button></p>"+
+  '<div id="docSortie"></div>';
+};
+window.genDoc=function(type){
+  var e=S.entreprise,client=val("docClient"),objet=val("docObjet"),details=val("docDetails");
+  var lignes=[{qte:+val("docQte")||1,prix:+val("docPrix")||0}],total=totalLignes(lignes);
+  var entete=(e.nom||"Bella Bay")+(e.ville?" — "+e.ville:"")+(e.courriel?"\n"+e.courriel:"")+(e.tel?" · "+e.tel:"");
+  var texte="";
+  if(type==="facture"||type==="devis"){
+    texte=entete+"\n\n"+(type==="facture"?"FACTURE":"DEVIS")+" — "+aujourdhui()+"\nClient : "+client+"\n\n"+
+    objet+" × "+lignes[0].qte+" @ "+argent(lignes[0].prix)+" = "+argent(total)+"\n"+details+
+    "\n\nTotal : "+argent(total)+"\n(Taxes à ajouter selon votre situation — vérifiez avec votre comptable.)\nMerci de votre confiance !";
+  }else if(type==="lettre"){
+    texte=entete+"\n\nLe "+aujourdhui()+"\n\nBonjour "+client+",\n\nObjet : "+objet+"\n\n"+details+"\n\nJe reste à votre disposition pour en discuter. Au plaisir de vous accueillir.\n\nCordialement,\n"+(e.nom||"Bella Bay");
+  }else if(type==="description"){
+    texte=objet+"\n\n"+details+"\n\nPrix : "+argent(lignes[0].prix)+"\nRéservez votre moment chez "+(e.nom||"Bella Bay")+" — qualité, douceur et résultats professionnels.\nbellabay.ca";
+  }else{
+    texte="✨ "+objet+" ✨\n\n"+details+"\n\n📍 "+(e.ville||"Laval")+" · Réservation : "+(e.tel||"bellabay.ca")+"\n#beaute #coiffure #esthetique #BellaBay #salon";
+  }
+  sortieDoc(texte);
+};
+
+RENDUS.marketing=function(){
+  if(niveauNum()<1){document.getElementById("m-marketing").innerHTML=verrouHTML(1);return}
+  var L=S.langue==="en";
+  var limite=new Date(Date.now()-45*864e5).toISOString().slice(0,10);
+  var relancer=S.clients.filter(function(c){return c.derniereVisite&&c.derniereVisite<limite});
+  var idees=["Avant/après transformation (avec consentement écrit)","Tutoriel 60 secondes : entretien extensions","Présentation d'un service du mois","Témoignage cliente (consentement écrit)","Coulisses du salon","Conseil saisonnier cheveux/peau","Offre découverte nouvelles clientes","Présentation de l'équipe","Question-réponse beauté en direct","Nouveauté produit avec prix clair"];
+  document.getElementById("m-marketing").innerHTML="<h2>"+esc(t("marketing"))+"</h2>"+
+  "<h3>"+(L?"Publication calendar":"Calendrier de publications")+"</h3>"+
+  tableHTML([t("date"),L?"Channel":"Canal",t("description"),t("statut"),t("actions")],
+    S.publications.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(p){return "<tr><td>"+esc(p.date)+"</td><td>"+esc(p.canal)+"</td><td>"+esc(p.description)+"</td><td>"+esc(p.statut)+"</td><td>"+btnSuppr("publications",p.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("pubDate",t("date"),"date",aujourdhui())+champ("pubCanal",L?"Channel (Instagram, Facebook…)":"Canal (Instagram, Facebook…)")+champ("pubDesc",t("description"))+
+  "<div><label>"+esc(t("statut"))+'</label><select id="pubStatut"><option>à préparer</option><option>prête</option><option>publiée</option></select></div></div>'+
+  '<p><button onclick="ajoutPublication()">'+esc(t("ajouter"))+"</button></p>"+
+  "<h3>"+(L?"Campaign ideas":"Idées de campagnes beauté")+"</h3><ul>"+idees.map(function(i){return "<li>"+esc(i)+"</li>"}).join("")+"</ul>"+
+  "<h3>"+(L?"Clients to follow up (no visit in 45+ days)":"Clientes à relancer (aucune visite depuis 45 jours+)")+"</h3>"+
+  tableHTML([t("nom"),t("tel"),t("courriel"),L?"Last visit":"Dernière visite"],
+    relancer.map(function(c){return "<tr><td>"+esc(c.nom)+"</td><td>"+esc(c.tel)+"</td><td>"+esc(c.courriel)+"</td><td>"+esc(c.derniereVisite)+"</td></tr>"}))+
+  '<div class="note">'+(L?"Manual results tracking: note views, messages and bookings in the calendar description. No automatic posting.":"Suivi manuel des résultats : notez vues, messages et réservations dans la description du calendrier. Aucune publication automatique.")+"</div>";
+};
+window.ajoutPublication=function(){if(!val("pubDesc"))return;S.publications.push({id:uid(),date:val("pubDate"),canal:val("pubCanal"),description:val("pubDesc"),statut:val("pubStatut")});sauver();RENDUS.marketing()};
+
+RENDUS.beaute=function(){
+  if(niveauNum()<1){document.getElementById("m-beaute").innerHTML=verrouHTML(1);return}
+  var L=S.langue==="en";
+  document.getElementById("m-beaute").innerHTML="<h2>"+esc(t("beaute"))+"</h2><h3>Services</h3>"+
+  tableHTML([t("nom"),L?"Price":"Prix",L?"Cost":"Coût",L?"Margin":"Marge",L?"Duration":"Durée",t("actions")],
+    S.services.map(function(s){var m=marge(s.prix,s.cout);return "<tr><td>"+esc(s.nom)+"</td><td>"+argent(s.prix)+"</td><td>"+argent(s.cout)+"</td><td>"+argent(m.montant)+" ("+m.pourcent+" %)</td><td>"+esc(s.duree)+"</td><td>"+btnSuppr("services",s.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("srvNom",t("nom"))+champ("srvPrix",L?"Price":"Prix","number")+champ("srvCout",L?"Cost":"Coût","number")+champ("srvDuree",L?"Duration (min)":"Durée (min)")+"</div>"+
+  '<p><button onclick="ajoutService()">'+esc(t("ajouter"))+"</button></p>"+
+  "<h3>"+(L?"Products & simple stock":"Produits et stock simple")+"</h3>"+
+  tableHTML([t("nom"),"Stock",L?"Price":"Prix",t("actions")],
+    S.produits.map(function(p){return "<tr><td>"+esc(p.nom)+"</td><td>"+esc(p.stock)+"</td><td>"+argent(p.prix)+"</td><td>"+btnSuppr("produits",p.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("prdNom",t("nom"))+champ("prdStock","Stock","number")+champ("prdPrix",L?"Price":"Prix","number")+"</div>"+
+  '<p><button onclick="ajoutProduit()">'+esc(t("ajouter"))+"</button></p>"+
+  '<div class="note">'+(L?"Colour formulas and technical notes: keep them in each client's Notes field (Clients module).":"Formules coloration et notes techniques : conservez-les dans le champ Notes de chaque cliente (module Clients).")+"</div>";
+};
+window.ajoutService=function(){if(!val("srvNom"))return;S.services.push({id:uid(),nom:val("srvNom"),prix:+val("srvPrix")||0,cout:+val("srvCout")||0,duree:val("srvDuree")});sauver();RENDUS.beaute()};
+window.ajoutProduit=function(){if(!val("prdNom"))return;S.produits.push({id:uid(),nom:val("prdNom"),stock:val("prdStock"),prix:+val("prdPrix")||0});sauver();RENDUS.beaute()};
+
+RENDUS.education=function(){
+  if(niveauNum()<2){document.getElementById("m-education").innerHTML=verrouHTML(2);return}
+  var L=S.langue==="en";
+  document.getElementById("m-education").innerHTML="<h2>"+esc(t("education"))+"</h2><h3>"+(L?"Programs":"Programmes")+"</h3>"+
+  tableHTML([t("nom"),"Modules",L?"Duration":"Durée",t("actions")],
+    S.programmes.map(function(p){return "<tr><td>"+esc(p.nom)+"</td><td>"+esc(p.modules)+"</td><td>"+esc(p.duree)+"</td><td>"+btnSuppr("programmes",p.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("prgNom",t("nom"))+champ("prgModules","Modules")+champ("prgDuree",L?"Duration":"Durée")+"</div>"+
+  '<p><button onclick="ajoutProgramme()">'+esc(t("ajouter"))+"</button></p>"+
+  "<h3>"+(L?"Students & progress":"Élèves et progression")+"</h3>"+
+  tableHTML([t("nom"),L?"Program":"Programme",L?"Progress %":"Progression %",t("actions")],
+    S.eleves.map(function(e){return "<tr><td>"+esc(e.nom)+"</td><td>"+esc(e.programme)+"</td><td>"+esc(e.progression)+" %</td><td>"+btnSuppr("eleves",e.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("elvNom",t("nom"))+champ("elvProg",L?"Program":"Programme")+champ("elvProgression",L?"Progress %":"Progression %","number")+"</div>"+
+  '<p><button onclick="ajoutEleve()">'+esc(t("ajouter"))+"</button></p>"+
+  "<h3>"+(L?"Certificate (internal Bella Bay training)":"Certificat (formation interne Bella Bay)")+'</h3><div class="grille">'+
+  champ("certNom",L?"Student name":"Nom de l'élève")+champ("certProg",L?"Program completed":"Programme complété")+"</div>"+
+  '<p><button onclick="genCertificat()">'+(L?"Generate certificate":"Générer le certificat")+'</button></p><div id="docSortie"></div>'+
+  '<div class="alerte">'+(L?"Internal Bella Bay certificate only — not a government diploma (not a DEP). Exercises/evaluations: use Documents module templates.":"Certificat interne Bella Bay seulement — pas un diplôme gouvernemental (pas un DEP). Exercices/évaluations : utilisez les modèles du module Documents.")+"</div>";
+};
+window.ajoutProgramme=function(){if(!val("prgNom"))return;S.programmes.push({id:uid(),nom:val("prgNom"),modules:val("prgModules"),duree:val("prgDuree")});sauver();RENDUS.education()};
+window.ajoutEleve=function(){if(!val("elvNom"))return;S.eleves.push({id:uid(),nom:val("elvNom"),programme:val("elvProg"),progression:val("elvProgression")});sauver();RENDUS.education()};
+window.genCertificat=function(){
+  sortieDoc("BELLA BAY ACADEMY\n\nCertificat de formation interne\n\nDécerné à : "+val("certNom")+"\nProgramme complété : "+val("certProg")+"\nDate : "+aujourdhui()+
+  "\n\nFormation privée Bella Bay — certification interne seulement.\nCe certificat n'est pas un diplôme d'études professionnelles (DEP)\net n'est pas émis par le ministère de l'Éducation du Québec.\n\nBella Bay — Beauty Without Borders · bellabay.ca");
+};
+
+RENDUS.recrutement=function(){
+  if(niveauNum()<2){document.getElementById("m-recrutement").innerHTML=verrouHTML(2);return}
+  var L=S.langue==="en";
+  document.getElementById("m-recrutement").innerHTML="<h2>"+esc(t("recrutement"))+"</h2>"+
+  "<h3>"+(L?"Applications tracking":"Suivi des candidatures")+"</h3>"+
+  tableHTML([t("nom"),L?"Position":"Poste",t("statut"),L?"Interview":"Entrevue",t("actions")],
+    S.candidatures.map(function(c){return "<tr><td>"+esc(c.nom)+"</td><td>"+esc(c.poste)+"</td><td>"+esc(c.statut)+"</td><td>"+esc(c.entrevue)+"</td><td>"+btnSuppr("candidatures",c.id)+"</td></tr>"}))+
+  '<div class="grille">'+champ("canNom",t("nom"))+champ("canPoste",L?"Position":"Poste")+
+  "<div><label>"+esc(t("statut"))+'</label><select id="canStatut"><option>reçue</option><option>entrevue</option><option>retenue</option><option>non retenue</option></select></div>'+
+  champ("canEntrevue",L?"Interview date":"Date d'entrevue","date")+"</div>"+
+  '<p><button onclick="ajoutCandidature()">'+esc(t("ajouter"))+"</button></p>"+
+  "<h3>"+(L?"CV / portfolio generator":"Générateur CV / portfolio")+'</h3><div class="grille">'+
+  champ("cvNom",t("nom"))+champ("cvTitre",L?"Title (e.g. Hairdresser)":"Titre (ex. Coiffeuse)")+champ("cvExp",L?"Experience":"Expérience")+champ("cvComp",L?"Skills":"Compétences")+champ("cvFormation","Formation")+"</div>"+
+  '<p><button onclick="genCV()">'+(L?"Generate CV":"Générer le CV")+'</button></p><div id="docSortie"></div>'+
+  '<div class="alerte">'+(L?"Legal reminder (Quebec): no fees charged to candidates for placement; personnel leasing requires a CNESST permit; respect privacy (Law 25) and non-discrimination. Local postings only in this app.":"Rappel légal (Québec) : aucun frais de placement facturé aux candidates ; la location de personnel exige un permis CNESST ; respectez la vie privée (Loi 25) et la non-discrimination. Offres locales seulement dans cette application.")+"</div>";
+};
+window.ajoutCandidature=function(){if(!val("canNom"))return;S.candidatures.push({id:uid(),nom:val("canNom"),poste:val("canPoste"),statut:val("canStatut"),entrevue:val("canEntrevue")});sauver();RENDUS.recrutement()};
+window.genCV=function(){
+  sortieDoc(val("cvNom")+"\n"+val("cvTitre")+"\n\nEXPÉRIENCE\n"+val("cvExp")+"\n\nCOMPÉTENCES\n"+val("cvComp")+"\n\nFORMATION\n"+val("cvFormation")+"\n\nPortfolio et références disponibles sur demande.");
+};
+
+var METIER=[
+{k:["prix","tarif","tarification","price","pricing"],fr:"Pour tarifier un service : produits utilisés + temps (votre taux horaire) + frais fixes répartis, puis marge visée. Testez le calculateur de marge du module Finances et comparez avec 3 concurrents locaux avant d'afficher.",en:"To price a service: products used + time (your hourly rate) + shared fixed costs, then target margin. Try the margin calculator in Finances and compare with 3 local competitors."},
+{k:["client","clientele","attirer","nouvelle","clients","attract"],fr:"Pour développer la clientèle : démonstration avant/après avec consentement, relance des clientes sans visite depuis 45 jours (module Marketing), offre découverte claire avec prix, et référencement Google de vos services et de votre ville.",en:"To grow clientele: before/after with consent, follow up clients absent 45+ days (Marketing module), clear discovery offer with price, and Google visibility for your services and city."},
+{k:["rendez","agenda","horaire","appointment","schedule"],fr:"Organisez vos rendez-vous dans le module Rendez-vous (agenda local). Pour la réservation en ligne avec rappels automatiques, Square Appointments offre un forfait gratuit — Bella IA ne envoie pas de rappels elle-même.",en:"Organize appointments in the Appointments module (local agenda). For online booking with automatic reminders, Square Appointments has a free plan — Bella IA does not send reminders itself."},
+{k:["employe","equipe","recruter","embauche","employee","hire"],fr:"Recrutement : décrivez le poste, les compétences et l'horaire ; suivez les candidatures dans le module Recrutement. Au Québec, aucun frais de placement aux candidates et permis CNESST si location de personnel.",en:"Hiring: describe the position, skills and schedule; track applications in Recruitment. In Quebec, no placement fees to candidates and a CNESST permit for personnel leasing."},
+{k:["formation","apprendre","cours","academy","training","learn"],fr:"Bella Bay Academy offre des formations coiffure, esthétique et cosmétologie avec manuels, vidéos et trousses, certification interne Bella Bay (pas un DEP) : bellabay.ca/academie.html",en:"Bella Bay Academy offers hair, aesthetics and cosmetology training with manuals, videos and kits, internal Bella Bay certification (not a DEP): bellabay.ca/academie.html"},
+{k:["securite","arnaque","pinky","security","scam"],fr:"Pinky Sécurité protège contre les arnaques : vérification de messages suspects, alertes, contacts d'urgence. Base 99 $ et Pro 306 $, paiement unique : bellabay.ca/pinky-security.html",en:"Pinky Security protects against scams: suspicious-message checks, alerts, emergency contacts. Base $99 and Pro $306, one-time payment: bellabay.ca/pinky-security.html"},
+{k:["entreprise","ouvrir","salon","business","start"],fr:"Ouvrir un salon : validez la demande locale, calculez vos coûts fixes mensuels, prix par service avec marge, puis loyer seulement si les chiffres tiennent sans optimisme. Bella IA Business vous aide à structurer chaque étape.",en:"Opening a salon: validate local demand, compute monthly fixed costs, price services with margin, sign a lease only if numbers hold without optimism. Bella IA Business helps structure each step."},
+{k:["extension","perruque","wig","hair"],fr:"Extensions et perruques Bella Bay : boutique bellabay.ca, longueurs et textures variées, commande sur le site avec PayPal, livraison mondiale.",en:"Bella Bay extensions and wigs: shop at bellabay.ca, various lengths and textures, order on the site with PayPal, worldwide shipping."}];
+RENDUS.assistant=function(){
+  var L=S.langue==="en";
+  document.getElementById("m-assistant").innerHTML="<h2>"+esc(t("assistant"))+" Bella IA</h2>"+
+  '<div class="note">'+(L?"Local assistant: searches the Bella Bay knowledge base and built-in business answers on this device. It is not a generative AI and can be wrong — verify important decisions with a professional.":"Assistant local : il cherche dans la base de connaissances Bella Bay et les réponses métier intégrées, sur cet appareil. Ce n'est pas une IA générative et il peut se tromper — vérifiez les décisions importantes avec un professionnel.")+"</div>"+
+  '<div class="chat" id="chat"></div>'+
+  '<div class="grille" style="margin-top:10px"><div style="grid-column:span 2"><input id="chatQ" placeholder="'+(L?"Ask your question…":"Posez votre question…")+'" onkeydown="if(event.key===\'Enter\')poserQuestion()"></div>'+
+  '<div><button onclick="poserQuestion()">'+(L?"Ask":"Demander")+"</button></div></div>";
+  ajouterMsg("bella",L?"Hello! Ask me about beauty, your salon, pricing, clients, training or Bella Bay divisions.":"Bonjour ! Posez-moi vos questions beauté, salon, prix, clientèle, formation ou divisions Bella Bay.");
+};
+function ajouterMsg(qui,texte){
+  var c=document.getElementById("chat");if(!c)return;
+  var d=document.createElement("div");d.className="msg "+qui;d.textContent=texte;c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+window.poserQuestion=function(){
+  var q=val("chatQ");if(!q)return;
+  ajouterMsg("moi",q);document.getElementById("chatQ").value="";
+  var kb=(typeof BB_AI_KB!=="undefined")?BB_AI_KB:[];
+  var reponse=chercherKB(q,kb,S.langue)||chercherKB(q,METIER.map(function(m){return{k:m.k,a:{fr:m.fr,en:m.en}}}),S.langue);
+  if(!reponse){
+    reponse=S.langue==="en"
+      ?"I don't have a verified answer for that yet. Try keywords (pricing, clients, appointments, hiring, training, security, extensions) or write to bellabay.coiffure@gmail.com."
+      :"Je n'ai pas encore de réponse vérifiée pour cela. Essayez des mots-clés (prix, clientèle, rendez-vous, recrutement, formation, sécurité, extensions) ou écrivez à bellabay.coiffure@gmail.com.";
+  }
+  ajouterMsg("bella",reponse);
+};
+
+RENDUS.niveaux=function(){
+  var L=S.langue==="en";
+  document.getElementById("m-niveaux").innerHTML="<h2>"+esc(t("niveaux"))+"</h2>"+
+  '<div class="cartes">'+
+  '<div class="carte"><h3>'+esc(t("decouverte"))+'</h3><p class="chiffre">0 $</p><p>'+(L?"Dashboard, clients, documents, assistant.":"Tableau de bord, clients, documents, assistant.")+"</p></div>"+
+  '<div class="carte"><h3>Individuelle</h3><p class="chiffre">9,99 $</p><p>'+(L?"/month or $99/year. + Appointments, finances, marketing, beauty.":"/mois ou 99 $/an. + Rendez-vous, finances, marketing, beauté.")+"</p></div>"+
+  '<div class="carte"><h3>Business</h3><p class="chiffre">24,99 $</p><p>'+(L?"/month or $249/year. + Employees & tasks, education, recruitment.":"/mois ou 249 $/an. + Employés et tâches, éducation, recrutement.")+"</p></div>"+
+  '<div class="carte"><h3>Enterprise · Education · White Label</h3><p>'+(L?"On request by email, no invented price: bellabay.coiffure@gmail.com":"Sur demande par courriel, aucun prix inventé : bellabay.coiffure@gmail.com")+"</p></div></div>"+
+  '<div class="note">'+(L?"Current plan: ":"Niveau actuel : ")+"<strong>"+esc(t(S.niveau))+"</strong>. "+
+  (L?"Activation: after payment, you receive an activation code by email (like Academy manuals). Enter it here. Local mechanism, transparent: the code unlocks this device; keep your purchase email.":"Activation : après le paiement, vous recevez un code d'activation par courriel (comme les manuels Academy). Entrez-le ici. Mécanisme local transparent : le code débloque cet appareil ; conservez votre courriel d'achat.")+"</div>"+
+  '<div class="grille">'+champ("codeActivation",L?"Activation code":"Code d'activation")+"</div>"+
+  '<p><button onclick="activer()">'+(L?"Activate":"Activer")+'</button> <span id="activationRes"></span></p>'+
+  '<p>'+(L?"Not subscribed yet? Join the waitlist:":"Pas encore abonnée ? Liste d'attente :")+' <a href="mailto:bellabay.coiffure@gmail.com?subject=Bella%20IA">bellabay.coiffure@gmail.com</a></p>';
+};
+window.activer=function(){
+  var niveau=codeValide(val("codeActivation"));
+  var res=document.getElementById("activationRes");
+  if(!niveau){res.textContent=S.langue==="en"?"Invalid code.":"Code invalide.";return}
+  S.niveau=niveau;sauver();rendreNav();
+  res.textContent=(S.langue==="en"?"Activated: ":"Activé : ")+t(niveau);
+};
+
+RENDUS.parametres=function(){
+  var L=S.langue==="en",e=S.entreprise;
+  document.getElementById("m-parametres").innerHTML="<h2>"+esc(t("parametres"))+"</h2>"+
+  '<div class="grille">'+champ("parNom",L?"Business name":"Nom de l'entreprise","text",e.nom)+champ("parCourriel",t("courriel"),"email",e.courriel)+
+  champ("parTel",t("tel"),"tel",e.tel)+champ("parVille",L?"City":"Ville","text",e.ville)+
+  "<div><label>"+(L?"Currency (display)":"Devise (affichage)")+'</label><select id="parDevise">'+
+  ["CAD","USD","EUR"].map(function(d){return '<option'+(e.devise===d?" selected":"")+">"+d+"</option>"}).join("")+"</select></div>"+
+  champ("parFuseau",L?"Time zone":"Fuseau horaire","text",e.fuseau)+"</div>"+
+  '<p><button onclick="sauverParametres()">'+esc(t("enregistrer"))+"</button></p>"+
+  "<h3>"+(L?"Backup":"Sauvegarde")+"</h3>"+
+  '<p><button class="secondaire" onclick="exporter()">'+(L?"Export JSON":"Exporter JSON")+'</button> '+
+  '<label style="display:inline-block"><span class="btn secondaire">'+(L?"Import JSON":"Importer JSON")+'</span><input type="file" accept=".json" style="display:none" onchange="importer(this)"></label></p>'+
+  "<h3>"+(L?"Local access code":"Code d'accès local")+"</h3>"+
+  '<div class="grille">'+champ("parCode",L?"New code (empty = remove)":"Nouveau code (vide = retirer)","password")+"</div>"+
+  '<p><button class="secondaire" onclick="definirCode()">'+esc(t("enregistrer"))+"</button></p>"+
+  '<div class="alerte">'+(L?"The access code only locks this device; it is not server security.":"Le code d'accès verrouille seulement cet appareil ; ce n'est pas une sécurité serveur.")+"</div>"+
+  '<p><button class="danger" onclick="toutEffacer()">'+(L?"Erase all local data":"Effacer toutes les données locales")+"</button></p>";
+};
+window.sauverParametres=function(){
+  S.entreprise={nom:val("parNom"),courriel:val("parCourriel"),tel:val("parTel"),ville:val("parVille"),devise:val("parDevise"),fuseau:val("parFuseau")};
+  sauver();RENDUS.parametres();
+};
+window.exporter=function(){
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bella-ia-sauvegarde.json";a.click();
+};
+window.importer=function(input){
+  var f=input.files[0];if(!f)return;
+  var lecteur=new FileReader();
+  lecteur.onload=function(){try{S=Object.assign({},etatDefaut,JSON.parse(lecteur.result));sauver();ouvrir("dashboard")}catch(e){alert("Fichier invalide / Invalid file")}};
+  lecteur.readAsText(f);
+};
+function hacher(s){return sommeControle("BellaIA|"+s).toString(36)}
+window.definirCode=function(){var c=val("parCode");S.codeAccesHash=c?hacher(c):"";sauver();alert(S.langue==="en"?"Saved.":"Enregistré.")};
+window.toutEffacer=function(){
+  if(!confirm(S.langue==="en"?"Erase ALL Bella IA local data on this device?":"Effacer TOUTES les données locales Bella IA sur cet appareil ?"))return;
+  localStorage.removeItem(CLE);S=Object.assign({},etatDefaut);ouvrir("dashboard");
+};
+
+/* ===== Démarrage ===== */
+document.getElementById("langueSel").value=S.langue;
+document.getElementById("langueSel").onchange=function(){S.langue=this.value;sauver();ouvrir(moduleActif)};
+if(S.codeAccesHash){
+  document.getElementById("app").style.display="none";
+  document.getElementById("verrouEcran").style.display="block";
+  rendreNav();
+  document.getElementById("codeAccesBtn").onclick=function(){
+    if(hacher(val("codeAccesInput"))===S.codeAccesHash){
+      document.getElementById("verrouEcran").style.display="none";
+      document.getElementById("app").style.display="block";
+      ouvrir("dashboard");
+    }else{alert(S.langue==="en"?"Wrong code.":"Code incorrect.")}
+  };
+}else{
+  ouvrir("dashboard");
+}
+</script>
+</body>
+</html>
