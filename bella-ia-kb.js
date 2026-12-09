@@ -5104,8 +5104,8 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Certification interne Bella Bay Academy. Bella Bay Academy délivre une attestation interne. Formation complète : 21 modules vidéo, 4 manuels, trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires, techniques inspirées de l'Europe, vision internationale (Italie, Dubaï, défilés de mode). Pour une reconnaissance officielle au Québec, la RAC ou la RCMO permet de faire reconnaître vos compétences après la formation. Tous les détails sur bellabay.ca/academie.html.",
-      "en": "Internal Bella Bay Academy certification. Bella Bay Academy issues an internal attestation. Complete training: 21 video modules, 4 manuals, complete kit — hair, esthetics, makeup, nails and hair extensions, techniques inspired by Europe, international vision (Italy, Dubai, fashion shows). For official recognition in Québec, RAC or RCMO lets you have your skills recognized after the training. Full details at bellabay.ca/academie.html."
+      "fr": "Certification interne Bella Bay Academy. Bella Bay Academy délivre une attestation interne. Formation complète : 21 modules vidéo, 3 manuels, trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires, techniques inspirées de l'Europe, vision internationale (Italie, Dubaï, défilés de mode). Pour une reconnaissance officielle au Québec, la RAC ou la RCMO permet de faire reconnaître vos compétences après la formation. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "Internal Bella Bay Academy certification. Bella Bay Academy issues an internal attestation. Complete training: 21 video modules, 3 manuals, complete kit — hair, esthetics, makeup, nails and hair extensions, techniques inspired by Europe, international vision (Italy, Dubai, fashion shows). For official recognition in Québec, RAC or RCMO lets you have your skills recognized after the training. Full details at bellabay.ca/academie.html."
     },
     "p": []
   },
@@ -5120,8 +5120,8 @@ var BB_AI_KB = [
       "prix"
     ],
     "a": {
-      "fr": "Nos manuels de formation Bella Bay Academy sont vendus en PDF : 49 $, 69 $ ou 89 $ selon la durée du cours, et 99 $ pour chaque manuel de programme (Coiffure ou Esthétique). Commande par courriel depuis bellabay.ca/academie.html : nous t'envoyons les instructions de paiement PayPal (carte acceptée, sans compte PayPal nécessaire), et le PDF t'est envoyé par courriel après confirmation du paiement. Le code BELLA ne s'applique pas aux manuels, qui se commandent hors du panier de la boutique.",
-      "en": "Our Bella Bay Academy training manuals are sold as PDFs: $49, $69 or $89 depending on the course length, and $99 for each programme manual (Hairdressing or Aesthetics). Order by email from bellabay.ca/academie.html: we send you the PayPal payment instructions (card accepted, no PayPal account needed), and the PDF is emailed to you after payment confirmation. The BELLA code does not apply to manuals, which are ordered outside the shop basket."
+      "fr": "Nos 3 manuels Bella Bay Academy sont vendus en PDF : Manuel 1 Coiffure 89 $, Manuel 2 Esthétique 89 $, Manuel 3 Cosmétologie, vente et gestion 69 $, lot des 3 manuels 229 $ (au lieu de 247 $ séparément — économie de 18 $). Ajoute le manuel au panier sur bellabay.ca/academie.html, paie par PayPal, et les liens PDF s'affichent après le paiement et sont envoyés par courriel après confirmation du paiement. Tu peux aussi commander par courriel. Le code BELLA ne s'applique pas aux manuels PDF.",
+      "en": "Our 3 Bella Bay Academy manuals are sold as PDFs: Manual 1 Hairdressing $89, Manual 2 Aesthetics $89, Manual 3 Cosmetology, Sales and Management $69, bundle of all 3 manuals $229 (instead of $247 separately — you save $18). Add the manual to the basket at bellabay.ca/academie.html, pay by PayPal, and the PDF links are shown after payment and emailed to you after payment confirmation. You can also order by email. The BELLA code does not apply to PDF manuals."
     },
     "p": []
   },
@@ -5135,8 +5135,8 @@ var BB_AI_KB = [
       "programme"
     ],
     "a": {
-      "fr": "Tu peux aussi acheter les manuels en lots : département Coiffure (13 manuels) 499 $, département Esthétique (11 manuels) 429 $, département Gestion (8 manuels) 299 $, ou la Collection complète (32 manuels) 999 $ — les manuels de programme y sont inclus sans frais. Commande par courriel depuis bellabay.ca/academie.html, paiement par PayPal, PDF envoyés par courriel après confirmation du paiement.",
-      "en": "You can also buy the manuals in bundles: Hairdressing department (13 manuals) $499, Aesthetics department (11 manuals) $429, Management department (8 manuals) $299, or the Complete Collection (32 manuals) $999 — the programme manuals are included free. Order by email from bellabay.ca/academie.html, pay by PayPal, PDFs emailed after payment confirmation."
+      "fr": "Le lot des 3 manuels coûte 229 $ (au lieu de 247 $ séparément — économie de 18 $) : Manuel 1 Coiffure 89 $, Manuel 2 Esthétique 89 $, Manuel 3 Cosmétologie, vente et gestion 69 $, chacun en PDF (français, anglais, italien). Ajoute le lot au panier sur bellabay.ca/academie.html ou commande-le par courriel, paiement par PayPal, liens PDF envoyés par courriel après confirmation du paiement.",
+      "en": "The bundle of all 3 manuals costs $229 (instead of $247 separately — you save $18): Manual 1 Hairdressing $89, Manual 2 Aesthetics $89, Manual 3 Cosmetology, Sales and Management $69, each as a PDF (French, English, Italian). Add the bundle to the basket at bellabay.ca/academie.html or order it by email, pay by PayPal, PDF links emailed after payment confirmation."
     },
     "p": []
   },
@@ -5150,8 +5150,8 @@ var BB_AI_KB = [
       "enseignant"
     ],
     "a": {
-      "fr": "Pour les écoles et les salons, Bella Bay Academy offre des licences annuelles d'utilisation des 32 manuels : licence école 1 495 $ par an, licence salon 795 $ par an. Demande par courriel depuis bellabay.ca/academie.html — nous te recontactons pour la suite.",
-      "en": "For schools and salons, Bella Bay Academy offers annual licences to use the 32 manuals: school licence $1,495 per year, salon licence $795 per year. Ask by email from bellabay.ca/academie.html — we will get back to you."
+      "fr": "Pour les écoles et les salons, Bella Bay Academy offre des licences annuelles d'utilisation des 32 manuels, réunis dans 3 manuels : licence école 1 495 $ par an, licence salon 795 $ par an. Demande par courriel depuis bellabay.ca/academie.html — nous te recontactons pour la suite.",
+      "en": "For schools and salons, Bella Bay Academy offers annual licences to use the 32 manuals, gathered in 3 manuals: school licence $1,495 per year, salon licence $795 per year. Ask by email from bellabay.ca/academie.html — we will get back to you."
     },
     "p": []
   },
@@ -5165,8 +5165,8 @@ var BB_AI_KB = [
       "equipement"
     ],
     "a": {
-      "fr": "Chaque formation Bella Bay Academy a sa trousse de matériel. Les trousses complètes ne sont pas encore en vente : elles le seront quand tous leurs articles auront un prix réel. En attendant, tu peux acheter la trousse de démarrage de chaque formation — les articles déjà en vente, listés exactement — ou manifester ton intérêt par courriel. Le prix d'une trousse est la somme des prix réels de ses articles, moins 10 % d'avantage trousse quand la marge le permet. Voir bellabay.ca/academie.html, section Trousses.",
-      "en": "Each Bella Bay Academy course has its own kit. The complete kits are not for sale yet: they will be once every item in them has a real price. Meanwhile, you can buy each course's starter kit — the items already for sale, listed exactly — or express your interest by email. A kit's price is the sum of the real prices of its items, less a 10% kit advantage when the margin allows it. See bellabay.ca/academie.html, Kits section."
+      "fr": "Bella Bay Academy a 3 trousses de base : BBA-COI Coiffure, BBA-EST Esthétique et BBA-MAQ Maquillage. Leur prix est à confirmer par courriel — écris-nous depuis bellabay.ca/academie.html ou bellabay.ca/trousses.html, nous te confirmons le prix par écrit avant tout paiement. Le programme complet (10 000 $) inclut la trousse complète : les 3 trousses de base (Coiffure, Esthétique, Maquillage), livrées au fur et à mesure que le sourcing se complète. Les 12 trousses de démarrage se commandent aussi par courriel, au devis. Voir bellabay.ca/academie.html, section Trousses.",
+      "en": "Bella Bay Academy has 3 base kits: BBA-COI Hairdressing, BBA-EST Aesthetics and BBA-MAQ Makeup. Their price is confirmed by email — write to us from bellabay.ca/academie.html or bellabay.ca/trousses.html and we confirm the price in writing before any payment. The complete programme ($10,000) includes the complete kit: the 3 base kits (Hairdressing, Aesthetics, Makeup), delivered as sourcing progresses. The 12 starter kits are also ordered by email, on quote. See bellabay.ca/academie.html, Kits section."
     },
     "p": []
   },
@@ -5243,8 +5243,8 @@ var BB_AI_KB = [
       "laval"
     ],
     "a": {
-      "fr": "Nos cours sont en ligne, en présentiel ou hybrides selon le cours — le format est indiqué sur chaque cours sur bellabay.ca/academie.html. La pratique se fait en présentiel supervisé au Québec, Canada. La langue d'enseignement est le français; les manuels Coiffure professionnelle, Ongles et prothèses ongulaires, et Créer son entreprise de beauté existent aussi en anglais et en italien.",
-      "en": "Our courses are online, in person or hybrid depending on the course — the format is shown on each course at bellabay.ca/academie.html. Practical work is done in supervised in-person sessions in Quebec, Canada. The teaching language is French; the Hairdressing, Nails and Starting your beauty business manuals are also available in English and Italian."
+      "fr": "Nos cours sont 100 % en ligne : théorie en vidéo, pratique guidée à la maison, évaluation par vidéo. Aucun déplacement, aucun présentiel. La langue d'enseignement est le français ; les 3 manuels existent en français, en anglais et en italien.",
+      "en": "Our courses are 100% online: video theory, guided practice at home, video assessment. No travel, no in-person sessions. The teaching language is French; the 3 manuals are available in French, English and Italian.",
     },
     "p": []
   },
@@ -5259,8 +5259,8 @@ var BB_AI_KB = [
       "taxes"
     ],
     "a": {
-      "fr": "Pour commander un manuel ou une trousse : choisis-le sur bellabay.ca/academie.html, clique sur Acheter — un courriel pré-rempli s'ouvre — puis envoie-le. Nous te répondons avec les instructions de paiement PayPal (carte acceptée, sans compte PayPal nécessaire) et, pour les manuels, le PDF t'est envoyé par courriel après confirmation du paiement. Les taxes applicables, s'il y a lieu, sont précisées dans le courriel de confirmation avant le paiement. Pour une trousse, l'expédition suit la confirmation du paiement.",
-      "en": "To order a manual or a kit: choose it at bellabay.ca/academie.html, click Buy — a pre-filled email opens — then send it. We reply with the PayPal payment instructions (card accepted, no PayPal account needed) and, for manuals, the PDF is emailed to you after payment confirmation. Any applicable taxes are stated in the confirmation email before payment. For a kit, shipping follows payment confirmation."
+      "fr": "Pour commander un manuel : choisis-le sur bellabay.ca/academie.html, clique sur « Ajouter au panier », paie par PayPal — les liens PDF s'affichent après le paiement et sont envoyés par courriel après confirmation du paiement. Tu peux aussi commander par courriel. Pour une trousse : commande par courriel seulement — nous te confirmons le prix par écrit avant tout paiement, puis l'expédition suit la confirmation du paiement. Le code BELLA ne s'applique pas aux manuels PDF.",
+      "en": "To order a manual: choose it at bellabay.ca/academie.html, click “Add to basket”, pay by PayPal — the PDF links are shown after payment and emailed to you after payment confirmation. You can also order by email. For a kit: order by email only — we confirm the price in writing before any payment, then shipping follows payment confirmation. The BELLA code does not apply to PDF manuals."
     },
     "p": []
   },
