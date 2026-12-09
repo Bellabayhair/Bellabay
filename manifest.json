@@ -1,0 +1,20 @@
+{
+  "name": "Bella Bay — Coiffure, Beauté & Divisions",
+  "short_name": "Bella Bay",
+  "description": "Bella Bay : boutique beauté, services à domicile Laval, Montréal et Rive-Nord, Bella IA, Pinky Sécurité, Academy, carrières, Bella Baby et BB Kids. Livraison mondiale.",
+  "lang": "fr-CA",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3d3dc",
+  "theme_color": "#080607",
+  "icons": [
+    {
+      "src": "logo-bb.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
