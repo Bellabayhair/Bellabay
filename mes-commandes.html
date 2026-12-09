@@ -112,25 +112,48 @@
       courriel: 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Commande Bella Bay ' + order.orderId) + '&body=' + encodeURIComponent(texte)
     };
   }
+  function pdfLinks(a){
+    /* Liens PDF d'un manuel : enregistrés avec la commande (liensPdf),
+       sinon recalculés depuis l'identifiant (commandes enregistrées avec
+       une ancienne version du module). */
+    if(a.liensPdf && a.liensPdf.length) return a.liensPdf;
+    if(a.digital && typeof bbManuelPdfLinks === 'function'){
+      try { return bbManuelPdfLinks(a.id) || []; } catch(e){}
+    }
+    return [];
+  }
   function renderOrder(order){
     var links = handoffLinks(order);
+    var allDigital = (order.articles || []).length > 0 && (order.articles || []).every(function(a){ return a.digital; });
     var rows = (order.articles || []).map(function(a){
-      return '<tr><td>' + esc(a.titre) + (a.variante ? '<br><span style="color:#766d70;font-size:12px;">' + esc(a.variante) + '</span>' : '') + '</td>'
+      var pdfBtns = '';
+      if(a.digital){
+        var fichiers = pdfLinks(a);
+        if(fichiers.length){
+          pdfBtns = '<br><span style="display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:6px;">' + fichiers.map(function(f){
+            return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" style="display:inline-block;background:#5b2333;color:#f9e8ed;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:12px;">📚 Télécharger le PDF — ' + esc(f.langue) + '</a>';
+          }).join('') + '</span>';
+        }
+      }
+      return '<tr><td>' + esc(a.titre) + (a.variante ? '<br><span style="color:#766d70;font-size:12px;">' + esc(a.variante) + '</span>' : '') + pdfBtns + '</td>'
         + '<td style="text-align:center;">' + esc(a.quantite) + '</td>'
         + '<td style="text-align:right;">' + esc(money(a.totalLigne)) + '</td></tr>';
     }).join('');
     var rabais = (Number(order.rabais) > 0)
       ? '<p>Rabais' + (order.codePromo ? ' (' + esc(order.codePromo) + ' −10 %)' : '') + ' : −' + esc(money(order.rabais)) + '</p>' : '';
     var statut = esc(order.statutPayPal || 'INCONNU');
-    var addr = order.adresseLivraison && order.adresseLivraison.complete
+    var addr = (!allDigital && order.adresseLivraison && order.adresseLivraison.complete)
       ? '<p class="addr">Livraison à : ' + esc(order.adresseLivraison.complete) + '</p>' : '';
+    var livraisonLigne = allDigital
+      ? '<p>Livraison : Sans objet — manuels PDF envoyés par courriel.</p>'
+      : '<p>Livraison : Gratuite</p>';
     return '<article class="order">'
       + '<h2>Commande ' + esc(order.orderId) + '</h2>'
       + '<p class="meta">' + esc(fmtDate(order.date)) + ' · Payée par PayPal · ' + esc(order.devise || 'CAD') + '</p>'
       + '<span class="status">⏳ Confirmation Bella Bay : en attente — envoyez votre preuve de paiement ci-dessous</span>'
       + '<table><thead><tr><th>Article</th><th style="text-align:center;">Qté</th><th style="text-align:right;">Total</th></tr></thead><tbody>' + rows + '</tbody></table>'
       + '<div class="totals"><p>Sous-total : ' + esc(money(order.sousTotal)) + '</p>' + rabais
-      + '<p>Livraison : Gratuite</p>'
+      + livraisonLigne
       + '<p><strong>Total payé : ' + esc(money(order.total)) + ' ' + esc(order.devise || 'CAD') + '</strong></p></div>'
       + addr
       + '<div class="actions"><a class="btn btn-wa" href="' + esc(links.whatsapp) + '" target="_blank" rel="noopener">Envoyer ma preuve sur WhatsApp</a>'

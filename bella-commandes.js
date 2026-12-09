@@ -117,7 +117,9 @@
 
     /* ---------- Totaux : réplique exacte de la logique du site -------------
        Site : cartSubtotal() = Σ priceCAD × qty (flottant)
-              cartDiscount() = bbPromo === 'BELLA' ? sous-total × 0,10 : 0
+              cartDiscount() = bbPromo === 'BELLA' ? sous-total PHYSIQUE × 0,10 : 0
+              (les lignes numériques digital: true — manuels PDF — sont
+              exclues du code BELLA, comme sur le site)
               cartTotal()    = sous-total − rabais (aucune taxe facturée —
                                petit fournisseur, 7 déc. 2026 ; les taux
                                TPS/TVQ sont à 0) ; livraison gratuite (0 $).
@@ -135,7 +137,9 @@
             itemTotalCents += toCents(l.product.priceCAD) * l.qty;
             subtotalFloat += l.product.priceCAD * l.qty;
         });
-        var discountFloat = promo ? subtotalFloat * 0.10 : 0;
+        var physicalFloat = 0;
+        lines.forEach(function (l) { if (!l.product.digital) { physicalFloat += l.product.priceCAD * l.qty; } });
+        var discountFloat = promo ? physicalFloat * 0.10 : 0;   /* BELLA : lignes physiques seulement, jamais les manuels PDF */
         var baseCents = toCents(subtotalFloat - discountFloat);  /* base taxable, après rabais */
         var discountCents = 0;
         if (promo && itemTotalCents > 0) {
@@ -193,6 +197,36 @@
         return parts.join(' · ');
     }
 
+
+    /* ---------- Manuels PDF (Académie) : liens de téléchargement ----------
+       Table de correspondance manuel -> liens PDF (FR/EN/IT), mêmes
+       fichiers que BB_MANUELS_TOUS dans index.html / academie.html.
+       Les 9 nouveaux PDF sont à téléverser dans manuels/ avant la
+       publication (à vérifier après téléversement). Les 12 anciens
+       fichiers tome-*.pdf restent en ligne pour les acheteurs existants. */
+    var BB_MANUELS_PDF = {
+        'manuel-1-coiffure': { fr: 'https://bellabay.ca/manuels/manuel-1-coiffure-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-1-coiffure-en.pdf', it: 'https://bellabay.ca/manuels/manuel-1-coiffure-it.pdf' },
+        'manuel-2-esthetique': { fr: 'https://bellabay.ca/manuels/manuel-2-esthetique-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-2-esthetique-en.pdf', it: 'https://bellabay.ca/manuels/manuel-2-esthetique-it.pdf' },
+        'manuel-3-cosmetologie-vente-gestion': { fr: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-en.pdf', it: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-it.pdf' }
+    };
+    /* bbManuelPdfLinks(id) -> [{langue, titre, url}] : les 3 PDF d'un
+       manuel, ou les 9 PDF du lot des 3 manuels. [] sinon. */
+    function bbManuelPdfLinks(id) {
+        var labels = { fr: 'Français', en: 'English', it: 'Italiano' };
+        var ids = (id === 'manuel-lot-3')
+            ? ['manuel-1-coiffure', 'manuel-2-esthetique', 'manuel-3-cosmetologie-vente-gestion']
+            : [id];
+        var out = [];
+        ids.forEach(function (mid) {
+            var files = BB_MANUELS_PDF[mid];
+            if (!files) return;
+            ['fr', 'en', 'it'].forEach(function (lang) {
+                out.push({ langue: labels[lang], titre: mid, url: files[lang] });
+            });
+        });
+        return out;
+    }
+
     /* ======================================================================
        1. bbBuildPayPalPayload(cart, opts)
        Construit l'objet complet à passer à actions.order.create().
@@ -207,13 +241,17 @@
             warn(opts, 'Produits introuvables exclus de la commande PayPal : ' + res.unresolved.join(', '));
         }
         var totals = computeTotals(res.lines, opts);
+        /* Commande 100 % numérique (manuels PDF) : PayPal ne doit pas
+           exiger d'adresse de livraison (NO_SHIPPING) et les lignes sont
+           des biens numériques (DIGITAL_GOODS). */
+        var allDigital = res.lines.length > 0 && res.lines.every(function (l) { return !!l.product.digital; });
         var items = res.lines.map(function (l) {
             return {
                 name: String(l.product.title || l.id).slice(0, 127),
                 sku: String(l.id).slice(0, 127),
                 quantity: String(l.qty),
                 unit_amount: { currency_code: CURRENCY, value: fmtPayPal(toCents(l.product.priceCAD)) },
-                category: 'PHYSICAL_GOODS'
+                category: l.product.digital ? 'DIGITAL_GOODS' : 'PHYSICAL_GOODS'
             };
         });
         var breakdown = {
@@ -234,6 +272,9 @@
             items: items
         };
         if (opts.referral) { unit.custom_id = String(opts.referral).slice(0, 127); }
+        if (allDigital) {
+            return { application_context: { shipping_preference: 'NO_SHIPPING' }, purchase_units: [unit] };
+        }
         return { purchase_units: [unit] };
     }
 
@@ -331,22 +372,31 @@
 
         var articles = res.lines.map(function (l) {
             var unitCents = toCents(l.product.priceCAD);
-            return {
+            var art = {
                 id: l.id,
                 titre: String(l.product.title || l.id),
                 variante: bbExtractVariant(l.product.title),
                 quantite: l.qty,
                 prixUnitaire: fromCents(unitCents),
-                totalLigne: fromCents(unitCents * l.qty)
+                totalLigne: fromCents(unitCents * l.qty),
+                digital: !!l.product.digital
             };
+            /* Manuel PDF : les liens de téléchargement sont enregistrés avec
+               la commande, pour mes-commandes.html (bouton « Télécharger le PDF »). */
+            if (l.product.digital) { art.liensPdf = bbManuelPdfLinks(l.id); }
+            return art;
         });
+        var contientNumerique = articles.some(function (a) { return a.digital; });
+        var commandeNumerique = articles.length > 0 && articles.every(function (a) { return a.digital; });
 
         var instructions = res.lines.map(function (l) {
             var p = l.product;
             var titre = String(p.title || l.id);
             var v = bbExtractVariant(titre);
             var note;
-            if (String(l.id).indexOf('bb-custom-gift-') === 0 || /panier cadeau/i.test(titre)) {
+            if (p.digital) {
+                note = 'Manuel PDF — envoyer les liens PDF (FR/EN/IT) par courriel après confirmation du paiement. Aucun colis à préparer.';
+            } else if (String(l.id).indexOf('bb-custom-gift-') === 0 || /panier cadeau/i.test(titre)) {
                 note = 'Contenu : ' + (p.desc || titre) + ' Emballage cadeau Bella Bay.';
             } else if (/pouces|closure|frontal|perruque|extension/i.test(titre)) {
                 note = 'Vérifier longueur et teinte contre la fiche avant envoi; emballage Bella Bay.';
@@ -389,6 +439,8 @@
                 complete: adresseComplete
             },
             articles: articles,
+            contientNumerique: contientNumerique,
+            numerique: commandeNumerique,
             lignesNonResolues: res.unresolved,
             sousTotal: fromCents(totals.itemTotalCents),
             rabais: fromCents(totals.discountCents),
@@ -476,6 +528,16 @@
             L.push('Taxes : ' + fmtFR(toCents(order.taxe)) + ' CAD');
         }
         L.push('TOTAL PAYÉ : ' + fmtFR(toCents(order.total)) + ' ' + order.devise);
+        if (order.contientNumerique) {
+            L.push('');
+            L.push('MANUELS PDF À ENVOYER PAR COURRIEL :');
+            order.articles.forEach(function (a) {
+                if (!a.digital) return;
+                (a.liensPdf || []).forEach(function (f) {
+                    L.push('• ' + a.titre + ' — ' + f.langue + ' : ' + f.url);
+                });
+            });
+        }
         L.push('');
         L.push('PRÉPARATION :');
         order.instructionsPreparation.forEach(function (s) { L.push('- ' + s); });
@@ -538,15 +600,24 @@
             + '<p style="margin:2px 0;font-size:14px;">Sous-total : ' + escapeHtml(fmtFR(toCents(order.sousTotal))) + '</p>'
             + rabaisRow
             + taxesRow
-            + '<p style="margin:2px 0;font-size:14px;">Livraison : Gratuite</p>'
+            + (order.numerique
+                ? '<p style="margin:2px 0;font-size:14px;">Livraison : Sans objet — manuels PDF envoyés par courriel.</p>'
+                : '<p style="margin:2px 0;font-size:14px;">Livraison : Gratuite</p>')
+            + (order.contientNumerique
+                ? '<p style="font-size:13px;line-height:1.6;margin:10px 0 0;">📚 <strong>Vos manuels PDF :</strong> les liens de téléchargement sont affichés sur l’écran de confirmation du panier et vous seront aussi envoyés par courriel après confirmation du paiement. Retrouvez-les aussi dans la page <a href="mes-commandes.html" style="color:#d63384;font-weight:600;">Mes commandes</a>.</p>' : '')
             + '<p style="margin:2px 0;font-size:16px;"><strong>Total payé : ' + escapeHtml(fmtFR(toCents(order.total))) + ' ' + escapeHtml(order.devise) + '</strong></p>'
             + '</div>'
-            + (order.adresseLivraison.complete
+            + (!order.numerique && order.adresseLivraison.complete
                 ? '<p style="font-size:13px;line-height:1.6;margin:10px 0 0;">Livraison à : ' + escapeHtml(order.adresseLivraison.complete) + '</p>' : '')
-            + '<p style="font-size:13px;line-height:1.7;margin:12px 0 6px;"><strong>Prochaines étapes :</strong><br>'
-            + '1. Transmettez votre preuve de paiement à Bella Bay en un toucher (bouton ci-dessous) : c\'est à ce moment-là que Bella Bay confirme votre commande et lance sa préparation.<br>'
-            + '2. Bella Bay vous confirme la préparation et l’expédition sur WhatsApp.<br>'
-            + '3. Suivi et questions : WhatsApp 514-582-2856.</p>'
+            + (order.numerique
+                ? '<p style="font-size:13px;line-height:1.7;margin:12px 0 6px;"><strong>Prochaines étapes :</strong><br>'
+                + '1. Transmettez votre preuve de paiement à Bella Bay en un toucher (bouton ci-dessous) : c\'est à ce moment-là que Bella Bay confirme votre commande.<br>'
+                + '2. Bella Bay vous envoie vos liens PDF par courriel après confirmation du paiement.<br>'
+                + '3. Questions : WhatsApp 514-582-2856.</p>'
+                : '<p style="font-size:13px;line-height:1.7;margin:12px 0 6px;"><strong>Prochaines étapes :</strong><br>'
+                + '1. Transmettez votre preuve de paiement à Bella Bay en un toucher (bouton ci-dessous) : c\'est à ce moment-là que Bella Bay confirme votre commande et lance sa préparation.<br>'
+                + '2. Bella Bay vous confirme la préparation et l’expédition sur WhatsApp.<br>'
+                + '3. Suivi et questions : WhatsApp 514-582-2856.</p>')
             + '<p style="margin:10px 0 0;display:flex;gap:10px;flex-wrap:wrap;">'
             + '<a href="' + escapeHtml(links.whatsapp) + '" target="_blank" rel="noopener" style="display:inline-block;background:#25D366;color:#ffffff;padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;">Transmettre ma commande sur WhatsApp</a>'
             + '<a href="' + escapeHtml(links.courriel) + '" style="display:inline-block;background:#241a1f;color:#f5d98b;padding:11px 18px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;">Transmettre par courriel</a>'
@@ -600,6 +671,7 @@
         bbGetOrders: bbGetOrders,
         bbGetOrder: bbGetOrder,
         bbExtractVariant: bbExtractVariant,
+        bbManuelPdfLinks: bbManuelPdfLinks,
         bbSaveCustomProducts: bbSaveCustomProducts,
         bbLoadCustomProducts: bbLoadCustomProducts,
         bbPersistGiftProduct: bbPersistGiftProduct,
