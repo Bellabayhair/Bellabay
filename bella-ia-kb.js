@@ -5104,8 +5104,8 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Certification interne Bella Bay Academy. Pour un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Tous les détails sur bellabay.ca/academie.html.",
-      "en": "Internal Bella Bay Academy certification. For a certificate recognized in Québec, a final validation exam at the Ministère will be required. Full details at bellabay.ca/academie.html."
+      "fr": "Certification interne Bella Bay Academy. Bella Bay Academy délivre une attestation interne ; aucun examen ministériel n'est promis. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "Internal Bella Bay Academy certification. Bella Bay Academy issues an internal attestation; no ministerial exam is promised, and no government diploma is issued. Full details at bellabay.ca/academie.html."
     },
     "p": []
   },
