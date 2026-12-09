@@ -7,7 +7,7 @@
 **Règle d'or, dans tous les modules :** ce qu'on voit = ce qu'on dit. La caméra est sur les cheveux, sur les mains, sur la peau. On voit l'angle, on voit le geste, on comprend la méthode en regardant.
 **Règle fondamentale — apprendre, voir et pratiquer :** tout ce qui est enseigné dans ce manuel doit être démontré visuellement dans les vidéos, dans le même ordre que le manuel — instruments, produits, gestes, angles, étapes, résultats attendus, erreurs et corrections. Le manuel enseigne, la vidéo démontre, l'étudiante pratique, l'évaluation vérifie la compétence. Aucune notion importante uniquement théorique : si une technique n'a pas de démonstration prévue, elle est signalée explicitement comme manquante dans le module concerné. Chaque module indique sa démonstration vidéo (§10 : module, bloc, minutage du scénario, résultat attendu visible) et, après la démonstration, prévoit : résumé technique, liste matériel, étapes à reproduire, exercice pratique, liste de vérification, évaluation des connaissances, évaluation de la réalisation technique.
 **Angles :** 0° au niveau des épaules, droit. 45° incliné. 90°. 135°. 180° au sens opposé complètement.
-**Règles communes :** seuil 70 % aux évaluations, progression minimale 80 % des leçons vues et exercices remis, quiz de 5 questions par leçon (seuil 4/5), exercice pratique noté sur 20 (seuil 14/20). L'hygiène doit être réussie avant toute pratique.
+**Règles communes :** seuil 70 % aux évaluations, progression minimale 80 % des leçons vues et exercices remis, quiz de 5 questions par leçon (seuil 4/5), exercice pratique noté sur 20 (seuil 14/20). La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique.
 **Sources :** PLAN-21-MODULES-COMPLET.md, SCRIPTS-21-MODULES.md, TECHNIQUES-AVANCEES-EUROPE.md, APPRENTISSAGE-VISUEL-COMPLET.md, COURS-MAQUILLAGE-COSMETOLOGIE.md, MANUEL-PILOTE-BBA-COI-101.md. Aucun contenu copié d'une autre école.
 **Certification :** Certification interne Bella Bay Academy — Coiffure, Esthétique et Cosmétologie
 
@@ -18,14 +18,14 @@
 3. Après chaque démonstration vidéo (§10), relisez le résumé technique et cochez la liste de vérification du module avant de pratiquer.
 4. Faites l'exercice à la fin du module. Répondez aux questions de révision, puis au questionnaire. Corrigez avec le corrigé.
 5. Ne passez au module suivant que si vous avez 4/5 au questionnaire et 14/20 à l'évaluation pratique.
-6. Le module V01 (hygiène coiffure) et le module V09 (hygiène esthétique) doivent être réussis avant toute pratique dans leur domaine.
+6. Le module V01 (santé, sécurité, hygiène en coiffure) et le module V09 (santé, sécurité, hygiène en esthétique) doivent être réussis avant toute pratique dans leur domaine.
 7. Les techniques marquées « théorie seulement » s'apprennent sans pratique tant que le matériel n'est pas disponible et confirmé. La leçon le dit à voix haute.
 
 ---
 
 # A. COIFFURE — V01 à V08
 
-## V01 — Fondations coiffure : hygiène et sécurité — BBA-COI-113 — 15 h — Leçon vidéo 13 min — Débutant, obligatoire avant toute pratique
+## V01 — Fondations coiffure : santé, sécurité, hygiène — BBA-COI-113 — 15 h — Leçon vidéo 13 min — Débutant, obligatoire avant toute pratique
 
 **2. Objectifs d'apprentissage :** À la fin, vous savez ouvrir et fermer un poste propre, nettoyer, désinfecter, rincer, sécher et ranger, prévenir les infections et les allergies, entreposer les produits, et réagir en cas d'incident.
 
@@ -52,10 +52,10 @@
 
 **7. Préparation du poste de travail :** table dégagée et désinfectée ; zone des outils propres séparée de la zone des outils sales, avec un bac dédié pour le sale ; cape propre et serviettes propres prêtes ; produits étiquetés à portée de main ; poubelle pour les cheveux ; fiche d'incident disponible. Vérifiez que le matériel est complet avant d'accueillir la cliente.
 
-**8. Hygiène, salubrité et sécurité :** chaîne en 4 étapes, toujours dans cet ordre — **nettoyer, désinfecter, rincer/sécher, ranger**. Mains lavées 20 secondes avant et après chaque personne, et après tout contact avec un produit chimique. Temps de contact du désinfectant respecté selon l'étiquette, sans rincer avant le délai. Outils séchés complètement avant rangement (un outil mouillé rangé rouille et favorise les microbes). Cape propre par personne, jamais réutilisée. Ne jamais mélanger deux produits sauf si le mode d'emploi le permet explicitement. En cas de contact d'un produit avec les yeux : rincer abondamment à l'eau claire et consulter un professionnel de la santé si l'irritation persiste.
+**8. Santé, sécurité et hygiène :** chaîne en 4 étapes, toujours dans cet ordre — **nettoyer, désinfecter, rincer/sécher, ranger**. Mains lavées 20 secondes avant et après chaque personne, et après tout contact avec un produit chimique. Temps de contact du désinfectant respecté selon l'étiquette, sans rincer avant le délai. Outils séchés complètement avant rangement (un outil mouillé rangé rouille et favorise les microbes). Cape propre par personne, jamais réutilisée. Ne jamais mélanger deux produits sauf si le mode d'emploi le permet explicitement. En cas de contact d'un produit avec les yeux : rincer abondamment à l'eau claire et consulter un professionnel de la santé si l'irritation persiste.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas — ce qu'on voit, ce qu'on dit, le geste**
-1. Ce qu'on voit : les mains lavées, paumes, dos, entre les doigts, 20 secondes. Ce qu'on dit : « Aujourd'hui, l'hygiène du poste. Mains lavées avant chaque geste. » Geste : lavage complet, séchage avec une serviette propre.
+1. Ce qu'on voit : les mains lavées, paumes, dos, entre les doigts, 20 secondes. Ce qu'on dit : « Aujourd'hui, la santé, la sécurité et l'hygiène du poste. Mains lavées avant chaque geste. » Geste : lavage complet, séchage avec une serviette propre.
 2. Ce qu'on voit : le poste avant, avec cheveux et saletés visibles. Ce qu'on dit : « On retire d'abord ce qu'on voit. » Geste : retirer cheveux et déchets, jeter.
 3. Ce qu'on voit : nettoyage à l'eau et au savon. Ce qu'on dit : « On nettoie, puis on désinfecte. » Geste : nettoyer chaque outil, puis appliquer le désinfectant.
 4. Ce qu'on voit : l'étiquette du désinfectant, le temps de contact. Ce qu'on dit : « On respecte le temps de contact indiqué sur l'étiquette. » Geste : attendre, ne pas rincer avant le délai.
@@ -68,7 +68,7 @@
 
 **10. Démonstration vidéo — apprendre, voir et pratiquer :** tout ce qui est enseigné dans ce module est démontré visuellement dans la leçon vidéo correspondante (SCRIPTS-21-MODULES.md, V01, 13 min). Ce qu'on voit = ce qu'on dit.
 - **Démonstration vidéo :** V01, bloc 1, 0:45 — présentation du matériel (savon, désinfectant, serviettes, cape, bac des outils sales) ; résultat visible : chaque outil est montré et nommé à l'écran.
-- **Démonstration vidéo :** V01, bloc 2, 1:35 — chaîne d'hygiène en 4 étapes, mains lavées 20 secondes ; résultat visible : mains propres, outils nettoyés puis désinfectés, temps de contact respecté.
+- **Démonstration vidéo :** V01, bloc 2, 1:35 — chaîne santé, sécurité et hygiène en 4 étapes, mains lavées 20 secondes ; résultat visible : mains propres, outils nettoyés puis désinfectés, temps de contact respecté.
 - **Démonstration vidéo :** V01, bloc 4, 4:10–9:30 — ouverture du poste en 5 étapes, nommées une par une pendant que les mains les font ; résultat visible : poste propre, outils rangés, cape propre, poste prêt à accueillir.
 - **Démonstration vidéo :** V01, bloc 5, 9:30 — les 3 erreurs (cape sale réutilisée, outils propres et sales mélangés, temps de contact sauté) ; résultat visible : chaque erreur est nommée face caméra.
 - Aucune démonstration vidéo manquante dans ce module : chaque technique du manuel est démontrée.
@@ -82,7 +82,7 @@
 **15. Exercices pratiques :** filmez-vous en train d'ouvrir puis de fermer un poste, en nommant chaque étape. Durée : 3 minutes maximum.
 
 **Après la démonstration — à retenir et à reproduire**
-**Après la démonstration — résumé technique :** ouvrir un poste, c'est 5 étapes (mains lavées, table désinfectée, outils nettoyés puis désinfectés, cape et serviettes propres, matériel vérifié) ; fermer un poste, c'est retirer les déchets, nettoyer puis désinfecter, mettre le linge au lavage, désinfecter le poste, ranger au propre. La chaîne d'hygiène ne se raccourcit jamais.
+**Après la démonstration — résumé technique :** ouvrir un poste, c'est 5 étapes (mains lavées, table désinfectée, outils nettoyés puis désinfectés, cape et serviettes propres, matériel vérifié) ; fermer un poste, c'est retirer les déchets, nettoyer puis désinfecter, mettre le linge au lavage, désinfecter le poste, ranger au propre. La chaîne santé, sécurité et hygiène ne se raccourcit jamais.
 - **Liste matériel :** voir §5 ci-dessus (matériel du module), complété au §6 (produits et leurs fonctions). Vérifiez que tout est propre, complet et à portée de main avant de commencer.
 - **Étapes à reproduire :** voir §11 ci-dessus (étapes pratiques numérotées), dans l'ordre, sans sauter d'étape. Chaque étape dite est une étape montrée dans la vidéo (§10).
 - **Exercice pratique :** voir §15 ci-dessus. Filmez-vous ou photographiez votre travail selon l'exercice du module.
@@ -114,11 +114,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains lavées, chaîne en 4 étapes dans l'ordre, temps de contact respecté |
+| Santé, sécurité et hygiène | /5 | Mains lavées, chaîne en 4 étapes dans l'ordre, temps de contact respecté |
 | Ordre des gestes | /5 | Ouverture puis fermeture en 5 étapes, dans l'ordre, sans étape sautée |
 | Organisation du poste | /5 | Outils propres et sales séparés, cape et serviettes propres, poste prêt |
 | Communication et fiche | /5 | Étapes nommées à voix haute, incident noté et expliqué calmement |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** nettoyer, désinfecter, rincer/sécher, ranger. Mains lavées avant et après chaque personne. Une cape propre par personne. Plaie ouverte : on arrête, on note, on réfère.
 
@@ -149,7 +149,7 @@
 
 **7. Préparation du poste de travail :** miroir propre ; à droite, ciseaux, peignes, pinces, brosse ; à gauche, vaporisateur, produits du service, serviettes propres ; sous la table, bac pour les outils sales et poubelle pour les cheveux ; fiche de consultation vierge et stylo posés à plat ; chronomètre pour la consultation de 5 minutes.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées avant et après chaque personne ; poste désinfecté entre chaque cliente ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cape propre par personne ; ciseaux posés fermés sur la table, jamais ouverts dans la main en marchant ; fiche de consultation confidentielle, conservée au salon.
+**8. Santé, sécurité et hygiène :** mains lavées avant et après chaque personne ; poste désinfecté entre chaque cliente ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cape propre par personne ; ciseaux posés fermés sur la table, jamais ouverts dans la main en marchant ; fiche de consultation confidentielle, conservée au salon.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : la fiche de consultation posée à plat, le stylo en main. Ce qu'on dit : « Aujourd'hui, la consultation et le shampooing. » Geste : écouter, poser les 7 questions, une par une.
@@ -211,11 +211,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, outils, poste, cape ; ciseaux posés fermés |
+| Santé, sécurité et hygiène | /5 | Mains, outils, poste, cape ; ciseaux posés fermés |
 | Consultation et analyse | /5 | 7 questions, reformulation, accord, fiche remplie |
 | Technique | /5 | Shampooing en 8 étapes dans l'ordre, gestes corrects |
 | Régularité et organisation | /5 | Sectionnement net en 6 parties, poste organisé, finition propre |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** 7 questions, reformuler, proposer, accord. Cheveu : texture, forme, porosité, densité. Shampooing : 8 étapes, eau tiède, bout des doigts, revitalisant sur longueurs. Poste : propres à droite, sales dans un bac séparé.
 
@@ -245,7 +245,7 @@
 
 **7. Préparation du poste de travail :** appareils vérifiés (fil, prise, propreté) et posés sur une surface qui ne craint pas la chaleur ; protection thermique à portée de main ; peigne et brosse propres ; marotte installée ; aucun appareil chaud posé sur une surface qui peut brûler ; prise accessible pour éteindre vite.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; appareils vérifiés avant usage — jamais d'appareil endommagé, fil abîmé ou prise défectueuse ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; appareils éteints, laissés refroidir, puis rangés ; peau de la cliente protégée, fer jamais posé sur la peau.
+**8. Santé, sécurité et hygiène :** mains lavées ; appareils vérifiés avant usage — jamais d'appareil endommagé, fil abîmé ou prise défectueuse ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; appareils éteints, laissés refroidir, puis rangés ; peau de la cliente protégée, fer jamais posé sur la peau.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : le fil, la prise, la propreté de l'appareil vérifiés. Ce qu'on dit : « Aujourd'hui, les appareils. On vérifie d'abord. » Geste : inspecter, nettoyer.
@@ -305,11 +305,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Appareil vérifié, peau protégée, appareil refroidi et rangé |
+| Santé, sécurité et hygiène | /5 | Appareil vérifié, peau protégée, appareil refroidi et rangé |
 | Réglages par texture | /5 | Température adaptée (fin, moyen, épais), fiche de réglages remplie |
 | Technique | /5 | Distance 15 à 20 cm, mouvement constant, mèche fine au fer |
 | Résultat visible | /5 | Forme fixée à l'air froid, cheveu souple, sans zone fragilisée |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** vérifier, protéger, régler selon la texture, 15 à 20 cm, mouvement constant, air froid pour fixer, laisser refroidir, ranger.
 
@@ -339,7 +339,7 @@
 
 **7. Préparation du poste de travail :** brosses rondes de la bonne taille pour les sections, brosse plate, rouleaux et pinces propres et prêts ; séchoir vérifié ; protection thermique à portée de main ; marotte installée, cheveux lavés, essorés et démêlés ; miroir pour vérifier la forme de face et de dos.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; brosses et rouleaux nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cheveux propres et essorés sans frotter avant de sécher ; séchoir tenu à distance, jamais fixe sur un point ; appareils éteints, refroidis, puis rangés.
+**8. Santé, sécurité et hygiène :** mains lavées ; brosses et rouleaux nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cheveux propres et essorés sans frotter avant de sécher ; séchoir tenu à distance, jamais fixe sur un point ; appareils éteints, refroidis, puis rangés.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : les cheveux lavés, essorés, démêlés. Ce qu'on dit : « Aujourd'hui, le brushing. » Geste : sécher d'abord à 80 % sans brosse.
@@ -399,11 +399,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, brosses et rouleaux propres, chaleur contrôlée |
+| Santé, sécurité et hygiène | /5 | Mains, brosses et rouleaux propres, chaleur contrôlée |
 | Technique | /5 | Sections de 3 à 4 cm, souffle dans le sens du cheveu, 90° à la racine |
 | Régularité du résultat | /5 | Volume régulier, longueurs lisses, pointes dans la direction choisie |
 | Finition et vérification | /5 | Refroidissement respecté, brossage doux, photo avant/après |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** sécher à 80 % sans brosse, sections de 3 à 4 cm, brosse guide, souffle de la racine vers la pointe, 90° à la racine pour le volume, refroidir avant de dérouler.
 
@@ -434,7 +434,7 @@
 
 **7. Préparation du poste de travail :** ciseaux droits et sculpteur vérifiés (propres, affûtés), peignes, pinces, cape et serviettes propres ; marotte ou modèle installé, tête droite ; miroir pour la vérification de face et de dos ; fiche de consultation et accord sur la longueur notés avant le premier coup de ciseaux.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; poste désinfecté entre chaque personne ; ciseaux et peignes nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cape propre par personne ; ciseaux posés fermés, jamais ouverts dans la main en marchant ; permission demandée avant de toucher et de couper.
+**8. Santé, sécurité et hygiène :** mains lavées ; poste désinfecté entre chaque personne ; ciseaux et peignes nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cape propre par personne ; ciseaux posés fermés, jamais ouverts dans la main en marchant ; permission demandée avant de toucher et de couper.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas — carré dégradé**
 1. Ce qu'on voit : la consultation, les doigts qui montrent la longueur. Ce qu'on dit : « Aujourd'hui, la coupe pour femme, carré dégradé. » Geste : écouter, reformuler, montrer la longueur avec les doigts, obtenir l'accord.
@@ -498,11 +498,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, outils, poste, cape ; ciseaux posés fermés |
+| Santé, sécurité et hygiène | /5 | Mains, outils, poste, cape ; ciseaux posés fermés |
 | Technique et angles | /5 | Mèche guide, angles 0°/45°/90°/135°/180° nommés et tenus |
 | Régularité et symétrie | /5 | Ligne nette, jonctions fondues, gauche et droite égales |
 | Finition et vérification | /5 | Vérification à sec, contour propre, photos de face et de dos |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** croix, 4 sections, mèche guide à la nuque, 0° épaules droit, 45° incliné, 90° couches, 135° fondu, 180° opposé, jonction, symétrie, vérifier à sec.
 
@@ -533,7 +533,7 @@
 
 **7. Préparation du poste de travail :** tondeuse vérifiée (propre, désinfectée, huilée selon le mode d'emploi), ciseaux, peignes, cape et serviettes propres ; marotte ou modèle installé, tête droite ; miroir pour la vérification de face et de dos ; longueur souhaitée confirmée avec le client avant de commencer.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; tondeuse désinfectée entre chaque client ; ciseaux et peignes nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cape propre par personne ; ciseaux posés fermés, jamais ouverts dans la main en marchant.
+**8. Santé, sécurité et hygiène :** mains lavées ; tondeuse désinfectée entre chaque client ; ciseaux et peignes nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; cape propre par personne ; ciseaux posés fermés, jamais ouverts dans la main en marchant.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : la séparation en fer à cheval, d'une tempe à l'autre. Ce qu'on dit : « Aujourd'hui, la coupe pour homme. Je dessine un fer à cheval. » Geste : tracer, attacher le dessus.
@@ -595,11 +595,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, tondeuse désinfectée, outils, cape |
+| Santé, sécurité et hygiène | /5 | Mains, tondeuse désinfectée, outils, cape |
 | Technique | /5 | Bandes du bas vers le haut, jonctions fondues, 90° au dessus |
 | Régularité et symétrie | /5 | Dégradé progressif sans marche, deux côtés égaux |
 | Finition et vérification | /5 | Contour net, vérification au miroir, photos de profil |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** fer à cheval, dessus attaché, trois bandes du bas vers le haut, fondre chaque jonction, 90° pour le dessus, contour en petites touches, vérifier au miroir.
 
@@ -631,7 +631,7 @@
 
 **7. Préparation du poste de travail :** bol et pinceaux de coloration propres, gants, cape, serviettes ; fiche de consultation et nuancier à portée de main ; produits préparés selon la notice, jamais mélangés sauf si le mode d'emploi le permet explicitement ; endroit bien ventilé ; tests consignés vérifiés avant de commencer.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées, gants portés pour les produits chimiques ; étiquette lue avant chaque utilisation (usage, temps de pose, ventilation, gants, conservation) ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; produit appliqué uniquement sur la zone prévue, jamais sur une peau lésée ; temps de pause respecté ; rinçage complet jusqu'à l'eau claire.
+**8. Santé, sécurité et hygiène :** mains lavées, gants portés pour les produits chimiques ; étiquette lue avant chaque utilisation (usage, temps de pose, ventilation, gants, conservation) ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; produit appliqué uniquement sur la zone prévue, jamais sur une peau lésée ; temps de pause respecté ; rinçage complet jusqu'à l'eau claire.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : l'observation du cheveu et du cuir chevelu, touché doux. Ce qu'on dit : « Aujourd'hui, les soins et la coloration. On observe d'abord. » Geste : observer, toucher, noter le diagnostic.
@@ -692,11 +692,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Gants, étiquette lue, ventilation, rinçage complet |
+| Santé, sécurité et hygiène | /5 | Gants, étiquette lue, ventilation, rinçage complet |
 | Tests et consignation | /5 | Test d'allergie et test de mèche faits et consignés |
 | Technique | /5 | Sections de 1 à 2 cm, racines puis longueurs, temps de pause respecté |
 | Résultat visible | /5 | Couleur uniforme, reflet régulier, cheveu souple, fiche complète |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** diagnostic, tests consignés, 4 sections, 1 à 2 cm, racines puis longueurs, temps de pause respecté, rinçage jusqu'à l'eau claire, patine pour le reflet.
 
@@ -726,7 +726,7 @@
 
 **7. Préparation du poste de travail :** pinceaux, palette, bol, gants, cape, pinces, fer à lisser et protection thermique prêts ; fiche de suivi et fiche de contre-indications à portée de main ; tests consignés vérifiés avant de commencer ; endroit bien ventilé pour les produits chimiques ; miroir pour vérifier la chute et la symétrie.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées, gants pour les produits chimiques ; étiquette lue avant chaque utilisation ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; test d'allergie et test de mèche consignés avant balayage, lissage ou pose ; temps de pause respecté ; ventilation et protection pendant le lissage.
+**8. Santé, sécurité et hygiène :** mains lavées, gants pour les produits chimiques ; étiquette lue avant chaque utilisation ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; test d'allergie et test de mèche consignés avant balayage, lissage ou pose ; temps de pause respecté ; ventilation et protection pendant le lissage.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : le test de mèche et le test d'allergie consignés. Ce qu'on dit : « Aujourd'hui, les spécialisations. On commence par les tests, comme toujours. »
@@ -787,11 +787,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Tests consignés, gants, ventilation, protection thermique |
+| Santé, sécurité et hygiène | /5 | Tests consignés, gants, ventilation, protection thermique |
 | Technique | /5 | Balayage fondu, rangées nettes, passage lent au lissage |
 | Régularité et symétrie | /5 | Lumière progressive sans bande, répartition symétrique |
 | Finition et conseil | /5 | Entretien expliqué, fiche remplie, portfolio photo |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** tests consignés, balayage mi-longueur vers pointe, une mèche sur deux, extensions à 1 cm, perruque mesurée, chignon base-volume-fixation-finition, lissage protégé, passage lent, contre-indications respectées.
 
@@ -799,11 +799,11 @@
 
 # B. ESTHÉTIQUE — V09 à V16
 
-## V09 — Hygiène esthétique et soins du visage — BBA-EST-116 + BBA-EST-101 — 60 h — Leçon vidéo 13 min — Débutant, hygiène obligatoire avant toute pratique
+## V09 — Santé, sécurité, hygiène en esthétique et soins du visage — BBA-EST-116 + BBA-EST-101 — 60 h — Leçon vidéo 13 min — Débutant, santé, sécurité et hygiène obligatoires avant toute pratique
 
 **2. Objectifs d'apprentissage :** À la fin, vous savez appliquer la chaîne d'hygiène complète, analyser la peau, et faire un soin du visage complet, de l'analyse à l'hydratation, sans allégation médicale.
 
-**1. Présentation :** ce module est la porte d'entrée de l'esthétique, comme V01 l'est pour la coiffure. L'hygiène esthétique (BBA-EST-116) doit être réussie avant toute pratique, puis le soin du visage complet s'apprend zone par zone, des deux mains en miroir.
+**1. Présentation :** ce module est la porte d'entrée de l'esthétique, comme V01 l'est pour la coiffure. La santé, la sécurité et l'hygiène en esthétique (BBA-EST-116) doivent être réussies avant toute pratique, puis le soin du visage complet s'apprend zone par zone, des deux mains en miroir.
 
 **3. Théorie détaillée :**
 - **Types et états de peau :** on observe le type (ce que la peau est en général) et l'état (ce qu'elle montre aujourd'hui : sécheresse, sensibilité, zone grasse, rougeur). On observe, on ne pose jamais de diagnostic.
@@ -825,10 +825,10 @@
 
 **7. Préparation du poste de travail :** table et appuie-tête désinfectés ; soins, pinceaux, spatules et éponges propres et rangés ; serviette propre par personne ; fiche d'analyse de peau vierge ; éclairage suffisant pour observer la peau zone par zone ; cliente installée confortablement.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées avant et après chaque personne ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; produit prélevé sans contaminer le pot ; test d'allergie sur une petite zone, consigné, avant un nouveau produit sur une peau sensible ; aucun produit appliqué sur une peau lésée ou irritée.
+**8. Santé, sécurité et hygiène :** mains lavées avant et après chaque personne ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; produit prélevé sans contaminer le pot ; test d'allergie sur une petite zone, consigné, avant un nouveau produit sur une peau sensible ; aucun produit appliqué sur une peau lésée ou irritée.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
-1. Ce qu'on voit : les mains lavées, les outils désinfectés, le poste propre. Ce qu'on dit : « Aujourd'hui, le soin du visage. Hygiène d'abord. » Geste : nettoyer, désinfecter, préparer une serviette propre par personne.
+1. Ce qu'on voit : les mains lavées, les outils désinfectés, le poste propre. Ce qu'on dit : « Aujourd'hui, le soin du visage. Santé, sécurité, hygiène d'abord. » Geste : nettoyer, désinfecter, préparer une serviette propre par personne.
 2. Ce qu'on voit : la peau observée, zone par zone. Ce qu'on dit : « Je divise le visage en zones : front, joues, contour des yeux, menton, cou. » Geste : observer type et état de peau, noter sans poser de diagnostic.
 3. Ce qu'on voit : le démaquillage et le nettoyage doux. Ce qu'on dit : « On nettoie doucement, on ne frotte pas fort. »
 4. Ce qu'on voit : l'exfoliation douce, puis le modelage. Ce qu'on dit : « Le front, du centre vers les tempes. Les joues, du nez vers les oreilles, vers le haut. » Geste : les deux mains en miroir, gestes lents et réguliers.
@@ -855,7 +855,7 @@
 **15. Exercices pratiques :** protocole écrit + poste désinfecté filmé + analyse de peau + soin complet sur modèle à domicile avec consentement.
 
 **Après la démonstration — à retenir et à reproduire**
-**Après la démonstration — résumé technique :** hygiène d'abord ; analyse zone par zone sans diagnostic ; démaquillage, nettoyage, exfoliation douce, modelage en miroir, masque, hydratation ; front centre vers tempes, joues nez vers oreilles, yeux tapotés léger, cou vers le haut ; confort vérifié à chaque étape.
+**Après la démonstration — résumé technique :** santé, sécurité, santé, sécurité, santé, sécurité, santé, sécurité, hygiène d'abord ; analyse zone par zone sans diagnostic ; démaquillage, nettoyage, exfoliation douce, modelage en miroir, masque, hydratation ; front centre vers tempes, joues nez vers oreilles, yeux tapotés léger, cou vers le haut ; confort vérifié à chaque étape.
 - **Liste matériel :** voir §5 ci-dessus (matériel du module), complété au §6 (produits et leurs fonctions). Vérifiez que tout est propre, complet et à portée de main avant de commencer.
 - **Étapes à reproduire :** voir §11 ci-dessus (étapes pratiques numérotées), dans l'ordre, sans sauter d'étape. Chaque étape dite est une étape montrée dans la vidéo (§10).
 - **Exercice pratique :** voir §15 ci-dessus. Filmez-vous ou photographiez votre travail selon l'exercice du module.
@@ -887,13 +887,13 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, outils, poste, serviette propre, test consigné |
+| Santé, sécurité et hygiène | /5 | Mains, outils, poste, serviette propre, test consigné |
 | Analyse et ordre | /5 | Analyse zone par zone, ordre du soin respecté |
 | Technique | /5 | Gestes en miroir, directions correctes, contour des yeux léger |
 | Résultat visible | /5 | Peau propre et confortable, cou inclus, fiche remplie |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
-**Fiche récapitulative :** hygiène d'abord, zones du visage, mains en miroir, front centre vers tempes, joues nez vers oreilles, yeux tapotés léger, cou vers le haut, masque puis hydratation.
+**Fiche récapitulative :** santé, sécurité, hygiène d'abord, zones du visage, mains en miroir, front centre vers tempes, joues nez vers oreilles, yeux tapotés léger, cou vers le haut, masque puis hydratation.
 
 ---
 
@@ -921,7 +921,7 @@
 
 **7. Préparation du poste de travail :** serviettes chaudes prêtes à bonne température, soins, spatules propres, éponges ; fiche de référence vierge ; éclairage suffisant pour observer la peau ; cliente installée, confort vérifié avant de commencer.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; spatule propre pour chaque extraction ; température de la serviette chaude testée avant la pose ; aucun travail sur une lésion.
+**8. Santé, sécurité et hygiène :** mains lavées ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; spatule propre pour chaque extraction ; température de la serviette chaude testée avant la pose ; aucun travail sur une lésion.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : l'analyse et l'hygiène. Ce qu'on dit : « Aujourd'hui, le nettoyage de peau. » Geste : observer, noter, mains lavées.
@@ -980,11 +980,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, outils, serviette chaude testée, aucune lésion touchée |
+| Santé, sécurité et hygiène | /5 | Mains, outils, serviette chaude testée, aucune lésion touchée |
 | Ordre du soin | /5 | Nettoyage, serviette chaude, désincrustation, extraction, apaisement |
 | Technique | /5 | Gestes doux, doigts à plat, extraction jamais forcée |
 | Résultat visible | /5 | Peau nettoyée et apaisée, fiche de référence remplie |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** analyse, nettoyage, serviette chaude, désincrustation, extraction douce seulement, apaisement, lésion : on ne touche pas, on note, on réfère.
 
@@ -1015,7 +1015,7 @@
 
 **7. Préparation du poste de travail :** spatules propres (inox et bois), pinces, talc, huile post-épilatoire ; fiche de contre-indications à portée de main ; peau de la cliente observée et consentement demandé ; zone de travail propre ; température testée sur une petite zone avant toute grande zone.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; spatule propre par application, aucune double immersion ; cire non réutilisée d'une personne à l'autre ; peau propre avant et après ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; température testée sur une petite zone, jamais trop chaud.
+**8. Santé, sécurité et hygiène :** mains lavées ; spatule propre par application, aucune double immersion ; cire non réutilisée d'une personne à l'autre ; peau propre avant et après ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; température testée sur une petite zone, jamais trop chaud.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : la peau observée, la fiche de contre-indications. Ce qu'on dit : « Aujourd'hui, l'épilation. On vérifie d'abord la peau. » Geste : observer, noter, demander le consentement.
@@ -1073,11 +1073,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, spatule propre, aucune double immersion, température testée |
+| Santé, sécurité et hygiène | /5 | Mains, spatule propre, aucune double immersion, température testée |
 | Préparation | /5 | Peau vérifiée, fiche de contre-indications, consentement |
 | Technique (théorie démontrée) | /5 | Sens du poil, geste net, protocole expliqué à voix haute |
 | Soin post-épilation et fiche | /5 | Apaisement appliqué, explications données, fiches remplies |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20. La pratique réelle à la cire attend le matériel sourcé ; l'évaluation porte sur le protocole démontré sur zone d'entraînement.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20. La pratique réelle à la cire attend le matériel sourcé ; l'évaluation porte sur le protocole démontré sur zone d'entraînement.
 
 **Fiche récapitulative :** peau vérifiée, sens du poil, température testée, aucune double immersion, apaisement après. Cire : théorie seulement tant que le matériel n'est pas sourcé.
 
@@ -1108,7 +1108,7 @@
 
 **7. Préparation du poste de travail :** soins visage et corps, gommages, produits hydratants, serviettes propres ; fiche de confort vierge ; cliente installée avec pudeur (serviette en place, seule la zone travaillée est découverte) ; confort vérifié avant de commencer et à chaque étape.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; outils et contenants nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; produit prélevé sans contaminer le pot ; aucun produit appliqué sur une peau lésée ou irritée ; test d'allergie consigné avant un nouveau produit sur une peau sensible.
+**8. Santé, sécurité et hygiène :** mains lavées ; outils et contenants nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; produit prélevé sans contaminer le pot ; aucun produit appliqué sur une peau lésée ou irritée ; test d'allergie consigné avant un nouveau produit sur une peau sensible.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : l'analyse, sans diagnostic. Ce qu'on dit : « Aujourd'hui, les soins avancés et les soins du corps. On observe, on n'examine pas comme un médecin. »
@@ -1167,11 +1167,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, outils, serviette propre, test consigné |
+| Santé, sécurité et hygiène | /5 | Mains, outils, serviette propre, test consigné |
 | Protocole et ordre | /5 | Apaiser, purifier, hydrater, dans l'ordre, gestes doux |
 | Pudeur et confort | /5 | Installation respectueuse, confort vérifié à chaque étape |
 | Communication et fiche | /5 | Routine expliquée sans promesse, fiche de confort remplie |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** sans diagnostic, apaiser puis purifier, gestes doux, installation respectueuse, confort vérifié, routine expliquée sans promesse.
 
@@ -1201,7 +1201,7 @@
 
 **7. Préparation du poste de travail :** fiches de réglages par appareil à portée de main ; appareil vérifié (mode d'emploi lu, embouts propres, appareil non endommagé) quand il sera disponible ; fiche de contre-indications de la cliente vérifiée avant chaque appareil ; zone de travail propre et dégagée.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; embouts propres, appareil vérifié avant usage ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; jamais d'appareil endommagé ; entretien des électrodes après chaque utilisation ; mode d'emploi lu avant chaque appareil.
+**8. Santé, sécurité et hygiène :** mains lavées ; embouts propres, appareil vérifié avant usage ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; jamais d'appareil endommagé ; entretien des électrodes après chaque utilisation ; mode d'emploi lu avant chaque appareil.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : la fiche de l'appareil, principe et notice. Ce qu'on dit : « Aujourd'hui, les appareils esthétiques, en théorie. Sans appareil vérifié et sans formation à cet appareil, il n'y a pas d'utilisation réelle. »
@@ -1258,11 +1258,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Embouts propres, appareil vérifié, mode d'emploi lu |
+| Santé, sécurité et hygiène | /5 | Embouts propres, appareil vérifié, mode d'emploi lu |
 | Fiches de réglages | /5 | Fiche complète par appareil, contre-indications listées |
 | Méthode (théorie démontrée) | /5 | Réglage doux d'abord, test, observation, ajustement d'un cran |
 | Conduite et fiche | /5 | Contre-indications vérifiées, entretien et rangement expliqués |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20. L'utilisation réelle attend l'appareil sourcé ; l'évaluation porte sur les fiches et la méthode démontrée sur fiche.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20. L'utilisation réelle attend l'appareil sourcé ; l'évaluation porte sur les fiches et la méthode démontrée sur fiche.
 
 **Fiche récapitulative :** théorie seulement, principe, réglages, entretien, contre-indications, sécurité. Aucune utilisation réelle sans appareil vérifié.
 
@@ -1291,7 +1291,7 @@
 
 **7. Préparation du poste de travail :** huile ou crème de modelage, serviettes propres ; fiche de limites vierge ; mains propres, ongles courts, sans bague qui accroche ; cliente installée confortablement, permission demandée avant de toucher, confort vérifié avant de commencer.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées avant et après chaque personne ; ongles courts et manucurés ; outils et contenants nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; permission demandée avant de toucher une nouvelle zone.
+**8. Santé, sécurité et hygiène :** mains lavées avant et après chaque personne ; ongles courts et manucurés ; outils et contenants nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; serviette propre par personne ; permission demandée avant de toucher une nouvelle zone.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : la permission demandée. Ce qu'on dit : « Aujourd'hui, le modelage esthétique. Je demande la permission, je vérifie le confort. »
@@ -1349,11 +1349,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, ongles courts, serviette propre, permission demandée |
+| Santé, sécurité et hygiène | /5 | Mains, ongles courts, serviette propre, permission demandée |
 | Manœuvres | /5 | Effleurage, pétrissage léger, modelage, dans l'ordre |
 | Pression et confort | /5 | Pression douce, confort vérifié, arrêt si inconfort |
 | Limites et fiche | /5 | Limites respectées et expliquées, fiche de limites remplie |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** permission, effleurage, pétrissage léger, modelage, confort vérifié, limites : détente seulement, aucun traitement.
 
@@ -1384,7 +1384,7 @@
 
 **7. Préparation du poste de travail :** limes, pinces, bol, coussin, huile à cuticules, base et top coat, press-on ; outils désinfectés, usage unique quand c'est prévu ; serviette propre ; éclairage suffisant pour vérifier chaque ongle à la lumière ; ongle observé avant toute pose.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; outils désinfectés, usage unique quand c'est prévu ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; aucun travail sur un ongle abîmé ou infecté ; cuticules repoussées doucement, jamais coupées à vif.
+**8. Santé, sécurité et hygiène :** mains lavées ; outils désinfectés, usage unique quand c'est prévu ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; aucun travail sur un ongle abîmé ou infecté ; cuticules repoussées doucement, jamais coupées à vif.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : les outils désinfectés, usage unique. Ce qu'on dit : « Aujourd'hui, les ongles. Désinfection d'abord, usage unique. »
@@ -1443,11 +1443,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Outils désinfectés, usage unique, aucun ongle abîmé posé |
+| Santé, sécurité et hygiène | /5 | Outils désinfectés, usage unique, aucun ongle abîmé posé |
 | Préparation | /5 | Ongle propre, limage dans un seul sens, cuticules douces |
 | Technique | /5 | Pose press-on : taille, pression, tenue, finition |
 | Résultat visible | /5 | Ongles réguliers, bords lisses, symétrie, portfolio photo |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20. Le gel et l'acrylique restent en théorie seulement.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20. Le gel et l'acrylique restent en théorie seulement.
 
 **Fiche récapitulative :** désinfection, préparation, limage à plat dans un seul sens, press-on base-pose-top coat, nail art petites touches, gel / acrylique théorie seulement.
 
@@ -1479,7 +1479,7 @@
 
 **7. Préparation du poste de travail :** pinceaux propres, palettes, fonds de teint, correcteurs, mascara, faux-cils ; trousse hygiénique (chaque pinceau propre, chaque produit étiqueté, date vérifiée) ; test d'allergie consigné vérifié avant tout service près de l'œil ; éclairage à la lumière naturelle quand c'est possible ; miroir pour vérifier la symétrie des deux yeux ouverts.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées, pinceaux désinfectés entre chaque cliente ; jamais de produit partagé près de l'œil (mascara, crayon) ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; test d'allergie obligatoire et consigné avant tout service près de l'œil.
+**8. Santé, sécurité et hygiène :** mains lavées, pinceaux désinfectés entre chaque cliente ; jamais de produit partagé près de l'œil (mascara, crayon) ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; test d'allergie obligatoire et consigné avant tout service près de l'œil.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : le test d'allergie consigné. Ce qu'on dit : « Aujourd'hui, maquillage, cils et sourcils. Test d'allergie consigné avant tout service près de l'œil. »
@@ -1540,11 +1540,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Pinceaux propres, aucun partage près de l'œil, test consigné |
+| Santé, sécurité et hygiène | /5 | Pinceaux propres, aucun partage près de l'œil, test consigné |
 | Teint et correction | /5 | Teint fondu, correction tapotée, couleur adaptée à la carnation |
 | Yeux, sourcils et lèvres | /5 | Couleurs fondues à 45°, sourcils sans bloc, lèvres symétriques |
 | Portfolio et fiche | /5 | 3 looks photographiés de face et de profil, fiche remplie |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20. Les extensions de cils restent en théorie seulement.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20. Les extensions de cils restent en théorie seulement.
 
 **Fiche récapitulative :** test d'allergie consigné, teint fondu, yeux 45° pour estomper, sourcils petites touches, lèvres centre puis coins, colle : théorie seulement.
 
@@ -1577,7 +1577,7 @@
 
 **7. Préparation du poste de travail :** pinceaux propres (teint, correcteur, poudre), éponges propres, fonds de teint en plusieurs carnations, correcteurs, poudre libre, blush ; fiche d'analyse de peau vierge ; trousse nettoyée, produits étiquetés, date vérifiée ; lumière naturelle pour tester la carnation.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées ; pinceaux propres par cliente, éponges propres ; produits étiquetés, date vérifiée ; jamais de mascara partagé, jamais de partage près de l'œil ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; aucun maquillage sur une plaie ou une irritation importante.
+**8. Santé, sécurité et hygiène :** mains lavées ; pinceaux propres par cliente, éponges propres ; produits étiquetés, date vérifiée ; jamais de mascara partagé, jamais de partage près de l'œil ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; aucun maquillage sur une plaie ou une irritation importante.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : les mains lavées, la peau nettoyée doucement. Ce qu'on dit : « Aujourd'hui, les fondements du maquillage. » Geste : nettoyer, hydrater, laisser pénétrer, appliquer une base en couche fine.
@@ -1637,11 +1637,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Mains, pinceaux propres, aucun partage près de l'œil |
+| Santé, sécurité et hygiène | /5 | Mains, pinceaux propres, aucun partage près de l'œil |
 | Préparation et carnation | /5 | Peau préparée, carnation testée sur la mâchoire |
 | Technique du teint | /5 | Couche fine, fondu aux jonctions, correction tapotée |
 | Résultat visible | /5 | Teint uniforme sans ligne, 3 teints sur 3 carnations, trousse inventoriée |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20.
 
 **Fiche récapitulative :** peau préparée, carnation testée sur la mâchoire, teint couche fine centre vers extérieur, correction après, tapotée, poudre légère, trousse hygiénique.
 
@@ -1674,7 +1674,7 @@
 
 **7. Préparation du poste de travail :** pinceaux propres, palettes yeux, fonds de teint longue tenue, correcteurs, poudre, blush, faux-cils, fiche d'essai mariée ; test d'allergie consigné vérifié avant tout service près de l'œil ; trousse de retouches préparée (poudre, rouge à lèvres) ; moment calme prévu pour la mariée ; appareil photo pour la vérification.
 
-**8. Hygiène, salubrité et sécurité :** mains lavées, pinceaux désinfectés ; jamais de produit partagé près de l'œil ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; test d'allergie obligatoire et consigné avant tout service près de l'œil ; aucun maquillage sur une plaie ou une irritation importante.
+**8. Santé, sécurité et hygiène :** mains lavées, pinceaux désinfectés ; jamais de produit partagé près de l'œil ; outils nettoyés, désinfectés, rincés/séchés et rangés (chaîne en 4 étapes, temps de contact respecté selon l'étiquette) ; test d'allergie obligatoire et consigné avant tout service près de l'œil ; aucun maquillage sur une plaie ou une irritation importante.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : la fiche d'essai mariée, ce qu'on a essayé, choisi, retouchera. Ce qu'on dit : « Aujourd'hui, le maquillage de mariée. C'est le maquillage le plus important pour une cliente : il doit tenir toute la journée, être beau en vrai et beau en photo. »
@@ -1735,11 +1735,11 @@
 **18. Évaluation pratique — grille /20, seuil 14/20 :**
 | Critère | /5 | Ce qui est observé |
 |---|---|---|
-| Hygiène et sécurité | /5 | Pinceaux propres, aucun partage près de l'œil, test consigné |
+| Santé, sécurité et hygiène | /5 | Pinceaux propres, aucun partage près de l'œil, test consigné |
 | Essai et fiche | /5 | Essai fait, fiche d'essai remplie, devis et retouches notés |
 | Technique | /5 | Teint longue tenue en couches fines, yeux doux, lèvres précises |
 | Résultat visible | /5 | Vérification en photo faite, 3 looks en portfolio, retouches prévues |
-**Seuil : 14/20.** L'hygiène doit être réussie avant toute pratique : un 0 ou 1/5 en hygiène bloque la validation du module, même si le total atteint 14/20. Deuxième leçon à valider par Samira, après V05.
+**Seuil : 14/20.** La santé, la sécurité et l'hygiène doivent être réussies avant toute pratique : un 0 ou 1/5 en santé, sécurité et hygiène bloque la validation du module, même si le total atteint 14/20. Deuxième leçon à valider par Samira, après V05.
 
 **Fiche récapitulative :** essai, teint longue tenue en couches fines, yeux doux, vérification en photo, retouches prévues, fiche d'essai notée.
 
@@ -1768,7 +1768,7 @@
 
 **7. Préparation du poste de travail :** pour ce module, le « poste » est un espace de travail administratif : modèle de plan d'affaires, liste de vérification, fiches de procédures et fiches clientes vierges ; étude de cas d'un salon fictif ; espace calme pour les jeux de rôle filmés (accueil, plainte transformée en fidélisation).
 
-**8. Hygiène, salubrité et sécurité :** un salon propre est aussi un salon bien organisé : opérations quotidiennes écrites, poste désinfecté entre chaque cliente (voir V01 et V09), fiches clientes confidentielles et conservées au salon, consentement écrit avant toute photo ou vidéo d'une cliente. Aucun service ne commence avec un poste incomplet.
+**8. Santé, sécurité et hygiène :** un salon propre est aussi un salon bien organisé : opérations quotidiennes écrites, poste désinfecté entre chaque cliente (voir V01 et V09), fiches clientes confidentielles et conservées au salon, consentement écrit avant toute photo ou vidéo d'une cliente. Aucun service ne commence avec un poste incomplet.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : le plan d'affaires simplifié, une page à la fois. Ce qu'on dit : « Aujourd'hui, ouvrir et gérer son salon. » Geste : présenter forme juridique, enregistrement, permis municipaux et zonage, bail, assurances, obligations fiscales de base — sans conseil fiscal personnalisé.
@@ -1858,7 +1858,7 @@
 
 **7. Préparation du poste de travail :** pour ce module, le « poste » est un espace de travail administratif : agenda vierge, modèle de budget, catalogue réel de bellabay.ca, fiches de recommandation vierges ; calculatrice et fiches de diagnostic des modules techniques à portée de main.
 
-**8. Hygiène, salubrité et sécurité :** la rigueur administrative est l'hygiène de la gestion : chaque entrée et chaque sortie notées, argent du salon et argent personnel séparés, fiches clientes confidentielles, catalogue réel seulement, sans inventer de disponibilité. Aucun conseil fiscal personnalisé.
+**8. Santé, sécurité et hygiène :** la rigueur administrative est l'hygiène de la gestion : chaque entrée et chaque sortie notées, argent du salon et argent personnel séparés, fiches clientes confidentielles, catalogue réel seulement, sans inventer de disponibilité. Aucun conseil fiscal personnalisé.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : l'agenda d'une semaine rempli. Ce qu'on dit : « Aujourd'hui, les rendez-vous et les finances. » Geste : durées de services, réservations, politiques d'annulation et de retard.
@@ -1947,7 +1947,7 @@
 
 **7. Préparation du poste de travail :** pour ce module, le « poste » est un espace de travail de communication : modèle de calendrier, publications rédigées, photos de réalisations avec consentements écrits classés, modèle de lettre de partenariat, outils gratuits de mesure ouverts et prêts.
 
-**8. Hygiène, salubrité et sécurité :** l'hygiène du marketing, c'est l'honnêteté : jamais de photo sans consentement écrit, jamais de faux avis, jamais de publicité mensongère ; consentement précisant où la photo sera utilisée ; visage flouté si la cliente le demande ; aucune publication sans consentement écrit.
+**8. Santé, sécurité et hygiène :** l'hygiène du marketing, c'est l'honnêteté : jamais de photo sans consentement écrit, jamais de faux avis, jamais de publicité mensongère ; consentement précisant où la photo sera utilisée ; visage flouté si la cliente le demande ; aucune publication sans consentement écrit.
 
 **11. Étapes pratiques numérotées — étapes visuelles pas à pas**
 1. Ce qu'on voit : le positionnement écrit en une phrase. Ce qu'on dit : « Aujourd'hui, le marketing. On dit qui on est, pour qui, et pourquoi. »
