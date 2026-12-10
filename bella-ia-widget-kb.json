@@ -148,8 +148,8 @@
    "id": "durees"
   },
   {
-   "en": "The FAQ says a kit is included, but the Kits page says no kit is complete yet. Do not consider a complete kit included until confirmed in writing.",
-   "fr": "La FAQ annonce une trousse incluse, mais la page Trousses indique qu'aucune trousse n'est complète et qu'elle ne sera vendue que lorsque tous les articles auront un prix réel. Ne considérez donc aucune trousse complète comme incluse tant que ce n'est pas confirmé par écrit.",
+   "en": "No kit is included in any program price yet: every kit is being assembled (en constitution). Its exact content is confirmed in writing before payment for the kit; no to-source item is included. Unconfirmed items are on request only.",
+   "fr": "Aucune trousse n'est incluse dans le prix d'un programme pour le moment : chaque trousse est en constitution, son contenu exact est confirmé par écrit avant paiement de la trousse, et aucun article à sourcer n'est inclus. Les articles non confirmés sont sur demande seulement.",
    "id": "trousse-incluse"
   },
   {
@@ -235,8 +235,8 @@
   "base_coiffure_en_vente_cad": 234.16,
   "base_esthetique_en_vente_cad": 717.45,
   "base_maquillage_en_vente_cad": 389.85,
-  "principe_en": "No kit is complete yet. Items marked 'to source' are not included until confirmed.",
-  "principe_fr": "Aucune trousse n'est complète pour le moment. Principe publié : une trousse ne sera vendue que lorsque tous ses articles auront un prix réel. Les articles « à sourcer » ne sont pas inclus tant qu'ils ne sont pas confirmés.",
+  "principe_en": "Kits are being assembled (en constitution); none is included in a program price. Exact content confirmed in writing before payment for the kit; to-source items are not included, unconfirmed items on request only.",
+  "principe_fr": "Trousses en constitution : aucune n'est incluse dans le prix d'un programme. Contenu exact confirmé par écrit avant paiement de la trousse; aucun article à sourcer n'est inclus, articles non confirmés sur demande seulement.",
   "trousses_1_12_cad": {
    "10_corporels_massage": 144.96,
    "11_hygiene_securite": 19.99,
