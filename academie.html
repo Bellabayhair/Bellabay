@@ -168,7 +168,7 @@ summary{cursor:pointer;font-weight:700;color:#5b2333;min-height:48px;display:fle
 
 <div class="band" id="inscription"><p class="kicker">Inscription en ligne</p><h2>Directement ici. Bella IA s’en occupe.</h2>
 <p><strong>1.</strong> Remplis le formulaire. <strong>2.</strong> Bella IA génère ton dossier. <strong>3.</strong> Paiement confirmé → ton code élève personnel.</p>
-<div class="bella-ia-box" aria-live="polite"><b>Bella IA</b><p id="bella-ia-msg" style="margin:6px 0 0">Choisis ta formation, je prépare ton dossier d’inscription.</p></div>
+<div class="bella-ia-box" aria-live="polite"><b>Bella IA</b><p id="bella-ia-msg" style="margin:6px 0 0">Choisis ta formation, je prépare ton dossier d’inscription. Je te suis ensuite dans ton espace élève : modules, révision, examens — données réelles seulement, jamais inventées.</p></div>
 <form id="insc-form" novalidate>
 <div class="insc-grid">
 <label>Prénom et nom<input name="nom" autocomplete="name" required placeholder="Ton nom complet"></label>
@@ -197,7 +197,7 @@ summary{cursor:pointer;font-weight:700;color:#5b2333;min-height:48px;display:fle
 <script>
 (function(){
 var f=document.getElementById('insc-form'),sel=document.getElementById('formation'),msg=document.getElementById('bella-ia-msg'),box=document.getElementById('dossier');
-sel.addEventListener('change',function(){msg.textContent=sel.value?('Parfait : '+sel.value+'. Remplis tes coordonnées, je génère ton dossier. Ton code élève personnel suivra après confirmation du paiement.'):'Choisis ta formation, je prépare ton dossier d’inscription.';});
+sel.addEventListener('change',function(){msg.textContent=sel.value?('Parfait : '+sel.value+'. Remplis tes coordonnées, je génère ton dossier. Ton code élève personnel suivra après confirmation du paiement.'):'Choisis ta formation, je prépare ton dossier d’inscription. Je te suis ensuite dans ton espace élève — données réelles seulement.';});
 function esc(t){return t.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
