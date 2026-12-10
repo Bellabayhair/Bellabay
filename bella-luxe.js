@@ -56,3 +56,29 @@
     }
   } catch (e) { /* repli : texte statique inchangé */ }
 })();
+
+/* Mobile PR #9 (2026-12-10) : 1) sur mobile, le bloc ambassadrice (.bb-nv,
+   ~1,9 écran à 390x844) passe APRÈS le hero au lieu d'ouvrir la page ;
+   contenu inchangé, aucun texte retiré, bureau inchangé.
+   2) body.bb-ai-open quand le panneau Bella IA est ouvert, pour masquer
+   MUET derrière lequel il se superposait (voir bella-luxe.css). */
+(function () {
+  try {
+    if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) {
+      var nv = document.querySelector(".bb-nv");
+      var hero = document.querySelector(".hero");
+      if (nv && hero && hero.parentNode && !nv.hasAttribute("data-bb-mobile-deplace")) {
+        nv.setAttribute("data-bb-mobile-deplace", "1");
+        hero.parentNode.insertBefore(nv, hero.nextSibling);
+      }
+    }
+    var panel = document.getElementById("bbAiPanel");
+    if (panel && "MutationObserver" in window) {
+      var sync = function () {
+        document.body.classList.toggle("bb-ai-open", panel.classList.contains("active"));
+      };
+      new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ["class"] });
+      sync();
+    }
+  } catch (e) { /* repli : ordre et boutons inchangés */ }
+})();
