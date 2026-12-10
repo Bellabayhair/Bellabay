@@ -35,7 +35,7 @@
   h2 { color: #c2185b; font-size: 1.3rem; margin-bottom: 12px; }
   ul { list-style: none; }
   li { padding: 8px 0 8px 34px; position: relative; }
-  li::before { content: "🐾"; position: absolute; left: 0; }
+  li::before { content: ""; position: absolute; left: 0; }
   .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .tier { border: 3px solid #ffd3e6; border-radius: 18px; padding: 20px; background: #fff; }
   .tier.complet { border-color: #ff5fa2; background: #fff0f6; box-shadow: 0 10px 26px rgba(194,24,91,.18); }
@@ -45,14 +45,14 @@
   .price small { font-size: .95rem; font-weight: 600; color: #8a6a78; }
   .nofees { font-weight: 700; color: #1e7d46; margin-bottom: 12px; }
   .tier ul { margin-bottom: 16px; }
-  .tier li::before { content: "✅"; }
+  .tier li::before { content: ""; }
   .compare { text-align: center; font-size: 1.02rem; }
   .compare strong { color: #c2185b; }
   .confirm { display: none; background: #e8f7ee; border: 2px solid #1e7d46; border-radius: 14px; padding: 16px; margin-top: 14px; text-align: center; font-weight: 600; }
   .install { background: #fff0f6; border-color: #ff5fa2; text-align: center; }
   .install p { margin-bottom: 10px; }
   .steps { text-align: left; max-width: 560px; margin: 0 auto; }
-  .steps li::before { content: "📱"; }
+  .steps li::before { content: ""; }
   .links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .links a { display: block; text-align: center; padding: 16px 10px; border-radius: 14px; background: #ff5fa2; color: #fff; font-weight: 700; text-decoration: none; }
   .links a.alt { background: #fff; color: #c2185b; border: 2px solid #ff5fa2; }
@@ -60,8 +60,9 @@
   footer a { color: #c2185b; }
   @media (max-width: 640px) { .tiers { grid-template-columns: 1fr; } .links { grid-template-columns: 1fr; } h1 { font-size: 1.7rem; } }
 </style>
+<link rel="stylesheet" href="bella-luxe.css">
 </head>
-<body>
+<body class="bb-luxe bb-pinky">
 <header><a href="index.html">BELLA <span>BAY</span></a></header>
 
 <div class="hero">
@@ -74,7 +75,7 @@
 
 <main>
   <section>
-    <h2>💎 Choisis ta protection Pinky Security</h2>
+    <h2>Choisis ta protection Pinky Security</h2>
     <p class="compare">Les systèmes de sécurité du marché coûtent <strong>300 $ à 600 $ d'équipement, plus 20 $ à 55 $ chaque mois</strong>. Pinky Security, c'est un <strong>paiement unique, aucun frais mensuel</strong>, intégré directement à bellabay.ca.</p>
     <p style="text-align:center;margin:16px 0 4px;"><a href="pinky-app.html" style="display:inline-block;background:#ff5fa2;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 28px;box-shadow:0 8px 22px rgba(194,24,91,.28);">Ouvrir l'application Pinky Sécurité</a></p>
     <p style="text-align:center;margin:0 0 14px;">Tableau de bord, contacts d'urgence, rapports d'incidents et vérification de messages suspects — inclus avec l'Essentiel 99 $ ou le Complet 306 $, paiement unique, sans frais mensuels.</p>
@@ -131,7 +132,7 @@
   </section>
 
   <section class="install">
-    <h2>📲 Télécharge l'application Pinky Security</h2>
+    <h2>Télécharge l'application Pinky Security</h2>
     <p>L'application s'installe sans magasin d'applications : ajoute Pinky à ton écran d'accueil, elle s'ouvre ensuite comme une vraie application, en un toucher.</p>
     <ul class="steps">
       <li><strong>Android (Chrome) :</strong> touche le menu ⋮ en haut à droite, puis « Ajouter à l'écran d'accueil ».</li>
@@ -140,7 +141,7 @@
   </section>
 
   <section>
-    <h2>🛡️ Ce que Pinky surveille pour toi</h2>
+    <h2>️ Ce que Pinky surveille pour toi</h2>
     <ul>
       <li><strong>Paiements protégés :</strong> les commandes se paient sur bellabay.ca par PayPal, qui accepte les cartes de crédit et de débit, avec la protection des achats PayPal.</li>
       <li><strong>Prix sans surprise :</strong> le prix affiché sur chaque produit est le prix que tu paies à la caisse du site.</li>
@@ -151,7 +152,7 @@
   </section>
 
   <section>
-    <h2>🔐 Les conseils de sécurité de Pinky</h2>
+    <h2>Les conseils de sécurité de Pinky</h2>
     <ul>
       <li>Vérifie toujours l'adresse du site avant de payer : chez nous, c'est <strong>bellabay.ca</strong>.</li>
       <li>Ne paie jamais par virement à un inconnu qui te contacte sur les réseaux sociaux.</li>
@@ -162,7 +163,7 @@
   </section>
 
   <section>
-    <h2>🔒 Sécurité et paramètres officiels</h2>
+    <h2>Sécurité et paramètres officiels</h2>
     <ul>
       <li><strong>Intégrée à bellabay.ca :</strong> Pinky Security fait partie du site officiel de Bella Bay et fonctionne sous sa surveillance.</li>
       <li><strong>Connexion chiffrée :</strong> cette page est servie en HTTPS, la connexion sécurisée des sites de confiance.</li>
@@ -174,7 +175,7 @@
   </section>
 
   <section>
-    <h2>❓ Questions fréquentes</h2>
+    <h2>Questions fréquentes</h2>
     <ul>
       <li><strong>Y a-t-il des frais chaque mois ?</strong> Non. Pinky Security se paie une seule fois : 99 $ l'Essentiel, 306 $ le Complet. Aucun abonnement, aucun frais mensuel.</li>
       <li><strong>Comment je reçois mon accès ?</strong> Après le paiement sur cette page, ton accès est activé par courriel, avec ton guide de sécurité.</li>
@@ -184,14 +185,14 @@
   </section>
 
   <section>
-    <h2>🎀 Bella Bay, sous l'œil de Pinky</h2>
+    <h2>Bella Bay, sous l'œil de Pinky</h2>
     <div class="links">
-      <a href="index.html">🛍️ La boutique</a>
-      <a href="academie.html">🎓 Bella Bay Academy</a>
-      <a href="enfants.html">🧸 Univers enfants</a>
-      <a href="jeux-enfants.html">🎮 Jeux gratuits enfants</a>
+      <a href="index.html">️ La boutique</a>
+      <a href="academie.html">Bella Bay Academy</a>
+      <a href="enfants.html">Univers enfants</a>
+      <a href="jeux-enfants.html">Jeux gratuits enfants</a>
       <a href="https://www.youtube.com/@BB_Kids_story" target="_blank" rel="noopener">▶️ B.B — BB Kids Story</a>
-      <a class="alt" href="services.html">💇‍♀️ Services coiffure</a>
+      <a class="alt" href="services.html">‍♀️ Services coiffure</a>
     </div>
   </section>
 </main>
