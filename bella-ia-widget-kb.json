@@ -1,0 +1,255 @@
+{
+ "academy": {
+  "certification_en": "Bella Bay Academy internal certification only — not a government diploma (not a DEP).",
+  "certification_fr": "Certification interne Bella Bay Academy seulement — ce n'est pas un DEP ni un diplôme gouvernemental.",
+  "cours": {
+   "coiffure_13_385h": [
+    "101 Professionnelle 60h",
+    "102 Coloration/décoloration 45h",
+    "103 Balayage 30h",
+    "104 Extensions 30h",
+    "105 Perruques 24h",
+    "106 Brushing 20h",
+    "107 Coupes femmes 45h",
+    "108 Coupes hommes 30h",
+    "109 Événementielles 24h",
+    "110 Soins capillaires 20h",
+    "111 Lissage 30h",
+    "112 Appareils 12h",
+    "113 Hygiène/sécurité 15h"
+   ],
+   "esthetique_11_352h": [
+    "101 Soins visage 45h",
+    "102 Nettoyage peau 20h",
+    "103 Anti-acné 20h",
+    "104 Appareils 24h",
+    "105 Épilation 30h",
+    "106 Soins corporels 30h",
+    "107 Ongles 60h",
+    "108 Maquillage pro 36h",
+    "109 Cils/sourcils 48h",
+    "110 Massages esthétiques 24h",
+    "116 Hygiène/désinfection 15h (111-115 absents)"
+   ],
+   "gestion_8_147h": [
+    "101 Ouvrir salon 24h",
+    "102 Gérer entreprise beauté 24h",
+    "103 Service clientèle 15h",
+    "104 Marketing/réseaux 20h",
+    "105 Rendez-vous 10h",
+    "106 Vente produits 15h",
+    "107 Gestion financière 24h",
+    "108 Développer clientèle 15h"
+   ]
+  },
+  "espace_etudiant_en": "The current student area has no server account: profile and progress are stored locally in your browser (no sync across devices).",
+  "espace_etudiant_fr": "L'espace étudiant actuel fonctionne sans compte serveur : profil et progression sont stockés localement dans votre navigateur (pas de synchronisation entre appareils). 21 modules verrouillés par code d'activation local.",
+  "inscription_en": "Manual enrolment: email bellabay.coiffure@gmail.com or WhatsApp 514-582-2856, written confirmation, PayPal payment, then private links/PDFs sent manually. No online enrolment form yet.",
+  "inscription_fr": "Inscription manuelle : écrivez à bellabay.coiffure@gmail.com ou WhatsApp 514-582-2856, confirmation écrite, paiement PayPal, puis liens privés/PDF envoyés manuellement après paiement. Aucun formulaire d'inscription en ligne pour le moment.",
+  "tarifs_cad_taxes_non_incluses": {
+   "coiffure": 4500,
+   "esthetique": 3500,
+   "formation_video_21_modules": 997,
+   "licence_ecole_an": 1495,
+   "licence_ecole_par_eleve_cours": 19,
+   "licence_salon_an": 795,
+   "lot_manuels_audit": 229,
+   "manuels_pdf": [
+    89,
+    89,
+    69
+   ],
+   "maquillage": 2500,
+   "module_video": 69,
+   "programme_complet": 10000,
+   "programme_detail": "2 000 $ + 4 x 2 000 $"
+  }
+ },
+ "bb_kids_en": "BB Kids Story on YouTube @BB_Kids_story: 61 items catalogued on Dec 10, 2026 (16 videos, 45 Shorts).",
+ "bb_kids_fr": "BB Kids Story : chaîne YouTube @BB_Kids_story, 61 contenus recensés le 10 déc 2026 (16 vidéos, 45 Shorts), histoires pour enfants. Jeux gratuits : bellabay.ca/jeux-enfants.html ; univers enfants : bellabay.ca/enfants.html.",
+ "boutique_exemples_verifies": [
+  {
+   "nom": "Extension Mèche Body Wave 22 pouces 100 g",
+   "prix_cad": 139.99,
+   "source": "hair.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Mèche Body Wave 28 pouces",
+   "prix_cad": null,
+   "source": "CATALOGUE-BELLA-BAY.csv",
+   "statut": "a_confirmer"
+  },
+  {
+   "nom": "Shampooing Daily Repair 237 mL",
+   "prix_cad": 34.99,
+   "source": "hair.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Rouge à lèvres Au Naturel",
+   "prix_cad": 19.99,
+   "source": "beauty.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Sérum niacinamide",
+   "prix_cad": 34.99,
+   "source": "beauty.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Coffret Cils",
+   "prix_cad": 49.99,
+   "source": "cils.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Cils Bande 3D / Individuels",
+   "prix_cad": 19.99,
+   "source": "cils.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Cils Magnétiques",
+   "prix_cad": 24.99,
+   "source": "cils.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Pink Luxury Box",
+   "prix_cad": 163.97,
+   "source": "coffrets.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Hair Transformation Box",
+   "prix_cad": 244.96,
+   "source": "coffrets.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Spa at Home Box",
+   "prix_cad": 149.97,
+   "source": "coffrets.html",
+   "statut": "affiche"
+  },
+  {
+   "nom": "Coffret cadeau capillaire",
+   "prix_cad": 49.99,
+   "source": "CATALOGUE-BELLA-BAY.csv",
+   "statut": "a_confirmer"
+  }
+ ],
+ "incoherences_a_signaler": [
+  {
+   "en": "Published total hours are inconsistent: 500 h (home/program), 884 h (sum of the 32 courses) and 1,638 h (manuals). I cannot decide which is correct: written confirmation from Bella Bay is required before enrolling.",
+   "fr": "Les durées totales publiées sont incohérentes : 500 h (accueil/programme), 884 h (somme des 32 cours : 385+352+147) et 1 638 h (manuels 611+775+252). Je ne peux pas trancher : confirmation écrite de Bella Bay requise avant inscription.",
+   "id": "durees"
+  },
+  {
+   "en": "The FAQ says a kit is included, but the Kits page says no kit is complete yet. Do not consider a complete kit included until confirmed in writing.",
+   "fr": "La FAQ annonce une trousse incluse, mais la page Trousses indique qu'aucune trousse n'est complète et qu'elle ne sera vendue que lorsque tous les articles auront un prix réel. Ne considérez donc aucune trousse complète comme incluse tant que ce n'est pas confirmé par écrit.",
+   "id": "trousse-incluse"
+  },
+  {
+   "en": "32 courses are listed, while the video training has 21 modules: two distinct offers, to confirm at enrolment.",
+   "fr": "32 cours sont présentés, mais la formation vidéo compte 21 modules : ce sont deux offres distinctes, à confirmer à l'inscription.",
+   "id": "modules"
+  },
+  {
+   "en": "Code BELLA gives -10% per FAQ/terms, but exclusions are mentioned elsewhere. Check your cart total before paying.",
+   "fr": "Le code BELLA donne -10 % selon la FAQ/CGV (« tout le panier »), mais l'audit a relevé des exclusions annoncées ailleurs. Vérifiez le total au panier avant de payer.",
+   "id": "code-bella"
+  },
+  {
+   "en": "Manual pricing differs between sources (69/89/229/289 CAD). Price to confirm in writing.",
+   "fr": "Manuel par cours : 69 $ au catalogue interne, tomes affichés 89 $ sur le site, lot 4 tomes 289 $ au catalogue vs lot 229 $ relevé à l'audit. Prix à confirmer par écrit.",
+   "id": "manuel-prix"
+  }
+ ],
+ "meta": {
+  "contact": {
+   "email": "bellabay.coiffure@gmail.com",
+   "whatsapp": "514-582-2856"
+  },
+  "date": "2026-12-10",
+  "generated_from": [
+   "CATALOGUE-BELLA-BAY.csv (repo Bellabayhair/Bellabay, main 2b6430a)",
+   "audit-site-2026-12-10.md",
+   "pages livraison/retours/cgv/faq/services/hair/beauty/cils/coffrets/enfants/contact (lecture texte)"
+  ],
+  "rule": "Aucun prix, stock, disponibilité ou promotion hors de cette base. Statut a_confirmer = le dire explicitement et renvoyer vers WhatsApp 514-582-2856 / bellabay.coiffure@gmail.com."
+ },
+ "offres_base_pro": {
+  "source": "offres-base-pro-anciens-plans.md 2026-12-10",
+  "pinky": {
+   "essentiel_base_cad": 99,
+   "complet_pro_cad": 306,
+   "periode": "paiement unique, en vente, pas un abonnement",
+   "en_preparation_non_pretendu": [
+    "surveillance domicile",
+    "suivi déplacements",
+    "drones"
+   ]
+  },
+  "bella_ia": {
+   "simplifiee_individuelle": "9,99 $ CAD/mois ou 99 $/an taxes en sus",
+   "professionnelle_business": "24,99 $ CAD/mois ou 249 $/an taxes en sus",
+   "statut": "bientôt, liste d'attente, aucun paiement demandé",
+   "enterprise": "sur demande, montant introuvable"
+  },
+  "contradictions_a_valider": [
+   "double nommage",
+   "fonctionnalités page vs app différentes",
+   "Pinky non-abonnement",
+   "activation après paiement décrite dans app Bella IA vs aucun paiement maintenant"
+  ]
+ },
+ "politiques": {
+  "livraison_en": "Direct shipping from suppliers, no local stock in Laval. No specific delay guaranteed; 10-25 days from China is indicative only.",
+  "livraison_fr": "Expédition directe par les fournisseurs, pas de stock local à Laval. Aucun délai précis garanti ; à titre indicatif seulement, 10 à 25 jours depuis la Chine selon le fournisseur, promis pour aucun produit en particulier. Écrivez avant de commander si une date compte.",
+  "paiement_en": "Payment via PayPal (card accepted through PayPal, no PayPal account needed). No GST/QST charged as such at this time (small supplier).",
+  "paiement_fr": "Paiement par PayPal (carte via PayPal, sans compte PayPal nécessaire) : Mastercard, Visa, Débit, PayPal. Bella Bay ne conserve pas vos numéros de carte. Petit fournisseur : aucune TPS/TVQ facturée comme telle pour le moment (CGV 7 déc 2026).",
+  "retours_en": "Damaged/defective/wrong item: contact us first with a photo and PayPal order number — exchange, full credit or refund. Change of mind: 14 days after receipt (see returns page).",
+  "retours_fr": "Article endommagé/défectueux/non conforme : écrivez d'abord (courriel/WhatsApp) avec photo et numéro de commande PayPal — échange, crédit complet ou remboursement au choix. Ne retournez rien avant instruction. Changement d'idée : 14 jours après réception (conditions sur retours.html)."
+ },
+ "services": [
+  {
+   "nom": "Coupe + Brushing — Laval (8-13 déc 2026)",
+   "prix_cad": 60,
+   "statut": "disponible, réservation obligatoire, confirmation écrite"
+  },
+  {
+   "nom": "Coupe stylisée à domicile Montréal/Laval/Rive-Nord",
+   "prix_cad": 100,
+   "statut": "disponible, confirmation écrite"
+  },
+  {
+   "nom": "Maquillage de mariée",
+   "prix_cad": null,
+   "statut": "a_confirmer, essai obligatoire, devis écrit"
+  }
+ ],
+ "trousses": {
+  "base_coiffure_en_vente_cad": 234.16,
+  "base_esthetique_en_vente_cad": 717.45,
+  "base_maquillage_en_vente_cad": 389.85,
+  "principe_en": "No kit is complete yet. Items marked 'to source' are not included until confirmed.",
+  "principe_fr": "Aucune trousse n'est complète pour le moment. Principe publié : une trousse ne sera vendue que lorsque tous ses articles auront un prix réel. Les articles « à sourcer » ne sont pas inclus tant qu'ils ne sont pas confirmés.",
+  "trousses_1_12_cad": {
+   "10_corporels_massage": 144.96,
+   "11_hygiene_securite": 19.99,
+   "12_gestion": "aucun achat exigé",
+   "1_coupe_coiffage": 149.96,
+   "2_coloration": 104.97,
+   "3_extensions_perruques": "selon longueur",
+   "4_soins_capillaires": 234.16,
+   "5_ongles_des": 77.09,
+   "6_maquillage_pro": 389.85,
+   "7_cils_sourcils": 136.25,
+   "8_epilation": 79.21,
+   "9_visage": 294.93
+  }
+ }
+}
