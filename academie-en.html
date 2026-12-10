@@ -1504,12 +1504,14 @@ footer a{color:var(--or-pale)}
   //    'https://youtu.be/XXXXXXXXXXX'
   //
   // 2) PDF MANUAL LINKS (direct download, included in the purchase).
-  //    The 3 new manuals will be online at bellabay.ca/manuels/
-  //    (manuels/manuel-*-en.pdf — to be uploaded before publication);
-  //    the EN file of each manual is listed here; the FR and IT files
-  //    of each manual are listed in BB_MANUEL_PDFS below, for the
-  //    manuals bought on their own. The 12 previous tome-*.pdf files
-  //    stay online for existing buyers.
+  //    The 3 manuals are online at bellabay.ca/manuels/ (9 PDFs,
+  //    verified HTTP 200 on 2026-12-10); the EN file of each manual
+  //    is listed here; the FR and IT files of each manual are listed
+  //    in BB_MANUEL_PDFS below, for the manuals bought on their own.
+  //    The 12 previous volumes also stay online for existing buyers,
+  //    under their real names: tome-1-coiffure, tome-2-esthetique,
+  //    tome-3-cosmetologie, tome-4-gestion (FR/EN/IT each) — no files
+  //    named tome-1.pdf to tome-12.pdf exist.
   //
   // HONEST LIMIT (static site): these links live in the page code,
   // visible to anyone who reads the source. The lock is therefore a
@@ -1535,9 +1537,11 @@ footer a{color:var(--or-pale)}
     3: 'Manual 3 — Cosmetology, Sales and Management (PDF)'
   };
   // 3) PDF LINKS FOR THE MANUALS BOUGHT ON THEIR OWN (3 languages).
-  //    9 new PDFs (manuels/manuel-*-{fr,en,it}.pdf) — to be uploaded
-  //    before publication. The 12 previous tome-*.pdf files stay
-  //    online for existing buyers. These links are ONLY shown on the
+  //    The 9 PDFs (manuels/manuel-*-{fr,en,it}.pdf) are online
+  //    (verified HTTP 200 on 2026-12-10). The 12 previous volumes
+  //    also stay online for existing buyers (tome-1-coiffure,
+  //    tome-2-esthetique, tome-3-cosmetologie, tome-4-gestion —
+  //    FR/EN/IT each). These links are ONLY shown on the
   //    confirmation screen after a PayPal capture (see
   //    manuelPdfLinksHtml), never as a direct link on the public page.
   var BB_MANUEL_PDFS = {

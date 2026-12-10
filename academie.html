@@ -1532,10 +1532,12 @@ footer a{color:var(--or-pale)}
   //
   // 2) LIENS MANUELS PDF (téléchargement direct, inclus dans l'achat).
   //    Dossier manuels/ à la racine du site. Les 9 PDF des 3 manuels
-  //    (nouveaux noms ci-dessous) sont à téléverser dans manuels/
-  //    avant la publication — à vérifier après téléversement. Les 12
-  //    anciens fichiers tome-*.pdf restent en ligne pour les
-  //    acheteurs existants. BB_MANUELS (français seul) sert au bloc
+  //    sont en ligne dans manuels/ (vérifiés HTTP 200 le 2026-12-10).
+  //    Les 12 anciens tomes restent aussi en ligne pour les acheteurs
+  //    existants, sous leurs vrais noms : tome-1-coiffure,
+  //    tome-2-esthetique, tome-3-cosmetologie, tome-4-gestion
+  //    (FR/EN/IT chacun) — il n'existe pas de fichiers nommés
+  //    tome-1.pdf à tome-12.pdf. BB_MANUELS (français seul) sert au bloc
   //    vidéo ; BB_MANUELS_TOUS (3 langues) sert au bloc de liens PDF
   //    affiché après un achat au panier (voir index.html).
   //
@@ -1563,10 +1565,10 @@ footer a{color:var(--or-pale)}
     3: 'Manuel 3 — Cosmétologie, vente et gestion (PDF)'
   };
   // Les 9 PDF des 3 manuels, par manuel et par langue (bloc de liens PDF).
-  // Nouveaux noms de fichiers ; les 9 PDF sont à téléverser dans
-  // manuels/ avant la publication (à vérifier après téléversement).
-  // Les 12 anciens fichiers tome-*.pdf restent en ligne pour les
-  // acheteurs existants.
+  // Les 9 PDF sont en ligne dans manuels/ (vérifiés HTTP 200 le 2026-12-10).
+  // Les 12 anciens tomes restent aussi en ligne pour les acheteurs
+  // existants (tome-1-coiffure, tome-2-esthetique, tome-3-cosmetologie,
+  // tome-4-gestion — FR/EN/IT chacun).
   var BB_MANUELS_TOUS = {
     1: { fr: BB_SITE + 'manuels/manuel-1-coiffure-fr.pdf', en: BB_SITE + 'manuels/manuel-1-coiffure-en.pdf', it: BB_SITE + 'manuels/manuel-1-coiffure-it.pdf' },
     2: { fr: BB_SITE + 'manuels/manuel-2-esthetique-fr.pdf', en: BB_SITE + 'manuels/manuel-2-esthetique-en.pdf', it: BB_SITE + 'manuels/manuel-2-esthetique-it.pdf' },
@@ -1766,8 +1768,9 @@ footer a{color:var(--or-pale)}
   // 2) « Commander par courriel » — mailto pré-rempli ; Bella Bay
   // confirme le prix et envoie les liens PDF par courriel après
   // confirmation du paiement. Le code BELLA ne s'applique pas aux
-  // manuels PDF. Les anciens fichiers tome-*.pdf restent en ligne
-  // pour les acheteurs existants.
+  // manuels PDF. Les 12 anciens tomes restent aussi en ligne pour
+  // les acheteurs existants (vrais noms : tome-1-coiffure,
+  // tome-2-esthetique, tome-3-cosmetologie, tome-4-gestion — FR/EN/IT).
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', renderButtons); }
   else { renderButtons(); }
 })();
