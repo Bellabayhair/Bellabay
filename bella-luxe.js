@@ -25,3 +25,34 @@
   }, { threshold: 0.12 });
   cibles.forEach(function (el) { obs.observe(el); });
 })();
+
+/* Vague 1 (voie alternative index.html 413) : compteur généré + bandeau
+   disponibilité, sans toucher index.html (5,7 Mo, push refusé 413).
+   Idempotent, garde-fous partout, aucun produit/panier touché.
+   À retirer si le patch index.html direct est appliqué. */
+(function () {
+  try {
+    if (document.querySelector("[data-bb-vague1]")) return;
+    var total = (typeof bbProducts !== "undefined" && bbProducts.length) ? bbProducts.length : null;
+    var paras = document.querySelectorAll(".section-title p");
+    for (var i = 0; i < paras.length; i++) {
+      if (paras[i].textContent.indexOf("produits Bella Bay") !== -1) {
+        if (total) paras[i].textContent = paras[i].textContent.replace(/^\s*\d+/, total);
+        var note = document.createElement("p");
+        note.className = "bb-dispo-note";
+        note.setAttribute("data-bb-vague1", "1");
+        note.innerHTML = "<strong>Disponibilité à confirmer :</strong> Bella Bay fonctionne sur demande, sans stock à l'avance — certains produits sont expédiés directement par nos fournisseurs après paiement. Avant de payer, confirmez la disponibilité de l'article qui vous intéresse sur WhatsApp au <a href=\"https://wa.me/15145822856\">514-582-2856</a> ou par courriel à <a href=\"mailto:bellabay.coiffure@gmail.com\">bellabay.coiffure@gmail.com</a>. Aucun produit n'est retiré du catalogue pour cette raison; le panier reste inchangé.";
+        paras[i].parentNode.insertBefore(note, paras[i].nextSibling);
+        break;
+      }
+    }
+    if (total) {
+      var btns = document.querySelectorAll("button");
+      for (var j = 0; j < btns.length; j++) {
+        if (/Tout voir/.test(btns[j].textContent) && /\d+\s*produits/.test(btns[j].textContent)) {
+          btns[j].textContent = btns[j].textContent.replace(/\d+(\s*produits)/, total + "$1");
+        }
+      }
+    }
+  } catch (e) { /* repli : texte statique inchangé */ }
+})();

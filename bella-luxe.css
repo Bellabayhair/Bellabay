@@ -75,3 +75,12 @@ body{scrollbar-color:#b76e79 #14100f}
   .bb-luxe-reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+
+/* Vague 1 (voie alternative index.html 413) : SON/MUET sous les modales
+   (.service-modal z-index:3000), masqué si modale ouverte, compact mobile.
+   bella-luxe.css est chargé après le CSS inline d'index.html : à spécificité
+   égale, ces règles gagnent. À retirer si le patch index.html direct est appliqué. */
+.bb-audio-float{z-index:2900}
+body.modal-open .bb-audio-float{display:none}
+@media(max-width:700px){.bb-audio-float{right:8px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));font-size:12px;padding:7px 10px}}
+.bb-dispo-note{max-width:760px;margin:12px auto 0;text-align:center;font-size:13px;line-height:1.6;color:#8a5a6b}
