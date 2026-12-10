@@ -84,6 +84,16 @@ body{background:radial-gradient(circle at 12% 0,rgba(249,232,237,.9),transparent
 .band h2{font-family:'Cormorant Garamond',Georgia,serif;color:#5b2333;margin:.2em 0}
 details{border-top:1px solid #f0e2de;padding:12px 0;text-align:left}
 summary{cursor:pointer;font-weight:700;color:#5b2333;min-height:48px;display:flex;align-items:center}
+.vitrines{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:26px 0}
+.vitrine{border-radius:999px 999px 22px 22px;overflow:hidden;border:2px solid #e8cf98;box-shadow:0 18px 38px rgba(91,35,51,.18);text-align:center;padding:18px 12px 16px;color:#fdf2f5;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.vitrine img{height:74px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.vitrine b{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;line-height:1}
+.vitrine span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#e8cf98}
+.v1{background:linear-gradient(180deg,rgba(22,10,16,.05),rgba(58,18,32,.92)),radial-gradient(circle at 50% 18%,#e8b4c4,#7a2b3f 58%,#160a10)}
+.v2{background:linear-gradient(180deg,rgba(22,10,16,.02),rgba(91,35,51,.9)),radial-gradient(circle at 50% 18%,#fdf2f5,#e8b4c4 55%,#b76e79)}
+.v3{background:linear-gradient(180deg,rgba(22,10,16,.02),rgba(58,18,32,.92)),radial-gradient(circle at 50% 18%,#e8cf98,#c9a45c 55%,#5b2333)}
+.v4{background:linear-gradient(180deg,rgba(22,10,16,.02),rgba(22,10,16,.94)),radial-gradient(circle at 50% 18%,#f9e8ed,#a9768a 55%,#241a1f)}
+.inspi{font-size:.75rem;color:#6e5560;text-align:center;margin:-8px 0 8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -100,11 +110,17 @@ summary{cursor:pointer;font-weight:700;color:#5b2333;min-height:48px;display:fle
 <a class="cta" href="#formations">Voir les formations</a>
 </div></section>
 
+<section><div class="wrap"><div class="vitrines" aria-label="Vitrines Bella Bay Academy">
+<div class="vitrine v1"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Coiffure</b><span>385 h</span></div>
+<div class="vitrine v2"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Esthétique</b><span>352 h</span></div>
+<div class="vitrine v3"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Maquillage</b><span>Mariée · Soirée</span></div>
+<div class="vitrine v4"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Ventes</b><span>147 h</span></div>
+</div><p class="inspi">Vitrines d’inspiration Bella Bay. Pas des photos authentiques.</p></div></section>
 <section id="formations"><div class="wrap">
 <div class="cards">
 <article class="star-card"><p class="kicker">Signature</p><h3>Coiffure</h3><p>13 cours · 385 h</p><p>Coupes, couleur, extensions.</p><p class="price">4 500 $ CAD</p><p><span class="badge ask">Sur demande</span></p></article>
-<article class="star-card"><p class="kicker">Signature</p><h3>Esthétique</h3><p>11 cours · 352 h</p><p>Visage, ongles, cils, hygiène. Maquillage/cosmétologie 36 h inclus : bases/teint 12 h, mariée 12 h, soirée 12 h.</p><p class="price">3 500 $ CAD</p><p><span class="badge ask">Sur demande</span></p></article>
-<article class="star-card"><p class="kicker">Le programme reine</p><h3>Complet</h3><p>32 cours · 884 h</p><p>Coiffure 385 h + Esthétique 352 h (dont maquillage/cosmétologie 36 h) + Gestion/ventes 147 h.</p><p class="price">10 000 $ CAD</p><p><span class="badge ask">Sur demande</span></p></article>
+<article class="star-card"><p class="kicker">Signature</p><h3>Esthétique</h3><p>11 cours · 352 h</p><p>Visage. Ongles. Maquillage 36 h : mariée 12 h, soirée 12 h.</p><p class="price">3 500 $ CAD</p><p><span class="badge ask">Sur demande</span></p></article>
+<article class="star-card"><p class="kicker">Le programme reine</p><h3>Complet</h3><p>32 cours · 884 h</p><p>385 h + 352 h + 147 h.</p><p class="price">10 000 $ CAD</p><p><span class="badge ask">Sur demande</span></p></article>
 </div>
 
 <div class="band" id="manuels"><p class="kicker">Manuels · Trousse</p><h2>Ton matériel de reine</h2>
@@ -118,7 +134,7 @@ summary{cursor:pointer;font-weight:700;color:#5b2333;min-height:48px;display:fle
 </div>
 
 <div class="band" id="modules"><p class="kicker">Vidéos · Voix femme, accent français</p><h2>21 modules</h2>
-<p>Produits, en vérification. Accès élèves seulement, code personnel requis. Pas encore sur YouTube ni en vente.</p>
+<p>En vérification. Code élève requis.</p>
 <details><summary>Coiffure — modules 1 à 7</summary><p>1 Hygiène et sécurité · 2 Consultation · 3 Coupe femmes · 4 Coupe hommes et fondus · 5 Coloration, décoloration, balayage · 6 Extensions et perruques · 7 Brushing et événementiel.</p></details>
 <details><summary>Esthétique — modules 8 à 13</summary><p>8 Hygiène et désinfection · 9 Soins du visage · 10 Épilation · 11 Ongles · 12 Maquillage professionnel, mariée et soirée · 13 Cils et sourcils.</p></details>
 <details><summary>Cosmétologie — modules 14 à 17</summary><p>14 Peau, INCI, étiquette FR/EN · 15 Crèmes, sérums, masques · 16 Fantaisie, vernis, gloss rosés · 17 Appareils et certificats.</p></details>
