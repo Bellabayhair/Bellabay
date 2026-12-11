@@ -47,7 +47,7 @@ a{color:var(--gold-dark)}
 .bb-produit .bb-nom small{display:block;font-weight:400;font-size:.85rem;color:#7a6a70}
 .bb-produit .bb-prix{font-weight:600;color:var(--gold-dark);white-space:nowrap}
 .bb-produit.choisi{background:var(--blush);border-radius:10px}
-#resume{position:sticky;bottom:0;background:var(--ivory);border:1px solid var(--gold);border-radius:14px;box-shadow:var(--shadow-luxe);padding:20px 22px;margin:28px 0}
+#resume{position:static;background:var(--ivory);border:1px solid var(--gold);border-radius:14px;box-shadow:var(--shadow-luxe);padding:20px 22px;margin:28px 0}
 #resume h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:8px}
 #resume .ligne{display:flex;justify-content:space-between;padding:4px 0;font-size:1rem}
 #resume .ligne.total{font-size:1.35rem;font-weight:700;color:var(--gold-dark);border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
@@ -55,7 +55,11 @@ a{color:var(--gold-dark)}
 #btn-panier{display:inline-block;background:linear-gradient(145deg,#f9e8ed 0%,#e9b8c6 35%,#cf8fa1 65%,#b86f84 100%);color:#24191d;border:1px solid #c9a45c;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.02em;margin-top:14px;cursor:pointer;font-size:1rem}
 #btn-panier:hover{filter:brightness(.96)}
 #btn-panier.desactive{opacity:.5;pointer-events:none}
-#liste-choix{font-size:.9rem;color:#7a6a70;margin-top:6px}
+#liste-choix{font-size:.9rem;color:#7a6a70;margin-top:6px;max-height:120px;overflow-y:auto}
+.bb-barre{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ivory);border:1px solid var(--gold);border-radius:999px;box-shadow:var(--shadow-luxe);padding:10px 16px;margin:20px 0;font-weight:700}
+.bb-barre a{background:var(--gold);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.bb-contenu{display:block;font-size:.85rem;color:#5b4a50;margin-top:4px}
+@media(max-width:640px){.bb-main{padding:16px}.bb-section{padding:16px}.bb-produit{flex-wrap:wrap}.bb-produit .bb-prix{margin-left:auto}#btn-panier{width:100%;text-align:center}}
 .bb-footer{border-top:1px solid var(--line);background:var(--blush);text-align:center;padding:22px;font-size:.85rem;color:#7a6a70;margin-top:12px}
 .bb-footer a{text-decoration:none}
 </style>
@@ -76,7 +80,7 @@ a{color:var(--gold-dark)}
   </div>
 
   <div class="bb-box">
-    <strong>🎁 Comment ça marche&nbsp;?</strong> Coche tes produits ci-dessous, vérifie ton total avec la remise BELLA, puis ajoute-le au panier du site et paie avec PayPal en un clic. Prix en dollars canadiens, tels qu'affichés sur la boutique. Livraison rapide partout au Canada et dans le monde.
+    <strong>🎁 Comment ça marche&nbsp;?</strong> Coche tes produits ci-dessous, vérifie ton total avec la remise BELLA, puis ajoute-le au panier du site et paie avec PayPal en un clic. Prix en dollars canadiens, tels qu'affichés sur la boutique. Délai et frais de livraison confirmés par écrit avant paiement, selon le produit et la destination.
   </div>
 
   <!-- MAQUILLAGE -->
@@ -106,14 +110,16 @@ a{color:var(--gold-dark)}
 
   <!-- COFFRETS -->
   <section class="bb-section">
-    <h2>🎁 Coffrets cadeaux</h2>
-    <p class="bb-regle">Des coffrets prêts à offrir — prix vérifiés sur bellabay.ca.</p>
-    <label class="bb-produit"><input type="checkbox" data-id="bb-box-pink-luxury" data-nom="Pink Luxury Box" data-prix="16397"><span class="bb-nom">Pink Luxury Box<small>Le coffret signature Bella Bay.</small></span><span class="bb-prix">163,97 $</span></label>
-    <label class="bb-produit"><input type="checkbox" data-id="bb-box-beauty-essentials" data-nom="Beauty Essentials Box" data-prix="12727"><span class="bb-nom">Beauty Essentials Box<small>Les essentiels beauté en un seul coffret.</small></span><span class="bb-prix">127,27 $</span></label>
-    <label class="bb-produit"><input type="checkbox" data-id="bb-box-spa-at-home" data-nom="Spa at Home Box" data-prix="14997"><span class="bb-nom">Spa at Home Box<small>Un moment spa, à la maison.</small></span><span class="bb-prix">149,97 $</span></label>
-    <label class="bb-produit"><input type="checkbox" data-id="bb-box-hair-transformation" data-nom="Hair Transformation Box" data-prix="24496"><span class="bb-nom">Hair Transformation Box<small>La transformation capillaire complète.</small></span><span class="bb-prix">244,96 $</span></label>
-    <label class="bb-produit"><input type="checkbox" data-id="bb-box-accessories" data-nom="Accessories Box" data-prix="12206"><span class="bb-nom">Accessories Box<small>Les accessoires indispensables.</small></span><span class="bb-prix">122,06 $</span></label>
+    <h2>🎄 Coffrets cadeaux de Noël</h2>
+    <p class="bb-regle">Prêts à offrir pour Noël — contenu de chaque coffret affiché ci-dessous, prix en CAD, code BELLA −10 % appliqué au total. Le détail pièce par pièce et le délai de livraison sont confirmés par écrit avant paiement : écris-nous sur WhatsApp au 514-582-2856.</p>
+    <label class="bb-produit"><input type="checkbox" data-id="bb-box-pink-luxury" data-nom="Pink Luxury Box" data-prix="16397"><img src="img/pink-luxury-box.jpg" alt="Pink Luxury Box Bella Bay" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span class="bb-nom">Pink Luxury Box<small>Le coffret signature Bella Bay.</small><span class="bb-contenu">🎁 Contenu : soins capillaires, bijou et maquillage, tout en rose.</span></span><span class="bb-prix">163,97 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-id="bb-box-beauty-essentials" data-nom="Beauty Essentials Box" data-prix="12727"><img src="img/beauty-essentials-box.jpg" alt="Beauty Essentials Box Bella Bay" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span class="bb-nom">Beauty Essentials Box<small>Les essentiels beauté en un seul coffret.</small><span class="bb-contenu">🎁 Contenu : regard (cils), lèvres et pinceau.</span></span><span class="bb-prix">127,27 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-id="bb-box-spa-at-home" data-nom="Spa at Home Box" data-prix="14997"><img src="img/spa-at-home-box.jpg" alt="Spa at Home Box Bella Bay" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span class="bb-nom">Spa at Home Box<small>Un moment spa, à la maison.</small><span class="bb-contenu">🎁 Contenu : masque, gel douche, beurre corporel et crème de nuit.</span></span><span class="bb-prix">149,97 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-id="bb-box-hair-transformation" data-nom="Hair Transformation Box" data-prix="24496"><img src="img/hair-transformation-box.jpg" alt="Hair Transformation Box Bella Bay" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span class="bb-nom">Hair Transformation Box<small>La transformation capillaire complète.</small><span class="bb-contenu">🎁 Contenu : une extension 22 pouces et la routine de soins qui l’accompagne.</span></span><span class="bb-prix">244,96 $</span></label>
+    <label class="bb-produit"><input type="checkbox" data-id="bb-box-accessories" data-nom="Accessories Box" data-prix="12206"><img src="img/accessories-box.jpg" alt="Accessories Box Bella Bay" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;"><span class="bb-nom">Accessories Box<small>Les accessoires indispensables.</small><span class="bb-contenu">🎁 Contenu : bijoux et ongles assortis.</span></span><span class="bb-prix">122,06 $</span></label>
   </section>
+
+  <div class="bb-barre"><span id="barre-total">Total : 0,00 $</span><a href="#resume">Voir mon panier ↓</a></div>
 
   <!-- RÉSUMÉ -->
   <section id="resume" aria-live="polite">
@@ -135,7 +141,7 @@ a{color:var(--gold-dark)}
 <footer class="bb-footer">
   <strong>Bella Bay — La beauté a son adresse. <em>Beauty without borders.</em></strong><br>
   Paiement sécurisé par PayPal — carte acceptée sans compte PayPal nécessaire.<br><p style="text-align:center;margin:10px 0 0;font-size:13px;color:#5b2333;"><strong>Moyens de paiement acceptés :</strong> <span style="display:inline-block;border:1px solid #d8b98a;border-radius:999px;padding:3px 12px;margin:2px;background:#fff;font-weight:700;color:#003087;">PayPal</span><span style="display:inline-block;border:1px solid #d8b98a;border-radius:999px;padding:3px 12px;margin:2px;background:#fff;font-weight:700;color:#1a1f71;">VISA</span><span style="display:inline-block;border:1px solid #d8b98a;border-radius:999px;padding:3px 12px;margin:2px;background:#fff;font-weight:700;color:#eb001b;">Mastercard</span><br><span style="font-size:12px;color:#766d70;">Carte acceptée via PayPal, sans compte PayPal nécessaire.</span></p><p style="text-align:center;margin:12px 0 0;"><a href="pinky-security.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#fff0f6;border:1px solid #f3a8c6;border-radius:999px;padding:6px 16px 6px 8px;color:#5b2333;font-weight:700;font-size:13px;"><img src="img/pinky-protection-securite.png" alt="Pinky, la panthère rose de la sécurité Bella Bay" width="36" height="36" style="width:36px;height:36px;object-fit:contain;border-radius:50%;"><span>Paiement sécurisé avec Pinky Sécurité · traité par PayPal</span></a></p><br>
-  Livraison rapide partout au Canada et dans le monde. Code BELLA : -10 %.<br>
+  Délai et frais de livraison confirmés par écrit avant paiement, selon le produit et la destination. Code BELLA : -10 %.<br>
   WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · Services à domicile : Québec, Canada — zone sur demande.<br>
   Concours de 250 $ — tirage le 25 décembre 2026.<br>
   🛍️ Boutique en ligne : <a href="https://bellabay.ca/">https://bellabay.ca</a>
@@ -160,6 +166,7 @@ function majPanier(){
   document.getElementById('sous-total').textContent = formatCAD(sousTotal);
   document.getElementById('remise').textContent = '− ' + formatCAD(remise);
   document.getElementById('total').textContent = formatCAD(total);
+  document.getElementById('barre-total').textContent = 'Total : ' + formatCAD(total) + (coches.length ? ' (' + coches.length + ')' : '');
 
   var liste = document.getElementById('liste-choix');
   var bouton = document.getElementById('btn-panier');
