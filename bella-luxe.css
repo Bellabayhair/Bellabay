@@ -75,3 +75,101 @@ body{scrollbar-color:#b76e79 #14100f}
   .bb-luxe-reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+
+/* Vague 1 (voie alternative index.html 413) : SON/MUET sous les modales
+   (.service-modal z-index:3000), masqué si modale ouverte, compact mobile.
+   bella-luxe.css est chargé après le CSS inline d'index.html : à spécificité
+   égale, ces règles gagnent. À retirer si le patch index.html direct est appliqué. */
+.bb-audio-float{z-index:2900}
+body.modal-open .bb-audio-float{display:none}
+@media(max-width:700px){.bb-audio-float{right:8px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));font-size:12px;padding:7px 10px}}
+.bb-dispo-note{max-width:760px;margin:12px auto 0;text-align:center;font-size:13px;line-height:1.6;color:#8a5a6b}
+
+/* Mobile PR #9 (2026-12-10) : anti-chevauchement MUET / Bella IA / modales.
+   Échelle unique : en-tête 1000 < flottants 2900/2901 < modales 3000
+   < tiroir panier 9999/10000. Avant : Bella IA 4500 au-dessus des modales
+   et panneau non masqué si modale ouverte ; MUET (bottom:76px) exactement
+   sous le bord bas du panneau Bella IA ouvert (bottom:76px), donc caché
+   derrière lui ; toast panier (bottom:20px, pleine largeur) par-dessus
+   les deux boutons. */
+#bbAiFab{z-index:2900}
+#bbAiPanel{z-index:2901}
+body.modal-open #bbAiFab,body.modal-open #bbAiPanel,
+body.modal-open .bb-audio-float,body.modal-open #bbTopBtn{display:none!important}
+body.bb-ai-open .bb-audio-float{display:none}
+@media(max-width:700px){
+  #bbAiFab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #bbAiPanel{bottom:calc(66px + env(safe-area-inset-bottom,0px));max-height:min(640px,calc(100dvh - 96px))}
+  .bb-audio-float{right:12px;top:auto;bottom:calc(66px + env(safe-area-inset-bottom,0px));font-size:11px;padding:6px 9px}
+  #bbTopBtn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #bbCartToast{bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:2902}
+  body{padding-bottom:72px}
+  /* Bloc ambassadrice (.bb-nv) compact : avant ~1 560 px estimés à 390 px
+     (étapes 1 par ligne), placé avant le hero. Le JS le déplace après le
+     hero sur mobile ; ici on le resserre (étapes 2 par ligne). Aucun texte
+     retiré, règles du concours toujours affichées en entier. */
+  .bb-nv{margin:16px 12px;padding:24px 16px}
+  .bb-nv h2{font-size:25px}
+  .bb-nv .bb-nv-accroche{font-size:16px;margin-bottom:16px}
+  .bb-nv-etapes{gap:10px;margin-bottom:18px}
+  .bb-nv-etapes li{flex:1 1 140px;max-width:none;padding:12px 10px;font-size:13.5px}
+  .bb-nv-etapes .bb-nv-num{font-size:22px}
+  .bb-nv-prix{font-size:15px;margin-bottom:18px}
+  .bb-nv-bouton{font-size:16px;padding:13px 20px;max-width:100%}
+  .bb-nv-regles{font-size:12.5px;padding:12px}
+}
+
+/* ============================================================
+   BELLA BAY — Système visuel coordonné (application 2026-12-10)
+   Palette exacte boutique, féminin luxe. Couche additive :
+   aucune structure, prix, panier ou campagne modifié.
+   ============================================================ */
+:root{
+  --bb-noir:#241A1F; --bb-bourgogne:#5B2333;
+  --bb-rose-poudre:#F9E8ED; --bb-rose-voile:#FDF2F5;
+  --bb-champagne:#E8CF98; --bb-or:#C9A45C; --bb-or-rose:#B76E79;
+  --bb-mauve:#8A5A6B; --bb-gris-rose:#7A6A70; --bb-rose-action:#D63384;
+  --bb-blanc:#FFFFFF; --bb-perle:#FDFAF7;
+  --bb-ombre:0 18px 38px rgba(36,26,31,.12);
+  --bb-z-entete:1000; --bb-z-flottant:2900; --bb-z-modale:3000;
+}
+body.bb-luxe{background:var(--bb-rose-voile);color:var(--bb-noir);
+  font-family:Montserrat,system-ui,sans-serif;line-height:1.55}
+body.bb-luxe h1,body.bb-luxe h2,body.bb-luxe h3{
+  font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08}
+body.bb-luxe .btn,body.bb-luxe button,body.bb-luxe .bb-btn{
+  border-radius:999px;min-height:48px}
+body.bb-luxe .card,body.bb-luxe .bb-card,body.bb-luxe article{
+  border-radius:20px}
+body.bb-luxe img{border-radius:16px;max-width:100%;height:auto}
+body.bb-luxe a:focus-visible,body.bb-luxe button:focus-visible{
+  outline:3px solid var(--bb-or-rose);outline-offset:2px}
+/* Badges statut honnêtes */
+.bb-badge{display:inline-block;padding:5px 12px;border-radius:999px;
+  font:700 11px Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.bb-badge--vente{background:var(--bb-bourgogne);color:#fff}
+.bb-badge--demande{background:var(--bb-champagne);color:var(--bb-noir)}
+.bb-badge--constitution{background:var(--bb-rose-poudre);color:var(--bb-bourgogne);
+  border:1px solid var(--bb-or)}
+.bb-badge--bientot{background:#fff;color:var(--bb-mauve);border:1px solid var(--bb-mauve)}
+.bb-prix{font:700 1.05rem Montserrat,system-ui,sans-serif;color:var(--bb-bourgogne)}
+/* Déclinaisons sans mélanger les univers */
+body.bb-academy{background:var(--bb-perle)}
+body.bb-academy header,body.bb-academy .hero{background:var(--bb-bourgogne);color:#fff}
+body.bb-kids{background:#FFF7FA}
+body.bb-kids h1,body.bb-kids h2{font-family:Montserrat,system-ui,sans-serif;font-weight:800}
+body.bb-kids .card,body.bb-kids article{border-radius:28px}
+body.bb-pinky{background:#120B10;color:#F7E8EE}
+body.bb-pinky h1,body.bb-pinky h2{color:#fff}
+body.bb-pinky a{color:#FF5FA2}
+/* Mobile : rien ne couvre le contenu, cibles tactiles, pas de débordement */
+@media (max-width:700px){
+  body.bb-luxe{overflow-x:hidden}
+  body.bb-luxe .btn,body.bb-luxe button{min-height:48px}
+  body.bb-luxe h1{font-size:clamp(2rem,9vw,2.9rem)}
+  body.bb-luxe section{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.bb-luxe *,body.bb-luxe *::before,body.bb-luxe *::after{
+    animation:none!important;transition:none!important}
+}
