@@ -61,8 +61,14 @@ a{color:var(--gold-dark)}
 #palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .couleur{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
 .couleur.choisie{border-color:var(--text);transform:scale(1.12)}
-#coloriage-svg{display:block;margin:0 auto;max-width:420px;width:100%;height:auto}
-#coloriage-svg [data-zone]{cursor:pointer;stroke:#fff;stroke-width:2}
+#coloriage-outils{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px}
+.outil-coloriage{border:2px solid var(--gold);background:#fff;color:var(--text);border-radius:999px;padding:9px 15px;font-family:'Montserrat',sans-serif;font-weight:700;cursor:pointer}
+.outil-coloriage.actif{background:var(--gold);color:#fff}
+#coloriage-zone{position:relative;margin:0 auto;max-width:420px;width:100%;aspect-ratio:300/340;background:#fffdf8;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+#coloriage-svg{display:block;width:100%;height:100%}
+#coloriage-svg [data-zone]{cursor:pointer;stroke:#8c6d2d;stroke-width:2.5;stroke-linejoin:round}
+#dessin-libre{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;touch-action:none}
+#coloriage-zone.mode-dessin #dessin-libre,#coloriage-zone.mode-gomme #dessin-libre{pointer-events:auto;cursor:crosshair}
 .bb-footer{border-top:1px solid var(--line);background:var(--blush);text-align:center;padding:22px;font-size:.85rem;color:#7a6a70;margin-top:12px}
 .bb-footer a{text-decoration:none}
 </style>
@@ -115,10 +121,19 @@ a{color:var(--gold-dark)}
   <!-- JEU 3 : COLORIAGE -->
   <section class="bb-game" id="jeu-coloriage">
     <h2>🎨 3. Coloriage de Noël</h2>
-    <p class="bb-regle">Choisis une couleur dans la palette, puis touche une partie du sapin pour la colorier. Au doigt ou à la souris&nbsp;!</p>
+    <p class="bb-regle">Choisis une couleur, puis <strong>remplis</strong> une partie du sapin, <strong>dessine librement</strong> au doigt ou à la souris, et <strong>efface</strong> avec la gomme comme tu veux&nbsp;!</p>
     <div id="palette" role="group" aria-label="Palette de couleurs"></div>
     <p style="text-align:center;font-size:.9rem;color:#7a6a70;">Couleur choisie : <strong id="couleur-nom">Rouge</strong></p>
-    <svg id="coloriage-svg" viewBox="0 0 300 340" role="img" aria-label="Sapin de Noël à colorier">
+    <div id="coloriage-outils" role="group" aria-label="Outils de coloriage">
+      <button class="outil-coloriage actif" type="button" data-outil="remplir" aria-pressed="true">🪣 Remplir</button>
+      <button class="outil-coloriage" type="button" data-outil="dessin" aria-pressed="false">✏️ Dessiner</button>
+      <button class="outil-coloriage" type="button" data-outil="gomme" aria-pressed="false">🧽 Gomme</button>
+      <button class="outil-coloriage" type="button" data-taille="6" aria-pressed="false">Petit</button>
+      <button class="outil-coloriage actif" type="button" data-taille="12" aria-pressed="true">Moyen</button>
+      <button class="outil-coloriage" type="button" data-taille="22" aria-pressed="false">Gros</button>
+    </div>
+    <div id="coloriage-zone">
+    <svg id="coloriage-svg" viewBox="0 0 300 340" role="img" aria-label="Sapin de Noël à colorier et à dessiner">
       <rect x="135" y="285" width="30" height="35" fill="#fff" data-zone="tronc" />
       <polygon points="150,20 205,120 95,120" fill="#fff" data-zone="haut" />
       <polygon points="150,70 225,175 75,175" fill="#fff" data-zone="milieu" />
@@ -133,7 +148,10 @@ a{color:var(--gold-dark)}
       <circle cx="105" cy="220" r="9" fill="#fff" data-zone="boule6" />
       <circle cx="195" cy="220" r="9" fill="#fff" data-zone="boule7" />
     </svg>
+    <canvas id="dessin-libre" width="600" height="680" aria-label="Zone de dessin libre sur le sapin"></canvas>
+    </div>
     <p style="text-align:center;margin-top:14px;">
+      <button class="bb-small-btn light" type="button" onclick="annulerColoriage()">↩️ Annuler</button>
       <button class="bb-small-btn light" type="button" onclick="effacerColoriage()">🧽 Tout effacer</button>
     </p>
   </section>
@@ -287,6 +305,44 @@ var COULEURS = [
   { nom: 'Brun', code: '#7f4f24' }
 ];
 var couleurChoisie = COULEURS[0];
+var outilColoriage = 'remplir';
+var taillePinceau = 12;
+var historiqueColoriage = [];
+
+function etatColoriage(){
+  var zones = {};
+  document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
+    zones[zone.getAttribute('data-zone')] = zone.getAttribute('fill');
+  });
+  return { zones: zones, dessin: document.getElementById('dessin-libre').toDataURL() };
+}
+function garderHistorique(){
+  historiqueColoriage.push(etatColoriage());
+  if (historiqueColoriage.length > 30) historiqueColoriage.shift();
+}
+function annulerColoriage(){
+  var etat = historiqueColoriage.pop();
+  if (!etat) return;
+  document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
+    zone.setAttribute('fill', etat.zones[zone.getAttribute('data-zone')] || '#ffffff');
+  });
+  var canvas = document.getElementById('dessin-libre');
+  var ctx = canvas.getContext('2d');
+  var image = new Image();
+  image.onload = function(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.drawImage(image,0,0); };
+  image.src = etat.dessin;
+}
+function choisirOutil(outil){
+  outilColoriage = outil;
+  var zone = document.getElementById('coloriage-zone');
+  zone.classList.toggle('mode-dessin', outil === 'dessin');
+  zone.classList.toggle('mode-gomme', outil === 'gomme');
+  document.querySelectorAll('[data-outil]').forEach(function(bouton){
+    var actif = bouton.getAttribute('data-outil') === outil;
+    bouton.classList.toggle('actif', actif);
+    bouton.setAttribute('aria-pressed', actif ? 'true' : 'false');
+  });
+}
 
 function initColoriage(){
   var palette = document.getElementById('palette');
@@ -302,18 +358,100 @@ function initColoriage(){
       document.getElementById('couleur-nom').textContent = c.nom;
       document.querySelectorAll('#palette .couleur').forEach(function(b){ b.classList.remove('choisie'); });
       bouton.classList.add('choisie');
+      if (outilColoriage === 'gomme') choisirOutil('dessin');
     };
     palette.appendChild(bouton);
   });
-  document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
-    zone.addEventListener('click', function(){ zone.setAttribute('fill', couleurChoisie.code); });
+  document.querySelectorAll('[data-outil]').forEach(function(bouton){
+    bouton.addEventListener('click', function(){ choisirOutil(bouton.getAttribute('data-outil')); });
   });
+  document.querySelectorAll('[data-taille]').forEach(function(bouton){
+    bouton.addEventListener('click', function(){
+      taillePinceau = Number(bouton.getAttribute('data-taille'));
+      document.querySelectorAll('[data-taille]').forEach(function(b){
+        var actif = b === bouton;
+        b.classList.toggle('actif', actif);
+        b.setAttribute('aria-pressed', actif ? 'true' : 'false');
+      });
+    });
+  });
+  document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
+    zone.addEventListener('click', function(){
+      if (outilColoriage !== 'remplir') return;
+      garderHistorique();
+      zone.setAttribute('fill', couleurChoisie.code);
+    });
+  });
+
+  var canvas = document.getElementById('dessin-libre');
+  var ctx = canvas.getContext('2d');
+  var dessine = false;
+  var dernierPoint = null;
+  function point(e){
+    var rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * canvas.width / rect.width,
+      y: (e.clientY - rect.top) * canvas.height / rect.height
+    };
+  }
+  function effacerZoneSousPoint(e){
+    if (outilColoriage !== 'gomme') return;
+    canvas.style.pointerEvents = 'none';
+    var element = document.elementFromPoint(e.clientX, e.clientY);
+    canvas.style.pointerEvents = '';
+    if (element && element.getAttribute && element.getAttribute('data-zone')) {
+      element.setAttribute('fill', '#ffffff');
+    }
+  }
+  function tracer(depart, arrivee){
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = (outilColoriage === 'gomme' ? taillePinceau * 2 : taillePinceau) * 2;
+    if (outilColoriage === 'gomme') {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = couleurChoisie.code;
+    }
+    ctx.beginPath();
+    ctx.moveTo(depart.x, depart.y);
+    ctx.lineTo(arrivee.x, arrivee.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+  canvas.addEventListener('pointerdown', function(e){
+    if (outilColoriage !== 'dessin' && outilColoriage !== 'gomme') return;
+    e.preventDefault();
+    garderHistorique();
+    dessine = true;
+    dernierPoint = point(e);
+    effacerZoneSousPoint(e);
+    tracer(dernierPoint, dernierPoint);
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if (!dessine) return;
+    e.preventDefault();
+    var nouveauPoint = point(e);
+    effacerZoneSousPoint(e);
+    tracer(dernierPoint, nouveauPoint);
+    dernierPoint = nouveauPoint;
+  });
+  function arreterDessin(){ dessine = false; dernierPoint = null; }
+  canvas.addEventListener('pointerup', arreterDessin);
+  canvas.addEventListener('pointercancel', arreterDessin);
+  canvas.addEventListener('pointerleave', arreterDessin);
 }
 
 function effacerColoriage(){
+  garderHistorique();
   document.querySelectorAll('#coloriage-svg [data-zone]').forEach(function(zone){
     zone.setAttribute('fill', '#ffffff');
   });
+  var canvas = document.getElementById('dessin-libre');
+  canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
 }
 
 initMemoire();
