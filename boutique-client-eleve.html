@@ -61,7 +61,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .bb-faq summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 @media(max-width:640px){.cards,.grid{grid-template-columns:1fr!important}.bb-cart-toast{bottom:84px!important;left:12px;right:12px;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head>
+</style><style id="bb-copy-cliente">.product-mark{background:radial-gradient(circle at 50% 35%,#fff7f9,#f9e8ed 55%,#e8cf98);border:1px solid rgba(201,164,92,.65);border-radius:999px 999px 24px 24px;padding:28px;display:grid;place-items:center;min-height:180px}.product-mark img{height:112px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(91,35,51,.22))}.status{display:inline-block;margin:14px 0 4px;padding:7px 12px;border-radius:999px;background:#fdf2f5;border:1px solid #e8cf98;color:#5b2333;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:none}</style></head>
 <body>
 <header class="nav">
 <a class="logo" href="index.html" aria-label="Bella Bay — retour accueil voulu"><img src="logo-bb.png" alt="Logo officiel Bella Bay — deux B dans un coquillage nacre, cadre doré"> Bella Bay</a>
@@ -77,7 +77,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="kicker">Bella Bay — Beauty without borders</p>
 <h1><em>Reine</em> de la beauté,<br>ça commence par ici.</h1>
 <p class="lead">Deux boutiques coordonnées, une seule couronne : la cliente qui veut être magnifique, l’élève qui veut devenir professionnelle. Très vendeur, jamais inventé.</p>
-<div class="pills"><span class="pill">Boutique cliente</span><span class="pill">Boutique élève</span><span class="pill">32 cours · 884 h</span><span class="pill">21 modules</span><span class="pill">En ligne, partout</span></div>
+<div class="pills"><span class="pill">USA</span><span class="pill">Marque Bella Bay</span><span class="pill">Academy coordonnée</span><span class="pill">Prix confirmé avant paiement</span></div>
 <p><a class="cta" href="#cliente">Entrer côté cliente</a> <a class="ask" href="#eleve">Entrer côté élève</a></p>
 </div>
 </section>
@@ -232,7 +232,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="kicker">Élève · Espace élève</p>
 <h2>Ton espace, ton code, ton rythme.</h2>
 <p class="muted">Élèves enregistrées seulement, code personnel requis. Bella IA suit l’élève dans l’Academy : parcours, reprise, rappels, prochaines étapes. Le public voit le résumé, les cours, les heures et les prix; le contenu reste verrouillé sans code.</p>
-<div class="pills"><span class="pill">Code personnel</span><span class="pill">Bella IA pédagogique</span><span class="pill">Suivi de progression</span><span class="pill">Reprise du parcours</span></div>
+<div class="pills"><span class="pill">USA</span><span class="pill">Marque Bella Bay</span><span class="pill">Academy coordonnée</span><span class="pill">Prix confirmé avant paiement</span></div>
 <p><a class="cta" href="#inscription">Commencer mon inscription</a></p>
 </div></div></section>
 
@@ -284,7 +284,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="bb-cart-items"></div>
 <p class="bb-cart-total" id="bb-cart-total">Total estimé : 0,00 $ CAD</p>
 <p id="bb-cart-pending"></p>
-<button type="button" id="bb-cart-send" class="bb-cart-fab" style="position:static;width:100%">Envoyer mon panier pour confirmation écrite</button><p class="bb-cart-note">Votre courriel s'ouvrira avec le panier préparé. Aucun paiement maintenant. Si le courriel ne s'ouvre pas : <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> ou <a href="https://bellabay.ca/demande.html">formulaire de contact</a>.</p>
+<button type="button" id="bb-cart-send" class="bb-cart-fab" style="position:static;width:100%">Envoyer mon panier</button><p class="bb-cart-note">Votre courriel s'ouvrira avec le panier préparé. Aucun paiement maintenant. Si le courriel ne s'ouvre pas : <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> ou <a href="https://bellabay.ca/demande.html">formulaire de contact</a>.</p>
 </aside></div>
 <script id="bb-cart-script">
 (function(){
@@ -329,7 +329,7 @@ if(send)send.addEventListener('click',function(){
  if(!cart.length)return;
  var lines=cart.map(function(i){return '- '+i.name+' x'+i.qty+' : '+(i.confirmed?money(i.price*i.qty)+' CAD':'prix et disponibilité à confirmer par écrit avant paiement')});
  var body='Bonjour Bella Bay,\n\nVoici mon panier :\n'+lines.join('\n')+'\n\nTotal estimé (prix confirmés seulement) : '+money(total())+' CAD\nTaxes, livraison et disponibilité : à confirmer par écrit avant paiement.\n\nNom :\nPays :\nCourriel :';
- location.href='mailto:bellabay.coiffure@gmail.com?subject='+encodeURIComponent('Panier Bella Bay — confirmation écrite avant paiement')+'&body='+encodeURIComponent(body);
+ location.href='mailto:bellabay.coiffure@gmail.com?subject='+encodeURIComponent('Panier Bella Bay')+'&body='+encodeURIComponent(body);
 });
 render();
 })();
