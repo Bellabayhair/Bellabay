@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bella Bay — Boutique USA + Academy | Reine de la beauté, ça commence par ici</title>
-<meta name="description" content="Bella Bay coordonné : Academy 32 cours, 884 h, boutique USA en préparation, produits Demander/Bientôt seulement tant que confirmation complète absente.">
+<meta name="description" content="Bella Bay Academy 32 cours / 884 h et boutique USA en préparation. Prix et disponibilité confirmés par écrit avant paiement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -19,12 +19,21 @@ section{padding:56px 0}.vitrines{display:grid;grid-template-columns:repeat(auto-
 details{background:#fff;border:1px solid rgba(201,164,92,.35);border-radius:18px;padding:18px 20px;margin:12px 0}summary{cursor:pointer;font-weight:800;color:var(--bourgogne)}footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}footer a{color:var(--champagne)}
 @media(max-width:640px){.hero{min-height:86vh}.band{padding:24px}.vitrine{min-height:330px}.nav{padding:10px 14px}}
 </style>
-<style id="bb-lisibilite-bandeau">.hero .kicker,.hero-kicker,.bb-ext-attitude{color:#f7e7b4!important;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 18px rgba(232,207,152,.4)!important;opacity:1!important;letter-spacing:.18em!important}.bb-ext-attitude{background:linear-gradient(135deg,#171014,#5b2333 55%,#241a1f)!important;border:1px solid #e8cf98!important;font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic!important;font-weight:700!important;text-transform:uppercase!important}@media(max-width:640px){.hero .kicker{font-size:.82rem!important;line-height:1.6!important}.bb-ext-attitude{font-size:22px!important;line-height:1.45!important;padding:20px 16px!important}}</style></head>
+<style id="bb-lisibilite-bandeau">.hero .kicker,.hero-kicker,.bb-ext-attitude{color:#f7e7b4!important;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 18px rgba(232,207,152,.4)!important;opacity:1!important;letter-spacing:.18em!important}.bb-ext-attitude{background:linear-gradient(135deg,#171014,#5b2333 55%,#241a1f)!important;border:1px solid #e8cf98!important;font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic!important;font-weight:700!important;text-transform:uppercase!important}@media(max-width:640px){.hero .kicker{font-size:.82rem!important;line-height:1.6!important}.bb-ext-attitude{font-size:22px!important;line-height:1.45!important;padding:20px 16px!important}}</style><link rel="canonical" href="https://bellabay.ca/boutique-academy-usa.html"><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Bella Bay"><meta property="og:url" content="https://bellabay.ca/boutique-academy-usa.html"><meta property="og:description" content="Bella Bay Academy 32 cours / 884 h et boutique USA en préparation. Prix et disponibilité confirmés par écrit avant paiement."><meta name="twitter:card" content="summary"><meta name="theme-color" content="#171014"><link rel="icon" href="logo-bb.png"><meta property="og:title" content="Bella Bay — Boutique USA + Academy | Reine de la beauté, ça commence par ici"><style id="bb-audit-fix">
+html{scroll-padding-top:104px}body{overflow-x:hidden}img{max-width:100%}
+.nav nav a,.ask,.cta,.ask-btn,.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c9a45c;outline-offset:3px}
+.bb-cart-fab{bottom:max(16px,env(safe-area-inset-bottom))}
+.bb-faq{max-width:920px;margin:0 auto;padding:48px 20px}.bb-faq details{background:#fff;border:1px solid #e8cbd6;border-radius:16px;padding:16px 20px;margin:12px 0}
+.bb-faq summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+@media(max-width:640px){.cards,.grid{grid-template-columns:1fr!important}.bb-cart-toast{bottom:84px!important;left:12px;right:12px;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
 <body>
 <header class="nav">
 <a class="logo" href="index.html" aria-label="Bella Bay — retour accueil voulu"><img src="logo-bb.png" alt="Logo officiel Bella Bay — deux B dans un coquillage nacre, cadre doré"> Bella Bay</a>
 <nav aria-label="Bella Bay coordonné">
-<a href="#academy">Academy</a><a href="#formations">Formations</a><a href="#boutique-usa">Boutique USA</a><a href="#academy-produits">Produits Academy</a><a href="#manuels">Manuels</a><a href="#panier" data-bb-open-cart>Panier</a>
+<a href="#academy">Academy</a><a href="#formations">Formations</a><a href="#boutique-usa">Boutique USA</a><a href="#academy-produits">Produits Academy</a><a href="#manuels">Manuels</a><a href="#bb-cart-drawer" data-bb-open-cart>Panier</a>
 </nav>
 </header>
 
@@ -45,10 +54,10 @@ details{background:#fff;border:1px solid rgba(201,164,92,.35);border-radius:18px
 <h2>Choisis ta couronne.</h2>
 <p class="muted">Chaque vitrine mène directement aux détails de la formation, sur cette page coordonnée. Aucun retour surprise à l’accueil.</p>
 <div class="vitrines">
-<a class="vitrine v-coiffure" href="#coiffure" aria-label="Voir la formation Coiffure"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Coiffure</b><span>13 cours · 385 h</span><span class="voir">Voir les détails</span></a>
-<a class="vitrine v-esthetique" href="#esthetique" aria-label="Voir la formation Esthétique"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Esthétique</b><span>11 cours · 352 h</span><span class="voir">Voir les détails</span></a>
-<a class="vitrine v-maquillage" href="#maquillage" aria-label="Voir la formation Maquillage"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Maquillage</b><span>36 h · Mariée · Soirée</span><span class="voir">Voir les détails</span></a>
-<a class="vitrine v-complet" href="#complet" aria-label="Voir le programme Complet"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Complet</b><span>32 cours · 884 h</span><span class="voir">Voir le programme reine</span></a>
+<a class="vitrine v-coiffure" href="#coiffure" aria-label="Voir la formation Coiffure"><img src="logo-bb.png" alt="" aria-hidden="true"><b>Coiffure</b><span>13 cours · 385 h</span><span class="voir">Voir les détails</span></a>
+<a class="vitrine v-esthetique" href="#esthetique" aria-label="Voir la formation Esthétique"><img src="logo-bb.png" alt="" aria-hidden="true"><b>Esthétique</b><span>11 cours · 352 h</span><span class="voir">Voir les détails</span></a>
+<a class="vitrine v-maquillage" href="#maquillage" aria-label="Voir la formation Maquillage"><img src="logo-bb.png" alt="" aria-hidden="true"><b>Maquillage</b><span>36 h · Mariée · Soirée</span><span class="voir">Voir les détails</span></a>
+<a class="vitrine v-complet" href="#complet" aria-label="Voir le programme Complet"><img src="logo-bb.png" alt="" aria-hidden="true"><b>Complet</b><span>32 cours · 884 h</span><span class="voir">Voir le programme reine</span></a>
 </div>
 </div></section>
 
@@ -74,32 +83,39 @@ details{background:#fff;border:1px solid rgba(201,164,92,.35);border-radius:18px
 <p class="kicker">Produits relevés · Boutique + Academy</p>
 <h2>Sept produits en Ajouter au panier.</h2>
 <div class="cards">
-<article class="card" id="produit-creme"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Peptide Ageless AM/PM Cream</h3><p>50 ml</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Peptide Ageless AM/PM Cream" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
-<article class="card" id="produit-nettoyant"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Acne Purifying Face Wash</h3><p>140 ml · Academy esthétique</p><p class="muted">Avertissements et confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Acne Purifying Face Wash" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
-<article class="card" id="produit-serum"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Peptide Anti-Aging Serum</h3><p>30 ml</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Peptide Anti-Aging Serum" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
-<article class="card" id="produit-masque-cheveux"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Keratin Intensive Rescue Hair Mask</h3><p>170 ml · Academy coiffure</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Keratin Intensive Rescue Hair Mask" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
-<article class="card" id="produit-rouge"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Matte Lipstick</h3><p>Dusty Rose · Terracotta Nude · 4 g</p><p class="muted">Academy maquillage. Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Matte Lipstick" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
-<article class="card" id="produit-masque-argile"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Clay Mask for Pores and Blackheads</h3><p>90 ml · Academy esthétique</p><p class="muted">Avertissements et confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Clay Mask for Pores and Blackheads" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
-<article class="card" id="produit-shampooing"><div class="product-mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status">Ajouter au panier</span><h3>Keratin Volume Boost Shampoo</h3><p>390 ml · Academy coiffure</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Keratin Volume Boost Shampoo" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-creme"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Peptide Ageless AM/PM Cream</h3><p>50 ml</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Peptide Ageless AM/PM Cream" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-nettoyant"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Acne Purifying Face Wash</h3><p>140 ml · Academy esthétique</p><p class="muted">Avertissements et confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Acne Purifying Face Wash" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-serum"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Peptide Anti-Aging Serum</h3><p>30 ml</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Peptide Anti-Aging Serum" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-masque-cheveux"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Keratin Intensive Rescue Hair Mask</h3><p>170 ml · Academy coiffure</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Keratin Intensive Rescue Hair Mask" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-rouge"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Matte Lipstick</h3><p>Dusty Rose · Terracotta Nude · 4 g</p><p class="muted">Academy maquillage. Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Matte Lipstick" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-masque-argile"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Clay Mask for Pores and Blackheads</h3><p>90 ml · Academy esthétique</p><p class="muted">Avertissements et confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Clay Mask for Pores and Blackheads" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
+<article class="card" id="produit-shampooing"><div class="product-mark"><img src="logo-bb.png" alt="" aria-hidden="true"></div><span class="status">Prix à confirmer avant paiement</span><h3>Keratin Volume Boost Shampoo</h3><p>390 ml · Academy coiffure</p><p class="muted">Confirmation produit par produit en cours.</p><p><button type="button" class="ask bb-add-cart" data-name="Keratin Volume Boost Shampoo" data-price="0" data-confirmed="0">Ajouter au panier</button></p></article>
 </div>
 </div></section>
 
 <section id="manuels"><div class="wrap">
-<p class="kicker">Manuels · Trousses · Extras demandés</p>
+<p class="kicker">Manuels · Trousses · Extras</p>
 <h2>Tout est coordonné, rien n’est promis avant confirmation.</h2>
-<details open><summary>Manuels Academy</summary><p class="muted">Coiffure 89 $ CAD, Esthétique 89 $ CAD, Cosmétologie · Ventes 69 $ CAD, ajoutables au panier. Aucun paiement pris maintenant; confirmation écrite avant paiement.</p><p><a class="ask" href="boutique-client-eleve.html#manuel-coiffure">Choisir un manuel — Ajouter au panier</a></p></details>
+<details open><summary>Manuels Academy</summary><p class="muted">Coiffure 89 $ CAD, Esthétique 89 $ CAD, Cosmétologie · Ventes 69 $ CAD, ajoutables au panier. Aucun paiement pris maintenant; confirmation écrite avant paiement.</p><p><button type="button" class="ask bb-add-cart" data-name="Manuel Coiffure" data-price="89" data-confirmed="1">Ajouter au panier</button> <button type="button" class="ask bb-add-cart" data-name="Manuel Esthétique" data-price="89" data-confirmed="1">Ajouter au panier</button> <button type="button" class="ask bb-add-cart" data-name="Manuel Cosmétologie · Ventes" data-price="69" data-confirmed="1">Ajouter au panier</button></p><p class="muted">Manuel Coiffure 89 $ CAD · Manuel Esthétique 89 $ CAD · Manuel Cosmétologie · Ventes 69 $ CAD.</p></details>
 <details><summary>Trousses Academy</summary><p class="muted">Trousse en constitution. Contenu, fournisseur, prix livré, délai, retours, droits photo et logo confirmés par écrit avant paiement. Rien présenté inclus avant confirmation.</p><p><a class="ask" href="academie.html#trousse">Voir la trousse</a></p></details>
 <details><summary>Confirmations en attente</summary><p class="muted">Prix livré total, logo rendu, droits photos/maquettes, suivi, retours détaillés, taxes et Canada : en attente de confirmation écrite.</p></details>
 </div></section>
 
-<section id="demander"><div class="wrap"><div class="band" style="text-align:center">
-<img src="logo-bb.png" alt="Logo exact Bella Bay" style="height:96px;width:auto;object-fit:contain">
+<section id="objectif"><div class="wrap"><div class="band" style="text-align:center">
+<img src="logo-bb.png" alt="" aria-hidden="true" style="height:96px;width:auto;object-fit:contain">
 <p class="kicker">Objectif ensemble</p>
 <h2>Un site de reine, construit pour vendre vrai.</h2>
 <p class="muted">Objectif 3 milliards ensemble : on y va par produits confirmés, marges réelles, clientes satisfaites et répétition propre. Aucune garantie inventée.</p>
-<p><a class="cta" href="https://bellabay.ca/demande.html" data-bb-open-cart href="#panier">Voir le panier</a> <a class="ask" href="#formations">Retour aux formations</a></p>
+<p><a class="cta" href="#bb-cart-drawer" data-bb-open-cart>Voir le panier</a> <a class="ask" href="#formations">Retour aux formations</a></p>
 </div></div></section>
 </main>
+<section class="bb-faq" id="faq-confiance" aria-labelledby="faq-confiance-titre">
+<h2 id="faq-confiance-titre">Questions fréquentes</h2>
+<details><summary>Est-ce que je paie maintenant?</summary><p>Non. Aucun paiement n'est pris dans le panier. Bella Bay confirme par écrit le prix, la disponibilité, les taxes et la livraison avant tout paiement.</p></details>
+<details><summary>Pourquoi certains articles n'ont-ils pas de prix affiché?</summary><p>Leur prix livré et leur disponibilité ne sont pas encore confirmés produit par produit. Ils sont exclus du total estimé et aucun produit n'est présenté comme confirmé sans dossier complet.</p></details>
+<details><summary>Quel diplôme est délivré?</summary><p>Diplôme privé Bella Bay Academy seulement. Aucun diplôme reconnu, DEP, permis ou emploi n'est promis sans autorisation officielle ou entente réelle.</p></details>
+<details><summary>Comment joindre Bella Bay?</summary><p>Par écrit : <a href="https://bellabay.ca/demande.html">formulaire de contact</a> ou <a href="https://bellabay.ca/academie-faq.html">FAQ Academy</a>.</p></details>
+</section>
 <footer><p>Bella Bay — Reine de la beauté, ça commence par ici.</p><p><a href="#academy">Academy</a> · <a href="#boutique-usa">Boutique USA</a> · <a href="https://bellabay.ca/demande.html">Contact</a></p></footer>
 
 <style id="bb-cart-style">
@@ -119,7 +135,7 @@ details{background:#fff;border:1px solid rgba(201,164,92,.35);border-radius:18px
 </style>
 <button type="button" class="bb-cart-fab" id="bb-cart-open" aria-haspopup="dialog">Panier · <span id="bb-cart-count">0</span></button>
 <div class="bb-cart-toast" id="bb-cart-toast" role="status" aria-live="polite"></div>
-<div class="bb-cart-drawer" id="bb-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="bb-cart-title">
+<div class="bb-cart-drawer" id="bb-cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bb-cart-title">
 <div class="bb-cart-backdrop" data-bb-cart-close></div>
 <aside class="bb-cart-panel">
 <button type="button" class="bb-cart-close" data-bb-cart-close aria-label="Fermer le panier">×</button>
@@ -128,37 +144,40 @@ details{background:#fff;border:1px solid rgba(201,164,92,.35);border-radius:18px
 <div id="bb-cart-items"></div>
 <p class="bb-cart-total" id="bb-cart-total">Total estimé : 0,00 $ CAD</p>
 <p id="bb-cart-pending"></p>
-<button type="button" class="bb-cart-fab" style="position:static;width:100%" disabled aria-disabled="true">Paiement après confirmation écrite</button>
+<button type="button" id="bb-cart-send" class="bb-cart-fab" style="position:static;width:100%">Envoyer mon panier pour confirmation écrite</button><p class="bb-cart-note">Votre courriel s'ouvrira avec le panier préparé. Aucun paiement maintenant. Si le courriel ne s'ouvre pas : <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> ou <a href="https://bellabay.ca/demande.html">formulaire de contact</a>.</p>
 </aside></div>
 <script id="bb-cart-script">
 (function(){
 var KEY='bellaBayCartV1';
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function load(){try{var c=JSON.parse(localStorage.getItem(KEY));if(!Array.isArray(c))return[];return c.filter(function(i){return i&&typeof i.name==='string'&&isFinite(i.price)&&i.price>=0&&isFinite(i.qty)&&i.qty>0}).map(function(i){return{name:i.name,price:+i.price,confirmed:!!i.confirmed,qty:Math.floor(i.qty)}})}catch(e){return[]}}
 function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
-var cart=load();
-var drawer=document.getElementById('bb-cart-drawer'),items=document.getElementById('bb-cart-items'),count=document.getElementById('bb-cart-count'),totalEl=document.getElementById('bb-cart-total'),pending=document.getElementById('bb-cart-pending'),toast=document.getElementById('bb-cart-toast');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var cart=load(),lastFocus=null;
+var drawer=document.getElementById('bb-cart-drawer'),items=document.getElementById('bb-cart-items'),count=document.getElementById('bb-cart-count'),totalEl=document.getElementById('bb-cart-total'),pending=document.getElementById('bb-cart-pending'),toast=document.getElementById('bb-cart-toast'),send=document.getElementById('bb-cart-send');
 function money(n){return n.toLocaleString('fr-CA',{style:'currency',currency:'CAD'})}
+function total(){return cart.reduce(function(a,i){return a+(i.confirmed?i.price*i.qty:0)},0)}
 function render(){
  var qty=cart.reduce(function(a,i){return a+i.qty},0);count.textContent=qty;
  if(!cart.length){items.innerHTML='<p>Ton panier est vide pour le moment.</p>'}
  else items.innerHTML=cart.map(function(i,idx){
   var price=i.confirmed?money(i.price)+' CAD':'Prix et disponibilité confirmés par écrit avant paiement';
-  return '<div class="bb-cart-item"><b>'+i.name+'</b><span>'+price+'</span><div class="bb-cart-row"><button type="button" data-dec="'+idx+'" aria-label="Diminuer">−</button><strong>'+i.qty+'</strong><button type="button" data-inc="'+idx+'" aria-label="Augmenter">+</button><button type="button" class="bb-cart-remove" data-remove="'+idx+'">Retirer</button></div></div>';
+  return '<div class="bb-cart-item"><b>'+esc(i.name)+'</b><span>'+price+'</span><div class="bb-cart-row"><button type="button" data-dec="'+idx+'" aria-label="Diminuer '+esc(i.name)+'">−</button><strong>'+i.qty+'</strong><button type="button" data-inc="'+idx+'" aria-label="Augmenter '+esc(i.name)+'">+</button><button type="button" class="bb-cart-remove" data-remove="'+idx+'">Retirer</button></div></div>';
  }).join('');
- var total=cart.reduce(function(a,i){return a+(i.confirmed?i.price*i.qty:0)},0);
  var unconfirmed=cart.filter(function(i){return !i.confirmed}).length;
- totalEl.textContent='Total estimé (prix confirmés seulement) : '+money(total);
+ totalEl.textContent='Total estimé (prix confirmés seulement) : '+money(total());
  pending.textContent=unconfirmed?unconfirmed+' article(s) en attente de confirmation écrite du prix et de la disponibilité avant paiement.':'';
+ if(send){send.disabled=!cart.length;send.setAttribute('aria-disabled',cart.length?'false':'true')}
  save(cart);
 }
-function open(){drawer.classList.add('open')}function close(){drawer.classList.remove('open')}
+function open(){lastFocus=document.activeElement;drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');var c=drawer.querySelector('.bb-cart-close');if(c)c.focus()}
+function close(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 document.getElementById('bb-cart-open').addEventListener('click',open);
 drawer.addEventListener('click',function(e){
  if(e.target.hasAttribute('data-bb-cart-close'))close();
  var inc=e.target.getAttribute('data-inc'),dec=e.target.getAttribute('data-dec'),rem=e.target.getAttribute('data-remove');
  if(inc!==null){cart[+inc].qty++;render()} if(dec!==null){cart[+dec].qty--;if(cart[+dec].qty<1)cart.splice(+dec,1);render()} if(rem!==null){cart.splice(+rem,1);render()}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('open'))close()});
 document.querySelectorAll('[data-bb-open-cart]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
 document.querySelectorAll('.bb-add-cart').forEach(function(btn){btn.addEventListener('click',function(){
  var name=btn.getAttribute('data-name'),price=parseFloat(btn.getAttribute('data-price')||'0'),confirmed=btn.getAttribute('data-confirmed')==='1';
@@ -166,6 +185,12 @@ document.querySelectorAll('.bb-add-cart').forEach(function(btn){btn.addEventList
  if(found)found.qty++;else cart.push({name:name,price:price,confirmed:confirmed,qty:1});
  render();toast.textContent='Ajouté au panier : '+name;toast.style.display='block';setTimeout(function(){toast.style.display='none'},2200);
 })});
+if(send)send.addEventListener('click',function(){
+ if(!cart.length)return;
+ var lines=cart.map(function(i){return '- '+i.name+' x'+i.qty+' : '+(i.confirmed?money(i.price*i.qty)+' CAD':'prix et disponibilité à confirmer par écrit avant paiement')});
+ var body='Bonjour Bella Bay,\n\nVoici mon panier :\n'+lines.join('\n')+'\n\nTotal estimé (prix confirmés seulement) : '+money(total())+' CAD\nTaxes, livraison et disponibilité : à confirmer par écrit avant paiement.\n\nNom :\nPays :\nCourriel :';
+ location.href='mailto:bellabay.coiffure@gmail.com?subject='+encodeURIComponent('Panier Bella Bay — confirmation écrite avant paiement')+'&body='+encodeURIComponent(body);
+});
 render();
 })();
 </script>
