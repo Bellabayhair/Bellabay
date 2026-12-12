@@ -33,7 +33,7 @@ section{padding:54px 0}.band{background:linear-gradient(135deg,var(--voile),var(
 .v-esthetique{background-image:linear-gradient(180deg,transparent,rgba(23,16,20,.84)),var(--bbacademy1)}
 .v-maquillage{background-image:linear-gradient(180deg,transparent,rgba(23,16,20,.84)),var(--bbacademy2)}
 .v-complet{background-image:linear-gradient(180deg,transparent,rgba(23,16,20,.84)),var(--bbacademy3)}
-.v-extensions{background-image:linear-gradient(180deg,transparent,rgba(23,16,20,.84)),url('img/ext-look-body-wave.jpg')}
+.v-extensions{background-image:linear-gradient(180deg,transparent,rgba(23,16,20,.84)),url('img/ext-look-perruque.jpg')}
 .v-coffrets{background-image:linear-gradient(180deg,transparent,rgba(23,16,20,.84)),url('img/beauty-essentials-box.jpg')}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:17px}
 .card{background:linear-gradient(180deg,#fff,var(--voile));border:1px solid rgba(201,164,92,.38);border-radius:22px;padding:20px;box-shadow:0 18px 38px rgba(91,35,51,.11);display:flex;flex-direction:column;gap:7px}
@@ -76,7 +76,7 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <section id="cliente"><div class="wrap">
 <p class="kicker">Boutique cliente · Cliquez, vous restez ici</p>
 <h2>Choisis ton univers de reine.</h2>
-<p class="muted">Chaque vitrine mène directement à sa section. Produits physiques en <strong>Demander / Bientôt</strong> tant que fournisseur, prix livré, délai, retours, droits photo, étiquetage et logo ne sont pas confirmés par écrit. Aucun bouton Acheter non confirmé.</p>
+<p class="muted">Chaque vitrine mène directement à sa section. Produits physiques <strong>ajoutables au panier</strong>; fournisseur, prix livré, délai, retours, droits photo, étiquetage et logo sont confirmés par écrit avant paiement. Aucun paiement pris maintenant pour un produit non confirmé.</p>
 <div class="vitrines">
 <a class="vitrine v-coiffure" href="#coiffure-cliente" aria-label="Voir Coiffure cliente"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Coiffure</b><span>Accessoires · Soins</span><span class="voir">Voir les détails</span></a>
 <a class="vitrine v-extensions" href="#extensions" aria-label="Voir Extensions"><img src="logo-bb.png" alt="Logo exact Bella Bay"><b>Extensions</b><span>Cheveux humains visés</span><span class="voir">Voir les détails</span></a>
@@ -88,10 +88,10 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <section id="coiffure-cliente"><div class="wrap">
 <p class="kicker">Cliente · Coiffure</p><h2>La chevelure d’une reine.</h2>
 <div class="cards">
-<article class="card" id="pinces"><span class="status soon">Demander</span><h3>Pinces à cheveux x12</h3><p class="muted">Le geste rapide, chic, tous les jours. Disponibilité et prix livré confirmés avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=pinces-x12">Demander</a></article>
-<article class="card" id="chouchous"><span class="status soon">Demander</span><h3>Chouchous en satin x12</h3><p class="muted">Doux pour les cheveux, beaux au poignet. Composition et délai confirmés par écrit.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=chouchous-satin">Demander</a></article>
-<article class="card" id="brosse"><span class="status soon">Demander</span><h3>Brosse démêlante</h3><p class="muted">Démêler sans casser le rituel. Modèle exact confirmé avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=brosse-demelante">Demander</a></article>
-<article class="card" id="soins-capillaires"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Bientôt</span><h3>Soins capillaires Bella Bay</h3><p class="muted">Shampooing, masque, huile : marque privée visée. INCI, étiquetage et marge confirmés produit par produit.</p><p class="price">Bientôt</p><a class="ask" href="https://bellabay.ca/demande.html?produit=soins-capillaires">Être avisée</a></article>
+<article class="card" id="pinces"><span class="status soon">Ajouter au panier</span><h3>Pinces à cheveux x12</h3><p class="muted">Le geste rapide, chic, tous les jours. Disponibilité et prix livré confirmés avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Pinces à cheveux x12" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="chouchous"><span class="status soon">Ajouter au panier</span><h3>Chouchous en satin x12</h3><p class="muted">Doux pour les cheveux, beaux au poignet. Composition et délai confirmés par écrit.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Chouchous en satin x12" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="brosse"><span class="status soon">Ajouter au panier</span><h3>Brosse démêlante</h3><p class="muted">Démêler sans casser le rituel. Modèle exact confirmé avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Brosse démêlante" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="soins-capillaires"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Ajouter au panier</span><h3>Soins capillaires Bella Bay</h3><p class="muted">Shampooing, masque, huile : marque privée visée. INCI, étiquetage et marge confirmés produit par produit.</p><p class="price">Ajouter au panier</p><button type="button" class="ask bb-add-cart" data-name="Soins capillaires Bella Bay" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
 </div>
 </div></section>
 
@@ -99,28 +99,28 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <p class="kicker">Cliente · Extensions</p><h2>Longueur, volume, présence.</h2>
 <p class="muted">Priorité : cheveux humains 100 %, style brésilien. Aucune origine, aucun grade, aucun délai promis sans preuve écrite du fournisseur.</p>
 <div class="cards">
-<article class="card" id="extension-body-wave"><img class="photo" src="img/bb-ext-weft-body-wave-20.jpg" alt="Extension Body Wave Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Extension Body Wave</h3><p class="muted">Longueur, densité, couleur et prix livré confirmés avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=extension-body-wave">Demander</a></article>
-<article class="card" id="perruque-lisse"><img class="photo" src="img/bb-ext-wig-straight-13x4.jpg" alt="Perruque lisse 13x4 Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Perruque lisse 13x4</h3><p class="muted">Densité, lace, couleur, retours hygiène : confirmés par écrit avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=perruque-lisse-13x4">Demander</a></article>
-<article class="card" id="consultation-extensions"><span class="status open">Conseil d’abord</span><h3>Choisir sans se tromper</h3><p class="muted">Longueur, texture, pose, entretien : demande écrite, réponse personnalisée avant tout achat.</p><p class="price">Sur demande</p><a class="ask" href="#consultation">Voir la consultation</a></article>
+<article class="card" id="extension-body-wave"><img class="photo" src="img/bb-ext-weft-body-wave-20.jpg" alt="Extension Body Wave Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Extension Body Wave</h3><p class="muted">Longueur, densité, couleur et prix livré confirmés avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Extension Body Wave" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="perruque-lisse"><img class="photo" src="img/bb-ext-wig-straight-13x4.jpg" alt="Perruque lisse 13x4 Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Perruque lisse 13x4</h3><p class="muted">Densité, lace, couleur, retours hygiène : confirmés par écrit avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Perruque lisse 13x4" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="consultation-extensions"><span class="status open">Conseil d’abord</span><h3>Choisir sans se tromper</h3><p class="muted">Longueur, texture, pose, entretien : demande écrite, réponse personnalisée avant tout achat.</p><p class="price">49 $ CAD</p><a class="ask" href="#consultation">Voir la consultation</a></article>
 </div>
 </div></section>
 
 <section id="esthetique-cliente"><div class="wrap">
 <p class="kicker">Cliente · Esthétique</p><h2>La peau, le regard, l’éclat.</h2>
 <div class="cards">
-<article class="card" id="trousse-maquillage"><img class="photo" src="img/panier-maquillage-250.jpg" alt="Trousse maquillage Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Trousse de maquillage</h3><p class="muted">Contenu exact confirmé avant paiement, rien présenté inclus sans confirmation.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=trousse-maquillage">Demander</a></article>
-<article class="card" id="masque-nuit"><span class="status soon">Demander</span><h3>Masque de nuit en satin</h3><p class="muted">Le rituel du soir, doux et chic. Composition confirmée par écrit.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=masque-nuit-satin">Demander</a></article>
-<article class="card" id="soins-visage"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Bientôt</span><h3>Soins visage Bella Bay</h3><p class="muted">Sérum, crème, nettoyant, masque : marque privée visée, INCI et avertissements confirmés avant vente.</p><p class="price">Bientôt</p><a class="ask" href="https://bellabay.ca/demande.html?produit=soins-visage">Être avisée</a></article>
-<article class="card" id="maquillage-cliente"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Bientôt</span><h3>Maquillage Bella Bay</h3><p class="muted">Rouge mat, mascara, pinceaux : teintes et composition confirmées produit par produit.</p><p class="price">Bientôt</p><a class="ask" href="https://bellabay.ca/demande.html?produit=maquillage">Être avisée</a></article>
+<article class="card" id="trousse-maquillage"><img class="photo" src="img/panier-maquillage-250.jpg" alt="Trousse maquillage Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Trousse de maquillage</h3><p class="muted">Contenu exact confirmé avant paiement, rien présenté inclus sans confirmation.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Trousse de maquillage" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="masque-nuit"><span class="status soon">Ajouter au panier</span><h3>Masque de nuit en satin</h3><p class="muted">Le rituel du soir, doux et chic. Composition confirmée par écrit.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Masque de nuit en satin" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="soins-visage"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Ajouter au panier</span><h3>Soins visage Bella Bay</h3><p class="muted">Sérum, crème, nettoyant, masque : marque privée visée, INCI et avertissements confirmés avant vente.</p><p class="price">Ajouter au panier</p><button type="button" class="ask bb-add-cart" data-name="Soins visage Bella Bay" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="maquillage-cliente"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Ajouter au panier</span><h3>Maquillage Bella Bay</h3><p class="muted">Rouge mat, mascara, pinceaux : teintes et composition confirmées produit par produit.</p><p class="price">Ajouter au panier</p><button type="button" class="ask bb-add-cart" data-name="Maquillage Bella Bay" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
 </div>
 </div></section>
 
 <section id="nails"><div class="wrap">
 <p class="kicker">Cliente · Nails</p><h2>Des ongles de reine.</h2>
 <div class="cards">
-<article class="card" id="nails-press-on"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Bientôt</span><h3>Press-on Bella Bay</h3><p class="muted">Formes et finitions à confirmer : colle, tailles, tenue, retours hygiène, logo.</p><p class="price">Bientôt</p><a class="ask" href="https://bellabay.ca/demande.html?produit=press-on">Être avisée</a></article>
-<article class="card" id="nails-soins"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Demander</span><h3>Soins des ongles</h3><p class="muted">Huiles et soins : INCI et étiquetage confirmés avant vente au Canada.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=soins-ongles">Demander</a></article>
-<article class="card" id="nails-accessoires"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Demander</span><h3>Accessoires nails</h3><p class="muted">Limes, bâtonnets, rangement : modèle exact confirmé avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=accessoires-nails">Demander</a></article>
+<article class="card" id="nails-press-on"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Ajouter au panier</span><h3>Press-on Bella Bay</h3><p class="muted">Formes et finitions à confirmer : colle, tailles, tenue, retours hygiène, logo.</p><p class="price">Ajouter au panier</p><button type="button" class="ask bb-add-cart" data-name="Press-on Bella Bay" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="nails-soins"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Ajouter au panier</span><h3>Soins des ongles</h3><p class="muted">Huiles et soins : INCI et étiquetage confirmés avant vente au Canada.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Soins des ongles" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="nails-accessoires"><div class="mark"><img src="logo-bb.png" alt="Logo exact Bella Bay"></div><span class="status soon">Ajouter au panier</span><h3>Accessoires nails</h3><p class="muted">Limes, bâtonnets, rangement : modèle exact confirmé avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Accessoires nails" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
 </div>
 </div></section>
 
@@ -128,10 +128,10 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <p class="kicker">Cliente · Coffrets</p><h2>Offrir Bella Bay.</h2>
 <p class="muted">Contenu exact, délai et frais confirmés par écrit avant paiement. Aucune livraison avant Noël garantie.</p>
 <div class="cards">
-<article class="card" id="coffret-beauty"><img class="photo" src="img/beauty-essentials-box.jpg" alt="Beauty Essentials Box Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Beauty Essentials Box</h3><p class="muted">Les essentiels du rituel, composés pièce par pièce après confirmation.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=beauty-essentials-box">Demander</a></article>
-<article class="card" id="coffret-accessoires"><img class="photo" src="img/accessories-box.jpg" alt="Accessories Box Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Accessories Box</h3><p class="muted">Accessoires beauté sélectionnés, contenu confirmé avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=accessories-box">Demander</a></article>
-<article class="card" id="coffret-cheveux"><img class="photo" src="img/hair-transformation-box.jpg" alt="Hair Transformation Box Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Hair Transformation Box</h3><p class="muted">Le coffret transformation capillaire, composé après confirmation fournisseur.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=hair-transformation-box">Demander</a></article>
-<article class="card" id="coffret-cadeau"><img class="photo" src="img/coffret-01.jpg" alt="Coffret cadeau Bella Bay — photo existante inchangée"><span class="status soon">Demander</span><h3>Coffret cadeau</h3><p class="muted">Pour elle, pour toi, pour une reine. Message cadeau sur demande écrite.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=coffret-cadeau">Demander</a></article>
+<article class="card" id="coffret-beauty"><img class="photo" src="img/beauty-essentials-box.jpg" alt="Beauty Essentials Box Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Beauty Essentials Box</h3><p class="muted">Les essentiels du rituel, composés pièce par pièce après confirmation.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Beauty Essentials Box" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="coffret-accessoires"><img class="photo" src="img/accessories-box.jpg" alt="Accessories Box Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Accessories Box</h3><p class="muted">Accessoires beauté sélectionnés, contenu confirmé avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Accessories Box" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="coffret-cheveux"><img class="photo" src="img/hair-transformation-box.jpg" alt="Hair Transformation Box Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Hair Transformation Box</h3><p class="muted">Le coffret transformation capillaire, composé après confirmation fournisseur.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Hair Transformation Box" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="coffret-cadeau"><img class="photo" src="img/coffret-01.jpg" alt="Coffret cadeau Bella Bay — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Coffret cadeau</h3><p class="muted">Pour elle, pour toi, pour une reine. Message cadeau sur demande écrite.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Coffret cadeau" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
 </div>
 </div></section>
 
@@ -140,7 +140,7 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <h2>Un conseil de reine, par écrit.</h2>
 <p class="muted">Consultation beauté écrite / virtuelle, 30 minutes : cheveux, extensions, peau, maquillage, routine. Horaire, taxes, paiement et annulation confirmés par écrit avant réservation. Conseil seulement, aucun diagnostic, aucun résultat garanti.</p>
 <p class="price">49 $ CAD / 30 min</p>
-<p><a class="cta" href="https://bellabay.ca/demande.html?service=consultation-49">Demander ma consultation</a></p>
+<p><button type="button" class="cta bb-add-cart" data-name="Consultation beauté écrite / virtuelle — 30 minutes" data-price="49" data-confirmed="1">Ajouter au panier</button></p>
 </div></div></section>
 
 <section id="ambassadrices"><div class="wrap">
@@ -170,10 +170,10 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <section id="formations"><div class="wrap">
 <p class="kicker">Élève · Formations</p><h2>Des parcours clairs. Des prix visibles.</h2>
 <div class="cards">
-<article class="card" id="coiffure"><p class="kicker">Signature</p><h3>Coiffure</h3><p>13 cours · 385 h</p><p class="muted">Coupes, couleur, extensions, brushing, événementiel.</p><p class="price">4 500 $ CAD</p><a class="ask" href="#inscription">Sur demande — s’inscrire</a></article>
-<article class="card" id="esthetique"><p class="kicker">Signature</p><h3>Esthétique</h3><p>11 cours · 352 h</p><p class="muted">Visage, ongles, maquillage 36 h inclus : bases 12 h, mariée 12 h, soirée 12 h.</p><p class="price">3 500 $ CAD</p><a class="ask" href="#inscription">Sur demande — s’inscrire</a></article>
-<article class="card" id="maquillage"><p class="kicker">Signature</p><h3>Maquillage</h3><p>36 h · aussi offert seul</p><p class="muted">Bases, mariée, soirée. Inclus dans Esthétique et Complet, sans heures en double.</p><p class="price">2 500 $ CAD</p><a class="ask" href="#inscription">Sur demande — s’inscrire</a></article>
-<article class="card" id="complet"><p class="kicker">Le programme reine</p><h3>Complet</h3><p>32 cours · 884 h</p><p class="muted">Coiffure 385 h + Esthétique 352 h + cosmétologie, gestion et ventes 147 h.</p><p class="price">10 000 $ CAD</p><a class="cta" href="#inscription">Demander le Complet</a></article>
+<article class="card" id="coiffure"><p class="kicker">Signature</p><h3>Coiffure</h3><p>13 cours · 385 h</p><p class="muted">Coupes, couleur, extensions, brushing, événementiel.</p><p class="price">4 500 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Coiffure" data-price="4500" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="esthetique"><p class="kicker">Signature</p><h3>Esthétique</h3><p>11 cours · 352 h</p><p class="muted">Visage, ongles, maquillage 36 h inclus : bases 12 h, mariée 12 h, soirée 12 h.</p><p class="price">3 500 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Esthétique" data-price="3500" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="maquillage"><p class="kicker">Signature</p><h3>Maquillage</h3><p>36 h · aussi offert seul</p><p class="muted">Bases, mariée, soirée. Inclus dans Esthétique et Complet, sans heures en double.</p><p class="price">2 500 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Maquillage" data-price="2500" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="complet"><p class="kicker">Le programme reine</p><h3>Complet</h3><p>32 cours · 884 h</p><p class="muted">Coiffure 385 h + Esthétique 352 h + cosmétologie, gestion et ventes 147 h.</p><p class="price">10 000 $ CAD</p><button type="button" class="cta bb-add-cart" data-name="Complet" data-price="10000" data-confirmed="1">Ajouter au panier</button></article>
 </div>
 <p class="muted">Taxes à confirmer par écrit avant paiement. Diplôme privé Bella Bay Academy seulement : aucun diplôme reconnu, DEP, permis ou emploi promis sans autorisation officielle ou entente réelle.</p>
 </div></section>
@@ -181,8 +181,8 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <section id="modules"><div class="wrap">
 <p class="kicker">Élève · Modules</p><h2>21 modules, un pas à la fois.</h2>
 <div class="cards">
-<article class="card" id="modules-21"><span class="status open">21 modules</span><h3>Les 21 modules</h3><p class="muted">Coiffure, esthétique, cosmétologie, maquillage, coloration, décoloration, couleurs fantaisie, santé-sécurité, techniques, gestion des ventes.</p><p class="price">997 $ CAD</p><a class="ask" href="#inscription">Demander les 21 modules</a></article>
-<article class="card" id="module-unite"><span class="status soon">Sur demande</span><h3>Module à l’unité</h3><p class="muted">Un module ciblé, après validation de la vidéo par la direction. Accès par code personnel.</p><p class="price">69 $ CAD</p><a class="ask" href="#inscription">Demander un module</a></article>
+<article class="card" id="modules-21"><span class="status open">21 modules</span><h3>Les 21 modules</h3><p class="muted">Coiffure, esthétique, cosmétologie, maquillage, coloration, décoloration, couleurs fantaisie, santé-sécurité, techniques, gestion des ventes.</p><p class="price">997 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Les 21 modules" data-price="997" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="module-unite"><span class="status soon">Prix confirmé avant paiement</span><h3>Module à l’unité</h3><p class="muted">Un module ciblé, après validation de la vidéo par la direction. Accès par code personnel.</p><p class="price">69 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Module à l’unité" data-price="69" data-confirmed="1">Ajouter au panier</button></article>
 <article class="card" id="modules-acces"><span class="status">Code requis</span><h3>Accès verrouillé</h3><p class="muted">Public : résumé, cours, heures, prix. Élèves enregistrées : leçons, vidéos, exercices, examens.</p><p class="price">Élèves seulement</p><a class="ask" href="#espace-eleve">Voir l’espace élève</a></article>
 </div>
 </div></section>
@@ -190,10 +190,10 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <section id="manuels"><div class="wrap">
 <p class="kicker">Élève · Manuels</p><h2>Tes manuels de reine.</h2>
 <div class="cards">
-<article class="card" id="manuel-coiffure"><img class="photo" src="images/manuel-1-coiffure.jpg" alt="Manuel Coiffure Bella Bay Academy — photo existante inchangée"><span class="status soon">Demander</span><h3>Manuel Coiffure</h3><p class="muted">Le compagnon du parcours coiffure. Format et livraison confirmés avant paiement.</p><p class="price">89 $ CAD</p><a class="ask" href="https://bellabay.ca/demande.html?manuel=coiffure">Demander ce manuel</a></article>
-<article class="card" id="manuel-esthetique"><img class="photo" src="images/manuel-2-esthetique.jpg" alt="Manuel Esthétique Bella Bay Academy — photo existante inchangée"><span class="status soon">Demander</span><h3>Manuel Esthétique</h3><p class="muted">Visage, ongles, maquillage. Format et livraison confirmés avant paiement.</p><p class="price">89 $ CAD</p><a class="ask" href="https://bellabay.ca/demande.html?manuel=esthetique">Demander ce manuel</a></article>
-<article class="card" id="manuel-cosmetologie"><img class="photo" src="images/manuel-3-cosmetologie.jpg" alt="Manuel Cosmétologie et Ventes Bella Bay Academy — photo existante inchangée"><span class="status soon">Demander</span><h3>Manuel Cosmétologie · Ventes</h3><p class="muted">Produits, conseils, vente éthique. Format et livraison confirmés avant paiement.</p><p class="price">69 $ CAD</p><a class="ask" href="https://bellabay.ca/demande.html?manuel=cosmetologie-ventes">Demander ce manuel</a></article>
-<article class="card" id="manuel-lot"><img class="photo" src="images/manuel-lot-3.jpg" alt="Lot des 3 manuels Bella Bay Academy — photo existante inchangée"><span class="status soon">Demander</span><h3>Lot des 3 manuels</h3><p class="muted">La bibliothèque complète de l’élève. Prix du lot confirmé par écrit avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?manuel=lot-3">Demander le lot</a></article>
+<article class="card" id="manuel-coiffure"><img class="photo" src="images/manuel-1-coiffure.jpg" alt="Manuel Coiffure Bella Bay Academy — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Manuel Coiffure</h3><p class="muted">Le compagnon du parcours coiffure. Format et livraison confirmés avant paiement.</p><p class="price">89 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Manuel Coiffure" data-price="89" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="manuel-esthetique"><img class="photo" src="images/manuel-2-esthetique.jpg" alt="Manuel Esthétique Bella Bay Academy — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Manuel Esthétique</h3><p class="muted">Visage, ongles, maquillage. Format et livraison confirmés avant paiement.</p><p class="price">89 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Manuel Esthétique" data-price="89" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="manuel-cosmetologie"><img class="photo" src="images/manuel-3-cosmetologie.jpg" alt="Manuel Cosmétologie et Ventes Bella Bay Academy — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Manuel Cosmétologie · Ventes</h3><p class="muted">Produits, conseils, vente éthique. Format et livraison confirmés avant paiement.</p><p class="price">69 $ CAD</p><button type="button" class="ask bb-add-cart" data-name="Manuel Cosmétologie · Ventes" data-price="69" data-confirmed="1">Ajouter au panier</button></article>
+<article class="card" id="manuel-lot"><img class="photo" src="images/manuel-lot-3.jpg" alt="Lot des 3 manuels Bella Bay Academy — photo existante inchangée"><span class="status soon">Ajouter au panier</span><h3>Lot des 3 manuels</h3><p class="muted">La bibliothèque complète de l’élève. Prix du lot confirmé par écrit avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Lot des 3 manuels" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
 </div>
 </div></section>
 
@@ -201,12 +201,12 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 <p class="kicker">Élève · Trousses</p><h2>Ta trousse professionnelle.</h2>
 <p class="muted">Trousses en constitution : contenu, fournisseur, prix livré, délai, retours, droits photo et logo exact confirmés par écrit avant paiement. Aucun accessoire présenté inclus avant confirmation.</p>
 <div class="cards">
-<article class="card" id="trousse-coiffure"><span class="status soon">En constitution</span><h3>Trousse coiffure</h3><p class="muted">Ciseaux, peignes, brosses, pinces, cape, hygiène : liste finale confirmée avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?trousse=coiffure">Demander</a></article>
-<article class="card" id="trousse-esthetique"><span class="status soon">En constitution</span><h3>Trousse esthétique</h3><p class="muted">Pinceaux, soins, serviettes, hygiène : liste finale confirmée avant paiement.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?trousse=esthetique">Demander</a></article>
-<article class="card" id="trousse-coloration"><span class="status soon">En constitution</span><h3>Trousse coloration · décoloration</h3><p class="muted">Bols, pinceaux, protection, produits conformes seulement : liste finale confirmée.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?trousse=coloration">Demander</a></article>
-<article class="card" id="trousse-fantaisie"><span class="status soon">En constitution</span><h3>Trousse couleurs fantaisie</h3><p class="muted">Couleurs et outils créatifs, produits conformes seulement : liste finale confirmée.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?trousse=fantaisie">Demander</a></article>
-<article class="card" id="tablier-bb"><span class="status soon">Demander</span><h3>Tablier logo BB</h3><p class="muted">Logo exact des deux B dans le coquillage, sans déformation, confirmé par écrit avant vente.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=tablier-logo-bb">Demander</a></article>
-<article class="card" id="sac-bb"><span class="status soon">Demander</span><h3>Sac logo BB</h3><p class="muted">Le sac de l’élève reine, logo exact confirmé par écrit avant vente.</p><p class="price">Sur demande</p><a class="ask" href="https://bellabay.ca/demande.html?produit=sac-logo-bb">Demander</a></article>
+<article class="card" id="trousse-coiffure"><span class="status soon">En constitution</span><h3>Trousse coiffure</h3><p class="muted">Ciseaux, peignes, brosses, pinces, cape, hygiène : liste finale confirmée avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Trousse coiffure" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="trousse-esthetique"><span class="status soon">En constitution</span><h3>Trousse esthétique</h3><p class="muted">Pinceaux, soins, serviettes, hygiène : liste finale confirmée avant paiement.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Trousse esthétique" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="trousse-coloration"><span class="status soon">En constitution</span><h3>Trousse coloration · décoloration</h3><p class="muted">Bols, pinceaux, protection, produits conformes seulement : liste finale confirmée.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Trousse coloration · décoloration" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="trousse-fantaisie"><span class="status soon">En constitution</span><h3>Trousse couleurs fantaisie</h3><p class="muted">Couleurs et outils créatifs, produits conformes seulement : liste finale confirmée.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Trousse couleurs fantaisie" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="tablier-bb"><span class="status soon">Ajouter au panier</span><h3>Tablier logo BB</h3><p class="muted">Logo exact des deux B dans le coquillage, sans déformation, confirmé par écrit avant vente.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Tablier logo BB" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
+<article class="card" id="sac-bb"><span class="status soon">Ajouter au panier</span><h3>Sac logo BB</h3><p class="muted">Le sac de l’élève reine, logo exact confirmé par écrit avant vente.</p><p class="price">Prix confirmé avant paiement</p><button type="button" class="ask bb-add-cart" data-name="Sac logo BB" data-price="0" data-confirmed="0">Ajouter au panier</button></article>
 </div>
 </div></section>
 
@@ -239,7 +239,76 @@ footer{background:var(--noir);color:#fff;padding:42px 20px;text-align:center}foo
 
 <footer>
 <p>Bella Bay — Reine de la beauté, ça commence par ici.</p>
-<p><a href="#cliente">Boutique cliente</a> · <a href="#eleve">Boutique élève</a> · <a href="#formations">Formations</a> · <a href="https://bellabay.ca/demande.html">Demande</a></p>
+<p><a href="#cliente">Boutique cliente</a> · <a href="#eleve">Boutique élève</a> · <a href="#formations">Formations</a> · <a href="https://bellabay.ca/demande.html">Contact</a></p>
 </footer>
+
+<style id="bb-cart-style">
+.bb-cart-fab{position:fixed;right:16px;bottom:16px;z-index:9998;border:1px solid #c9a45c;background:linear-gradient(135deg,#f9e8ed,#e8cf98);color:#171014;border-radius:999px;padding:13px 18px;font:700 15px Montserrat,Arial,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.35);cursor:pointer}
+.bb-cart-drawer{position:fixed;inset:0;z-index:9999;display:none}.bb-cart-drawer.open{display:block}
+.bb-cart-backdrop{position:absolute;inset:0;background:rgba(10,5,8,.68)}
+.bb-cart-panel{position:absolute;right:0;top:0;height:100%;width:min(430px,94vw);overflow:auto;background:#fdf2f5;color:#171014;padding:22px;box-sizing:border-box;font-family:Montserrat,Arial,sans-serif;box-shadow:-18px 0 45px rgba(0,0,0,.35)}
+.bb-cart-panel h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;margin:0 44px 8px 0;color:#5b2333}
+.bb-cart-close{position:absolute;right:14px;top:14px;border:1px solid #c9a45c;background:#fff;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+.bb-cart-note{background:#fff;border:1px solid #e8cf98;border-radius:16px;padding:12px;line-height:1.45}
+.bb-cart-item{background:#fff;border:1px solid #ead9df;border-radius:16px;padding:13px;margin:12px 0}
+.bb-cart-item b{display:block;margin-bottom:5px}.bb-cart-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.bb-cart-row button{border:1px solid #c9a45c;background:#f9e8ed;border-radius:999px;min-width:36px;height:36px;cursor:pointer;font-weight:700}
+.bb-cart-remove{margin-left:auto;color:#7a1f35}.bb-cart-total{font-size:19px;font-weight:800;margin:18px 0 6px}
+.bb-add-cart{cursor:pointer}.bb-cart-toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:10000;background:#171014;color:#fdf2f5;border:1px solid #c9a45c;border-radius:999px;padding:11px 17px;font:700 14px Montserrat,Arial,sans-serif;display:none;max-width:90vw;text-align:center}
+@media(max-width:640px){.bb-cart-fab{right:10px;bottom:10px;padding:12px 15px}.bb-cart-panel{width:100vw}}
+</style>
+<button type="button" class="bb-cart-fab" id="bb-cart-open" aria-haspopup="dialog">Panier · <span id="bb-cart-count">0</span></button>
+<div class="bb-cart-toast" id="bb-cart-toast" role="status" aria-live="polite"></div>
+<div class="bb-cart-drawer" id="bb-cart-drawer" role="dialog" aria-modal="true" aria-labelledby="bb-cart-title">
+<div class="bb-cart-backdrop" data-bb-cart-close></div>
+<aside class="bb-cart-panel">
+<button type="button" class="bb-cart-close" data-bb-cart-close aria-label="Fermer le panier">×</button>
+<h2 id="bb-cart-title">Ton panier Bella Bay</h2>
+<p class="bb-cart-note"><strong>Aucun paiement pris maintenant.</strong> Pour les produits non confirmés, le prix et la disponibilité seront confirmés par écrit avant paiement. Le total estimé inclut seulement les prix affichés et confirmés.</p>
+<div id="bb-cart-items"></div>
+<p class="bb-cart-total" id="bb-cart-total">Total estimé : 0,00 $ CAD</p>
+<p id="bb-cart-pending"></p>
+<button type="button" class="bb-cart-fab" style="position:static;width:100%" disabled aria-disabled="true">Paiement après confirmation écrite</button>
+</aside></div>
+<script id="bb-cart-script">
+(function(){
+var KEY='bellaBayCartV1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+var cart=load();
+var drawer=document.getElementById('bb-cart-drawer'),items=document.getElementById('bb-cart-items'),count=document.getElementById('bb-cart-count'),totalEl=document.getElementById('bb-cart-total'),pending=document.getElementById('bb-cart-pending'),toast=document.getElementById('bb-cart-toast');
+function money(n){return n.toLocaleString('fr-CA',{style:'currency',currency:'CAD'})}
+function render(){
+ var qty=cart.reduce(function(a,i){return a+i.qty},0);count.textContent=qty;
+ if(!cart.length){items.innerHTML='<p>Ton panier est vide pour le moment.</p>'}
+ else items.innerHTML=cart.map(function(i,idx){
+  var price=i.confirmed?money(i.price)+' CAD':'Prix et disponibilité confirmés par écrit avant paiement';
+  return '<div class="bb-cart-item"><b>'+i.name+'</b><span>'+price+'</span><div class="bb-cart-row"><button type="button" data-dec="'+idx+'" aria-label="Diminuer">−</button><strong>'+i.qty+'</strong><button type="button" data-inc="'+idx+'" aria-label="Augmenter">+</button><button type="button" class="bb-cart-remove" data-remove="'+idx+'">Retirer</button></div></div>';
+ }).join('');
+ var total=cart.reduce(function(a,i){return a+(i.confirmed?i.price*i.qty:0)},0);
+ var unconfirmed=cart.filter(function(i){return !i.confirmed}).length;
+ totalEl.textContent='Total estimé (prix confirmés seulement) : '+money(total);
+ pending.textContent=unconfirmed?unconfirmed+' article(s) en attente de confirmation écrite du prix et de la disponibilité avant paiement.':'';
+ save(cart);
+}
+function open(){drawer.classList.add('open')}function close(){drawer.classList.remove('open')}
+document.getElementById('bb-cart-open').addEventListener('click',open);
+drawer.addEventListener('click',function(e){
+ if(e.target.hasAttribute('data-bb-cart-close'))close();
+ var inc=e.target.getAttribute('data-inc'),dec=e.target.getAttribute('data-dec'),rem=e.target.getAttribute('data-remove');
+ if(inc!==null){cart[+inc].qty++;render()} if(dec!==null){cart[+dec].qty--;if(cart[+dec].qty<1)cart.splice(+dec,1);render()} if(rem!==null){cart.splice(+rem,1);render()}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.querySelectorAll('[data-bb-open-cart]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open()})});
+document.querySelectorAll('.bb-add-cart').forEach(function(btn){btn.addEventListener('click',function(){
+ var name=btn.getAttribute('data-name'),price=parseFloat(btn.getAttribute('data-price')||'0'),confirmed=btn.getAttribute('data-confirmed')==='1';
+ var found=cart.find(function(i){return i.name===name&&i.price===price&&i.confirmed===confirmed});
+ if(found)found.qty++;else cart.push({name:name,price:price,confirmed:confirmed,qty:1});
+ render();toast.textContent='Ajouté au panier : '+name;toast.style.display='block';setTimeout(function(){toast.style.display='none'},2200);
+})});
+render();
+})();
+</script>
+
 </body>
 </html>
