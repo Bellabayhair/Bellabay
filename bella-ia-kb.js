@@ -5294,3 +5294,38 @@ var BB_AI_KB = [
   }
 
 ];
+/* Ajout 2026-12-14 — questions courantes : carte-cadeau, paiement, service client. Ajout seulement, sans retrait, structure préservée. */
+BB_AI_KB.push(
+  {
+    "k": ["carte", "cartes", "cadeau", "cadeaux", "certificat", "certificats", "carte cadeau", "certificat cadeau", "carte-cadeau", "certificat-cadeau", "gift", "card", "certificate", "montant", "montants", "suggeres", "50", "100", "200", "libre", "offrir", "acheter", "achat", "pdf", "numerote"],
+    "a": {
+      "fr": "Oui, Bella Bay offre un certificat-cadeau (carte-cadeau) sur bellabay.ca/certificat-cadeau.html. Choisis un montant suggéré de 50 $, 100 $ ou 200 $, ou inscris le montant libre de ton choix en dollars canadiens. Le certificat-cadeau n'a pas de date d'expiration. Après confirmation du paiement, le PDF numéroté est préparé et envoyé manuellement.",
+      "en": "Yes, Bella Bay offers a gift certificate (gift card) at bellabay.ca/certificat-cadeau.html. Choose a suggested amount of $50, $100 or $200, or enter the free amount of your choice in Canadian dollars. The gift certificate has no expiry date. After payment confirmation, the numbered PDF is prepared and sent manually."
+    },
+    "p": []
+  },
+  {
+    "k": ["certificat", "certificats", "carte", "cadeau", "certificat cadeau", "carte cadeau", "expiration", "expire", "expirer", "validite", "utiliser", "utilisation", "redeem", "solde", "balance", "reste", "presenter", "numero", "reservation", "expiry", "valid"],
+    "a": {
+      "fr": "Le certificat-cadeau Bella Bay n'a pas de date d'expiration. Pour l'utiliser, présente son numéro lors de la réservation ou écris à bellabay.coiffure@gmail.com avec le numéro du certificat; le solde restant est vérifié manuellement.",
+      "en": "The Bella Bay gift certificate has no expiry date. To use it, present its number when booking or write to bellabay.coiffure@gmail.com with the certificate number; the remaining balance is checked manually."
+    },
+    "p": []
+  },
+  {
+    "k": ["paiement", "paiements", "payer", "payez", "acceptez", "acceptes", "accepte", "modes", "mode", "moyens", "moyen", "modes de paiement", "mastercard", "visa", "debit", "paypal", "credit", "carte", "cartes", "comment", "payment", "pay", "accepted", "methods", "method"],
+    "a": {
+      "fr": "Les modes de paiement acceptés sont Mastercard, Visa, la carte de débit et PayPal, en dollars canadiens. Tu peux donc payer par Mastercard, Visa, débit ou PayPal.",
+      "en": "Accepted payment methods are Mastercard, Visa, debit card and PayPal, in Canadian dollars. You can pay by Mastercard, Visa, debit or PayPal."
+    },
+    "p": []
+  },
+  {
+    "k": ["service", "services", "client", "clients", "clientele", "service client", "service client humain", "humain", "humaine", "humains", "courriel", "courriels", "courriel seulement", "email", "whatsapp", "joindre", "contacter", "contact", "aide", "support", "heures", "heure", "horaire", "horaires", "disponible", "disponibilite", "24", "parler", "personne", "customer", "human", "only", "reach", "help"],
+    "a": {
+      "fr": "Le service client humain Bella Bay est disponible 24 h sur 24, par courriel seulement : bellabay.coiffure@gmail.com. Le service client ne se fait pas par WhatsApp.",
+      "en": "Bella Bay human customer service is available 24 hours a day, by email only: bellabay.coiffure@gmail.com. Customer service is not provided through WhatsApp."
+    },
+    "p": []
+  }
+);
