@@ -40,6 +40,9 @@ label{font-weight:700;display:block;margin-top:14px}input{width:100%;padding:13p
 <h2>Préparer ma demande</h2>
 <label for="montant">Montant libre ($ CA)</label>
 <input id="montant" type="number" min="1" step="1" inputmode="decimal" placeholder="Ex. 100">
+<p class="small">Montants suggérés : <button type="button" class="btn alt" onclick="var c=document.getElementById('montant');c.value=50;c.dispatchEvent(new Event('input'))">50 $</button> <button type="button" class="btn alt" onclick="var c=document.getElementById('montant');c.value=100;c.dispatchEvent(new Event('input'))">100 $</button> <button type="button" class="btn alt" onclick="var c=document.getElementById('montant');c.value=200;c.dispatchEvent(new Event('input'))">200 $</button></p>
+<p class="small">Ou conservez le montant libre : inscrivez le montant de votre choix dans le champ ci-dessus.</p>
+  
 <label for="pour">Pour (nom de la personne)</label>
 <input id="pour" type="text" autocomplete="off" placeholder="Nom du destinataire">
 <label for="de">De la part de</label>
