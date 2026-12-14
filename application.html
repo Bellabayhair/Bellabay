@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger l'application Bella Bay</title>
+<meta name="description" content="Installez l'application officielle Bella Bay : boutique, Academy, manuels et coffrets, toujours à jour sur votre téléphone.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#0d0d0d;color:#f7e8ee;text-align:center;padding:32px 18px 48px}
+  .logo{width:170px;height:170px;border-radius:36px;box-shadow:0 10px 40px rgba(255,77,166,.35)}
+  h1{font-size:30px;margin:22px 0 6px;color:#ffd9e8}
+  p{max-width:520px;margin:10px auto;line-height:1.55;color:#e8cfda;font-size:16px}
+  .btn{display:inline-block;margin:20px 6px 6px;padding:16px 30px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff4da6,#d4af37);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit}
+  .btn:active{transform:scale(.98)}
+  .carte{max-width:520px;margin:22px auto 0;background:#1a1216;border:1px solid #4a2b3a;border-radius:18px;padding:18px;text-align:left}
+  .carte h2{margin:0 0 8px;font-size:19px;color:#ffd9e8}
+  .carte li{margin:6px 0;line-height:1.5;color:#e8cfda}
+  .petit{font-size:13px;color:#b79aa7}
+  a{color:#ff8fc0}
+</style>
+</head>
+<body>
+  <img class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay">
+  <h1>L'application Bella Bay</h1>
+  <p>La boutique, l'Academy, les manuels et les coffrets, directement sur votre téléphone. L'application se met à jour toute seule : vous avez toujours la dernière version.</p>
+
+  <button class="btn" id="bb-install" hidden>📲 Télécharger l'application</button>
+  <p id="bb-etat" class="petit"></p>
+
+  <div class="carte" id="bb-ios" hidden>
+    <h2>Sur iPhone ou iPad (Safari)</h2>
+    <ol>
+      <li>Touchez le bouton <strong>Partager</strong> en bas de Safari.</li>
+      <li>Choisissez <strong>« Sur l'écran d'accueil »</strong>.</li>
+      <li>Touchez <strong>Ajouter</strong> : l'icône Bella Bay apparaît sur votre écran.</li>
+    </ol>
+  </div>
+
+  <div class="carte" id="bb-android" hidden>
+    <h2>Sur Android (Chrome)</h2>
+    <ol>
+      <li>Touchez le bouton <strong>Télécharger l'application</strong> ci-dessus.</li>
+      <li>Confirmez <strong>Installer</strong>.</li>
+      <li>L'icône Bella Bay apparaît sur votre écran d'accueil.</li>
+    </ol>
+  </div>
+
+  <div class="carte">
+    <h2>Mises à jour et suivi</h2>
+    <ul>
+      <li>Mises à jour automatiques à chaque ouverture, rien à réinstaller.</li>
+      <li>Même boutique, mêmes prix et même paiement sécurisé que sur bellabay.ca.</li>
+      <li>Une question ? WhatsApp 514-582-2856 · bellabay.coiffure@gmail.com</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:26px"><a href="/">← Retour à la boutique bellabay.ca</a></p>
+
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      reg.update();
+      reg.addEventListener('updatefound', function(){
+        var nouveau = reg.installing;
+        if (!nouveau) return;
+        nouveau.addEventListener('statechange', function(){
+          if (nouveau.state === 'installed' && navigator.serviceWorker.controller) {
+            nouveau.postMessage('SKIP_WAITING');
+          }
+        });
+      });
+    }).catch(function(){});
+  }
+  var btn = document.getElementById('bb-install');
+  var etat = document.getElementById('bb-etat');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if (standalone) {
+    etat.textContent = '✅ Vous utilisez déjà l\'application Bella Bay. Merci !';
+    return;
+  }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) document.getElementById('bb-ios').hidden = false;
+  else document.getElementById('bb-android').hidden = false;
+
+  var promptDiffere = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    promptDiffere = e;
+    btn.hidden = false;
+  });
+  btn.addEventListener('click', function(){
+    if (!promptDiffere) return;
+    promptDiffere.prompt();
+    promptDiffere.userChoice.then(function(choix){
+      if (choix.outcome === 'accepted') {
+        btn.hidden = true;
+        etat.textContent = '✅ Installation en cours, bienvenue chez Bella Bay !';
+      }
+      promptDiffere = null;
+    });
+  });
+  window.addEventListener('appinstalled', function(){
+    btn.hidden = true;
+    etat.textContent = '✅ Application installée. Retrouvez Bella Bay sur votre écran d\'accueil !';
+  });
+})();
+</script>
+</body>
+</html>
