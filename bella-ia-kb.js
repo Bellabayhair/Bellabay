@@ -3846,8 +3846,8 @@ var BB_AI_KB = [
       "etoiles"
     ],
     "a": {
-      "fr": "Nos clientes nous donnent 5,0 sur 5 sur Google : Amanda recommande nos balayages et extensions, Candy adore son blond, Elena parle d'un service haut de gamme, et Alain T nous a laissé 5 étoiles. Merci à elles pour leur confiance.",
-      "en": "Our clients give us 5.0 out of 5 on Google: Amanda recommends our balayage and extensions, Candy loves her blond, Elena calls it high-end service, and Alain T left us 5 stars. Thank you to them for their trust."
+      "fr": "Nous ne publions pas de note ni de témoignage que nous ne pouvons pas vérifier. Si tu veux partager ton expérience Bella Bay, écris-nous à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 — avec ton accord, nous pourrons la publier telle quelle.",
+      "en": "We do not publish any rating or testimonial we cannot verify. If you would like to share your Bella Bay experience, write to us at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 — with your permission, we can publish it as written."
     },
     "p": []
   },
@@ -4178,8 +4178,8 @@ var BB_AI_KB = [
       "ferme"
     ],
     "a": {
-      "fr": "La boutique en ligne bellabay.ca est ouverte 24 h/24, tous les jours. Pour les services à domicile, écris-nous en chat avec tes disponibilités et nous te confirmerons par courriel.",
-      "en": "The online shop bellabay.ca is open 24 hours a day, every day. For home services, write to us in the chat with your availability and we will confirm by email."
+      "fr": "La boutique en ligne bellabay.ca et Bella IA, notre assistante virtuelle automatisée, sont accessibles en tout temps. Le service humain répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable. Pour les services à domicile, écris-nous en chat avec tes disponibilités et nous te confirmerons par courriel pendant ces heures.",
+      "en": "The bellabay.ca online shop and Bella IA, our automated virtual assistant, are available at all times. Human service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), closed Sunday, within 1 business day. For home services, write to us in the chat with your availability and we will confirm by email during those hours."
     },
     "p": []
   },
@@ -4238,8 +4238,8 @@ var BB_AI_KB = [
       "aide"
     ],
     "a": {
-      "fr": "Bonjour et bienvenue chez Bella Bay ! Je suis Bella IA, ta conseillère beauté. Dis-moi ce que tu cherches — extensions, soins, maquillage, cils, ongles, bijoux ou un coffret cadeau — et je te guide avec plaisir.",
-      "en": "Hello and welcome to Bella Bay! I am Bella IA, your beauty advisor. Tell me what you are looking for — extensions, care, makeup, lashes, nails, jewellery or a gift set — and I will gladly guide you."
+      "fr": "Bonjour et bienvenue chez Bella Bay ! Je suis Bella IA, ta conseillère beauté. Dis-moi ce que tu cherches — extensions, soins, maquillage, cils, ongles, bijoux ou un coffret cadeau — et quel est ton budget approximatif, et je te propose des produits adaptés, avec les vrais prix.",
+      "en": "Hello and welcome to Bella Bay! I am Bella IA, your beauty advisor. Tell me what you are looking for — extensions, care, makeup, lashes, nails, jewellery or a gift set — and your approximate budget, and I will suggest matching products at their real prices."
     },
     "p": []
   },
@@ -4252,8 +4252,8 @@ var BB_AI_KB = [
       "bravo"
     ],
     "a": {
-      "fr": "Avec grand plaisir ! N'hésite pas si tu as une autre question sur nos produits, nos services ou ta commande. Belle journée de la part de toute l'équipe Bella Bay.",
-      "en": "With great pleasure! Don't hesitate if you have another question about our products, services or your order. Have a lovely day from the whole Bella Bay team."
+      "fr": "Avec grand plaisir ! N'hésite pas si tu as une autre question sur nos produits, nos services ou ta commande. Belle journée de la part de Bella Bay.",
+      "en": "With great pleasure! Don't hesitate if you have another question about our products, services or your order. Have a lovely day from Bella Bay."
     },
     "p": []
   },
@@ -4266,8 +4266,8 @@ var BB_AI_KB = [
       "parler"
     ],
     "a": {
-      "fr": "Je suis Bella IA, l'assistante virtuelle de Bella Bay. Pour parler à une vraie personne, écris-nous à bellabay.coiffure@gmail.com ou en chat : Miraa et son équipe te répondront avec plaisir.",
-      "en": "I am Bella IA, Bella Bay's virtual assistant. To speak to a real person, write to us at bellabay.coiffure@gmail.com or in the chat: Miraa and her team will gladly reply."
+      "fr": "Je suis Bella IA, l'assistante virtuelle automatisée de Bella Bay, disponible en tout temps. Pour parler à une vraie personne, écris-nous à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 : réponse humaine du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), sous 1 jour ouvrable.",
+      "en": "I am Bella IA, Bella Bay's automated virtual assistant, available at all times. To speak to a real person, write to us at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856: human replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), within 1 business day."
     },
     "p": []
   },
@@ -5104,8 +5104,8 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Certification interne Bella Bay Academy. Bella Bay Academy délivre une attestation interne. Formation complète : 21 modules vidéo, 3 manuels, trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires, techniques inspirées de l'Europe, vision internationale (Italie, Dubaï, défilés de mode). Pour une reconnaissance officielle au Québec, la RAC ou la RCMO permet de faire reconnaître vos compétences après la formation. Tous les détails sur bellabay.ca/academie.html.",
-      "en": "Internal Bella Bay Academy certification. Bella Bay Academy issues an internal attestation. Complete training: 21 video modules, 3 manuals, complete kit — hair, esthetics, makeup, nails and hair extensions, techniques inspired by Europe, international vision (Italy, Dubai, fashion shows). For official recognition in Québec, RAC or RCMO lets you have your skills recognized after the training. Full details at bellabay.ca/academie.html."
+      "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Formation complète : 21 modules vidéo, 3 manuels, trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required. Complete training: 21 video modules, 3 manuals, complete kit — hair, esthetics, makeup, nails and hair extensions. Full details at bellabay.ca/academie.html."
     },
     "p": []
   },
@@ -5120,8 +5120,8 @@ var BB_AI_KB = [
       "prix"
     ],
     "a": {
-      "fr": "Nos 3 manuels Bella Bay Academy sont vendus en PDF : Manuel 1 Coiffure 89 $, Manuel 2 Esthétique 89 $, Manuel 3 Cosmétologie, vente et gestion 69 $, lot des 3 manuels 229 $ (au lieu de 247 $ séparément — économie de 18 $). Ajoute le manuel au panier sur bellabay.ca/academie.html, paie par PayPal, et les liens PDF s'affichent après le paiement et sont envoyés par courriel après confirmation du paiement. Tu peux aussi commander par courriel. Le code BELLA ne s'applique pas aux manuels PDF.",
-      "en": "Our 3 Bella Bay Academy manuals are sold as PDFs: Manual 1 Hairdressing $89, Manual 2 Aesthetics $89, Manual 3 Cosmetology, Sales and Management $69, bundle of all 3 manuals $229 (instead of $247 separately — you save $18). Add the manual to the basket at bellabay.ca/academie.html, pay by PayPal, and the PDF links are shown after payment and emailed to you after payment confirmation. You can also order by email. The BELLA code does not apply to PDF manuals."
+      "fr": "Nos 4 tomes Bella Bay Academy sont vendus en PDF : Tome 1 Coiffure 89 $, Tome 2 Esthétique 89 $, Tome 3 Cosmétologie 69 $, Tome 4 Gestion 69 $, lot des 3 premiers tomes 229 $, lot des 4 tomes 289 $. Ajoute le manuel au panier sur bellabay.ca/academie.html, paie par PayPal, et les liens PDF s'affichent après le paiement et sont envoyés par courriel après confirmation du paiement. Tu peux aussi commander par courriel. Le code BELLA ne s'applique pas aux manuels PDF.",
+      "en": "Our 4 Bella Bay Academy volumes are sold as PDFs: Volume 1 Hairdressing $89, Volume 2 Aesthetics $89, Volume 3 Cosmetology $69, Volume 4 Management $69, bundle of the first 3 volumes $229, bundle of all 4 volumes $289. Add the manual to the basket at bellabay.ca/academie.html, pay by PayPal, and the PDF links are shown after payment and emailed to you after payment confirmation. You can also order by email. The BELLA code does not apply to PDF manuals."
     },
     "p": []
   },
@@ -5135,8 +5135,8 @@ var BB_AI_KB = [
       "programme"
     ],
     "a": {
-      "fr": "Le lot des 3 manuels coûte 229 $ (au lieu de 247 $ séparément — économie de 18 $) : Manuel 1 Coiffure 89 $, Manuel 2 Esthétique 89 $, Manuel 3 Cosmétologie, vente et gestion 69 $, chacun en PDF (français, anglais, italien). Ajoute le lot au panier sur bellabay.ca/academie.html ou commande-le par courriel, paiement par PayPal, liens PDF envoyés par courriel après confirmation du paiement.",
-      "en": "The bundle of all 3 manuals costs $229 (instead of $247 separately — you save $18): Manual 1 Hairdressing $89, Manual 2 Aesthetics $89, Manual 3 Cosmetology, Sales and Management $69, each as a PDF (French, English, Italian). Add the bundle to the basket at bellabay.ca/academie.html or order it by email, pay by PayPal, PDF links emailed after payment confirmation."
+      "fr": "Le lot des 3 premiers tomes coûte 229 $ et le lot des 4 tomes 289 $ : Tome 1 Coiffure 89 $, Tome 2 Esthétique 89 $, Tome 3 Cosmétologie 69 $, Tome 4 Gestion 69 $, chacun en PDF (français, anglais, italien). Ajoute le lot au panier sur bellabay.ca/academie.html ou commande-le par courriel, paiement par PayPal, liens PDF envoyés par courriel après confirmation du paiement.",
+      "en": "The bundle of the first 3 volumes costs $229 and the bundle of all 4 volumes $289: Volume 1 Hairdressing $89, Volume 2 Aesthetics $89, Volume 3 Cosmetology $69, Volume 4 Management $69, each as a PDF (French, English, Italian). Add the bundle to the basket at bellabay.ca/academie.html or order it by email, pay by PayPal, PDF links emailed after payment confirmation."
     },
     "p": []
   },
@@ -5196,8 +5196,8 @@ var BB_AI_KB = [
       "commence"
     ],
     "a": {
-      "fr": "Pour l'instant, l'inscription à Bella Bay Academy se fait par manifestation d'intérêt : écris-nous depuis bellabay.ca/academie.html en indiquant le code du cours qui t'intéresse (par exemple BBA-COI-101). Aucune date de cohorte n'est annoncée pour le moment, et aucun paiement de frais de scolarité n'est accepté tant que la grille des tarifs de formation n'est pas publiée. Les frais de scolarité seront définis par la fondatrice.",
-      "en": "For now, enrolment at Bella Bay Academy is by expressing interest: write to us from bellabay.ca/academie.html with the code of the course you want (for example BBA-COI-101). No cohort dates are announced yet, and no tuition payment is accepted until the tuition fee schedule is published. Tuition fees will be set by the founder."
+      "fr": "La grille des tarifs Bella Bay Academy est publiée sur bellabay.ca/academie.html : programme complet (Coiffure + Esthétique + Maquillage, 500 h, 9 mois, trousse complète et 3 manuels inclus) 10 000 $; Coiffure seule 4 500 $; Esthétique seule 3 500 $; Maquillage seul 2 500 $ (trousse de base incluse). Paiement en versements possible : complet 2 000 $ + 4 × 2 000 $; Coiffure 1 500 $ + 2 × 1 500 $; Esthétique 1 500 $ + 2 000 $; Maquillage 1 000 $ + 1 500 $, par PayPal. L'accès reste ouvert tant que les versements sont à jour; un versement manqué bloque l'accès jusqu'au paiement, et l'attestation interne est délivrée une fois le paiement complété. Pour t'inscrire, écris-nous depuis bellabay.ca/academie.html, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 : les modalités sont confirmées par écrit avant tout engagement financier. Petit fournisseur : aucune TPS ni TVQ facturée pour l'instant.",
+      "en": "The Bella Bay Academy fee schedule is published at bellabay.ca/academie.html: complete programme (Hairdressing + Aesthetics + Makeup, 500 h, 9 months, complete kit and 3 manuals included) $10,000; Hairdressing alone $4,500; Aesthetics alone $3,500; Makeup alone $2,500 (base kit included). Instalments are available: complete $2,000 + 4 × $2,000; Hairdressing $1,500 + 2 × $1,500; Aesthetics $1,500 + $2,000; Makeup $1,000 + $1,500, by PayPal. Access stays open while instalments are up to date; a missed instalment blocks access until payment, and the internal attestation is issued once payment is complete. To enrol, write to us from bellabay.ca/academie.html, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856: terms are confirmed in writing before any financial commitment. Small supplier: no GST or QST charged for now."
     },
     "p": []
   },
@@ -5323,8 +5323,25 @@ BB_AI_KB.push(
   {
     "k": ["service", "services", "client", "clients", "clientele", "service client", "service client humain", "humain", "humaine", "humains", "courriel", "courriels", "courriel seulement", "email", "whatsapp", "joindre", "contacter", "contact", "aide", "support", "heures", "heure", "horaire", "horaires", "disponible", "disponibilite", "24", "parler", "personne", "customer", "human", "only", "reach", "help"],
     "a": {
-      "fr": "Le service client humain Bella Bay est disponible 24 h sur 24, par courriel seulement : bellabay.coiffure@gmail.com. Le service client ne se fait pas par WhatsApp.",
-      "en": "Bella Bay human customer service is available 24 hours a day, by email only: bellabay.coiffure@gmail.com. Customer service is not provided through WhatsApp."
+      "fr": "Le service client humain Bella Bay répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. En dehors de ces heures, Bella IA, notre assistante virtuelle automatisée, prend tes demandes en tout temps sur bellabay.ca — ce n'est pas un service humain 24 h/24.",
+      "en": "Bella Bay human customer service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. Outside those hours, Bella IA, our automated virtual assistant, takes your requests at all times on bellabay.ca — it is not 24-hour human service."
+    },
+    "p": []
+  }
+,
+  {
+    "k": ["academy", "video", "videos", "module", "modules", "997", "69", "formation video", "cours video", "youtube", "verrouille"],
+    "a": {
+      "fr": "La formation vidéo Bella Bay Academy (21 modules) est en accès verrouillé sur bellabay.ca/academie.html : programme vidéo complet 997 $ ou module individuel 69 $, paiement par PayPal. Après confirmation du paiement, les liens privés des vidéos te sont envoyés par courriel — il n'y a pas de déblocage automatique instantané. Le code BELLA ne s'applique pas aux vidéos. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.",
+      "en": "Bella Bay Academy video training (21 modules) is locked-access at bellabay.ca/academie.html: complete video programme $997 or individual module $69, paid by PayPal. After payment confirmation, the private video links are emailed to you — there is no instant automatic unlocking. The BELLA code does not apply to videos. This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required."
+    },
+    "p": []
+  },
+  {
+    "k": ["budget", "conseil", "conseille", "recommande", "recommandation", "quoi acheter", "aide choix", "choisir", "prix"],
+    "a": {
+      "fr": "Avec plaisir ! Pour te conseiller juste, dis-moi : 1) ce que tu cherches (cheveux, visage, maquillage, cils, ongles, bijoux, coffret), 2) ton budget approximatif en dollars canadiens, 3) pour toi ou à offrir. Je te proposerai des produits du vrai catalogue Bella Bay dans ton budget, avec leurs prix réels, et je peux te proposer un ensemble assorti. Code BELLA : -10 % sur le panier boutique.",
+      "en": "With pleasure! To advise you well, tell me: 1) what you are looking for (hair, face, makeup, lashes, nails, jewellery, gift set), 2) your approximate budget in Canadian dollars, 3) for yourself or as a gift. I will suggest real Bella Bay catalogue products within your budget, at their real prices, and I can propose a matching set. BELLA code: 10% off the shop basket."
     },
     "p": []
   }

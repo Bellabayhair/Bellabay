@@ -41,7 +41,7 @@
     /* ---------- Textes FR / EN ---------- */
     var TXT = {
         fr: {
-            pinkyHello: 'Bonjour, je suis Bella IA. Pour ta sécurité, ne clique jamais sur un lien suspect et ne donne jamais ton mot de passe ni tes informations de paiement.',
+            pinkyHello: 'Bonjour, je suis Pinky, la gardienne de sécurité de Bella Bay. Pour ta sécurité, ne clique jamais sur un lien suspect et ne donne jamais ton mot de passe ni tes informations de paiement.',
             pinkyWatch: 'Surveillance active',
             pinkyLinksOk: 'liens officiels vérifiés',
             pinkyNoAlert: 'aucune alerte aujourd’hui',
@@ -73,7 +73,7 @@
             matchAdd: '+ Panier'
         },
         en: {
-            pinkyHello: 'Hello, I’m Bella IA. For your safety, never click a suspicious link and never share your password or payment details.',
+            pinkyHello: 'Hello, I’m Pinky, Bella Bay’s security guardian. For your safety, never click a suspicious link and never share your password or payment details.',
             pinkyWatch: 'Watch active',
             pinkyLinksOk: 'official links checked',
             pinkyNoAlert: 'no alert today',
@@ -326,7 +326,7 @@
 
     /* ==========================================================================
        2. BEAUTY MATCH — questionnaire (style, produits, budget, accessoires,
-       pays) + selection dans le VRAI catalogue (243 produits, prix reels).
+       pays) + selection dans le VRAI catalogue (catalogue reel, prix reels).
        Livraison mondiale : tous les produits sont proposes partout, avec la
        note de livraison du pays choisi (section Livraison internationale).
        ========================================================================== */
