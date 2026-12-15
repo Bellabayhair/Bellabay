@@ -5573,5 +5573,18 @@ BB_AI_KB.push(
     "en": "Change of mind: you have 14 days after delivery to let us know, item unused, unworn, in its original packaging; you receive store credit for the same amount, and return shipping is at your expense. Damaged, defective or not-as-ordered item: write to us first at bellabay.coiffure@gmail.com or WhatsApp 514-582-2856 with a photo and your PayPal order number, before any return; exchange, full credit or refund, your choice. Earrings and personalized items: final sale. Details: bellabay.ca/retours.html"
   },
   "p": []
-}
+},
+  {
+    "k": [
+      "combien de produits",
+      "nombre de produits",
+      "catalogue",
+      "how many products"
+    ],
+    "a": {
+      "fr": "Le catalogue Bella Bay évolue continuellement, sans limite fixe : au dernier inventaire du 15 décembre 2026, il comptait 254 produits achetables en ligne, plus 5 outils professionnels sur demande et 2 appareils bientôt disponible en attente de confirmation du fournisseur. De nouveaux produits s'ajoutent régulièrement, notamment en esthétique, spa, ongles et beauté. Le catalogue actuel et à jour est toujours sur bellabay.ca — dis-moi ce que tu cherches et ton budget, je te propose les produits adaptés avec leurs vrais prix. 💗",
+      "en": "The Bella Bay catalogue keeps growing, with no fixed limit: at the last inventory on December 15, 2026, it had 254 products available to buy online, plus 5 professional tools on request and 2 devices coming soon pending supplier confirmation. New products are added regularly, including aesthetics, spa, nails and beauty. The current, up-to-date catalogue is always at bellabay.ca — tell me what you are looking for and your budget, and I will suggest matching products at their real prices. 💗"
+    },
+    "p": []
+  }
 );
