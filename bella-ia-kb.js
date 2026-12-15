@@ -1,4 +1,4 @@
-/* Lot 7 (2026-12-06) — fusion : base 300 entrées du commit 8ae3cbd + entrée taxes du Lot 5 (TPS/TVQ), corrections #203 (EN 7->9 jeux), #293 (superlatif 28 pouces retiré), #291 (51->58 coffrets), contact #250 sans la phrase « Le plus rapide » (décision parent en attente ; mot-clé conservé). */
+/* Bella IA KB corrigée 2026-12-15 — 334 entrées (base 333 + entrée emploi garanti), 11 réponses fausses corrigées après re-test. */
 var BB_AI_KB = [
   {
     "k": [
@@ -1746,7 +1746,7 @@ var BB_AI_KB = [
       "bb-coffret-yeux-glamour"
     ]
   },
-    {
+  {
     "k": [
       "maquillage",
       "teint",
@@ -1769,12 +1769,12 @@ var BB_AI_KB = [
       "maquillage",
       "levres",
       "coffret",
-      "cadeau"
-    ,
+      "cadeau",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
       "fr": "Pour les amoureuses des lèvres, nos Coffrets Lèvres et Lèvres Luxe réunissent rouges, gloss et crayons en harmonie. Un beau cadeau à offrir ou à s'offrir. Découvre {{p:bb-coffret-levres}} et {{p:bb-coffret-levres-luxe}}.",
       "en": "For lip lovers, our Lip Sets and Luxe Lip Sets bring together lipsticks, glosses and liners in harmony. A lovely gift to give or to treat yourself. Discover {{p:bb-coffret-levres}} and {{p:bb-coffret-levres-luxe}}."
@@ -2614,12 +2614,12 @@ var BB_AI_KB = [
       "savons",
       "fleurs",
       "cadeau",
-      "corps"
-    ,
+      "corps",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
       "fr": "Notre Coffret Savons Fleurs réunit nos savons naturels dans un bel écrin : un cadeau doux et parfumé, parfait pour offrir. Découvre {{p:bb-coffret-savons-fleurs}}.",
       "en": "Our Flower Soaps Set gathers our natural soaps in a beautiful case: a soft, fragrant gift, perfect for giving. Discover {{p:bb-coffret-savons-fleurs}}."
@@ -2894,12 +2894,12 @@ var BB_AI_KB = [
       "coffret",
       "cadeau",
       "offrir",
-      "parure"
-    ,
+      "parure",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
       "fr": "Nos coffrets bijoux sont de beaux cadeaux : Coffret Bijoux Coquillage, Coffret Bijoux Perle, Coffret Bijoux Doré, Coffret Parure Complète et Coffret Bijoux Cadeau. Découvre {{p:bb-coffret-bijoux-coquillage}} et {{p:bb-coffret-bijoux-perle}}.",
       "en": "Our jewellery sets make beautiful gifts: Seashell Jewellery Set, Pearl Jewellery Set, Golden Jewellery Set, Complete Parure Set and Jewellery Gift Set. Discover {{p:bb-coffret-bijoux-coquillage}} and {{p:bb-coffret-bijoux-perle}}."
@@ -3104,7 +3104,7 @@ var BB_AI_KB = [
       "bb-coffret-trio"
     ]
   },
-    {
+  {
     "k": [
       "coffret",
       "trio",
@@ -3164,12 +3164,12 @@ var BB_AI_KB = [
       "fete",
       "meres",
       "maman",
-      "mothers"
-    ,
+      "mothers",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
       "fr": "Pour la Fête des Mères, notre Coffret Fête des Mères est le cadeau parfait pour dire merci avec élégance. Découvre {{p:bb-coffret-fete-des-meres}}.",
       "en": "For Mother's Day, our Mother's Day Set is the perfect gift to say thank you with elegance. Discover {{p:bb-coffret-fete-des-meres}}."
@@ -3184,12 +3184,12 @@ var BB_AI_KB = [
       "saint",
       "valentin",
       "amour",
-      "couple"
-    ,
+      "couple",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
       "fr": "Pour la Saint-Valentin, notre Coffret Saint-Valentin est un cadeau romantique et élégant, parfait pour célébrer l'amour. Découvre {{p:bb-coffret-saint-valentin}}.",
       "en": "For Valentine's Day, our Valentine's Day Set is a romantic, elegant gift, perfect to celebrate love. Discover {{p:bb-coffret-saint-valentin}}."
@@ -3204,12 +3204,12 @@ var BB_AI_KB = [
       "anniversaire",
       "birthday",
       "fete",
-      "cadeau"
-    ,
+      "cadeau",
       "gift",
       "set",
       "sets",
-      "idea"],
+      "idea"
+    ],
     "a": {
       "fr": "Pour un anniversaire, notre Coffret Anniversaire est un cadeau festif et attentionné, prêt à offrir. Découvre {{p:bb-coffret-anniversaire}}.",
       "en": "For a birthday, our Birthday Set is a festive, thoughtful gift, ready to give. Discover {{p:bb-coffret-anniversaire}}."
@@ -3590,12 +3590,12 @@ var BB_AI_KB = [
       "payer",
       "paypal",
       "carte",
-      "credit"
-    ,
+      "credit",
       "pay",
       "payment",
       "card",
-      "visa"],
+      "visa"
+    ],
     "a": {
       "fr": "Le paiement se fait par PayPal seulement, en dollars canadiens. Tu peux payer avec ta carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
       "en": "Payment is by PayPal only, in Canadian dollars. You can pay with your credit or debit card via PayPal, without needing a PayPal account. It is simple and secure."
@@ -3623,12 +3623,12 @@ var BB_AI_KB = [
       "delai",
       "shipping",
       "expedition",
-      "commande"
-    ,
+      "commande",
       "how",
       "long",
       "delivery",
-      "time"],
+      "time"
+    ],
     "a": {
       "fr": "Nos produits sont expédiés directement par le fournisseur, sans stock local : les délais varient selon le produit et aucun délai précis n'est garanti à l'avance. À titre indicatif seulement, les expéditions depuis la Chine prennent généralement 10 à 25 jours. Les frais d'expédition sont inclus dans nos prix en dollars canadiens; les droits de douane et taxes de ton pays, s'il y en a, restent à ta charge. Si une date compte pour toi, écris-nous avant de commander à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. Détails : bellabay.ca/livraison.html",
       "en": "Our products ship directly from the supplier, with no local stock: delivery times vary by product and no specific delay is guaranteed in advance. As a guide only, shipments from China generally take 10 to 25 days. Shipping costs are included in our Canadian-dollar prices; any customs duties and taxes in your country remain your responsibility. If a date matters to you, write to us before ordering at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. Details: bellabay.ca/livraison.html"
@@ -3641,11 +3641,11 @@ var BB_AI_KB = [
       "gratuite",
       "monde",
       "international",
-      "pays"
-    ,
+      "pays",
       "free",
       "shipping",
-      "delivery"],
+      "delivery"
+    ],
     "a": {
       "fr": "Les frais d'expédition sont inclus dans nos prix en dollars canadiens, convertis par PayPal au moment du paiement si tu paies depuis un autre pays. L'expédition se fait directement par le fournisseur, sans stock local, et aucun délai précis n'est garanti : à titre indicatif, la Chine prend généralement 10 à 25 jours. Les droits de douane et taxes éventuels de ton pays restent à ta charge. Détails : bellabay.ca/livraison.html",
       "en": "Shipping costs are included in our Canadian-dollar prices, converted by PayPal at payment if you pay from another country. Items ship directly from the supplier, with no local stock, and no specific delay is guaranteed: as a guide, China generally takes 10 to 25 days. Any customs duties and taxes in your country remain your responsibility. Details: bellabay.ca/livraison.html"
@@ -3658,12 +3658,12 @@ var BB_AI_KB = [
       "express",
       "rapide",
       "urgent",
-      "3"
-    ,
+      "3",
       "how",
       "long",
       "delivery",
-      "time"],
+      "time"
+    ],
     "a": {
       "fr": "Nous n'offrons pas de livraison express garantie : l'expédition se fait directement par le fournisseur et les délais varient selon le produit. À titre indicatif seulement, les expéditions depuis la Chine prennent généralement 10 à 25 jours, sans délai promis pour un produit en particulier. Si tu es pressée ou qu'une date compte, écris-nous avant de commander à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856, on te dira honnêtement ce qui est possible.",
       "en": "We do not offer guaranteed express delivery: items ship directly from the supplier and times vary by product. As a guide only, shipments from China generally take 10 to 25 days, with no delay promised for any specific product. If you are in a hurry or a date matters, write to us before ordering at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 and we will honestly tell you what is possible."
@@ -3692,11 +3692,11 @@ var BB_AI_KB = [
       "echanger",
       "retourner",
       "14",
-      "jours"
-    ,
+      "jours",
       "return",
       "refund",
-      "exchange"],
+      "exchange"
+    ],
     "a": {
       "fr": "Tu as 14 jours après la réception pour retourner un article non utilisé, non porté, dans son emballage d'origine. Les frais de retour sont à la charge de l'acheteuse. Pour un changement d'idée, aucun argent n'est remis : tu reçois un crédit du même montant, valable en boutique.",
       "en": "You have 14 days after delivery to return an item unused, unworn, in its original packaging. Return shipping is at the buyer's expense. For a change of mind, no money is refunded: you receive a credit for the same amount, valid in the shop."
@@ -3709,11 +3709,11 @@ var BB_AI_KB = [
       "endommage",
       "defectueux",
       "casse",
-      "erreur"
-    ,
+      "erreur",
       "return",
       "refund",
-      "exchange"],
+      "exchange"
+    ],
     "a": {
       "fr": "Si ton article arrive endommagé, défectueux, ou s'il y a une erreur de notre part, écris-nous à bellabay.coiffure@gmail.com avec une photo du problème. Tu pourras choisir entre un échange, un crédit complet ou un remboursement. Nous réglerons ça avec toi.",
       "en": "If your item arrives damaged, defective, or if we made a mistake, write to us at bellabay.coiffure@gmail.com with a photo of the issue. You can choose between an exchange, a full credit or a refund. We will sort it out with you."
@@ -3811,9 +3811,9 @@ var BB_AI_KB = [
       "dollar",
       "cad",
       "euro",
-      "conversion"
-    ,
-      "currency"],
+      "conversion",
+      "currency"
+    ],
     "a": {
       "fr": "Tous nos prix sont en dollars canadiens, frais d'expédition inclus. Au paiement, PayPal convertit le montant dans ta devise si tu paies depuis un autre pays. Les droits de douane et taxes éventuels de ton pays restent à ta charge.",
       "en": "All our prices are in Canadian dollars, shipping costs included. At payment, PayPal converts the amount into your currency if you pay from another country. Any customs duties and taxes in your country remain your responsibility."
@@ -3843,7 +3843,11 @@ var BB_AI_KB = [
       "temoignage",
       "google",
       "5",
-      "etoiles"
+      "etoiles",
+      "reviews",
+      "customer reviews",
+      "avis clientes",
+      "temoignages"
     ],
     "a": {
       "fr": "Nous ne publions pas de note ni de témoignage que nous ne pouvons pas vérifier. Si tu veux partager ton expérience Bella Bay, écris-nous à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 — avec ton accord, nous pourrons la publier telle quelle.",
@@ -3872,7 +3876,13 @@ var BB_AI_KB = [
       "vous",
       "reserver",
       "reservation",
-      "service"
+      "service",
+      "book appointment",
+      "booking appointment",
+      "appointment booking",
+      "book a service",
+      "appointment",
+      "book"
     ],
     "a": {
       "fr": "Pour réserver un service à domicile, écris-nous en chat en précisant le service souhaité, ta ville et tes disponibilités. Nous te confirmerons par courriel : la réservation n'est jamais instantanée, elle est toujours confirmée par courriel. Nos services sont offerts au Québec, Canada.",
@@ -3928,12 +3938,12 @@ var BB_AI_KB = [
       "bonnet",
       "balayage",
       "ombre",
-      "service"
-    ,
+      "service",
       "domicile",
       "home",
       "price",
-      "much"],
+      "much"
+    ],
     "a": {
       "fr": "Nos mèches et balayages à domicile : mèches au bonnet dès 120 $, bonnet + couleur fantaisie 180 $, autres mèches dès 180 $, ombré et balayage dès 160 $, contouring 90 $. Le transport est inclus. Écris-nous en chat pour réserver, avec confirmation par courriel.",
       "en": "Our home highlights and balayage: cap highlights from $120, cap + fantasy colour $180, other highlights from $180, ombré and balayage from $160, contouring $90. Transport is included. Write to us in the chat to book, with confirmation by email."
@@ -3946,12 +3956,12 @@ var BB_AI_KB = [
       "keratine",
       "botox",
       "traitement",
-      "service"
-    ,
+      "service",
       "domicile",
       "home",
       "price",
-      "much"],
+      "much"
+    ],
     "a": {
       "fr": "Nos soins lissage à domicile : traitement capillaire 80 $, Botox capillaire dès 195 $, lissage kératine 180 $ sur demande. Le transport est inclus, au Québec, Canada. Écris-nous en chat pour réserver, avec confirmation par courriel.",
       "en": "Our home smoothing treatments: hair treatment $80, hair Botox from $195, keratin smoothing $180 on request. Transport is included, in Quebec, Canada. Write to us in the chat to book, with confirmation by email."
@@ -4066,12 +4076,12 @@ var BB_AI_KB = [
       "botox",
       "145",
       "promo",
-      "prix"
-    ,
+      "prix",
       "domicile",
       "home",
       "price",
-      "much"],
+      "much"
+    ],
     "a": {
       "fr": "La promotion Botox capillaire à 145 $ est terminée : le Botox capillaire est désormais proposé dès 195 $ en service à domicile. Écris-nous en chat pour réserver, avec confirmation par courriel.",
       "en": "The $145 hair Botox promotion has ended: hair Botox is now offered from $195 as a home service. Write to us in the chat to book, with confirmation by email."
@@ -4113,10 +4123,10 @@ var BB_AI_KB = [
       "gagner",
       "tirage",
       "decembre",
-      "bella"
-    ,
+      "bella",
       "contest",
-      "enter"],
+      "enter"
+    ],
     "a": {
       "fr": "Notre concours : 250 $ à gagner, en service gratuit au choix et/ou en produits, avec tirage le 25 décembre 2026. Il est ouvert à tout le monde, partout dans le monde. Pour participer : suis, aime et commente « Bella » sur Instagram @bella.bay.beauty.",
       "en": "Our contest: $250 to win, as a free service of your choice and/or products, with the draw on 25 December 2026. It is open to everyone, everywhere in the world. To enter: follow, like and comment 'Bella' on Instagram @bella.bay.beauty."
@@ -4129,10 +4139,10 @@ var BB_AI_KB = [
       "participer",
       "comment",
       "instagram",
-      "regle"
-    ,
+      "regle",
       "contest",
-      "enter"],
+      "enter"
+    ],
     "a": {
       "fr": "Pour participer au concours, suis notre Instagram @bella.bay.beauty, aime la publication du concours et commente « Bella ». Le tirage de 250 $ aura lieu le 25 décembre 2026, ouvert à tout le monde, partout dans le monde.",
       "en": "To enter the contest, follow our Instagram @bella.bay.beauty, like the contest post and comment 'Bella'. The $250 draw will take place on 25 December 2026, open to everyone, everywhere in the world."
@@ -4154,7 +4164,7 @@ var BB_AI_KB = [
     },
     "p": []
   },
-    {
+  {
     "k": [
       "contact",
       "joindre",
@@ -4517,10 +4527,6 @@ var BB_AI_KB = [
       "bb-mascara"
     ]
   },
-/* === OPTIMISATION BELLA IA — 5 DÉC. 2026 : 27 NOUVELLES ENTRÉES ===
-   Lot 1 (21) : teintes et produits jamais proposés. Lot 2 (6) : monde,
-   Squishy « bientôt », Coquille, Complete My Look, paiement, taxes. */
-
   {
     "k": [
       "crayon",
@@ -4941,7 +4947,7 @@ var BB_AI_KB = [
       "bb-panier-maquillage-50"
     ]
   },
-    {
+  {
     "k": [
       "coffret",
       "bijoux",
@@ -5104,8 +5110,8 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Formation complète : 21 modules vidéo, 3 manuels, trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires. Tous les détails sur bellabay.ca/academie.html.",
-      "en": "This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required. Complete training: 21 video modules, 3 manuals, complete kit — hair, esthetics, makeup, nails and hair extensions. Full details at bellabay.ca/academie.html."
+      "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Formation complète : 21 modules vidéo, manuels (4 tomes vendus aussi séparément), trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires. Tous les détails sur bellabay.ca/academie.html.",
+      "en": "This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required. Complete training: 21 video modules, manuals (4 volumes also sold separately), complete kit — hair, esthetics, makeup, nails and hair extensions. Full details at bellabay.ca/academie.html."
     },
     "p": []
   },
@@ -5162,7 +5168,14 @@ var BB_AI_KB = [
       "trousses",
       "materiel",
       "kit",
-      "equipement"
+      "equipement",
+      "trousse incluse",
+      "trousse formation",
+      "kit included",
+      "trousse incluse formation",
+      "incluse",
+      "inclut",
+      "included"
     ],
     "a": {
       "fr": "Bella Bay Academy a 3 trousses de base : BBA-COI Coiffure, BBA-EST Esthétique et BBA-MAQ Maquillage. Leur prix est à confirmer par courriel — écris-nous depuis bellabay.ca/academie.html ou bellabay.ca/trousses.html, nous te confirmons le prix par écrit avant tout paiement. Le programme complet (10 000 $) inclut la trousse complète : les 3 trousses de base (Coiffure, Esthétique, Maquillage), livrées au fur et à mesure que le sourcing se complète. Les 12 trousses de démarrage se commandent aussi par courriel, au devis. Voir bellabay.ca/academie.html, section Trousses.",
@@ -5244,7 +5257,7 @@ var BB_AI_KB = [
     ],
     "a": {
       "fr": "Nos cours sont 100 % en ligne : théorie en vidéo, pratique guidée à la maison, évaluation par vidéo. Aucun déplacement, aucun présentiel. La langue d'enseignement est le français ; les 3 manuels existent en français, en anglais et en italien.",
-      "en": "Our courses are 100% online: video theory, guided practice at home, video assessment. No travel, no in-person sessions. The teaching language is French; the 3 manuals are available in French, English and Italian.",
+      "en": "Our courses are 100% online: video theory, guided practice at home, video assessment. No travel, no in-person sessions. The teaching language is French; the 3 manuals are available in French, English and Italian."
     },
     "p": []
   },
@@ -5291,13 +5304,35 @@ var BB_AI_KB = [
       "en": "We don't sell scissors on the site yet: the hairdressing tools range is in preparation. In the meantime, our at-home haircuts are done by Miraa with her professional tools — cut + blow-dry $95, cut only $75, styled cut $100, travel included. Write to us in the chat to book."
     },
     "p": []
-  }
-
-];
-/* Ajout 2026-12-14 — questions courantes : carte-cadeau, paiement, service client. Ajout seulement, sans retrait, structure préservée. */
-BB_AI_KB.push(
+  },
   {
-    "k": ["carte", "cartes", "cadeau", "cadeaux", "certificat", "certificats", "carte cadeau", "certificat cadeau", "carte-cadeau", "certificat-cadeau", "gift", "card", "certificate", "montant", "montants", "suggeres", "50", "100", "200", "libre", "offrir", "acheter", "achat", "pdf", "numerote"],
+    "k": [
+      "carte",
+      "cartes",
+      "cadeau",
+      "cadeaux",
+      "certificat",
+      "certificats",
+      "carte cadeau",
+      "certificat cadeau",
+      "carte-cadeau",
+      "certificat-cadeau",
+      "gift",
+      "card",
+      "certificate",
+      "montant",
+      "montants",
+      "suggeres",
+      "50",
+      "100",
+      "200",
+      "libre",
+      "offrir",
+      "acheter",
+      "achat",
+      "pdf",
+      "numerote"
+    ],
     "a": {
       "fr": "Oui, Bella Bay offre un certificat-cadeau (carte-cadeau) sur bellabay.ca/certificat-cadeau.html. Choisis un montant suggéré de 50 $, 100 $ ou 200 $, ou inscris le montant libre de ton choix en dollars canadiens. Le certificat-cadeau n'a pas de date d'expiration. Après confirmation du paiement, le PDF numéroté est préparé et envoyé manuellement.",
       "en": "Yes, Bella Bay offers a gift certificate (gift card) at bellabay.ca/certificat-cadeau.html. Choose a suggested amount of $50, $100 or $200, or enter the free amount of your choice in Canadian dollars. The gift certificate has no expiry date. After payment confirmation, the numbered PDF is prepared and sent manually."
@@ -5305,7 +5340,29 @@ BB_AI_KB.push(
     "p": []
   },
   {
-    "k": ["certificat", "certificats", "carte", "cadeau", "certificat cadeau", "carte cadeau", "expiration", "expire", "expirer", "validite", "utiliser", "utilisation", "redeem", "solde", "balance", "reste", "presenter", "numero", "reservation", "expiry", "valid"],
+    "k": [
+      "certificat",
+      "certificats",
+      "carte",
+      "cadeau",
+      "certificat cadeau",
+      "carte cadeau",
+      "expiration",
+      "expire",
+      "expirer",
+      "validite",
+      "utiliser",
+      "utilisation",
+      "redeem",
+      "solde",
+      "balance",
+      "reste",
+      "presenter",
+      "numero",
+      "reservation",
+      "expiry",
+      "valid"
+    ],
     "a": {
       "fr": "Le certificat-cadeau Bella Bay n'a pas de date d'expiration. Pour l'utiliser, présente son numéro lors de la réservation ou écris à bellabay.coiffure@gmail.com avec le numéro du certificat; le solde restant est vérifié manuellement.",
       "en": "The Bella Bay gift certificate has no expiry date. To use it, present its number when booking or write to bellabay.coiffure@gmail.com with the certificate number; the remaining balance is checked manually."
@@ -5313,24 +5370,96 @@ BB_AI_KB.push(
     "p": []
   },
   {
-    "k": ["paiement", "paiements", "payer", "payez", "acceptez", "acceptes", "accepte", "modes", "mode", "moyens", "moyen", "modes de paiement", "mastercard", "visa", "debit", "paypal", "credit", "carte", "cartes", "comment", "payment", "pay", "accepted", "methods", "method"],
+    "k": [
+      "paiement",
+      "paiements",
+      "payer",
+      "payez",
+      "acceptez",
+      "acceptes",
+      "accepte",
+      "modes",
+      "mode",
+      "moyens",
+      "moyen",
+      "modes de paiement",
+      "mastercard",
+      "visa",
+      "debit",
+      "paypal",
+      "credit",
+      "carte",
+      "cartes",
+      "comment",
+      "payment",
+      "pay",
+      "accepted",
+      "methods",
+      "method"
+    ],
     "a": {
-      "fr": "Les modes de paiement acceptés sont Mastercard, Visa, la carte de débit et PayPal, en dollars canadiens. Tu peux donc payer par Mastercard, Visa, débit ou PayPal.",
-      "en": "Accepted payment methods are Mastercard, Visa, debit card and PayPal, in Canadian dollars. You can pay by Mastercard, Visa, debit or PayPal."
+      "fr": "Le paiement se fait par PayPal, en dollars canadiens : tu peux payer avec ton solde PayPal ou par carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. Aucun autre moyen n'est actif pour l'instant; tout nouveau moyen sera annoncé seulement quand il sera vérifié.",
+      "en": "Payment is through PayPal, in Canadian dollars: you can pay with your PayPal balance or by credit or debit card via PayPal, without needing a PayPal account. No other method is active yet; any new method will be announced only once verified."
     },
     "p": []
   },
   {
-    "k": ["service", "services", "client", "clients", "clientele", "service client", "service client humain", "humain", "humaine", "humains", "courriel", "courriels", "courriel seulement", "email", "whatsapp", "joindre", "contacter", "contact", "aide", "support", "heures", "heure", "horaire", "horaires", "disponible", "disponibilite", "24", "parler", "personne", "customer", "human", "only", "reach", "help"],
+    "k": [
+      "service",
+      "services",
+      "client",
+      "clients",
+      "clientele",
+      "service client",
+      "service client humain",
+      "humain",
+      "humaine",
+      "humains",
+      "courriel",
+      "courriels",
+      "courriel seulement",
+      "email",
+      "whatsapp",
+      "joindre",
+      "contacter",
+      "contact",
+      "aide",
+      "support",
+      "heures",
+      "heure",
+      "horaire",
+      "horaires",
+      "disponible",
+      "disponibilite",
+      "24",
+      "parler",
+      "personne",
+      "customer",
+      "human",
+      "only",
+      "reach",
+      "help"
+    ],
     "a": {
       "fr": "Le service client humain Bella Bay répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. En dehors de ces heures, Bella IA, notre assistante virtuelle automatisée, prend tes demandes en tout temps sur bellabay.ca — ce n'est pas un service humain 24 h/24.",
       "en": "Bella Bay human customer service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. Outside those hours, Bella IA, our automated virtual assistant, takes your requests at all times on bellabay.ca — it is not 24-hour human service."
     },
     "p": []
-  }
-,
+  },
   {
-    "k": ["academy", "video", "videos", "module", "modules", "997", "69", "formation video", "cours video", "youtube", "verrouille"],
+    "k": [
+      "academy",
+      "video",
+      "videos",
+      "module",
+      "modules",
+      "997",
+      "69",
+      "formation video",
+      "cours video",
+      "youtube",
+      "verrouille"
+    ],
     "a": {
       "fr": "La formation vidéo Bella Bay Academy (21 modules) est en accès verrouillé sur bellabay.ca/academie.html : programme vidéo complet 997 $ ou module individuel 69 $, paiement par PayPal. Après confirmation du paiement, les liens privés des vidéos te sont envoyés par courriel — il n'y a pas de déblocage automatique instantané. Le code BELLA ne s'applique pas aux vidéos. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.",
       "en": "Bella Bay Academy video training (21 modules) is locked-access at bellabay.ca/academie.html: complete video programme $997 or individual module $69, paid by PayPal. After payment confirmation, the private video links are emailed to you — there is no instant automatic unlocking. The BELLA code does not apply to videos. This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required."
@@ -5338,242 +5467,268 @@ BB_AI_KB.push(
     "p": []
   },
   {
-    "k": ["budget", "conseil", "conseille", "recommande", "recommandation", "quoi acheter", "aide choix", "choisir", "prix"],
+    "k": [
+      "budget",
+      "conseil",
+      "conseille",
+      "recommande",
+      "recommandation",
+      "quoi acheter",
+      "aide choix",
+      "choisir",
+      "prix"
+    ],
     "a": {
       "fr": "Avec plaisir ! Pour te conseiller juste, dis-moi : 1) ce que tu cherches (cheveux, visage, maquillage, cils, ongles, bijoux, coffret), 2) ton budget approximatif en dollars canadiens, 3) pour toi ou à offrir. Je te proposerai des produits du vrai catalogue Bella Bay dans ton budget, avec leurs prix réels, et je peux te proposer un ensemble assorti. Code BELLA : -10 % sur le panier boutique.",
       "en": "With pleasure! To advise you well, tell me: 1) what you are looking for (hair, face, makeup, lashes, nails, jewellery, gift set), 2) your approximate budget in Canadian dollars, 3) for yourself or as a gift. I will suggest real Bella Bay catalogue products within your budget, at their real prices, and I can propose a matching set. BELLA code: 10% off the shop basket."
     },
     "p": []
-  }
-);
-
-/* Ajout 2026-12-15 — Bella IA service clientele 24/7 : DEP/ministere, langues, Pinky, affiliations #pub, Equipro bientot disponible, prix Academy, Bella IA Entreprises, heures humaines, ensembles extensions, apres-achat, retours. */
-BB_AI_KB.push(
-{
-  "k": [
-    "dep",
-    "un dep",
-    "dep academy",
-    "dep formation",
-    "diplome",
-    "ministere",
-    "certification interne",
-    "certificat reconnu",
-    "reconnu quebec",
-    "diploma",
-    "ministry"
-  ],
-  "a": {
-    "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Bella Bay vous donne toutes les bases nécessaires et certifie les connaissances acquises; après la certification, l'examen final de validation se fera au ministère pour obtenir un certificat reconnu au Québec. Détails : bellabay.ca/academie.html",
-    "en": "This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. Bella Bay gives you all the necessary foundations and certifies the knowledge acquired; after certification, the final validation exam will be held at the Ministère to obtain a certificate recognized in Québec. Details: bellabay.ca/academie-en.html"
   },
-  "p": []
-},
-{
-  "k": [
-    "langues",
-    "langue",
-    "espagnol",
-    "arabe",
-    "italien",
-    "acces mondial",
-    "language",
-    "spanish",
-    "arabic",
-    "languages"
-  ],
-  "a": {
-    "fr": "Bella Bay Academy prépare des cours de langues expliqués en français ou en anglais : cinq langues de base (français, anglais, italien, espagnol, arabe), puis un accès mondial avec menu des pays et des langues. Formation privée avec certification interne; après la certification, l'examen final de validation se fera au ministère pour un certificat reconnu au Québec. Le prix est à confirmer : demande l'information avant tout paiement sur bellabay.ca/academie.html ou WhatsApp 514-582-2856.",
-    "en": "Bella Bay Academy is preparing language courses explained in French or English: five base languages (French, English, Italian, Spanish, Arabic), then worldwide access with a country and language menu. Private training with internal certification; after certification, the final validation exam will be held at the Ministère for a certificate recognized in Québec. Price to be confirmed: ask for information before any payment at bellabay.ca/academie-en.html or WhatsApp 514-582-2856."
+  {
+    "k": [
+      "dep",
+      "un dep",
+      "dep academy",
+      "dep formation",
+      "diplome",
+      "ministere",
+      "certification interne",
+      "certificat reconnu",
+      "reconnu quebec",
+      "diploma",
+      "ministry"
+    ],
+    "a": {
+      "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Détails : bellabay.ca/academie.html",
+      "en": "This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required. Details: bellabay.ca/academie-en.html"
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "pinky",
-    "pinky security",
-    "security",
-    "pinky app",
-    "what is pinky",
-    "application pinky",
-    "alarme",
-    "telesurveillance",
-    "securite en ligne",
-    "alarm",
-    "security app"
-  ],
-  "a": {
-    "fr": "Pinky Security, c'est l'outil Bella Bay de vérification de liens et de messages suspects et d'alertes publiques, sur bellabay.ca/pinky/ : version gratuite, puis Essentiel 99 $ CAD et Complet 306 $ CAD, paiement unique. Pinky n'est pas un système d'alarme, pas une centrale de télésurveillance et pas une agence de sécurité certifiée; en danger immédiat, appelle le 911. Détails : bellabay.ca/pinky-security.html",
-    "en": "Pinky Security is Bella Bay's tool for checking suspicious links and messages and viewing public alerts, at bellabay.ca/pinky/: free version, then Essential $99 CAD and Complete $306 CAD, one-time payment. Pinky is not an alarm system, not a monitoring centre and not a certified security agency; in immediate danger, call 911. Details: bellabay.ca/pinky-security.html"
+  {
+    "k": [
+      "langues",
+      "langue",
+      "espagnol",
+      "arabe",
+      "italien",
+      "acces mondial",
+      "language",
+      "spanish",
+      "arabic",
+      "languages",
+      "cours de langues",
+      "langues prix",
+      "prix langues",
+      "language courses",
+      "language course price",
+      "prix"
+    ],
+    "a": {
+      "fr": "Bella Bay Academy prépare des cours de langues expliqués en français ou en anglais : cinq langues de base (français, anglais, italien, espagnol, arabe), puis un accès mondial avec menu des pays et des langues. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Le prix est à confirmer : demande l'information avant tout paiement sur bellabay.ca/academie.html ou WhatsApp 514-582-2856.",
+      "en": "Bella Bay Academy is preparing language courses explained in French or English: five base languages (French, English, Italian, Spanish, Arabic), then worldwide access with a country and language menu. This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required. Price to be confirmed: ask for information before any payment at bellabay.ca/academie-en.html or WhatsApp 514-582-2856."
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "nordvpn",
-    "nordpass",
-    "nord vpn",
-    "affiliation",
-    "nord pass",
-    "vpn",
-    "mot de passe",
-    "password manager"
-  ],
-  "a": {
-    "fr": "NordVPN et NordPass sont présentés dans l'univers Pinky de Bella Bay comme liens d'affiliation identifiés #pub : si tu achètes par ces liens sur bellabay.ca/affiliations.html ou bellabay.ca/pinky-security.html, Bella Bay peut recevoir une commission, sans frais supplémentaires pour toi. Vérifie toujours le prix et les conditions sur le site du marchand avant de commander.",
-    "en": "NordVPN and NordPass are presented in Bella Bay's Pinky universe as affiliate links marked #pub: if you buy through those links at bellabay.ca/affiliations.html or bellabay.ca/pinky-security.html, Bella Bay may receive a commission, at no extra cost to you. Always check the price and terms on the merchant's site before ordering."
+  {
+    "k": [
+      "pinky",
+      "pinky security",
+      "security",
+      "pinky app",
+      "what is pinky",
+      "application pinky",
+      "alarme",
+      "telesurveillance",
+      "securite en ligne",
+      "alarm",
+      "security app"
+    ],
+    "a": {
+      "fr": "Pinky Security, c'est l'outil Bella Bay de vérification de liens et de messages suspects et d'alertes publiques, sur bellabay.ca/pinky/ : version gratuite, puis Essentiel 99 $ CAD et Complet 306 $ CAD, paiement unique. Pinky n'est pas un système d'alarme, pas une centrale de télésurveillance et pas une agence de sécurité certifiée; en danger immédiat, appelle le 911. Détails : bellabay.ca/pinky-security.html",
+      "en": "Pinky Security is Bella Bay's tool for checking suspicious links and messages and viewing public alerts, at bellabay.ca/pinky/: free version, then Essential $99 CAD and Complete $306 CAD, one-time payment. Pinky is not an alarm system, not a monitoring centre and not a certified security agency; in immediate danger, call 911. Details: bellabay.ca/pinky-security.html"
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "qp jewellers",
-    "jewellers",
-    "code qp",
-    "code promo",
-    "bijoux qp",
-    "qpjewellers",
-    "qpjxm",
-    "bijoux pierres",
-    "jewellers"
-  ],
-  "a": {
-    "fr": "QP Jewellers est un partenaire d'affiliation #pub sur bellabay.ca/affiliations.html : si tu achètes par ce lien, Bella Bay peut recevoir une commission, sans frais supplémentaires pour toi. À l'arrivée sur leur site, choisis « CANADA $ CAD » (la boutique UK en livres peut s'afficher par défaut). Le code QPJXMAS10 (-10 %) a été vérifié par Bella Bay le 15 décembre 2026 dans la boutique canadienne, jusqu'au 23 décembre 2026; vérifie toujours le prix, la livraison et les taxes ou douanes éventuelles au panier du marchand avant de payer.",
-    "en": "QP Jewellers is an affiliate partner marked #pub at bellabay.ca/affiliations.html: if you buy through that link, Bella Bay may receive a commission, at no extra cost to you. On arrival at their site, choose “CANADA $ CAD” (the UK store in pounds may show by default). Code QPJXMAS10 (10% off) was verified by Bella Bay on December 15, 2026 in the Canadian store, until December 23, 2026; always check price, shipping and any taxes or duties in the merchant's cart before paying."
+  {
+    "k": [
+      "nordvpn",
+      "nordpass",
+      "nord vpn",
+      "affiliation",
+      "nord pass",
+      "vpn",
+      "mot de passe",
+      "password manager"
+    ],
+    "a": {
+      "fr": "NordVPN et NordPass sont présentés dans l'univers Pinky de Bella Bay comme liens d'affiliation identifiés #pub : si tu achètes par ces liens sur bellabay.ca/affiliations.html ou bellabay.ca/pinky-security.html, Bella Bay peut recevoir une commission, sans frais supplémentaires pour toi. Vérifie toujours le prix et les conditions sur le site du marchand avant de commander.",
+      "en": "NordVPN and NordPass are presented in Bella Bay's Pinky universe as affiliate links marked #pub: if you buy through those links at bellabay.ca/affiliations.html or bellabay.ca/pinky-security.html, Bella Bay may receive a commission, at no extra cost to you. Always check the price and terms on the merchant's site before ordering."
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "vapoderm",
-    "infraderm",
-    "equipro",
-    "bientot disponible",
-    "nouveautes",
-    "coming soon"
-  ],
-  "a": {
-    "fr": "Le Vapoderm Digipro 11100 (850 $ CAD, prix à confirmer) et l'Infraderm 11300 (590 $ CAD, prix à confirmer) d'Equipro-Bty sont présentés en avant-première sur bellabay.ca/bientot-disponible.html, en attente de confirmation écrite du fournisseur : aucun paiement n'est demandé ni accepté pour l'instant. Inscris-toi sur la liste d'intérêt WhatsApp au 514-582-2856 pour être avisée en premier dès l'activation de la vente.",
-    "en": "The Equipro-Bty Vapoderm Digipro 11100 ($850 CAD, price to be confirmed) and Infraderm 11300 ($590 CAD, price to be confirmed) are previewed at bellabay.ca/bientot-disponible.html, pending written supplier confirmation: no payment is requested or accepted for now. Join the WhatsApp interest list at 514-582-2856 to be notified first when sales open."
+  {
+    "k": [
+      "qp jewellers",
+      "jewellers",
+      "code qp",
+      "code promo",
+      "bijoux qp",
+      "qpjewellers",
+      "qpjxm",
+      "bijoux pierres",
+      "jewellers"
+    ],
+    "a": {
+      "fr": "QP Jewellers est un partenaire d'affiliation #pub sur bellabay.ca/affiliations.html : si tu achètes par ce lien, Bella Bay peut recevoir une commission, sans frais supplémentaires pour toi. À l'arrivée sur leur site, choisis « CANADA $ CAD » (la boutique UK en livres peut s'afficher par défaut). Le code QPJXMAS10 (-10 %) a été vérifié par Bella Bay le 15 décembre 2026 dans la boutique canadienne, jusqu'au 23 décembre 2026; vérifie toujours le prix, la livraison et les taxes ou douanes éventuelles au panier du marchand avant de payer.",
+      "en": "QP Jewellers is an affiliate partner marked #pub at bellabay.ca/affiliations.html: if you buy through that link, Bella Bay may receive a commission, at no extra cost to you. On arrival at their site, choose “CANADA $ CAD” (the UK store in pounds may show by default). Code QPJXMAS10 (10% off) was verified by Bella Bay on December 15, 2026 in the Canadian store, until December 23, 2026; always check price, shipping and any taxes or duties in the merchant's cart before paying."
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "prix formation",
-    "prix de",
-    "la formation",
-    "formation",
-    "academy",
-    "vente et gestion",
-    "gestion formation",
-    "maquillage formation",
-    "formation prix",
-    "formation academy",
-    "tarifs academy",
-    "tarifs formation",
-    "coute formation",
-    "formation coute",
-    "academy program",
-    "program cost",
-    "prix academy",
-    "programme complet",
-    "coiffure seule",
-    "esthetique seule",
-    "maquillage seul",
-    "vente gestion",
-    "tuition",
-    "program price"
-  ],
-  "a": {
-    "fr": "Prix Bella Bay Academy, 100 % en ligne, en dollars canadiens : programme complet Coiffure + Esthétique + Maquillage 10 000 $ (versements possibles), Coiffure seule 4 500 $, Esthétique seule 3 500 $, Maquillage seul 2 500 $, Vente + Gestion 2 500 $ (1 000 $ + 1 500 $). Vidéos : 997 $ le programme complet de 21 modules ou 69 $ par module. Manuels : 89 $, 89 $, 69 $, 69 $ selon le tome. Contenu de la trousse confirmé par écrit avant tout paiement. Détails et inscription : bellabay.ca/academie.html — paiement PayPal ou carte via PayPal. Ce n'est pas un DEP : formation privée avec certification interne, examen final de validation au ministère après la certification.",
-    "en": "Bella Bay Academy prices, 100% online, in Canadian dollars: complete Hairstyling + Esthetics + Makeup program $10,000 (instalments available), Hairstyling alone $4,500, Esthetics alone $3,500, Makeup alone $2,500, Sales + Management $2,500 ($1,000 + $1,500). Videos: $997 for the complete 21-module program or $69 per module. Manuals: $89, $89, $69, $69 depending on the volume. Kit contents confirmed in writing before any payment. Details and enrolment: bellabay.ca/academie-en.html — payment by PayPal or card via PayPal. This is not a DEP: private training with internal certification, final validation exam at the Ministère after certification."
+  {
+    "k": [
+      "vapoderm",
+      "infraderm",
+      "equipro",
+      "bientot disponible",
+      "nouveautes",
+      "coming soon"
+    ],
+    "a": {
+      "fr": "Le Vapoderm Digipro 11100 (850 $ CAD, prix à confirmer) et l'Infraderm 11300 (590 $ CAD, prix à confirmer) d'Equipro-Bty sont présentés en avant-première sur bellabay.ca/bientot-disponible.html, en attente de confirmation écrite du fournisseur : aucun paiement n'est demandé ni accepté pour l'instant. Inscris-toi sur la liste d'intérêt WhatsApp au 514-582-2856 pour être avisée en premier dès l'activation de la vente.",
+      "en": "The Equipro-Bty Vapoderm Digipro 11100 ($850 CAD, price to be confirmed) and Infraderm 11300 ($590 CAD, price to be confirmed) are previewed at bellabay.ca/bientot-disponible.html, pending written supplier confirmation: no payment is requested or accepted for now. Join the WhatsApp interest list at 514-582-2856 to be notified first when sales open."
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "bella ia entreprises",
-    "ia entreprises",
-    "ia salon",
-    "entreprises salon",
-    "bella ia entreprise",
-    "salon ia",
-    "assistante salon",
-    "business assistant"
-  ],
-  "a": {
-    "fr": "Bella IA Entreprises, pour salons et entrepreneuses de la beauté : version gratuite disponible maintenant (base de connaissances FR/EN, Beauty Match, démonstration salon), puis Simplifiée 9,99 $/mois et Professionnelle 24,99 $/mois bientôt disponibles, entreprises sur demande. Aucun paiement n'est demandé maintenant : rejoins la liste d'attente à bellabay.coiffure@gmail.com. Détails : bellabay.ca/bella-ia.html",
-    "en": "Bella IA for Business, for salons and beauty entrepreneurs: free version available now (FR/EN knowledge base, Beauty Match, salon demo), then Simplified $9.99/month and Professional $24.99/month coming soon, multi-location on request. No payment is taken now: join the waitlist at bellabay.coiffure@gmail.com. Details: bellabay.ca/bella-ia.html"
+  {
+    "k": [
+      "prix formation",
+      "prix de",
+      "la formation",
+      "formation",
+      "academy",
+      "vente et gestion",
+      "gestion formation",
+      "maquillage formation",
+      "formation prix",
+      "formation academy",
+      "tarifs academy",
+      "tarifs formation",
+      "coute formation",
+      "formation coute",
+      "academy program",
+      "program cost",
+      "prix academy",
+      "programme complet",
+      "coiffure seule",
+      "esthetique seule",
+      "maquillage seul",
+      "vente gestion",
+      "tuition",
+      "program price",
+      "formation maquillage",
+      "maquillage prix",
+      "academy training",
+      "training price",
+      "how much academy",
+      "academy cost",
+      "training",
+      "much"
+    ],
+    "a": {
+      "fr": "Prix Bella Bay Academy, 100 % en ligne, en dollars canadiens : programme complet Coiffure + Esthétique + Maquillage 10 000 $ (versements possibles), Coiffure seule 4 500 $, Esthétique seule 3 500 $, Maquillage seul 2 500 $, Vente + Gestion 2 500 $ (1 000 $ + 1 500 $). Vidéos : 997 $ le programme complet de 21 modules ou 69 $ par module. Manuels : 89 $, 89 $, 69 $, 69 $ selon le tome. Contenu de la trousse confirmé par écrit avant tout paiement. Détails et inscription : bellabay.ca/academie.html — paiement PayPal ou carte via PayPal. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.",
+      "en": "Bella Bay Academy prices, 100% online, in Canadian dollars: complete Hairstyling + Esthetics + Makeup program $10,000 (instalments available), Hairstyling alone $4,500, Esthetics alone $3,500, Makeup alone $2,500, Sales + Management $2,500 ($1,000 + $1,500). Videos: $997 for the complete 21-module program or $69 per module. Manuals: $89, $89, $69, $69 depending on the volume. Kit contents confirmed in writing before any payment. Details and enrolment: bellabay.ca/academie-en.html — payment by PayPal or card via PayPal. This is not a DEP: private training with internal certification, final validation exam at the Ministère after certification."
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "service clientele",
-    "service client",
-    "24 7",
-    "24h",
-    "heures ouverture",
-    "customer service",
-    "opening hours"
-  ],
-  "a": {
-    "fr": "Bella IA, notre assistante virtuelle automatisée, répond en tout temps sur bellabay.ca, 24 h/24 et 7 j/7, avec des réponses vérifiées. Le service humain répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. Ce n'est pas un service humain 24 h/24 : si ta demande dépasse ce que je peux vérifier, je te dirige vers une personne.",
-    "en": "Bella IA, our automated virtual assistant, replies at all times on bellabay.ca, 24/7, with verified answers. Human service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Québec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. It is not 24-hour human service: if your request goes beyond what I can verify, I will direct you to a person."
+  {
+    "k": [
+      "bella ia entreprises",
+      "ia entreprises",
+      "ia salon",
+      "entreprises salon",
+      "bella ia entreprise",
+      "salon ia",
+      "assistante salon",
+      "business assistant",
+      "bella ia pour salon",
+      "ia pour mon salon",
+      "entreprises prix",
+      "bella ia business price",
+      "entreprises",
+      "salon"
+    ],
+    "a": {
+      "fr": "Bella IA Entreprises, pour salons et entrepreneuses de la beauté : version gratuite disponible maintenant (base de connaissances FR/EN, Beauty Match, démonstration salon), puis Simplifiée 9,99 $/mois et Professionnelle 24,99 $/mois bientôt disponibles, entreprises sur demande. Aucun paiement n'est demandé maintenant : rejoins la liste d'attente à bellabay.coiffure@gmail.com. Détails : bellabay.ca/bella-ia.html",
+      "en": "Bella IA for Business, for salons and beauty entrepreneurs: free version available now (FR/EN knowledge base, Beauty Match, salon demo), then Simplified $9.99/month and Professional $24.99/month coming soon, multi-location on request. No payment is taken now: join the waitlist at bellabay.coiffure@gmail.com. Details: bellabay.ca/bella-ia.html"
+    },
+    "p": []
   },
-  "p": []
-},
-{
-  "k": [
-    "avec les extensions",
-    "recommandes tu",
-    "recommandes extensions",
-    "recommande extensions",
-    "extensions recommandation",
-    "ensemble extensions",
-    "brosse extensions",
-    "accessoires extensions",
-    "completer extensions",
-    "extension care kit"
-  ],
-  "a": {
-    "fr": "Avec des extensions, je te recommande de compléter avec l'entretien adapté : shampooing doux, soin sans rinçage, démêlage doux des pointes vers les racines et protection de la chaleur. Notre coffret dédié regroupe l'essentiel : {{p:bb-excl-entretien-extensions}}. Dis-moi ta texture, ta longueur et ton budget, je te propose un ensemble assorti du vrai catalogue, puis tu paies par PayPal ou carte via PayPal avec le code BELLA -10 % au panier boutique.",
-    "en": "With extensions, I recommend completing your routine with proper care: gentle shampoo, leave-in care, gentle detangling from ends to roots and heat protection. Our dedicated set brings the essentials together: {{p:bb-excl-entretien-extensions}}. Tell me your texture, length and budget and I will propose a matching set from the real catalogue, then you pay by PayPal or card via PayPal with code BELLA for 10% off the shop cart."
+  {
+    "k": [
+      "service clientele",
+      "service client",
+      "24 7",
+      "24h",
+      "heures ouverture",
+      "customer service",
+      "opening hours"
+    ],
+    "a": {
+      "fr": "Bella IA, notre assistante virtuelle automatisée, répond en tout temps sur bellabay.ca, 24 h/24 et 7 j/7, avec des réponses vérifiées. Le service humain répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. Ce n'est pas un service humain 24 h/24 : si ta demande dépasse ce que je peux vérifier, je te dirige vers une personne.",
+      "en": "Bella IA, our automated virtual assistant, replies at all times on bellabay.ca, 24/7, with verified answers. Human service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Québec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. It is not 24-hour human service: if your request goes beyond what I can verify, I will direct you to a person."
+    },
+    "p": []
   },
-  "p": [
-    "bb-excl-entretien-extensions"
-  ]
-},
-{
-  "k": [
-    "apres achat",
-    "apres mon achat",
-    "suivi achat",
-    "commande recue",
-    "after purchase",
-    "order received"
-  ],
-  "a": {
-    "fr": "Après ton achat, garde ton numéro de commande PayPal : le suivi et la confirmation de livraison se font par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 avec ce numéro. Pour l'entretien de tes produits, dis-moi ce que tu as acheté et je te guide. Si un article arrive endommagé, défectueux ou non conforme, écris-nous d'abord avec une photo et ton numéro de commande avant de retourner quoi que ce soit.",
-    "en": "After your purchase, keep your PayPal order number: tracking and delivery confirmation are handled by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 with that number. For product care, tell me what you bought and I will guide you. If an item arrives damaged, defective or not as ordered, write to us first with a photo and your order number before returning anything."
+  {
+    "k": [
+      "avec les extensions",
+      "recommandes tu",
+      "recommandes extensions",
+      "recommande extensions",
+      "extensions recommandation",
+      "ensemble extensions",
+      "brosse extensions",
+      "accessoires extensions",
+      "completer extensions",
+      "extension care kit"
+    ],
+    "a": {
+      "fr": "Avec des extensions, je te recommande de compléter avec l'entretien adapté : shampooing doux, soin sans rinçage, démêlage doux des pointes vers les racines et protection de la chaleur. Notre coffret dédié regroupe l'essentiel : {{p:bb-excl-entretien-extensions}}. Dis-moi ta texture, ta longueur et ton budget, je te propose un ensemble assorti du vrai catalogue, puis tu paies par PayPal ou carte via PayPal avec le code BELLA -10 % au panier boutique.",
+      "en": "With extensions, I recommend completing your routine with proper care: gentle shampoo, leave-in care, gentle detangling from ends to roots and heat protection. Our dedicated set brings the essentials together: {{p:bb-excl-entretien-extensions}}. Tell me your texture, length and budget and I will propose a matching set from the real catalogue, then you pay by PayPal or card via PayPal with code BELLA for 10% off the shop cart."
+    },
+    "p": [
+      "bb-excl-entretien-extensions"
+    ]
   },
-  "p": []
-},
-{
-  "k": [
-    "retourner produit",
-    "politique retour",
-    "retours",
-    "return policy",
-    "returns"
-  ],
-  "a": {
-    "fr": "Changement d'idée : tu as 14 jours après la réception pour nous le signaler, article inutilisé, non porté, dans son emballage d'origine; tu reçois un crédit du même montant, valable en boutique, et les frais de retour sont à ta charge. Article endommagé, défectueux ou non conforme : écris-nous d'abord à bellabay.coiffure@gmail.com ou WhatsApp 514-582-2856 avec une photo et ton numéro de commande PayPal, avant tout retour; échange, crédit complet ou remboursement selon ton choix. Boucles d'oreilles et articles personnalisés : vente finale. Détails : bellabay.ca/retours.html",
-    "en": "Change of mind: you have 14 days after delivery to let us know, item unused, unworn, in its original packaging; you receive store credit for the same amount, and return shipping is at your expense. Damaged, defective or not-as-ordered item: write to us first at bellabay.coiffure@gmail.com or WhatsApp 514-582-2856 with a photo and your PayPal order number, before any return; exchange, full credit or refund, your choice. Earrings and personalized items: final sale. Details: bellabay.ca/retours.html"
+  {
+    "k": [
+      "apres achat",
+      "apres mon achat",
+      "suivi achat",
+      "commande recue",
+      "after purchase",
+      "order received"
+    ],
+    "a": {
+      "fr": "Après ton achat, garde ton numéro de commande PayPal : le suivi et la confirmation de livraison se font par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 avec ce numéro. Pour l'entretien de tes produits, dis-moi ce que tu as acheté et je te guide. Si un article arrive endommagé, défectueux ou non conforme, écris-nous d'abord avec une photo et ton numéro de commande avant de retourner quoi que ce soit.",
+      "en": "After your purchase, keep your PayPal order number: tracking and delivery confirmation are handled by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 with that number. For product care, tell me what you bought and I will guide you. If an item arrives damaged, defective or not as ordered, write to us first with a photo and your order number before returning anything."
+    },
+    "p": []
   },
-  "p": []
-},
+  {
+    "k": [
+      "retourner produit",
+      "politique retour",
+      "retours",
+      "return policy",
+      "returns"
+    ],
+    "a": {
+      "fr": "Changement d'idée : tu as 14 jours après la réception pour nous le signaler, article inutilisé, non porté, dans son emballage d'origine; tu reçois un crédit du même montant, valable en boutique, et les frais de retour sont à ta charge. Article endommagé, défectueux ou non conforme : écris-nous d'abord à bellabay.coiffure@gmail.com ou WhatsApp 514-582-2856 avec une photo et ton numéro de commande PayPal, avant tout retour; échange, crédit complet ou remboursement selon ton choix. Boucles d'oreilles et articles personnalisés : vente finale. Détails : bellabay.ca/retours.html",
+      "en": "Change of mind: you have 14 days after delivery to let us know, item unused, unworn, in its original packaging; you receive store credit for the same amount, and return shipping is at your expense. Damaged, defective or not-as-ordered item: write to us first at bellabay.coiffure@gmail.com or WhatsApp 514-582-2856 with a photo and your PayPal order number, before any return; exchange, full credit or refund, your choice. Earrings and personalized items: final sale. Details: bellabay.ca/retours.html"
+    },
+    "p": []
+  },
   {
     "k": [
       "combien de produits",
@@ -5586,5 +5741,25 @@ BB_AI_KB.push(
       "en": "The Bella Bay catalogue keeps growing, with no fixed limit: at the last inventory on December 15, 2026, it had 254 products available to buy online, plus 5 professional tools on request and 2 devices coming soon pending supplier confirmation. New products are added regularly, including aesthetics, spa, nails and beauty. The current, up-to-date catalogue is always at bellabay.ca — tell me what you are looking for and your budget, and I will suggest matching products at their real prices. 💗"
     },
     "p": []
+  },
+  {
+    "k": [
+      "emploi garanti",
+      "garantie emploi",
+      "emploi apres",
+      "travail apres formation",
+      "job guaranteed",
+      "guaranteed job",
+      "placement garanti",
+      "emploi",
+      "garantissez",
+      "garantir",
+      "job"
+    ],
+    "a": {
+      "fr": "Non : Bella Bay ne garantit pas un emploi après une formation, et aucune école honnête ne peut le promettre. La formation donne des compétences et une certification interne; Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Nous aidons nos diplômées à se présenter aux salons et entreprises, sans promesse d'embauche.",
+      "en": "No: Bella Bay does not guarantee a job after training, and no honest school can promise that. Training gives skills and internal certification; This is not a DEP. This is private Bella Bay Academy training, recognized as training, with internal certification. To prove the knowledge acquired and obtain a certificate recognized in Québec, a final validation exam at the Ministère will be required. We help graduates present themselves to salons and businesses, with no promise of hiring."
+    },
+    "p": []
   }
-);
+];
