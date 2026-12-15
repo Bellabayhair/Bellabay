@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento — Bella Bay</title>
+<meta name="description" content="Opzioni di pagamento Bella Bay: PayPal attivo oggi, carta tramite PayPal. Visa, Mastercard, debito, Google Pay, Apple Pay e carta regalo presto, dopo attivazione e test.">
+<link rel="canonical" href="https://bellabay.ca/paiement-it.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--gold-dark:#8c6d2d;--blush:#fbeef1;--pink:#f3d3dc;--rose:#cf8fa1;--cream:#fffafa;--ivory:#fffdf8;--text:#292124;--muted:#7a6a70;--line:#ead9c2;--ok:#2e7d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--cream);color:var(--text);line-height:1.55}
+a{color:var(--gold-dark)}
+.bb-header{background:var(--ivory);border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bb-logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:600;letter-spacing:.14em;color:var(--text);text-decoration:none}
+.bb-logo span{color:var(--gold)}
+.bb-lang{display:flex;align-items:center;gap:8px;font-size:.9rem}
+.bb-lang select{font:inherit;padding:8px 10px;border:1px solid var(--gold);border-radius:999px;background:#fff;color:var(--text)}
+.bb-lang select:focus-visible,.card a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.bb-main{max-width:1020px;margin:0 auto;padding:28px 20px 48px}
+.bb-hero{text-align:center;margin-bottom:10px}
+.bb-hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.3rem;font-weight:600}
+.bb-hero p{max-width:720px;margin:8px auto 0}
+.bb-note{background:var(--blush);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:22px 0;font-size:.95rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 18px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;box-shadow:0 14px 30px rgba(33,23,25,.08)}
+.card.actif{border-color:var(--gold);background:linear-gradient(160deg,#fff,var(--blush))}
+.card .ico{font-size:2rem;line-height:1}
+.card h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600;line-height:1.2}
+.card p{font-size:.88rem;color:var(--muted)}
+.badge{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+.badge.ok{background:#e6f3ec;color:var(--ok);border:1px solid var(--ok)}
+.badge.soon{background:var(--blush);color:var(--gold-dark);border:1px solid var(--gold)}
+.card a.btn{display:inline-block;margin-top:6px;background:linear-gradient(145deg,#f9e8ed,#e9b8c6 45%,#cf8fa1);color:#24191d;border:1px solid var(--gold);padding:11px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.card a.btn:hover{filter:brightness(.97)}
+.card .off{margin-top:6px;font-size:.85rem;color:var(--muted)}
+.bb-foot{text-align:center;font-size:.88rem;color:var(--muted);margin-top:26px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.card{aspect-ratio:auto;padding:26px 18px}.bb-hero h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bb-header">
+<a class="bb-logo" href="index.html">BELLA <span>BAY</span></a>
+<div class="bb-lang"><label for="bb-lang-select">🌐</label>
+<select id="bb-lang-select" aria-label="Language / Langue / Lingua" onchange="if(this.value)window.location.href=this.value"><option value="paiement.html">Français</option><option value="paiement-en.html">English</option><option value="paiement-it.html" selected>Italiano</option></select></div>
+</header>
+<main class="bb-main">
+<div class="bb-hero"><h1>💳 Pagamento</h1><p>Scegliete la vostra opzione di pagamento. Oggi il pagamento attivo è <strong>PayPal e carta tramite PayPal</strong>. Le altre opzioni arrivano dopo attivazione e test, sono indicate « presto » e non vengono ancora incassate.</p></div>
+<div class="bb-note">🔒 Bella Bay non riceve mai il numero della vostra carta: il pagamento avviene sulla pagina sicura ospitata di PayPal, e presto di Stripe. Prezzi in dollari canadesi, tasse non incluse (piccolo fornitore). Codice <strong>BELLA −10%</strong> solo nel carrello della boutique.</div>
+<div class="grid">
+<section class="card" aria-label="Carta di credito"><div class="ico" aria-hidden="true">💳</div><span class="badge soon">Presto</span><h2>Carta di credito</h2><p>Visa e Mastercard, direttamente tramite Stripe dopo attivazione e test.</p><span class="off" aria-disabled="true">Presto</span></section>
+<section class="card" aria-label="Carta di debito"><div class="ico" aria-hidden="true">🏦</div><span class="badge soon">Presto</span><h2>Carta di debito</h2><p>Visa Debit e Debit Mastercard, stesso modulo del credito, dopo l'attivazione Stripe.</p><span class="off" aria-disabled="true">Presto</span></section>
+<section class="card actif" aria-label="PayPal"><div class="ico" aria-hidden="true">🅿️</div><span class="badge ok">Attivo oggi</span><h2>PayPal</h2><p>Pagate con il vostro conto PayPal o con carta tramite PayPal, senza conto PayPal.</p><a class="btn" href="panier.html">Pagare con PayPal</a></section>
+<section class="card" aria-label="Google Pay"><div class="ico" aria-hidden="true">📱</div><span class="badge soon">Presto</span><h2>Google Pay</h2><p>Pagamento mobile rapido tramite Stripe, dopo attivazione e test.</p><span class="off" aria-disabled="true">Presto</span></section>
+<section class="card" aria-label="Apple Pay"><div class="ico" aria-hidden="true">🍎</div><span class="badge soon">Presto</span><h2>Apple Pay</h2><p>Pagamento mobile rapido tramite Stripe, dopo attivazione e test.</p><span class="off" aria-disabled="true">Presto</span></section>
+<section class="card" aria-label="Carta regalo Bella Bay"><div class="ico" aria-hidden="true">🎁</div><span class="badge soon">Presto</span><h2>Carta regalo Bella Bay</h2><p>Presto disponibile. Iscrivetevi alla lista d'interesse, nessun pagamento richiesto ora.</p><a class="btn" href="https://wa.me/15145822856">Lista d'interesse WhatsApp</a></section>
+</div>
+<p class="bb-foot">Una domanda su un pagamento? WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a> · Québec, Canada · <a href="index.html">Torna alla boutique</a></p>
+</main>
+</body>
+</html>
