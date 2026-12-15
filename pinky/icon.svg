@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pinky Security">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d1024"/>
+      <stop offset="1" stop-color="#120812"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3cd"/>
+      <stop offset=".55" stop-color="#ff6fae"/>
+      <stop offset="1" stop-color="#c93b7d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 54 402 112v116c0 104-62 184-146 230C172 412 110 332 110 228V112L256 54Z" fill="url(#shield)" stroke="#e7c36a" stroke-width="14"/>
+  <path d="M176 258l54 54 112-126" fill="none" stroke="#fff5f9" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#e7c36a" stroke-opacity=".35" stroke-width="6"/>
+</svg>

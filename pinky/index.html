@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pinky Security — Application Bella Bay</title>
+  <meta name="description" content="Application Pinky Security de Bella Bay : alertes publiques vérifiées, séismes, vérificateur de liens et partenaires de sécurité. Français d’abord, English next.">
+  <meta name="theme-color" content="#160b12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pinky Security">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.meteo.gc.ca https://api.weather.gc.ca https://earthquake.usgs.gov https://earthquakescanada.nrcan.gc.ca https://www.earthquakescanada.nrcan.gc.ca https://www.seismescanada.rncan.gc.ca; base-uri 'self'; form-action 'self'">
+  <link rel="canonical" href="https://bellabay.ca/pinky/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/pinky-protection-securite.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+  <header class="topbar">
+    <img src="../img/pinky-protection-securite.png" alt="Pinky Security" width="54" height="54">
+    <div class="brand">
+      <p>Bella Bay · Québec, Canada</p>
+      <h1>Pinky Security</h1>
+    </div>
+    <div class="top-actions">
+      <button id="langToggle" class="ghost" type="button" aria-label="Switch language">EN</button>
+      <button id="installBtn" class="install" type="button" data-i18n="install">Installer</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page active" id="page-home" aria-labelledby="homeTitle">
+      <div class="hero card">
+        <p class="eyebrow" data-i18n="heroEyebrow">Protection numérique et alertes publiques</p>
+        <h2 id="homeTitle" data-i18n="heroTitle">Votre tableau de bord Pinky, sur téléphone et ordinateur</h2>
+        <p data-i18n="heroText">Alertes météo officielles, séismes récents, vérification de liens suspects et partenaires de sécurité. Pinky affiche les sources et les heures de mise à jour; elle ne remplace jamais les services d’urgence.</p>
+        <div class="actions">
+          <button class="primary" type="button" data-go="alerts" data-i18n="seeAlerts">Voir les alertes</button>
+          <button class="secondary" type="button" data-go="checker" data-i18n="checkLink">Vérifier un lien</button>
+          <a class="secondary button-link" href="../index.html" data-i18n="openBellaIa">Ouvrir Bella IA</a>
+        </div>
+        <p class="status"><span id="netStatus" class="dot"></span><span id="netText"></span> · <span id="lastRefresh"></span></p>
+      </div>
+
+      <div class="grid stats" aria-live="polite">
+        <article class="card stat"><strong id="weatherCount">—</strong><span data-i18n="weatherAlerts">Alertes météo affichées</span></article>
+        <article class="card stat"><strong id="quakeCount">—</strong><span data-i18n="recentQuakes">Séismes récents affichés</span></article>
+        <article class="card stat"><strong id="checkCount">0</strong><span data-i18n="localChecks">Vérifications sur cet appareil</span></article>
+      </div>
+
+      <article class="card notice">
+        <h3 data-i18n="honestTitle">Ce que Pinky V1 fait vraiment</h3>
+        <ul>
+          <li data-i18n="honest1">Elle lit des sources publiques gratuites et cite leur origine.</li>
+          <li data-i18n="honest2">Elle vérifie localement les liens et messages suspects, sans envoyer leur contenu à Bella Bay.</li>
+          <li data-i18n="honest3">Elle ne surveille ni domicile, ni téléphone, ni déplacements; aucune caméra, aucun drone, aucune certification prétendue.</li>
+          <li data-i18n="honest4">En danger immédiat, appelez le 911. Pour une fraude, contactez d’abord votre banque ou PayPal au numéro officiel.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3 data-i18n="existingTitle">Outils Pinky déjà sur Bella Bay</h3>
+        <p data-i18n="existingText">L’outil Pinky existant et les forfaits restent disponibles séparément. Cette application V1 ajoute le tableau de bord public et l’installation PWA.</p>
+        <div class="actions">
+          <a class="secondary button-link" href="../pinky-app.html" data-i18n="existingApp">Ouvrir l’outil Pinky existant</a>
+          <a class="secondary button-link" href="../pinky-security.html" data-i18n="plans">Voir Pinky Security</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="page-alerts" aria-labelledby="alertsTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-i18n="officialSources">Sources officielles publiques</p>
+          <h2 id="alertsTitle" data-i18n="alertsTitle">Alertes et séismes</h2>
+        </div>
+        <button id="refreshBtn" class="primary" type="button" data-i18n="refresh">Actualiser</button>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="weatherTitle">Alertes météo — Environnement et Changement climatique Canada</h3>
+            <p class="source" id="weatherSource"></p>
+          </div>
+          <label class="select-label"><span data-i18n="province">Province ou territoire</span>
+            <select id="provinceSelect">
+              <option value="QC">Québec</option>
+              <option value="">Canada</option>
+              <option value="ON">Ontario</option>
+              <option value="NB">Nouveau-Brunswick</option>
+              <option value="NS">Nouvelle-Écosse</option>
+              <option value="PE">Île-du-Prince-Édouard</option>
+              <option value="NL">Terre-Neuve-et-Labrador</option>
+              <option value="MB">Manitoba</option>
+              <option value="SK">Saskatchewan</option>
+              <option value="AB">Alberta</option>
+              <option value="BC">Colombie-Britannique</option>
+              <option value="YT">Yukon</option>
+              <option value="NT">Territoires du Nord-Ouest</option>
+              <option value="NU">Nunavut</option>
+            </select>
+          </label>
+        </div>
+        <div id="weatherList" class="list" aria-live="polite"></div>
+        <p class="fineprint" data-i18n="weatherCredit">Source : Environnement et Changement climatique Canada, données ouvertes du Service météorologique du Canada (GeoMet). Vérifiez toujours l’alerte complète à la source officielle.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="quakesTitle">Séismes récents</h3>
+            <p class="source" id="quakeSource"></p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Source séismes">
+            <button type="button" class="active" data-quake-source="canada">Canada</button>
+            <button type="button" data-quake-source="world" data-i18n="world">Monde · USGS</button>
+          </div>
+        </div>
+        <div id="quakeList" class="list" aria-live="polite"></div>
+        <p class="fineprint" data-i18n="quakeCredit">Sources : Séismes Canada (Ressources naturelles Canada) et U.S. Geological Survey. Les magnitudes et lieux sont ceux publiés par la source et peuvent être révisés.</p>
+      </article>
+    </section>
+
+    <section class="page" id="page-checker" aria-labelledby="checkerTitle">
+      <p class="eyebrow" data-i18n="localAnalysis">Analyse locale, aucun envoi du contenu</p>
+      <h2 id="checkerTitle" data-i18n="checkerTitle">Vérificateur de liens Pinky</h2>
+      <article class="card">
+        <p data-i18n="checkerIntro">Collez un lien ou un message suspect. Pinky compare les adresses aux contacts officiels Bella Bay et signale les raccourcisseurs, imitations, adresses IP, liens non HTTPS et demandes dangereuses. Le verdict est prudent, jamais une garantie.</p>
+        <label for="checkInput" data-i18n="checkLabel">Lien ou message à vérifier</label>
+        <textarea id="checkInput" rows="6" autocomplete="off" spellcheck="false" placeholder="https://…"></textarea>
+        <div class="actions">
+          <button id="checkBtn" class="primary" type="button" data-i18n="analyze">Analyser</button>
+          <button id="clearCheckBtn" class="secondary" type="button" data-i18n="clear">Effacer</button>
+        </div>
+        <div id="checkResult" aria-live="polite"></div>
+      </article>
+      <article class="card notice">
+        <h3 data-i18n="goldenTitle">Règles d’or</h3>
+        <ul>
+          <li data-i18n="golden1">Ne donnez jamais un code de vérification reçu par texto ou courriel.</li>
+          <li data-i18n="golden2">Tapez vous-même l’adresse officielle. Pour Bella Bay : bellabay.ca.</li>
+          <li data-i18n="golden3">Urgence + cartes-cadeaux, cryptomonnaie ou virement à un inconnu = arrêtez.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="page" id="page-partners" aria-labelledby="partnersTitle">
+      <p class="eyebrow" data-i18n="partnersEyebrow">Partenaires de sécurité</p>
+      <h2 id="partnersTitle" data-i18n="partnersTitle">Protéger vos comptes et votre connexion</h2>
+      <p class="disclosure" data-i18n="affiliateDisclosure">Transparence : les liens NordVPN et NordPass ci-dessous sont des liens d’affiliation officiels. Si vous achetez par ces liens, Bella Bay peut recevoir une commission, sans coût supplémentaire annoncé pour vous. Les prix et conditions sont ceux du marchand au moment de l’achat.</p>
+      <h3 data-i18n="offersTitle">Choisir Pinky Security</h3>
+      <p data-i18n="offersIntro">Le tableau de bord public et le vérificateur de cette V1 sont gratuits. Les forfaits Pinky ajoutent le guide, les alertes par courriel et l’accompagnement humain. Paiement unique par PayPal sur la page officielle; activation par courriel après le paiement.</p>
+      <div class="grid two">
+        <article class="card partner">
+          <p class="badge" data-i18n="essentialBadge">Protection quotidienne</p>
+          <h3>Pinky Security Essentiel</h3>
+          <p class="price">99 $ CAD</p>
+          <p class="fineprint" data-i18n="oneTime">Paiement unique · aucun frais mensuel Pinky</p>
+          <ul>
+            <li data-i18n="essential1">Application Pinky installable</li>
+            <li data-i18n="essential2">Guide de sécurité Pinky envoyé après le paiement</li>
+            <li data-i18n="essential3">Alertes arnaques et fraudes par courriel</li>
+            <li data-i18n="essential4">Liste de vérification pour achats en ligne</li>
+            <li data-i18n="essential5">Vérification de courriels et messages suspects</li>
+            <li data-i18n="essential6">Assistance par courriel</li>
+          </ul>
+          <a class="primary button-link" href="../pinky-security.html" data-i18n="buyEssential">Choisir l’Essentiel — 99 $</a>
+        </article>
+        <article class="card partner featured">
+          <p class="badge" data-i18n="completeBadge">Protection et accompagnement</p>
+          <h3>Pinky Security Complet</h3>
+          <p class="price">306 $ CAD</p>
+          <p class="fineprint" data-i18n="oneTime">Paiement unique · aucun frais mensuel Pinky</p>
+          <ul>
+            <li data-i18n="complete1">Tout l’Essentiel</li>
+            <li data-i18n="complete2">Session personnalisée de vérification de sécurité en appel vidéo</li>
+            <li data-i18n="complete3">Alertes et assistance prioritaires</li>
+            <li data-i18n="complete4">Revue de sécurité annuelle</li>
+            <li data-i18n="complete5">Aide pas à pas en cas de piratage ou de fraude</li>
+            <li data-i18n="complete6">Paramètres et conseils pour la protection des enfants en ligne</li>
+            <li data-i18n="complete7">Mises à jour du guide incluses</li>
+          </ul>
+          <a class="primary button-link" href="../pinky-security.html" data-i18n="buyComplete">Choisir le Complet — 306 $</a>
+        </article>
+      </div>
+      <p class="fineprint"><span data-i18n="purchasePath">Parcours : choisissez un forfait, payez par PayPal sur bellabay.ca, puis recevez l’activation et le guide par courriel. Le total final est celui affiché à la caisse PayPal.</span> <a href="../confidentialite.html" data-i18n="privacy">Confidentialité</a> · <a href="../retours.html" data-i18n="returns">Retours</a></p>
+      <h3 data-i18n="nordTitle">Partenaires Nord Security</h3>
+      <div class="grid two">
+        <article class="card partner">
+          <p class="badge">#pub · Nord Security</p>
+          <h3>NordVPN</h3>
+          <p data-i18n="nordVpnText">Service VPN de Nord Security pour chiffrer votre connexion, surtout sur les réseaux Wi-Fi publics.</p>
+          <a class="primary button-link" href="https://go.nordvpn.net/aff_c?offer_id=15&amp;aff_id=163543&amp;url_id=902" target="_blank" rel="sponsored noopener" data-i18n="seeNordVpn">Voir NordVPN #pub</a>
+        </article>
+        <article class="card partner">
+          <p class="badge">#pub · Nord Security</p>
+          <h3>NordPass</h3>
+          <p data-i18n="nordPassText">Gestionnaire de mots de passe de Nord Security pour éviter de réutiliser le même mot de passe partout.</p>
+          <a class="primary button-link" href="https://go.nordpass.io/aff_c?offer_id=488&amp;aff_id=163543&amp;url_id=9356" target="_blank" rel="sponsored noopener" data-i18n="seeNordPass">Voir NordPass #pub</a>
+        </article>
+      </div>
+      <article class="card">
+        <h3>Bella IA</h3>
+        <p data-i18n="bellaIaText">Une question beauté, boutique ou Academy? Ouvrez Bella IA sur le site officiel Bella Bay. Pour une fraude ou un compte compromis, suivez d’abord les étapes d’urgence et contactez votre banque ou PayPal.</p>
+        <a class="secondary button-link" href="../index.html" data-i18n="openBellaIa">Ouvrir Bella IA</a>
+      </article>
+    </section>
+
+    <section class="page" id="page-history" aria-labelledby="historyTitle">
+      <p class="eyebrow" data-i18n="onDevice">Sur cet appareil seulement</p>
+      <h2 id="historyTitle" data-i18n="historyTitle">Historique et installation</h2>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="checksHistory">Historique des vérifications</h3>
+            <p class="fineprint" data-i18n="historyPrivacy">Conservé dans le stockage local de ce navigateur. Bella Bay ne reçoit pas cet historique. Vous pouvez l’effacer en tout temps.</p>
+          </div>
+          <button id="clearHistoryBtn" class="secondary" type="button" data-i18n="clearHistory">Tout effacer</button>
+        </div>
+        <div id="historyList" class="list"></div>
+      </article>
+      <article class="card">
+        <h3 data-i18n="installTitle">Télécharger / installer Pinky</h3>
+        <p data-i18n="installText">Pinky V1 est une application web installable (PWA) : aucun magasin d’applications requis. Sur Android ou ordinateur, utilisez le bouton Installer lorsqu’il est offert. Sur iPhone ou iPad, ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».</p>
+        <button id="installBtn2" class="primary" type="button" data-i18n="install">Installer</button>
+        <p class="fineprint" id="installHelp"></p>
+      </article>
+      <article class="card notice">
+        <h3 data-i18n="limitsTitle">Limites honnêtes de la V1</h3>
+        <ul>
+          <li data-i18n="limit1">Aucun compte Pinky, aucune notification push et aucune synchronisation entre appareils dans cette V1.</li>
+          <li data-i18n="limit2">Les alertes publiques dépendent des sources officielles; si une source ne répond pas, Pinky le dit et donne le lien officiel.</li>
+          <li data-i18n="limit3">Aucune certification, aucune surveillance en direct et aucun service d’urgence ne sont prétendus.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Pinky Security">
+    <button type="button" class="active" data-go="home"><span>⌂</span><small data-i18n="navHome">Accueil</small></button>
+    <button type="button" data-go="alerts"><span>◉</span><small data-i18n="navAlerts">Alertes</small></button>
+    <button type="button" data-go="checker"><span>✓</span><small data-i18n="navChecker">Vérifier</small></button>
+    <button type="button" data-go="partners"><span>◆</span><small data-i18n="navPartners">Partenaires</small></button>
+    <button type="button" data-go="history"><span>≡</span><small data-i18n="navHistory">Historique</small></button>
+  </nav>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
