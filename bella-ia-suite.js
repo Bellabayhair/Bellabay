@@ -19,11 +19,49 @@
       '<div style="padding:10px"><div style="font-weight:700;font-size:.9em;min-height:2.4em;color:#0d0a0c">' + p.title + '</div>' +
       '<div style="color:#b76e79;font-weight:700;margin:4px 0">' + prix(p) + '</div>' +
       '<div style="display:flex;gap:6px"><button type="button" data-voir="' + p.id + '" style="background:#0d0a0c;color:#f7dce6;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700">Voir</button>' +
-      '<button type="button" data-ajout="' + p.id + '" style="background:linear-gradient(90deg,#b76e79,#c9a227);color:#fff;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700">Ajouter</button></div></div></div>';
+      (p.contactOnly
+        ? '<a href="https://wa.me/15145822856?text=' + encodeURIComponent("Bonjour Bella Bay, je souhaite ce produit : " + p.title) + '" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#b76e79,#c9a227);color:#fff;border-radius:999px;padding:7px 12px;font-weight:700;text-decoration:none">Contact</a>'
+        : '<button type="button" data-ajout="' + p.id + '" style="background:linear-gradient(90deg,#b76e79,#c9a227);color:#fff;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:700">Ajouter</button>') + '</div></div></div>';
+  }
+  /* Redirection (correction 15 déc. 2026) : la fenêtre suite est en
+     z-index 10001, au-dessus de la fiche produit (3000) et du panier
+     (10000). Sans fermeture préalable, « Voir » et « Ajouter » ouvraient
+     la fiche/le panier DESSOUS, invisibles — aucune redirection visible.
+     On ferme donc la fenêtre d'abord, puis on redirige. Hors page
+     d'accueil (fonctions absentes), repli : fiche /produit/<id>.html
+     pour « Voir », panier localStorage bbCart + /panier.html pour
+     « Ajouter ». Le prix affiché est « Code BELLA » : le code est posé
+     au panier pour que le total corresponde au prix annoncé. */
+  function fermerSuite() { var m = document.getElementById("bbSuiteModal"); if (m) m.remove(); }
+  function poserCodeBella() {
+    try { localStorage.setItem("bbPromo", "BELLA"); } catch (e) {}
+    try { bbPromo = "BELLA"; } catch (e) {}
   }
   function brancherBoutons(racine) {
-    racine.querySelectorAll("[data-voir]").forEach(function (b) { b.addEventListener("click", function () { if (typeof bbOpenProduct === "function") bbOpenProduct(b.getAttribute("data-voir")); }); });
-    racine.querySelectorAll("[data-ajout]").forEach(function (b) { b.addEventListener("click", function () { if (typeof addToCart === "function") { addToCart(b.getAttribute("data-ajout")); b.textContent = "Ajouté ✓"; } }); });
+    racine.querySelectorAll("[data-voir]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-voir");
+        fermerSuite();
+        if (typeof bbOpenProduct === "function") bbOpenProduct(id);
+        else window.location.href = "/produit/" + encodeURIComponent(id) + ".html";
+      });
+    });
+    racine.querySelectorAll("[data-ajout]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-ajout");
+        fermerSuite();
+        poserCodeBella();
+        if (typeof addToCart === "function") { addToCart(id); return; }
+        try {
+          var panier = JSON.parse(localStorage.getItem("bbCart") || "[]");
+          var ligne = null;
+          panier.forEach(function (l) { if (l.id === id) ligne = l; });
+          if (ligne) ligne.qty += 1; else panier.push({ id: id, qty: 1 });
+          localStorage.setItem("bbCart", JSON.stringify(panier));
+        } catch (e) {}
+        window.location.href = "/panier.html";
+      });
+    });
   }
   function rangCartes(liste) { return '<div style="display:flex;gap:12px;overflow-x:auto;padding:10px 2px">' + liste.map(carte).join("") + "</div>"; }
 
