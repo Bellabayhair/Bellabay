@@ -76,8 +76,8 @@
             recapTitle: 'Parfait, récapitulons ensemble avant de payer. 💗',
             recapTitleSoft: 'Ton panier pour le moment — tu paies quand tu veux. 💗',
             recapSub: 'Sous-total :',
-            recapBellaOn: 'Code BELLA (-10 %) :',
-            recapBella: 'Avec le code BELLA (-10 %) :',
+            recapBellaOn: 'Rabais BELLA −10 % (produits physiques) :',
+            recapBella: 'Avec le code BELLA (−10 % produits physiques) :',
             recapTotal: 'Total à payer :',
             recapNoTax: 'Prix en $ CAD — aucune TPS/TVQ facturée (petit fournisseur).',
             recapPay: '💳 Payer',
@@ -108,8 +108,8 @@
             recapTitle: 'Perfect, let us recap together before you pay. 💗',
             recapTitleSoft: 'Your cart so far — you pay whenever you like. 💗',
             recapSub: 'Subtotal:',
-            recapBellaOn: 'BELLA code (-10%):',
-            recapBella: 'With the BELLA code (-10%):',
+            recapBellaOn: 'BELLA −10% (physical products):',
+            recapBella: 'With the BELLA code (−10% physical products):',
             recapTotal: 'Total to pay:',
             recapNoTax: 'Prices in CAD — no GST/QST charged (small supplier).',
             recapPay: '💳 Pay',
@@ -307,7 +307,7 @@
         var apres = nbCartesChat();
         var acceptation = /^(je prends|je veux|je le prends|oui|parfait|[cç]a me pla[iî]t|je choisis|allez|ok|d'accord|je le veux)\b/.test(s.trim());
         if (apres <= avant && !acceptation) return;
-        var lignes = '', sub = 0;
+        var lignes = '', sub = 0, physSub = 0;
         try {
             bbCart.forEach(function (l) {
                 var p = (typeof bbFindProduct === 'function') ? bbFindProduct(l.id) : null;
@@ -315,22 +315,32 @@
                 var titre = (typeof bbTranslateTitle === 'function') ? bbTranslateTitle(p.title, (typeof bbLang === 'string' ? bbLang : 'fr')) : (p.title || l.id);
                 var prix = p.priceCAD * l.qty;
                 sub += prix;
+                if (!p.digital) physSub += prix; /* BELLA : physique seulement, manuels PDF exclus */
                 lignes += '<div>' + esc(titre) + (l.qty > 1 ? ' × ' + l.qty : '') + ' — <b>' + money(prix) + '</b></div>';
             });
         } catch (e) { return; }
         if (!lignes) return;
         try { if (typeof cartSubtotal === 'function') sub = cartSubtotal(); } catch (e) {}
+        /* Code actif : globale OU localStorage — même lecture que le panier partagé. */
         var bellaOn = (typeof bbPromo !== 'undefined' && bbPromo === 'BELLA');
+        if (!bellaOn) { try { bellaOn = (localStorage.getItem('bbPromo') === 'BELLA'); } catch (e) {} }
         var html = esc(acceptation ? t('recapTitle') : t('recapTitleSoft')) + '<br>' + lignes
             + '<div>' + esc(t('recapSub')) + ' <b>' + money(sub) + '</b></div>';
         if (bellaOn) {
-            var disc = 0, tot = sub;
-            try { disc = (typeof cartDiscount === 'function') ? cartDiscount() : sub * 0.10; } catch (e) { disc = sub * 0.10; }
-            try { if (typeof cartTotal === 'function') tot = cartTotal(); else tot = sub - disc; } catch (e) { tot = sub - disc; }
+            /* Total unique BellaPanier (aligné panier) ; repli : -10 % physique seulement. */
+            var disc = Math.round(physSub * 0.10 * 100) / 100, tot = Math.round((sub - disc) * 100) / 100;
+            try {
+                if (window.BellaPanier && typeof window.BellaPanier.total === 'function') {
+                    var bt = window.BellaPanier.total(); disc = bt.rabais; tot = bt.total; sub = bt.sousTotal;
+                } else if (typeof cartDiscount === 'function' && typeof cartTotal === 'function') {
+                    disc = cartDiscount(); tot = cartTotal();
+                }
+            } catch (e) { /* repli physique déjà calculé ci-dessus */ }
             html += '<div>' + esc(t('recapBellaOn')) + ' <b>−' + money(disc) + '</b></div>'
                 + '<div style="font-size:16px;">' + esc(t('recapTotal')) + ' <b>' + money(tot) + '</b></div>';
         } else {
-            var totBella = Math.round(sub * 0.9 * 100) / 100;
+            /* Aperçu avec BELLA : -10 % sur le physique seulement (PDF exclus). */
+            var totBella = Math.round((sub - physSub * 0.10) * 100) / 100;
             html += '<div>' + esc(t('recapBella')) + ' <b>' + money(totBella) + '</b></div>';
         }
         html += '<div style="color:#8a6d75;font-size:12px;">' + esc(t('recapNoTax')) + '</div>'

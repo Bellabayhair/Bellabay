@@ -140,8 +140,17 @@
         if (cats[p.category] && panier.length > 1) continue;
         panier.push(p); total += p.priceCAD; cats[p.category] = 1;
       }
-      f.querySelector("#psRes").innerHTML = '<p style="margin-top:14px">Sélection <strong>' + occ.toLowerCase() + '</strong> — total <strong>' + total.toFixed(2).replace(".", ",") + " $ CAD</strong> (budget respecté) :</p>" + rangCartes(panier) +
-        '<p style="font-size:.9em;color:#8a6d1f">Ajoutez chaque produit au panier, ou touchez « Voir » pour le découvrir.</p>';
+      /* « Ajouter » pose le code BELLA : on annonce les deux montants, calculés
+         par BellaPanier (-10 % produits physiques seulement, PDF exclus),
+         pour que le prix dit ici soit exactement celui du panier. */
+      var lignesShopper = panier.map(function (p) { return { id: p.id, qty: 1, priceCAD: p.priceCAD, digital: !!p.digital }; });
+      var avecBella = (window.BellaPanier && typeof window.BellaPanier.total === "function")
+        ? window.BellaPanier.total(lignesShopper, "BELLA")
+        : { rabais: Math.round(panier.reduce(function (s, p) { return s + (p.digital ? 0 : p.priceCAD); }, 0) * 0.10 * 100) / 100 };
+      var totalBella = (typeof avecBella.total === "number") ? avecBella.total : Math.round((total - avecBella.rabais) * 100) / 100;
+      var fmt = function (n) { return n.toFixed(2).replace(".", ",") + " $ CAD"; };
+      f.querySelector("#psRes").innerHTML = '<p style="margin-top:14px">Sélection <strong>' + occ.toLowerCase() + '</strong> — total <strong>' + fmt(total) + '</strong>, et avec le code <strong>BELLA</strong> posé à l\'ajout : <strong>' + fmt(totalBella) + '</strong> 🎁 (-10 % sur les produits physiques; budget respecté) :</p>' + rangCartes(panier) +
+        '<p style="font-size:.9em;color:#8a6d1f">Ajoutez chaque produit au panier — votre rabais BELLA vous y attend — ou touchez « Voir » pour le découvrir.</p>';
       brancherBoutons(f);
     });
   }

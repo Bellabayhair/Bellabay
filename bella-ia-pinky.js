@@ -367,15 +367,15 @@
             { v: 'autre', fr: 'Autre pays', en: 'Other country' } ] }
     ];
     var BM_COUNTRY_NOTE = {
-        ca: { fr: 'Canada — livraison gratuite, normale 7 à 15 jours, express 3 à 5 jours. Aucuns droits de douane.', en: 'Canada — free delivery, standard 7 to 15 days, express 3 to 5 days. No customs duties.' },
-        us: { fr: 'États-Unis — prix en CAD, convertis en USD par PayPal au paiement. Livraison gratuite, 7 à 15 jours. Droits de douane et taxes éventuels à votre charge.', en: 'United States — prices in CAD, converted to USD by PayPal at checkout. Free delivery, 7 to 15 days. Any customs duties and taxes are yours to pay.' },
-        fr: { fr: 'France — prix en CAD, convertis en euros par PayPal au paiement. Livraison gratuite, 7 à 15 jours. Droits de douane et TVA éventuels à votre charge, payables à la livraison.', en: 'France — prices in CAD, converted to euros by PayPal at checkout. Free delivery, 7 to 15 days. Any customs duties and VAT are yours to pay on delivery.' },
-        uk: { fr: 'Royaume-Uni — prix en CAD, convertis en livres sterling par PayPal au paiement. Livraison gratuite, 7 à 15 jours. Droits de douane et TVA éventuels à votre charge.', en: 'United Kingdom — prices in CAD, converted to pounds sterling by PayPal at checkout. Free delivery, 7 to 15 days. Any customs duties and VAT are yours to pay.' },
-        be: { fr: 'Belgique — livraison mondiale, 7 à 15 jours. Prix en CAD, convertis en euros par PayPal au paiement. Droits de douane et TVA éventuels à votre charge.', en: 'Belgium — worldwide delivery, 7 to 15 days. Prices in CAD, converted to euros by PayPal at checkout. Any customs duties and VAT are yours to pay.' },
-        ch: { fr: 'Suisse — livraison mondiale, 7 à 15 jours. Prix en CAD, convertis par PayPal au paiement. Droits de douane et taxes éventuels à votre charge.', en: 'Switzerland — worldwide delivery, 7 to 15 days. Prices in CAD, converted by PayPal at checkout. Any customs duties and taxes are yours to pay.' },
-        ae: { fr: 'Émirats arabes unis — livraison mondiale, 7 à 15 jours. Prix en CAD, convertis par PayPal au paiement. Droits de douane et taxes éventuels à votre charge.', en: 'United Arab Emirates — worldwide delivery, 7 to 15 days. Prices in CAD, converted by PayPal at checkout. Any customs duties and taxes are yours to pay.' },
-        au: { fr: 'Australie — livraison mondiale, 7 à 15 jours. Prix en CAD, convertis par PayPal au paiement. Droits de douane et taxes éventuels à votre charge.', en: 'Australia — worldwide delivery, 7 to 15 days. Prices in CAD, converted by PayPal at checkout. Any customs duties and taxes are yours to pay.' },
-        autre: { fr: 'Autre pays — livraison mondiale, 7 à 15 jours selon votre pays. Prix en CAD, convertis dans votre devise par PayPal au paiement. Droits de douane, taxes et restrictions locales à votre charge — vérifiez la réglementation de votre pays avant de commander.', en: 'Other country — worldwide delivery, 7 to 15 days depending on your country. Prices in CAD, converted to your currency by PayPal at checkout. Customs duties, taxes and local restrictions are yours to pay — check your country’s rules before ordering.' }
+        ca: { fr: 'Canada — on confirme ta commande personnellement avant l’expédition, pour que tout soit parfait; le délai varie selon le produit, sans délai garanti. Aucuns droits de douane.', en: 'Canada — we personally confirm your order before shipping, so everything is perfect; timing varies by product, with no guaranteed delay. No customs duties.' },
+        us: { fr: 'États-Unis — prix en CAD, convertis en USD par PayPal au paiement. On confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Droits de douane et taxes éventuels à votre charge.', en: 'United States — prices in CAD, converted to USD by PayPal at checkout. We personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Any customs duties and taxes are yours to pay.' },
+        fr: { fr: 'France — prix en CAD, convertis en euros par PayPal au paiement. On confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Droits de douane et TVA éventuels à votre charge, payables à la livraison.', en: 'France — prices in CAD, converted to euros by PayPal at checkout. We personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Any customs duties and VAT are yours to pay on delivery.' },
+        uk: { fr: 'Royaume-Uni — prix en CAD, convertis en livres sterling par PayPal au paiement. On confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Droits de douane et TVA éventuels à votre charge.', en: 'United Kingdom — prices in CAD, converted to pounds sterling by PayPal at checkout. We personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Any customs duties and VAT are yours to pay.' },
+        be: { fr: 'Belgique — livraison mondiale, on confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Prix en CAD, convertis en euros par PayPal au paiement. Droits de douane et TVA éventuels à votre charge.', en: 'Belgium — worldwide delivery, we personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Prices in CAD, converted to euros by PayPal at checkout. Any customs duties and VAT are yours to pay.' },
+        ch: { fr: 'Suisse — livraison mondiale, on confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Prix en CAD, convertis par PayPal au paiement. Droits de douane et taxes éventuels à votre charge.', en: 'Switzerland — worldwide delivery, we personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Prices in CAD, converted by PayPal at checkout. Any customs duties and taxes are yours to pay.' },
+        ae: { fr: 'Émirats arabes unis — livraison mondiale, on confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Prix en CAD, convertis par PayPal au paiement. Droits de douane et taxes éventuels à votre charge.', en: 'United Arab Emirates — worldwide delivery, we personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Prices in CAD, converted by PayPal at checkout. Any customs duties and taxes are yours to pay.' },
+        au: { fr: 'Australie — livraison mondiale, on confirme ta commande personnellement avant l’expédition; le délai varie selon le produit, sans délai garanti. Prix en CAD, convertis par PayPal au paiement. Droits de douane et taxes éventuels à votre charge.', en: 'Australia — worldwide delivery, we personally confirm your order before shipping; timing varies by product, with no guaranteed delay. Prices in CAD, converted by PayPal at checkout. Any customs duties and taxes are yours to pay.' },
+        autre: { fr: 'Autre pays — livraison mondiale, on confirme votre commande personnellement avant l’expédition; le délai varie selon le produit et votre pays, sans délai garanti. Prix en CAD, convertis dans votre devise par PayPal au paiement. Droits de douane, taxes et restrictions locales à votre charge — vérifiez la réglementation de votre pays avant de commander.', en: 'Other country — worldwide delivery, we personally confirm your order before shipping; timing varies by product and country, with no guaranteed delay. Prices in CAD, converted to your currency by PayPal at checkout. Customs duties, taxes and local restrictions are yours to pay — check your country’s rules before ordering.' }
     };
     var BM_INTEREST_KW = {
         cheveux: ['shampooing', 'conditioner', 'revitalisant', 'mousse', 'spray', 'luxe', 'cheveux', 'capillaire'],
@@ -699,17 +699,32 @@
             /* Repli si bella-mesure.js est absent : message simple, mêmes données. */
             try {
                 var lines = [];
-                var sub = 0;
+                var sub = 0, physSub = 0, resolues = [];
                 (typeof bbCart !== 'undefined' ? bbCart : JSON.parse(localStorage.getItem('bbCart') || '[]')).forEach(function (l) {
                     var p = findProduct(l.id);
                     if (!p) return;
                     var q = Math.max(1, parseInt(l.qty, 10) || 1);
                     var pr = priceOf(p) || 0;
                     sub += pr * q;
+                    if (!p.digital) physSub += pr * q; /* BELLA : physique seulement, PDF exclus */
+                    resolues.push({ id: l.id, qty: q, priceCAD: pr, digital: !!p.digital });
                     lines.push('• ' + q + ' × ' + titleOf(p) + ' — ' + money(pr * q));
                 });
                 if (!lines.length) return;
-                var txt = 'Bonjour Bella Bay ! Voici mon panier :\n\n' + lines.join('\n') + '\n\nTOTAL : ' + money(sub) + ' CAD\n\nJe voudrais finaliser ma commande — pouvez-vous me confirmer la disponibilité et la livraison ? (bellabay.ca)';
+                /* Même total que le panier : BellaPanier si présent, sinon même règle. */
+                var promoTxt = '';
+                try { promoTxt = (typeof bbPromo !== 'undefined' && bbPromo) ? String(bbPromo) : (localStorage.getItem('bbPromo') || ''); } catch (e) {}
+                var disc, tot;
+                if (window.BellaPanier && typeof window.BellaPanier.total === 'function') {
+                    var bt = window.BellaPanier.total(resolues, promoTxt);
+                    sub = bt.sousTotal; disc = bt.rabais; tot = bt.total;
+                } else {
+                    disc = (String(promoTxt).toUpperCase() === 'BELLA') ? Math.round(physSub * 0.10 * 100) / 100 : 0;
+                    tot = Math.round((sub - disc) * 100) / 100;
+                }
+                var txt = 'Bonjour Bella Bay ! Voici mon panier :\n\n' + lines.join('\n') + '\n\nSous-total : ' + money(sub) + ' CAD'
+                    + (disc > 0 ? '\nRabais BELLA −10 % (produits physiques) : −' + money(disc) + ' CAD' : '')
+                    + '\nTOTAL : ' + money(tot) + ' CAD\n\nJe voudrais finaliser ma commande — pouvez-vous me confirmer la disponibilité et la livraison ? (bellabay.ca)';
                 url = 'https://wa.me/15145822856?text=' + encodeURIComponent(txt);
             } catch (e) { return; }
         }

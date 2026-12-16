@@ -245,25 +245,37 @@
         var c = cart || global.bbCart || [];
         var lines = [];
         var subtotal = 0;
+        var physSubtotal = 0;
+        var resolues = [];
         (c || []).forEach(function (l) {
             var p = findProduct(l.id);
             if (!p) return;
             var q = Math.max(1, parseInt(l.qty, 10) || 1);
             var price = priceOf(p) || 0;
             subtotal += price * q;
+            if (!p.digital) physSubtotal += price * q; /* BELLA : physique seulement */
+            resolues.push({ id: l.id, qty: q, priceCAD: price, digital: !!p.digital });
             lines.push('• ' + q + ' × ' + titleOf(p) + ' — ' + moneyFR(price * q));
         });
         if (!lines.length) return '';
         var promo = (opts.promo != null ? opts.promo : global.bbPromo) || '';
-        var discount = (String(promo).toUpperCase() === 'BELLA') ? subtotal * 0.10 : 0;
-        var total = subtotal - discount;
+        if (!promo) { try { promo = localStorage.getItem('bbPromo') || ''; } catch (e) {} }
+        /* Calcul unique BellaPanier si présent ; sinon même règle, en repli. */
+        var discount, total;
+        if (global.BellaPanier && typeof global.BellaPanier.total === 'function') {
+            var bt = global.BellaPanier.total(resolues, promo);
+            subtotal = bt.sousTotal; discount = bt.rabais; total = bt.total;
+        } else {
+            discount = (String(promo).toUpperCase() === 'BELLA') ? Math.round(physSubtotal * 0.10 * 100) / 100 : 0;
+            total = Math.round((subtotal - discount) * 100) / 100;
+        }
         var L = [];
         L.push('Bonjour Bella Bay ! Voici mon panier :');
         L.push('');
         L.push(lines.join('\n'));
         L.push('');
         L.push('Sous-total : ' + moneyFR(subtotal) + ' CAD');
-        if (discount > 0) { L.push('Rabais (BELLA -10 %) : −' + moneyFR(discount) + ' CAD'); }
+        if (discount > 0) { L.push('Rabais BELLA −10 % (produits physiques) : −' + moneyFR(discount) + ' CAD'); }
         L.push('TOTAL : ' + moneyFR(total) + ' CAD');
         L.push('');
         L.push('Je voudrais finaliser ma commande — pouvez-vous me confirmer la disponibilité et la livraison ? (bellabay.ca)');
