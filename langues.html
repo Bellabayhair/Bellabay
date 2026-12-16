@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Langues du monde — Bella Bay</title>
-<meta name="description" content="Choisissez votre langue chez Bella Bay : français par défaut, 5 langues prêtes, toutes les autres en liste d’attente sans paiement. Catalogue primaire, secondaire, cégep et universitaire en phase suivante.">
+<meta name="description" content="Bienvenue chez Bella Bay ! Choisis ta langue dans le menu déroulant : français d'origine, principales FR EN AR IT ES et plus de 100 langues du monde en traduction automatique instantanée gratuite.">
 <link rel="canonical" href="https://bellabay.ca/langues.html">
 <link rel="icon" href="favicon.ico">
 <style>
@@ -29,91 +29,56 @@ footer{color:#cfc9bd;margin-top:36px}.petit{color:#cfc9bd}[hidden]{display:none!
 </head>
 <body>
 <main>
-<nav><a href="index.html" data-i18n="retour">← Bella Bay</a><a href="academie.html">Académie</a><a href="#niveaux" data-i18n="niveauxTitre">Niveaux</a><a href="#catalogue" data-i18n="catalogueTitre">Catalogue</a><a href="contact.html">Contact</a></nav>
-<p class="kicker" data-i18n="kicker">Bella Bay · Langues du monde</p>
-<h1 data-i18n="titre">Choisissez votre langue</h1>
-<p class="intro" data-i18n="intro">Le français est la langue par défaut. Cinq langues sont prêtes maintenant; toutes les autres langues du menu sont en liste d’attente, sans paiement.</p>
+<nav><a href="index.html">← Bella Bay</a><a href="academie.html">Académie</a><a href="#niveaux">Niveaux</a><a href="#catalogue">Catalogue</a><a href="contact.html">Contact</a></nav>
+<p class="kicker">Bella Bay · Langues du monde</p>
+<h1>🌍 Bienvenue — choisis ta langue</h1>
+<p class="intro">Bienvenue chez Bella Bay, où que tu sois dans le monde ! Le français est notre langue d'origine. Choisis ta langue ci-dessous : la page et les formations se traduisent tout de suite, gratuitement. Traduction automatique instantanée, avec amour — pour les détails importants, écris-nous.</p>
 <section class="card" aria-labelledby="choisir">
-<label id="choisir" for="langue" data-i18n="choisir">Menu déroulant — toutes les langues du monde</label>
-<select id="langue" name="langue"></select>
-<p class="petit" id="compteur"></p>
-<p class="petit" data-i18n="aide">Astuce : ouvrez le menu, puis tapez la première lettre de la langue recherchée.</p>
-<div id="statut" role="status" aria-live="polite"></div>
-<a id="boutonAttente" class="btn" href="mailto:bellabay.coiffure@gmail.com?subject=Liste%20d%27attente%20langue%20Bella%20Bay" hidden data-i18n="attenteBouton">Rejoindre la liste d’attente — sans paiement</a>
-<h2 data-i18n="pretes">5 langues prêtes maintenant</h2>
+<div id="bb-langues-inline"></div>
+<p class="petit">Principales d'abord : français, English, العربية, italiano, español — puis toutes les langues du monde. Une langue à la fois, et retour au français en un choix. Ton choix est gardé sur ton appareil pour tes prochaines visites.</p>
+<h2>Nos langues principales</h2>
 <div class="chips">
-<a class="chip" data-langue="fr" href="langues.html?langue=fr">Français ✓</a>
-<a class="chip" data-langue="en" href="langues.html?langue=en">English ✓</a>
-<a class="chip" data-langue="es" href="langues.html?langue=es">Español ✓</a>
-<a class="chip" data-langue="it" href="langues.html?langue=it">Italiano ✓</a>
-<a class="chip" data-langue="pt" href="langues.html?langue=pt">Português ✓</a>
+<a class="chip" data-langue="fr" href="#" onclick="BellaLangues.choose(\'fr\');return false">Français</a>
+<a class="chip" data-langue="en" href="#" onclick="BellaLangues.choose(\'en\');return false">English</a>
+<a class="chip" data-langue="es" href="#" onclick="BellaLangues.choose(\'es\');return false">Español</a>
+<a class="chip" data-langue="it" href="#" onclick="BellaLangues.choose(\'it\');return false">Italiano</a>
+<a class="chip" data-langue="ar" href="#" onclick="BellaLangues.choose('ar');return false">العربية</a>
 </div>
 </section>
 <section id="niveaux">
-<h2 data-i18n="niveauxTitre">Niveaux</h2>
-<p data-i18n="niveauxIntro">Cliquez un niveau pour voir sa place dans le catalogue de la phase suivante.</p>
+<h2>Niveaux</h2>
+<p>Cliquez un niveau pour voir sa place dans le catalogue de la phase suivante.</p>
 <div class="grille">
-<a class="niveau" data-niveau="primaire" href="#catalogue-primaire"><strong data-i18n="primaire">Primaire</strong><span data-i18n="primaireDesc">Éveil, lecture, vocabulaire et phrases du quotidien.</span></a>
-<a class="niveau" data-niveau="secondaire" href="#catalogue-secondaire"><strong data-i18n="secondaire">Secondaire</strong><span data-i18n="secondaireDesc">Conversation, grammaire, compréhension et écriture.</span></a>
-<a class="niveau" data-niveau="cegep" href="#catalogue-cegep"><strong data-i18n="cegep">Cégep</strong><span data-i18n="cegepDesc">Langue académique, présentations et préparation aux études.</span></a>
-<a class="niveau" data-niveau="universitaire" href="#catalogue-universitaire"><strong data-i18n="universitaire">Universitaire</strong><span data-i18n="universitaireDesc">Lecture spécialisée, rédaction et communication professionnelle.</span></a>
+<a class="niveau" data-niveau="primaire" href="#catalogue-primaire"><strong>Primaire</strong><span>Éveil, lecture, vocabulaire et phrases du quotidien.</span></a>
+<a class="niveau" data-niveau="secondaire" href="#catalogue-secondaire"><strong>Secondaire</strong><span>Conversation, grammaire, compréhension et écriture.</span></a>
+<a class="niveau" data-niveau="cegep" href="#catalogue-cegep"><strong>Cégep</strong><span>Langue académique, présentations et préparation aux études.</span></a>
+<a class="niveau" data-niveau="universitaire" href="#catalogue-universitaire"><strong>Universitaire</strong><span>Lecture spécialisée, rédaction et communication professionnelle.</span></a>
 </div>
 </section>
 <section class="card" id="catalogue">
-<span class="badge" data-i18n="phase">Phase suivante</span>
-<h2 data-i18n="catalogueTitre">Catalogue</h2>
-<p data-i18n="catalogueIntro">Le catalogue détaillé par niveau arrive à la phase suivante. Cette page sert dès maintenant à choisir la langue et à signaler votre intérêt, sans paiement et sans inscription payante.</p>
+<span class="badge">Phase suivante</span>
+<h2>Catalogue</h2>
+<p>Le catalogue détaillé par niveau arrive à la phase suivante. En attendant, le menu des langues ci-dessus traduit déjà cette page et t'accompagne dans la boutique et les formations.</p>
 <p id="niveauChoisi" role="status" aria-live="polite"></p>
-<article id="catalogue-primaire"><h3 data-i18n="primaire">Primaire</h3><ul><li>Éveil aux sons et aux mots</li><li>Lecture guidée et vocabulaire illustré</li><li>Phrases simples du quotidien</li></ul></article>
-<article id="catalogue-secondaire"><h3 data-i18n="secondaire">Secondaire</h3><ul><li>Conversation et compréhension orale</li><li>Grammaire et écriture</li><li>Projets et présentations</li></ul></article>
-<article id="catalogue-cegep"><h3 data-i18n="cegep">Cégep</h3><ul><li>Langue académique</li><li>Présentations et débats</li><li>Préparation aux études supérieures</li></ul></article>
-<article id="catalogue-universitaire"><h3 data-i18n="universitaire">Universitaire</h3><ul><li>Lecture et rédaction spécialisées</li><li>Communication professionnelle</li><li>Vocabulaire de domaine</li></ul></article>
+<article id="catalogue-primaire"><h3>Primaire</h3><ul><li>Éveil aux sons et aux mots</li><li>Lecture guidée et vocabulaire illustré</li><li>Phrases simples du quotidien</li></ul></article>
+<article id="catalogue-secondaire"><h3>Secondaire</h3><ul><li>Conversation et compréhension orale</li><li>Grammaire et écriture</li><li>Projets et présentations</li></ul></article>
+<article id="catalogue-cegep"><h3>Cégep</h3><ul><li>Langue académique</li><li>Présentations et débats</li><li>Préparation aux études supérieures</li></ul></article>
+<article id="catalogue-universitaire"><h3>Universitaire</h3><ul><li>Lecture et rédaction spécialisées</li><li>Communication professionnelle</li><li>Vocabulaire de domaine</li></ul></article>
 </section>
 <section class="card">
-<h2 data-i18n="attenteTitre">Votre langue est en liste d’attente?</h2>
-<p data-i18n="attenteTexte">Choisissez-la dans le menu ci-dessus, puis écrivez-nous par le bouton qui apparaîtra. Aucun paiement n’est demandé pour la liste d’attente.</p>
-<a class="btn" href="mailto:bellabay.coiffure@gmail.com?subject=Liste%20d%27attente%20langue%20Bella%20Bay" data-i18n="attenteBouton">Rejoindre la liste d’attente — sans paiement</a>
+<h2>Un détail important à confirmer ?</h2>
+<p>La traduction automatique aide à découvrir Bella Bay dans ta langue, mais ce n'est pas une traduction professionnelle des manuels, des paiements ou des politiques. Pour les détails importants, écris-nous avec amour, on te répond.</p>
+<a class="btn" href="mailto:bellabay.coiffure@gmail.com?subject=Question%20langue%20Bella%20Bay">Écris-nous</a>
 </section>
-<footer>Bella Bay — <a href="index.html" data-i18n="retour">← Bella Bay</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a></footer>
+<footer>Bella Bay — <a href="index.html">← Bella Bay</a> · <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a></footer>
 </main>
 <script>
-var PRETES=["fr","en","es","it","pt"];
-var CODES="aa ab ae af ak am an ar as av ay az ba be bg bh bi bm bn bo br bs ca ce ch co cr cs cu cv cy da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu hy ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu".split(" ");
-var T={
-fr:{retour:"← Bella Bay",kicker:"Bella Bay · Langues du monde",titre:"Choisissez votre langue",intro:"Le français est la langue par défaut. Cinq langues sont prêtes maintenant; toutes les autres langues du menu sont en liste d’attente, sans paiement.",choisir:"Menu déroulant — toutes les langues du monde",aide:"Astuce : ouvrez le menu, puis tapez la première lettre de la langue recherchée.",pretes:"5 langues prêtes maintenant",niveauxTitre:"Niveaux",niveauxIntro:"Cliquez un niveau pour voir sa place dans le catalogue de la phase suivante.",primaire:"Primaire",secondaire:"Secondaire",cegep:"Cégep",universitaire:"Universitaire",primaireDesc:"Éveil, lecture, vocabulaire et phrases du quotidien.",secondaireDesc:"Conversation, grammaire, compréhension et écriture.",cegepDesc:"Langue académique, présentations et préparation aux études.",universitaireDesc:"Lecture spécialisée, rédaction et communication professionnelle.",phase:"Phase suivante",catalogueTitre:"Catalogue",catalogueIntro:"Le catalogue détaillé par niveau arrive à la phase suivante. Cette page sert dès maintenant à choisir la langue et à signaler votre intérêt, sans paiement et sans inscription payante.",attenteTitre:"Votre langue est en liste d’attente?",attenteTexte:"Choisissez-la dans le menu ci-dessus, puis écrivez-nous par le bouton qui apparaîtra. Aucun paiement n’est demandé pour la liste d’attente.",attenteBouton:"Rejoindre la liste d’attente — sans paiement"},
-en:{retour:"← Bella Bay",kicker:"Bella Bay · World languages",titre:"Choose your language",intro:"French is the default language. Five languages are ready now; every other language in the menu is on a waitlist, with no payment.",choisir:"Dropdown menu — all world languages",aide:"Tip: open the menu, then type the first letter of the language you want.",pretes:"5 languages ready now",niveauxTitre:"Levels",niveauxIntro:"Click a level to see its place in the next-phase catalogue.",primaire:"Primary",secondaire:"Secondary",cegep:"Cégep (college)",universitaire:"University",primaireDesc:"Discovery, reading, vocabulary and everyday sentences.",secondaireDesc:"Conversation, grammar, comprehension and writing.",cegepDesc:"Academic language, presentations and study preparation.",universitaireDesc:"Specialized reading, writing and professional communication.",phase:"Next phase",catalogueTitre:"Catalogue",catalogueIntro:"The detailed catalogue by level arrives in the next phase. This page already lets you choose a language and show your interest, with no payment and no paid registration.",attenteTitre:"Is your language on the waitlist?",attenteTexte:"Choose it in the menu above, then write to us with the button that appears. No payment is requested for the waitlist.",attenteBouton:"Join the waitlist — no payment"},
-es:{retour:"← Bella Bay",kicker:"Bella Bay · Idiomas del mundo",titre:"Elige tu idioma",intro:"El francés es el idioma predeterminado. Cinco idiomas están listos ahora; todos los demás del menú están en lista de espera, sin pago.",choisir:"Menú desplegable — todos los idiomas del mundo",aide:"Consejo: abre el menú y escribe la primera letra del idioma buscado.",pretes:"5 idiomas listos ahora",niveauxTitre:"Niveles",niveauxIntro:"Haz clic en un nivel para ver su lugar en el catálogo de la siguiente fase.",primaire:"Primaria",secondaire:"Secundaria",cegep:"Cégep (colegio)",universitaire:"Universidad",primaireDesc:"Descubrimiento, lectura, vocabulario y frases cotidianas.",secondaireDesc:"Conversación, gramática, comprensión y escritura.",cegepDesc:"Lengua académica, presentaciones y preparación para estudiar.",universitaireDesc:"Lectura especializada, redacción y comunicación profesional.",phase:"Siguiente fase",catalogueTitre:"Catálogo",catalogueIntro:"El catálogo detallado por nivel llega en la siguiente fase. Esta página ya permite elegir idioma y mostrar interés, sin pago ni inscripción pagada.",attenteTitre:"¿Tu idioma está en lista de espera?",attenteTexte:"Elígelo en el menú anterior y escríbenos con el botón que aparecerá. No se pide ningún pago por la lista de espera.",attenteBouton:"Unirse a la lista de espera — sin pago"},
-it:{retour:"← Bella Bay",kicker:"Bella Bay · Lingue del mondo",titre:"Scegli la tua lingua",intro:"Il francese è la lingua predefinita. Cinque lingue sono pronte ora; tutte le altre nel menu sono in lista d’attesa, senza pagamento.",choisir:"Menu a discesa — tutte le lingue del mondo",aide:"Suggerimento: apri il menu, poi digita la prima lettera della lingua cercata.",pretes:"5 lingue pronte ora",niveauxTitre:"Livelli",niveauxIntro:"Clicca un livello per vedere il suo posto nel catalogo della fase successiva.",primaire:"Primaria",secondaire:"Secondaria",cegep:"Cégep (college)",universitaire:"Università",primaireDesc:"Scoperta, lettura, vocabolario e frasi quotidiane.",secondaireDesc:"Conversazione, grammatica, comprensione e scrittura.",cegepDesc:"Lingua accademica, presentazioni e preparazione allo studio.",universitaireDesc:"Lettura specializzata, scrittura e comunicazione professionale.",phase:"Fase successiva",catalogueTitre:"Catalogo",catalogueIntro:"Il catalogo dettagliato per livello arriva nella fase successiva. Questa pagina permette già di scegliere la lingua e segnalare interesse, senza pagamento.",attenteTitre:"La tua lingua è in lista d’attesa?",attenteTexte:"Sceglila nel menu qui sopra, poi scrivici con il pulsante che apparirà. Nessun pagamento è richiesto per la lista d’attesa.",attenteBouton:"Entra in lista d’attesa — senza pagamento"},
-pt:{retour:"← Bella Bay",kicker:"Bella Bay · Línguas do mundo",titre:"Escolha o seu idioma",intro:"O francês é o idioma padrão. Cinco idiomas estão prontos agora; todos os outros do menu estão em lista de espera, sem pagamento.",choisir:"Menu suspenso — todas as línguas do mundo",aide:"Dica: abra o menu e digite a primeira letra do idioma procurado.",pretes:"5 idiomas prontos agora",niveauxTitre:"Níveis",niveauxIntro:"Clique em um nível para ver seu lugar no catálogo da próxima fase.",primaire:"Primário",secondaire:"Secundário",cegep:"Cégep (faculdade)",universitaire:"Universidade",primaireDesc:"Descoberta, leitura, vocabulário e frases do dia a dia.",secondaireDesc:"Conversação, gramática, compreensão e escrita.",cegepDesc:"Língua académica, apresentações e preparação para estudos.",universitaireDesc:"Leitura especializada, redação e comunicação profissional.",phase:"Próxima fase",catalogueTitre:"Catálogo",catalogueIntro:"O catálogo detalhado por nível chega na próxima fase. Esta página já permite escolher o idioma e mostrar interesse, sem pagamento.",attenteTitre:"O seu idioma está em lista de espera?",attenteTexte:"Escolha-o no menu acima e escreva-nos pelo botão que aparecerá. Nenhum pagamento é pedido para a lista de espera.",attenteBouton:"Entrar na lista de espera — sem pagamento"}};
-var PRET={fr:"✓ Français est prêt. Interface en français (par défaut). Cliquez un niveau ci-dessous.",en:"✓ English is ready. Interface in English. Click a level below.",es:"✓ Español está listo. Interfaz en español. Haz clic en un nivel abajo.",it:"✓ Italiano è pronto. Interfaccia in italiano. Clicca un livello qui sotto.",pt:"✓ Português está pronto. Interface em português. Clique em um nível abaixo."};
-var NOMS={aa:"Afar",ab:"Abkhaze",ae:"Avestique",av:"Avar",ba:"Bachkir",bh:"Bhodjpouri",bi:"Bislama",bo:"Tibétain",ce:"Tchétchène",ch:"Chamorro",cr:"Cri",cu:"Slavon d’église",cv:"Tchouvache",dz:"Dzongkha",ff:"Peul",fj:"Fidjien",gv:"Mannois",ho:"Hiri motu",ie:"Interlingue",ii:"Yi du Sichuan",ik:"Inupiaq",io:"Ido",iu:"Inuktitut",kg:"Kongo",ki:"Kikuyu",kj:"Kuanyama",kl:"Kalaallisut",kr:"Kanouri",ks:"Cachemiri",kv:"Komi",kw:"Cornique",li:"Limbourgeois",lu:"Luba-Katanga",mh:"Marshallais",na:"Nauruan",nd:"Ndébélé du Nord",ng:"Ndonga",nr:"Ndébélé du Sud",nv:"Navajo",oc:"Occitan",oj:"Ojibwé",os:"Ossète",pi:"Pali",rn:"Rundi",sc:"Sarde",se:"Sami du Nord",sg:"Sango",ss:"Swati",tw:"Akan (twi)",ty:"Tahitien",ve:"Venda",vo:"Volapük",za:"Zhuang"};
-var nomsFR=new Intl.DisplayNames(["fr"],{type:"language"});
-function nom(code){if(NOMS[code])return NOMS[code];try{var n=nomsFR.of(code);return n.charAt(0).toUpperCase()+n.slice(1)}catch(e){return code}}
-function natif(code){try{var n=new Intl.DisplayNames([code],{type:"language"}).of(code);return n.charAt(0).toUpperCase()+n.slice(1)}catch(e){return ""}}
-var select=document.getElementById("langue");
-function groupe(titre,codes){var g=document.createElement("optgroup");g.label=titre;codes.forEach(function(c){var o=document.createElement("option");o.value=c;var n=natif(c);o.textContent=nom(c)+(n&&n.toLowerCase()!==nom(c).toLowerCase()?" — "+n:"")+(PRETES.indexOf(c)>=0?" ✓":" — liste d’attente");g.appendChild(o)});select.appendChild(g)}
-groupe("Prêtes maintenant (5)",PRETES);
-var autres=CODES.filter(function(c){return PRETES.indexOf(c)<0}).sort(function(a,b){return nom(a).localeCompare(nom(b),"fr")});
-groupe("Liste d’attente — sans paiement ("+autres.length+")",autres);
-document.getElementById("compteur").textContent=CODES.length+" langues dans le menu : 5 prêtes, "+autres.length+" en liste d’attente sans paiement.";
-function traduire(code){var d=T[code]||T.fr;document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k]});document.documentElement.lang=code==="fr"?"fr-CA":code}
-function appliquer(code){
- if(CODES.indexOf(code)<0)code="fr";
- select.value=code;
- var statut=document.getElementById("statut"),bouton=document.getElementById("boutonAttente");
- document.querySelectorAll(".chip").forEach(function(ch){ch.classList.toggle("actif",ch.getAttribute("data-langue")===code)});
- if(PRETES.indexOf(code)>=0){traduire(code);statut.className="";statut.textContent=PRET[code];bouton.hidden=true}
- else{traduire("fr");statut.className="attente";statut.textContent="⏳ "+nom(code)+" est en liste d’attente. L’interface reste en français pour le moment. Aucun paiement n’est demandé.";bouton.hidden=false;bouton.href="mailto:bellabay.coiffure@gmail.com?subject="+encodeURIComponent("Liste d’attente — "+nom(code)+" ("+code+") Bella Bay")+"&body="+encodeURIComponent("Bonjour Bella Bay, je veux rejoindre la liste d’attente sans paiement pour : "+nom(code)+" ("+code+"). Niveau visé (primaire, secondaire, cégep ou universitaire) : ")}
- try{history.replaceState(null,"","langues.html?langue="+code+location.hash)}catch(e){}
-}
-select.addEventListener("change",function(){appliquer(select.value)});
-document.querySelectorAll(".chip").forEach(function(ch){ch.addEventListener("click",function(ev){ev.preventDefault();appliquer(ch.getAttribute("data-langue"));document.getElementById("niveaux").scrollIntoView({behavior:"smooth"})})});
 var NIVEAUX={primaire:"Primaire",secondaire:"Secondaire",cegep:"Cégep",universitaire:"Universitaire"};
-function niveau(n){if(!NIVEAUX[n])return;document.querySelectorAll(".niveau").forEach(function(a){a.classList.toggle("actif",a.getAttribute("data-niveau")===n)});document.querySelectorAll("#catalogue article").forEach(function(a){a.classList.toggle("actif",a.id==="catalogue-"+n)});document.getElementById("niveauChoisi").textContent="Niveau choisi : "+NIVEAUX[n]+" — catalogue détaillé en phase suivante, liste d’attente sans paiement."}
+function niveau(n){if(!NIVEAUX[n])return;document.querySelectorAll(".niveau").forEach(function(a){a.classList.toggle("actif",a.getAttribute("data-niveau")===n)});document.querySelectorAll("#catalogue article").forEach(function(a){a.classList.toggle("actif",a.id==="catalogue-"+n)});document.getElementById("niveauChoisi").textContent="Niveau choisi : "+NIVEAUX[n]+" — catalogue détaillé en phase suivante."}
 document.querySelectorAll(".niveau").forEach(function(a){a.addEventListener("click",function(){niveau(a.getAttribute("data-niveau"))})});
-var params=new URLSearchParams(location.search);
-appliquer(params.get("langue")||"fr");
 if(location.hash.indexOf("#catalogue-")===0)niveau(location.hash.replace("#catalogue-",""));
 </script>
+<!-- Bella Bay : menu déroulant toutes les langues mondiales (gratuit) -->
+<script src="bella-langues.js" defer></script>
 </body>
 </html>
