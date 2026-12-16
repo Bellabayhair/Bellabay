@@ -7,7 +7,7 @@
 - Boutique beauté en ligne : https://bellabay.ca
 - 254 produits : coiffure, extensions capillaires, soins, maquillage, cils, bijoux, ongles et coffrets cadeaux.
 - Prix en dollars canadiens (CAD). Code BELLA : -10 % sur le panier.
-- Paiement par PayPal (carte acceptée via PayPal, sans compte PayPal nécessaire). Livraison gratuite.
+- Paiement par PayPal (carte Mastercard/débit acceptée via PayPal, sans compte PayPal nécessaire). Expédition directe par le fournisseur, délai selon le produit, aucun délai garanti. Code BELLA : -10 % au panier boutique.
 - Exemples de produits :
   - https://bellabay.ca/produit/portofino.html
   - https://bellabay.ca/produit/beaver-serum.html
@@ -41,6 +41,18 @@
 - BB Kids Story : https://bellabay.ca/bb-kids-story.html — chaîne YouTube éducative pour enfants, Émission du matin, histoires par âge, anglais et français.
 - Partenaires : https://bellabay.ca/partenaires.html — catégories de partenaires recherchés (écoles, salons, spas, fournisseurs, organismes), contact par courriel; aucun partenariat officiel avant confirmation écrite.
 - Application Pinky Sécurité : https://bellabay.ca/pinky-app.html — application web de protection numérique (tableau de bord, contacts d'urgence, rapports d'incidents, vérification de messages suspects), données sur l'appareil seulement; Essentiel 99 $ et Complet 306 $, paiement unique sans frais mensuels.
+
+## Pages de vente Bella Bay (commande et paiement sur le site)
+
+- Offres du jour, 254 produits achetables : https://bellabay.ca/offres-du-jour.html
+- Extensions Québec, Body Wave et ensemble extensions + soin : https://bellabay.ca/extensions-quebec.html
+- Cadeaux beauté Québec : https://bellabay.ca/cadeaux-beaute-quebec.html
+- Paniers calculés vers 300 $ CAD : https://bellabay.ca/objectif-300.html
+- Ensemble Extensions + soin longévité 157,48 $ avec BELLA : https://bellabay.ca/ensemble-extensions-soin-longevite.html
+- Collection Aqua Splash : https://bellabay.ca/collection-aqua-splash.html
+- Boxing Day VIP, accès 25 décembre au soir, vente 26 décembre : https://bellabay.ca/boxing-day-vip.html
+- Paiement, cartes via PayPal : https://bellabay.ca/paiement.html
+- WhatsApp aide seulement : 514-582-2856. Commande et paiement d'abord sur bellabay.ca.
 
 ## Contact
 
