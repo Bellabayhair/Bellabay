@@ -86,11 +86,57 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
 .navbas a.actif::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 8px 8px;background:var(--or)}
 .navbas .ico{display:block;font-size:20px;margin-bottom:3px}
 .badge-nb{position:absolute;top:5px;right:calc(50% - 24px);background:var(--or);color:var(--fonce);border-radius:999px;min-width:20px;height:20px;line-height:20px;font-size:11px;font-weight:800;padding:0 5px}
+
+/* Perfection — alignement, rythme, images */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.marque{max-width:980px;margin:0 auto}
+nav.pills{max-width:980px;margin:0 auto;scroll-snap-type:x proximity}
+nav.pills a{scroll-snap-align:start;min-height:50px;display:inline-flex;align-items:center;justify-content:center}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:min(720px,calc(100dvh - 148px))}
+.hero h1,.hero p{text-wrap:balance}
+.hero .logo{width:min(190px,46vw)}
+.badges{max-width:820px}
+.badges span{display:inline-flex;align-items:center;justify-content:center;min-height:50px;text-align:center}
+.arches{align-items:stretch}
+.arche{height:100%;isolation:isolate}
+.arche h2{min-height:1em;text-wrap:balance}
+.arche .h{min-height:1.2em;display:flex;align-items:center;justify-content:center}
+.arche .btn{width:min(100%,230px);min-height:74px;display:inline-flex;align-items:center;justify-content:center;margin:0 auto}
+.grille{align-items:stretch}
+.carte{height:100%;display:flex;flex-direction:column}
+.carte .btn{margin-top:auto;align-self:flex-start}
+.vedette .txt{display:flex;flex-direction:column;align-items:center}
+.vedette img{object-position:center 28%}
+.portes{align-items:stretch}
+.porte{display:flex;flex-direction:column;align-items:center}
+.porte .btn{margin-top:auto;min-width:150px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips a{margin:0;min-height:50px;display:inline-flex;align-items:center}
+.actions .btn{min-height:58px;display:inline-flex;align-items:center;justify-content:center}
+.navbas a{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.navbas .ico{line-height:1;height:22px;display:flex;align-items:center}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orclair);outline-offset:3px}
+@media(max-width:420px){
+ header{padding:10px 14px 12px}.marque{gap:11px}.marque img{width:48px;height:48px}.marque .nom{font-size:34px}.marque .sig{font-size:8.5px;letter-spacing:.17em}
+ nav.pills{gap:8px;padding-top:12px}nav.pills a{padding:11px 19px;font-size:15.5px}
+ .hero{padding:34px 18px 42px;min-height:calc(100dvh - 138px)}
+ .hero h1{font-size:clamp(46px,13.5vw,64px)}
+ .badges{gap:9px}.badges span{padding:11px 18px}
+ main{padding-left:13px;padding-right:13px}
+ .arche{min-height:410px;padding:20px 10px 24px}.arche .mini{width:58px;height:58px}.arche h2{font-size:clamp(31px,8.4vw,38px)}
+ .portes{grid-template-columns:1fr}.porte{padding:26px 20px}
+ .vedette img{height:320px}
+ .panier-flottant{right:12px;padding:13px 20px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+body.sur-panier .panier-flottant{display:none}
 </style>
 </head>
 <body>
 <header>
-  <div class="marque"><img src="/logo-bb.png" alt="Logo Bella Bay"><div><div class="nom">Bella Bay</div><div class="sig">Academy · Beauty Shop · Beauty Services</div></div></div>
+  <div class="marque"><img decoding="async" src="/logo-bb.png" alt="Logo Bella Bay"><div><div class="nom">Bella Bay</div><div class="sig">Academy · Beauty Shop · Beauty Services</div></div></div>
   <nav class="pills" aria-label="Sections de l’application">
     <a href="#accueil" data-page="accueil">Accueil</a><a href="#boutique" data-page="boutique">Boutique</a><a href="#academy" data-page="academy">Academy</a><a href="#eleves" data-page="eleves">Élèves</a><a href="#panier" data-page="panier">Panier · <span data-bb-cart-count>0</span></a>
   </nav>
@@ -99,7 +145,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
 <!-- PAGE 1 · ACCUEIL -->
 <section class="page" id="page-accueil" aria-label="Accueil">
   <div class="hero">
-    <img class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay — coquillage nacré et BB doré">
+    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay — coquillage nacré et BB doré">
     <div class="sur">Bella Bay Academy</div>
     <h1><em>Reine</em> de la beauté, ça commence par ici.</h1>
     <p>Bienvenue dans ta langue. Boutique, Academy et espace élèves, de Québec vers le monde.</p>
@@ -108,10 +154,10 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
   </div>
   <main>
     <div class="arches" aria-label="Catégories">
-      <a class="arche" href="#academy" style="background-image:url('/img/balayage-ice-cool-tones.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H</div><span class="btn">Voir les<br>détails</span></a>
-      <a class="arche" href="#academy" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Esthétique</h2><div class="h">352 H</div><span class="btn">Voir les<br>détails</span></a>
-      <a class="arche" href="#academy" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Maquillage</h2><div class="h">MARIÉE · SOIRÉE</div><span class="btn">Voir les<br>détails</span></a>
-      <a class="arche" href="#academy" style="background-image:url('/images/manuel-lot-3.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H</div><span class="btn">Voir le<br>complet</span></a>
+      <a class="arche" href="#academy" style="background-image:url('/img/balayage-ice-cool-tones.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H</div><span class="btn">Voir les<br>détails</span></a>
+      <a class="arche" href="#academy" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Esthétique</h2><div class="h">352 H</div><span class="btn">Voir les<br>détails</span></a>
+      <a class="arche" href="#academy" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Maquillage</h2><div class="h">MARIÉE · SOIRÉE</div><span class="btn">Voir les<br>détails</span></a>
+      <a class="arche" href="#academy" style="background-image:url('/images/manuel-lot-3.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H</div><span class="btn">Voir le<br>complet</span></a>
     </div>
     <div class="portes">
       <a class="porte" href="#boutique"><h3>Boutique</h3><p>Extensions, soins, cils, coffrets.</p><span class="btn">Entrer</span></a>
@@ -123,7 +169,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
 <!-- PAGE 2 · BOUTIQUE -->
 <section class="page" id="page-boutique" aria-label="Boutique">
   <div class="hero boutique-hero">
-    <img class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
+    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
     <div class="sur">Beauty Shop</div>
     <h1>La <em>boutique</em> des reines.</h1>
     <p>Ajoute au panier, continue tes achats. On confirme personnellement avant le paiement.</p>
@@ -132,7 +178,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
   </div>
   <main>
     <section class="bloc">
-      <div class="carte vedette"><img src="/img/bb-ext-wig-straight-13x4.jpg" alt="Perruque Silky Straight 13x4 Bella Bay"><div class="txt"><h3>Perruque Silky Straight 13x4</h3><p class="prix">179,99 $ CAD · BELLA −10 % = 161,99 $</p><a class="btn" href="/produit/bb-ext-wig-straight-13x4.html">Voir la fiche</a></div></div>
+      <div class="carte vedette"><img loading="lazy" decoding="async" src="/img/bb-ext-wig-straight-13x4.jpg" alt="Perruque Silky Straight 13x4 Bella Bay"><div class="txt"><h3>Perruque Silky Straight 13x4</h3><p class="prix">179,99 $ CAD · BELLA −10 % = 161,99 $</p><a class="btn" href="/produit/bb-ext-wig-straight-13x4.html">Voir la fiche</a></div></div>
       <div class="chips"><a href="/#boutique">Extensions</a><a href="/#boutique">Soins</a><a href="/cils.html">Cils</a><a href="/coffrets.html">Coffrets</a><a href="/bijoux.html">Bijoux</a><a href="/enfants.html">Enfants</a></div>
     </section>
     <section class="bloc">
@@ -150,7 +196,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
 <!-- PAGE 3 · ACADEMY -->
 <section class="page" id="page-academy" aria-label="Academy">
   <div class="hero">
-    <img class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
+    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
     <div class="sur">Bella Bay Academy</div>
     <h1>Trois livres, <em>deux volets</em> chacun.</h1>
     <p>Formation privée complète, 100 % en ligne, au Québec, Canada.</p>
@@ -159,10 +205,10 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
   </div>
   <main>
     <div class="arches" aria-label="Formations">
-      <a class="arche" href="/academie.html" style="background-image:url('/img/balayage-ice-cool-tones.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H · 4 500 $</div><span class="btn">Voir les<br>détails</span></a>
-      <a class="arche" href="/academie.html" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Esthétique</h2><div class="h">352 H · 3 500 $</div><span class="btn">Voir les<br>détails</span></a>
-      <a class="arche" href="/academie.html" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Maquillage</h2><div class="h">36 H · 2 500 $</div><span class="btn">Voir les<br>détails</span></a>
-      <a class="arche" href="/academie.html" style="background-image:url('/images/manuel-lot-3.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H · 2 500 $</div><span class="btn">Voir le<br>complet</span></a>
+      <a class="arche" href="/academie.html" style="background-image:url('/img/balayage-ice-cool-tones.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H · 4 500 $</div><span class="btn">Voir les<br>détails</span></a>
+      <a class="arche" href="/academie.html" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Esthétique</h2><div class="h">352 H · 3 500 $</div><span class="btn">Voir les<br>détails</span></a>
+      <a class="arche" href="/academie.html" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Maquillage</h2><div class="h">36 H · 2 500 $</div><span class="btn">Voir les<br>détails</span></a>
+      <a class="arche" href="/academie.html" style="background-image:url('/images/manuel-lot-3.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H · 2 500 $</div><span class="btn">Voir le<br>complet</span></a>
     </div>
     <section class="bloc">
       <div class="sur2">21 modules</div><h2 class="titre">Ton parcours</h2>
@@ -190,7 +236,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
 <!-- PAGE 4 · ÉLÈVES -->
 <section class="page" id="page-eleves" aria-label="Élèves">
   <div class="hero eleves-hero">
-    <img class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
+    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
     <div class="sur">Espace élèves</div>
     <h1>Ton <em>parcours</em>, à ton rythme.</h1>
     <p>Modules, manuels, trousses et Bella IA, au même endroit.</p>
@@ -214,7 +260,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
 <!-- PAGE 5 · PANIER -->
 <section class="page" id="page-panier" aria-label="Panier">
   <div class="hero panier-hero">
-    <img class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
+    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
     <div class="sur">Panier boutique</div>
     <h1>Tes <em>coups de cœur</em>.</h1>
     <p>Boutique et Academy dans le même panier. Continue tes achats, puis finalise en douceur.</p>
@@ -232,7 +278,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
   </main>
 </section>
 
-<footer><img src="/logo-bb.png" alt="Logo Bella Bay"><p><strong>Bella Bay — Academy · Beauty Shop · Beauty Services</strong><br>Bienvenue dans ta langue · bellabay.ca</p></footer>
+<footer><img decoding="async" src="/logo-bb.png" alt="Logo Bella Bay"><p><strong>Bella Bay — Academy · Beauty Shop · Beauty Services</strong><br>Bienvenue dans ta langue · bellabay.ca</p></footer>
 <a class="panier-flottant" href="#panier">Panier · <span data-bb-cart-count>0</span></a>
 <nav class="navbas" aria-label="Application Bella Bay">
   <a href="#accueil" data-page="accueil"><span class="ico">⌂</span>Accueil</a>
@@ -260,6 +306,7 @@ footer img{width:72px;height:72px;object-fit:cover;background:#000;border-radius
     document.querySelectorAll('[data-page]').forEach(function(a){
       a.classList.toggle('actif',a.getAttribute('data-page')===p);
     });
+    document.body.classList.toggle('sur-panier',p==='panier');
     document.title='Bella Bay — '+({accueil:'Accueil',boutique:'Boutique',academy:'Academy',eleves:'Élèves',panier:'Panier'})[p];
     window.scrollTo(0,0);
     if(p==='panier')rendrePanier();
