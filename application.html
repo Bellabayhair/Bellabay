@@ -3,174 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bella Bay — Application</title>
-<meta name="description" content="Bella Bay — Academy · Beauty Shop · Beauty Services. Bienvenue dans ta langue.">
+<title>Bella Bay Academy — Reine de la beauté, ça commence par ici</title>
+<meta name="description" content="Bella Bay — Academy · Beauty Shop · Beauty Services. Programme complet 884 h, 32 cours, 21 modules. Bienvenue dans ta langue.">
 <meta name="theme-color" content="#241a1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--prune:#5b2333;--fonce:#241a1f;--noir:#171014;--or:#c9a45c;--orclair:#e8cf98;--rose:#8a5a6b;--rosepale:#f9e8ed;--fond:#fdf2f5;--texte:#2b2124}
+:root{--fonce:#241a1f;--noir:#171014;--prune:#5b2333;--or:#c9a45c;--orclair:#e8cf98;--rose:#e8b7c3;--fond:#fdf2f5;--texte:#2b2124}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--fond);color:var(--texte);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,Arial,sans-serif;background:linear-gradient(180deg,#f7e3e9,#fdf2f5 40%,#f9ead9);color:var(--texte);padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 a{text-decoration:none;color:inherit}
-.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(135deg,var(--noir),var(--prune) 60%,var(--fonce));border-bottom:2px solid var(--or);color:#fff}
-.appbar img{width:44px;height:44px;border-radius:50%;border:2px solid var(--or);object-fit:cover}
-.appbar .nom{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:.28em;line-height:1}
-.appbar .sig{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--orclair);margin-top:4px}
-.appbar .panier{margin-left:auto;position:relative;width:44px;height:44px;border:1px solid var(--or);border-radius:50%;display:grid;place-items:center;color:var(--orclair)}
-.badge{position:absolute;top:-4px;right:-4px;background:var(--or);color:var(--fonce);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-.hero{background:radial-gradient(700px 380px at 15% 0,var(--prune),transparent),radial-gradient(600px 340px at 95% 110%,rgba(201,164,92,.5),transparent),var(--fonce);color:var(--fond);text-align:center;padding:38px 20px 58px}
-.hero img{width:132px;height:132px;border-radius:50%;border:2px solid var(--or);object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.32em;font-size:clamp(34px,9vw,58px);margin:18px 0 4px;color:#fff}
-.hero .bienvenue{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,6vw,34px);color:var(--rosepale);margin:12px 0 16px}
-.pills span{display:inline-block;background:var(--fond);color:var(--prune);border:1px solid var(--or);border-radius:999px;padding:8px 16px;margin:3px;font-size:13px}
-main{max-width:860px;margin:0 auto;padding:0 16px}
-.section{display:none;animation:fade .35s ease}
-.section.actif{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.titre{font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;color:var(--prune);text-align:center;margin:30px 0 6px}
-.titre::after{content:"";display:block;width:74px;height:2px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--or),#b76e79,transparent)}
-.sous{text-align:center;color:var(--rose);font-weight:300;margin:8px 0 20px}
-.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:-34px 0 8px;position:relative;z-index:2}
-.grille.plat{margin-top:0}
-.carte{background:#fff;border:1px solid #f3d3dc;border-radius:24px;padding:28px 18px;text-align:center;box-shadow:0 18px 40px rgba(91,35,51,.10)}
-.carte .icone{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--prune),var(--fonce));border:1px solid var(--or);display:grid;place-items:center;color:var(--orclair)}
-.carte h2,.carte h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:0 0 6px;color:var(--prune)}
-.carte p{color:var(--rose);font-weight:300;line-height:1.5;margin:0 0 16px;font-size:14px}
-.prix{font-size:21px;color:var(--prune);margin:8px 0 16px}
-.btn{display:inline-block;background:var(--prune);color:var(--fond);border:1px solid var(--or);border-radius:999px;padding:13px 28px;letter-spacing:.06em;font-family:Montserrat,Arial,sans-serif;font-size:15px;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn.clair{background:#fff;color:var(--prune)}
-.vedette{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0;text-align:left}
-.vedette img{width:100%;height:100%;min-height:260px;object-fit:cover}
-.vedette .txt{padding:28px 24px}
-@media(max-width:560px){.vedette{grid-template-columns:1fr}.vedette img{min-height:300px}}
-.chips{text-align:center;margin:6px 0 18px}
-.chips a{display:inline-block;background:#fff;border:1px solid var(--or);color:var(--prune);border-radius:999px;padding:10px 18px;margin:4px;font-size:14px}
-.install{text-align:center;margin:26px 0 6px}
-.petit{font-size:13px;color:var(--rose);font-weight:300;text-align:center;line-height:1.6}
-.foot{text-align:center;color:var(--rose);padding:30px 20px 10px;font-weight:300;font-size:13px;line-height:1.7}
-.navbas{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(180deg,#2e1d24,var(--fonce));border-top:2px solid var(--or);padding-bottom:env(safe-area-inset-bottom)}
-.navbas button{background:none;border:0;color:#d9c3cb;font-family:Montserrat,Arial,sans-serif;font-size:11px;letter-spacing:.04em;padding:10px 2px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;position:relative}
-.navbas button.actif{color:var(--orclair)}
-.navbas button.actif::before{content:"";position:absolute;top:-2px;left:22%;right:22%;height:3px;border-radius:3px;background:var(--or)}
-svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.carte .icone svg{width:30px;height:30px}
-@media(prefers-reduced-motion:reduce){.section{animation:none}}
+/* En-tête exactement comme la capture Academy */
+header{position:sticky;top:0;z-index:30;background:var(--fonce);color:#fff;padding:14px 18px 16px;box-shadow:0 10px 30px rgba(23,16,20,.35)}
+.marque{display:flex;align-items:center;gap:16px}
+.marque img{width:58px;height:58px;object-fit:cover;background:#000}
+.marque .nom{font-family:"Cormorant Garamond",Georgia,serif;font-size:42px;font-weight:600;line-height:1;letter-spacing:.01em}
+nav.pills{display:flex;gap:14px;overflow-x:auto;padding:18px 2px 2px;scrollbar-width:none}
+nav.pills::-webkit-scrollbar{display:none}
+nav.pills a{flex:0 0 auto;border:1.5px solid rgba(232,207,152,.65);border-radius:999px;padding:17px 28px;font-size:20px;font-weight:600;color:#fff;background:rgba(255,255,255,.02)}
+nav.pills a:active{background:var(--prune)}
+/* Hero palais, arche dorée */
+.hero{position:relative;text-align:center;color:#fff;padding:54px 22px 64px;background:
+ linear-gradient(180deg,rgba(91,35,51,.28),rgba(36,26,31,.42) 55%,rgba(91,35,51,.55)),
+ url('/images/manuel-2-esthetique.jpg') center/cover no-repeat,var(--prune);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:18px 7% auto;height:78%;border:3px solid rgba(232,207,152,.85);border-bottom:0;border-radius:999px 999px 0 0;box-shadow:inset 0 0 0 10px rgba(201,164,92,.18),0 0 60px rgba(232,207,152,.35);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .logo{width:min(300px,62vw);aspect-ratio:1;object-fit:cover;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero .sur{letter-spacing:.42em;text-transform:uppercase;color:var(--orclair);font-size:clamp(15px,4vw,22px);margin:34px 0 10px;text-indent:.42em}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(52px,13.5vw,96px);line-height:.98;font-weight:700;margin:0 auto;max-width:900px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero h1 em{color:var(--rose);font-style:italic}
+.hero p{font-size:clamp(19px,5vw,27px);font-weight:300;line-height:1.55;max-width:820px;margin:30px auto 8px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:30px}
+.badges span{border:1.5px solid rgba(255,255,255,.75);background:rgba(36,26,31,.28);backdrop-filter:blur(3px);border-radius:999px;padding:16px 30px;font-size:clamp(17px,4.6vw,23px);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:0 16px}
+/* Cartes arche dorée comme la capture */
+.arches{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 8px}
+.arche{position:relative;min-height:520px;border:3px solid var(--or);border-radius:999px 999px 22px 22px;overflow:hidden;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 18px 30px;background-size:cover;background-position:center;box-shadow:0 22px 44px rgba(91,35,51,.22)}
+.arche::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(232,207,152,.9);border-radius:999px 999px 16px 16px;pointer-events:none}
+.arche::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(23,16,20,.72));}
+.arche>*{position:relative;z-index:1}
+.arche .mini{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--or);margin:0 auto 12px;background:#000}
+.arche h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(38px,9vw,58px);margin:0;line-height:1}
+.arche .h{letter-spacing:.34em;color:var(--orclair);font-size:clamp(16px,4vw,22px);margin:14px 0 24px;text-indent:.34em}
+.btn{display:inline-block;background:linear-gradient(180deg,#f0d9a0,#d9b96f);color:#241a1f;border:1px solid var(--or);border-radius:999px;padding:19px 30px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(15px,4vw,19px);line-height:1.35}
+.btn.prune{background:var(--prune);color:#fff}
+@media(max-width:560px){.arche{min-height:470px;padding:20px 10px 24px}.arches{gap:12px}}
+section.bloc{margin:44px 0}
+.sur2{letter-spacing:.28em;text-transform:uppercase;color:#a87f2d;font-weight:700;text-align:center;font-size:14px}
+h2.titre{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(42px,10vw,64px);color:var(--fonce);text-align:center;margin:8px 0 14px;line-height:1.05}
+.sous{text-align:center;font-weight:300;font-size:18px;line-height:1.6;max-width:760px;margin:0 auto 24px}
+.carte{background:rgba(255,255,255,.88);border:1.5px solid var(--or);border-radius:28px;padding:28px 24px;box-shadow:0 18px 40px rgba(91,35,51,.10);margin:16px 0}
+.carte h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;margin:0 0 8px;color:var(--prune)}
+.carte p,.carte li{font-weight:300;line-height:1.65;font-size:17px}
+.prix{font-size:24px;font-weight:700;color:var(--prune)}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.chips{text-align:center}
+.chips a{display:inline-block;background:#fff;border:1.5px solid var(--or);color:var(--prune);border-radius:999px;padding:13px 24px;margin:5px;font-weight:600}
+.vedette{overflow:hidden;padding:0}
+.vedette img{width:100%;height:340px;object-fit:cover;display:block}
+.vedette .txt{padding:26px 24px 30px;text-align:center}
+.note{text-align:center;font-weight:300;line-height:1.65;color:#6d4a55}
+footer{text-align:center;padding:34px 20px 12px;font-weight:300;line-height:1.7;color:#6d4a55}
+footer img{width:76px;height:76px;object-fit:cover;background:#000;border-radius:50%;border:2px solid var(--or)}
+/* Panier flottant comme la capture + navigation app */
+.panier-flottant{position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:35;background:linear-gradient(180deg,#fff7e8,#f0d9a0);border:1.5px solid var(--or);border-radius:999px;padding:16px 26px;font-size:20px;font-weight:700;color:var(--fonce);box-shadow:0 16px 34px rgba(36,26,31,.28)}
+.navbas{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);background:var(--fonce);border-top:2px solid var(--or);padding-bottom:env(safe-area-inset-bottom)}
+.navbas a{color:#e9d5dc;text-align:center;font-size:12px;font-weight:600;padding:12px 2px 13px}
+.navbas a.actif{color:var(--orclair)}
+.navbas .ico{display:block;font-size:20px;margin-bottom:3px}
 </style>
 </head>
 <body>
-<header class="appbar">
-  <img src="/logo-bb.png" alt="Logo Bella Bay">
-  <div><div class="nom">BELLA BAY</div><div class="sig">Academy · Beauty Shop · Beauty Services</div></div>
-  <a class="panier" href="panier.html" aria-label="Mon panier"><svg viewBox="0 0 24 24"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span class="badge" id="badge" hidden>0</span></a>
+<header>
+  <div class="marque"><img src="/logo-bb.png" alt="Logo Bella Bay"><div class="nom">Bella Bay</div></div>
+  <nav class="pills" aria-label="Sections">
+    <a href="#accueil">Accueil</a><a href="#boutique">Boutique</a><a href="#formations">Formations</a><a href="#modules">Modules</a><a href="#manuels">Manuels</a><a href="#trousse">Trousse</a><a href="#eleves">Élèves</a><a href="/panier.html">Panier</a>
+  </nav>
 </header>
 
-<section class="section actif" id="sec-accueil">
-  <div class="hero">
-    <img src="/logo-bb.png" alt="Logo officiel Bella Bay">
-    <h1>BELLA BAY</h1>
-    <div class="bienvenue">Bienvenue dans ta langue 💎</div>
-    <div class="pills"><span>884 h</span><span>dès 69 $ CAD</span><span>FR · EN · AR · IT · ES</span></div>
+<div class="hero" id="accueil">
+  <img class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay — coquillage nacré et BB doré">
+  <div class="sur">Bella Bay Academy</div>
+  <h1><em>Reine</em> de la beauté, ça commence par ici.</h1>
+  <p>La beauté, apprise avec rigueur, de Québec vers le monde. Coiffure, esthétique, maquillage, cosmétologie, vente, gestion et langues : une formation privée complète, 100&nbsp;% en ligne, manuels en français, en anglais et en italien, pratique guidée à domicile et évaluations internes.</p>
+  <div class="badges"><span>32 cours</span><span>Catalogue 884 h</span><span>Programme complet 884 h</span><span>21 modules vidéo</span><span>Canada + international</span></div>
+</div>
+
+<main>
+  <div class="arches" aria-label="Formations vedettes">
+    <a class="arche" href="#formations" style="background-image:url('/images/manuel-1-coiffure.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H</div><span class="btn">Voir les<br>détails</span></a>
+    <a class="arche" href="#formations" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Esthétique</h2><div class="h">352 H</div><span class="btn">Voir les<br>détails</span></a>
+    <a class="arche" href="#formations" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Maquillage</h2><div class="h">MARIÉE · SOIRÉE</div><span class="btn">Voir les<br>détails</span></a>
+    <a class="arche" href="#formations" style="background-image:url('/images/manuel-lot-3.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H</div><span class="btn">Voir le<br>complet</span></a>
   </div>
-  <main>
+  <p class="note">Images de présentation Bella Bay. Maquillage 36 h : inclus dans l’Esthétique 352 h, aussi offert seul.</p>
+
+  <section class="bloc" id="boutique">
+    <div class="sur2">Beauty Shop</div><h2 class="titre">Boutique</h2>
+    <p class="sous">Bienvenue dans ta langue. Ajoute au panier boutique, continue tes achats, on confirme personnellement avant le paiement.</p>
+    <div class="carte vedette"><img src="/img/bb-ext-wig-straight-13x4.jpg" alt="Perruque Silky Straight 13x4 Bella Bay"><div class="txt"><h3>Perruque Silky Straight 13x4</h3><p class="prix">179,99 $ CAD · BELLA −10 % = 161,99 $</p><a class="btn" href="/produit/bb-ext-wig-straight-13x4.html">Voir la fiche</a></div></div>
+    <div class="chips"><a href="/#boutique">Extensions</a><a href="/#boutique">Soins</a><a href="/cils.html">Cils</a><a href="/coffrets.html">Coffrets</a><a href="/bijoux.html">Bijoux</a><a href="/enfants.html">Enfants</a></div>
+  </section>
+
+  <section class="bloc" id="formations">
+    <div class="sur2">💎 Bella Bay Academy ⭐</div><h2 class="titre">Trois livres, deux volets chacun</h2>
+    <p class="sous">Coiffure, esthétique, maquillage, vente et gestion : cinq domaines regroupés en trois paires, 100&nbsp;% en ligne, au Québec, Canada. <strong>Programme complet (884 h, 9 mois) : 10 000 $ CAD.</strong></p>
     <div class="grille">
-      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1 13H5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><h2>Boutique</h2><p>Extensions, soins, maquillage, coffrets.</p><button class="btn" data-onglet="boutique">Magasiner</button></div>
-      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div><h2>Academy</h2><p>Manuels professionnels, 884 h.</p><button class="btn" data-onglet="academy">Découvrir</button></div>
-      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><h2>Élèves</h2><p>Mes modules, mes manuels, ma progression.</p><button class="btn" data-onglet="eleves">Mon espace</button></div>
-      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></div><h2>Panier</h2><p id="resume-panier">Ton panier boutique, un seul endroit.</p><button class="btn" data-onglet="panier">Voir</button></div>
+      <div class="carte"><h3>Coiffure</h3><p>13 cours · 385 h<br>Coupes, couleur, extensions.</p><p class="prix">4 500 $ CAD</p><a class="btn prune" href="/academie.html">Voir les détails</a></div>
+      <div class="carte"><h3>Esthétique</h3><p>11 cours · 352 h<br>Visage, ongles, maquillage 36 h inclus.</p><p class="prix">3 500 $ CAD</p><a class="btn prune" href="/academie.html">Voir les détails</a></div>
+      <div class="carte"><h3>Maquillage</h3><p>36 h · aussi offert seul<br>Bases, mariée, soirée.</p><p class="prix">2 500 $ CAD</p><a class="btn prune" href="/academie.html">Voir les détails</a></div>
+      <div class="carte"><h3>Vente + Gestion</h3><p>147 h<br>Service clientèle, vente, prix, marges, marketing.</p><p class="prix">2 500 $ CAD</p><a class="btn prune" href="/academie.html">Voir le complet</a></div>
     </div>
-    <div class="install">
-      <button class="btn" id="bb-install" hidden>Installer l'application</button>
-      <p class="petit" id="bb-etat"></p>
-      <p class="petit" id="bb-ios" hidden>Sur iPhone : Partager → « Sur l'écran d'accueil » → Ajouter.</p>
+    <div class="carte"><p><strong>Attestation privée Bella Bay Academy, pas un DEP.</strong> Formation privée en ligne, évaluations internes, attestation de la formation réellement suivie.</p></div>
+  </section>
+
+  <section class="bloc" id="modules">
+    <div class="sur2">Vidéos · Leçons · Exercices</div><h2 class="titre">21 modules</h2>
+    <div class="grille">
+      <div class="carte"><h3>Coiffure · 1 à 7</h3><p>Hygiène, consultation, coupes, coloration, extensions, brushing.</p></div>
+      <div class="carte"><h3>Esthétique · 8 à 13</h3><p>Soins du visage, épilation, ongles, maquillage, cils et sourcils.</p></div>
+      <div class="carte"><h3>Cosmétologie · 14 à 17</h3><p>Peau, INCI, étiquettes, crèmes, sérums, appareils.</p></div>
+      <div class="carte"><h3>Gestion · 18 à 21</h3><p>Entreprise beauté, service clientèle, vente, marketing en ligne.</p></div>
     </div>
-  </main>
-</section>
+  </section>
 
-<section class="section" id="sec-boutique">
-  <main>
-    <h2 class="titre">Boutique</h2><p class="sous">Disponible sur commande 💎</p>
-    <div class="chips"><a href="index.html#boutique">Extensions</a><a href="index.html#boutique">Soins</a><a href="index.html#boutique">Maquillage</a><a href="index.html#boutique">Cils</a><a href="index.html#boutique">Coffrets</a></div>
-    <div class="carte vedette">
-      <img src="img/bb-ext-wig-straight-13x4.jpg" alt="Perruque Silky Straight Bella Bay">
-      <div class="txt"><h3>Perruque Silky Straight 13x4</h3><p>Le style du moment, lisse et lumineux.</p><div class="prix">179,99 $ CAD<br><small>BELLA −10 % = 161,99 $</small></div><a class="btn" href="produit/bb-ext-wig-straight-13x4.html">Voir la perruque</a></div>
+  <section class="bloc" id="manuels">
+    <div class="sur2">Manuels numériques PDF</div><h2 class="titre">Manuels</h2>
+    <p class="sous">Choisis la langue que tu parles ou que tu étudies : FR · EN · AR · IT · ES.</p>
+    <div class="grille">
+      <div class="carte"><h3>Coiffure</h3><p class="prix">89 $ CAD</p><a class="btn" href="https://payhip.com/b/bZnBd">Choisir</a></div>
+      <div class="carte"><h3>Esthétique</h3><p class="prix">89 $ CAD</p><a class="btn" href="https://payhip.com/b/HQfEM">Choisir</a></div>
+      <div class="carte"><h3>Vente · Gestion</h3><p class="prix">69 $ CAD</p><a class="btn" href="https://payhip.com/b/ulXj3">Choisir</a></div>
+      <div class="carte"><h3>Pack toutes langues</h3><p class="prix">199 $ CAD</p><a class="btn" href="https://payhip.com/b/FIieo">Choisir</a></div>
     </div>
-    <p style="text-align:center;margin:24px 0"><a class="btn clair" href="index.html#boutique">Toute la boutique</a></p>
-  </main>
-</section>
+    <p class="note"><a href="/pamphlets.html"><strong>Pamphlets officiels Bella Bay</strong></a> · <a href="https://payhip.com/BellaBayAcademy"><strong>Tous les manuels Payhip</strong></a></p>
+  </section>
 
-<section class="section" id="sec-academy">
-  <main>
-    <h2 class="titre">Academy</h2><p class="sous">Programme complet 884 h · bienvenue dans ta langue</p>
-    <div class="grille plat">
-      <div class="carte"><h3>Coiffure</h3><div class="prix">89 $ CAD</div><a class="btn" href="https://payhip.com/BellaBayAcademy">Choisir</a></div>
-      <div class="carte"><h3>Esthétique</h3><div class="prix">89 $ CAD</div><a class="btn" href="https://payhip.com/BellaBayAcademy">Choisir</a></div>
-      <div class="carte"><h3>Vente · Gestion</h3><div class="prix">69 $ CAD</div><a class="btn" href="https://payhip.com/BellaBayAcademy">Choisir</a></div>
-      <div class="carte"><h3>Pack toutes langues</h3><div class="prix">199 $ CAD</div><a class="btn" href="https://payhip.com/b/FIieo">Choisir</a></div>
+  <section class="bloc" id="trousse">
+    <div class="sur2">Ton matériel de reine</div><h2 class="titre">Trousses</h2>
+    <div class="carte" style="text-align:center"><p>Trousses Coiffure, Esthétique et Maquillage : ajoute au panier boutique et continue tes achats. Contenu et prix confirmés personnellement avant le paiement.</p><a class="btn prune" href="/trousses.html">Voir les trousses</a></div>
+  </section>
+
+  <section class="bloc" id="eleves">
+    <div class="sur2">Espace élèves</div><h2 class="titre">Élèves</h2>
+    <div class="grille">
+      <div class="carte"><h3>Mes modules</h3><p>21 modules, progression, examens et attestations.</p><a class="btn prune" href="/espace-etudiant.html">Entrer</a></div>
+      <div class="carte"><h3>Bella IA</h3><p>Conseils produits, formations et panier, dans ta langue.</p><a class="btn prune" href="/bella-ia.html">Parler à Bella IA</a></div>
     </div>
-    <p style="text-align:center;margin:24px 0"><a class="btn clair" href="pamphlets.html">Pamphlets officiels</a> <a class="btn clair" href="academie.html">L'Academy</a></p>
-  </main>
-</section>
+  </section>
 
-<section class="section" id="sec-eleves">
-  <main>
-    <h2 class="titre">Espace élèves</h2><p class="sous">Tes modules, tes manuels, ta progression.</p>
-    <div class="grille plat">
-      <div class="carte"><h3>Mes 21 modules</h3><p>884 h, à ton rythme.</p><a class="btn" href="espace-etudiant.html">Entrer</a></div>
-      <div class="carte"><h3>Mes manuels</h3><p>FR · EN · AR · IT · ES</p><a class="btn" href="espace-etudiant.html">Ouvrir</a></div>
-      <div class="carte"><h3>Trousses</h3><p>Coiffure · Esthétique · Maquillage</p><a class="btn" href="trousses.html">Voir</a></div>
-      <div class="carte"><h3>Bella IA</h3><p>Une question ? Elle t'aide.</p><a class="btn" href="bella-ia.html">Parler</a></div>
-    </div>
-  </main>
-</section>
+  <footer><img src="/logo-bb.png" alt="Logo Bella Bay"><p><strong>Bella Bay — Academy · Beauty Shop · Beauty Services</strong><br>Bienvenue dans ta langue · bellabay.ca</p></footer>
+</main>
 
-<section class="section" id="sec-panier">
-  <main>
-    <h2 class="titre">Mon panier</h2><p class="sous" id="panier-sous">Un seul panier : boutique, Academy, trousses.</p>
-    <div class="carte"><h3 id="panier-total">Panier vide</h3><p>Continue tes achats, tout reste ici.</p><a class="btn" href="panier.html">Voir mon panier boutique</a><br><br><button class="btn clair" data-onglet="boutique">Continuer mes achats</button></div>
-  </main>
-</section>
-
-<p class="foot">Bella Bay — Academy · Beauty Shop · Beauty Services<br>Attestation privée Bella Bay Academy, pas un DEP · <a href="langues.html">Toutes les langues</a> · <a href="/">bellabay.ca</a></p>
-
-<nav class="navbas" aria-label="Sections de l'application">
-  <button class="actif" data-onglet="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</button>
-  <button data-onglet="boutique"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1 13H5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>Boutique</button>
-  <button data-onglet="academy"><svg viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Academy</button>
-  <button data-onglet="eleves"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Élèves</button>
-  <button data-onglet="panier"><svg viewBox="0 0 24 24"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Panier</button>
+<a class="panier-flottant" href="/panier.html">Panier · <span id="nbPanier">0</span></a>
+<nav class="navbas" aria-label="Application">
+  <a href="#accueil" class="actif"><span class="ico">⌂</span>Accueil</a>
+  <a href="#boutique"><span class="ico">♡</span>Boutique</a>
+  <a href="#formations"><span class="ico">✦</span>Academy</a>
+  <a href="#eleves"><span class="ico">◎</span>Élèves</a>
+  <a href="/panier.html"><span class="ico">🛍</span>Panier</a>
 </nav>
-
+<script src="/bella-panier-partage.js" defer></script>
 <script>
 (function(){
-  function onglet(nom){
-    document.querySelectorAll('.section').forEach(function(s){s.classList.toggle('actif',s.id==='sec-'+nom)});
-    document.querySelectorAll('.navbas button').forEach(function(b){b.classList.toggle('actif',b.dataset.onglet===nom)});
-    window.scrollTo({top:0,behavior:'smooth'});
+  function maj(){
+    var n=0;
+    try{
+      var brut=localStorage.getItem('bbCart');
+      var panier=brut?JSON.parse(brut):[];
+      if(Array.isArray(panier)) panier.forEach(function(a){n+=Number(a.qty||a.quantite||1)||1;});
+      else if(panier&&typeof panier==='object') Object.keys(panier).forEach(function(k){var a=panier[k];n+=Number((a&&(a.qty||a.quantite))||1)||1;});
+    }catch(e){}
+    document.getElementById('nbPanier').textContent=n;
   }
-  document.querySelectorAll('[data-onglet]').forEach(function(b){b.addEventListener('click',function(){onglet(b.dataset.onglet)})});
-  var h=(location.hash||'').replace('#','');
-  if(['boutique','academy','eleves','panier'].indexOf(h)>-1) onglet(h);
-  try{
-    var panier=JSON.parse(localStorage.getItem('bbCart')||'[]');
-    var n=0,total=0;
-    (Array.isArray(panier)?panier:[]).forEach(function(a){var q=Number(a.qty||a.quantite||1)||1;n+=q;total+=(Number(a.prix||a.price||0)||0)*q});
-    if(n>0){
-      var badge=document.getElementById('badge');badge.hidden=false;badge.textContent=n;
-      document.getElementById('resume-panier').textContent=n+' article'+(n>1?'s':'')+' dans ton panier.';
-      document.getElementById('panier-total').textContent=n+' article'+(n>1?'s':'')+(total>0?' · '+total.toFixed(2).replace('.',',')+' $ CAD':'');
-    }
-  }catch(e){}
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})}
-  var btn=document.getElementById('bb-install'),etat=document.getElementById('bb-etat');
-  if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){etat.textContent='✅ Tu utilises déjà l\'application Bella Bay.';return}
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('bb-ios').hidden=false;
-  var differe=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();differe=e;btn.hidden=false});
-  btn.addEventListener('click',function(){if(!differe)return;differe.prompt();differe.userChoice.then(function(c){if(c.outcome==='accepted'){btn.hidden=true;etat.textContent='✅ Installation en cours, bienvenue chez Bella Bay !'}differe=null})});
+  maj(); window.addEventListener('storage',maj); document.addEventListener('visibilitychange',maj);
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('/sw.js').then(function(reg){reg.update();}).catch(function(){});
+    var recharge=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(recharge) return; recharge=true; window.location.reload();
+    });
+  }
 })();
 </script>
 </body>

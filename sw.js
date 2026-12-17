@@ -1,10 +1,11 @@
-/* Bella Bay — service worker de l'application officielle.
-   Stratégie de mise à jour : réseau d'abord pour les pages (jamais de
-   vieille version coincée), cache seulement pour les icônes et le
-   manifest. Chaque nouvelle version remplace l'ancienne immédiatement. */
-var VERSION = 'bella-bay-app-2026-12-17-app-belle-v4';
+/* Bella Bay — service worker application, modèle Academy captures.
+   Pages : réseau d'abord SANS cache HTTP (no-store), pour ne jamais
+   resservir une vieille page avec d'anciennes heures.
+   Cache seulement en secours hors ligne. Nouvelle version = anciens
+   caches supprimés immédiatement. */
+var VERSION = 'bella-bay-app-2026-12-17-academy-captures-v5';
 var CACHE = VERSION;
-var STATIQUES = ['/manifest.webmanifest', '/bella-patron.css', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
+var STATIQUES = ['/manifest.webmanifest', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -31,34 +32,35 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* PayPal et externes : direct */
+  if (url.origin !== self.location.origin) return;
 
-  if (STATIQUES.indexOf(url.pathname) !== -1) {
+  if (req.mode === 'navigate' || /\.html$/.test(url.pathname) || url.pathname === '/') {
     e.respondWith(
-      caches.match(req).then(function (cache) {
-        var reseau = fetch(req).then(function (rep) {
+      fetch(req, { cache: 'no-store' }).then(function (rep) {
+        if (rep.ok) {
           var copie = rep.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copie); });
-          return rep;
-        }).catch(function () { return cache; });
-        return cache || reseau;
+        }
+        return rep;
+      }).catch(function () {
+        return caches.match(req).then(function (cache) {
+          return cache || caches.match('/application.html');
+        });
       })
     );
     return;
   }
 
-  /* Pages et produits : réseau d'abord, cache en secours hors ligne. */
   e.respondWith(
-    fetch(req).then(function (rep) {
-      if (req.mode === 'navigate' && rep.ok) {
-        var copie = rep.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copie); });
-      }
-      return rep;
-    }).catch(function () {
-      return caches.match(req).then(function (cache) {
-        return cache || caches.match('/');
-      });
+    caches.match(req).then(function (cache) {
+      var reseau = fetch(req).then(function (rep) {
+        if (rep.ok) {
+          var copie = rep.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copie); });
+        }
+        return rep;
+      }).catch(function () { return cache; });
+      return cache || reseau;
     })
   );
 });
