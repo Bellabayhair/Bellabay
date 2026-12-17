@@ -76,6 +76,7 @@
         for (var i = 0; i < cat.length; i++) if (cat[i] && cat[i].id === l.id) return cat[i];
       }
     } catch (e) { /* idem */ }
+    try { var reg=JSON.parse(lireStockage('bbCustomProductsV1')||'{}'); if(l.id&&reg[l.id])return reg[l.id]; } catch(e) {}
     return null;
   }
 
@@ -199,8 +200,78 @@
     return n;
   }
 
+
+  /* ---------- Ajout Academy / trousses au panier boutique partagé ----------
+     Même panier bbCart que la boutique. Aucun courriel ni PayPal direct :
+     la cliente peut ajouter plusieurs articles, continuer ses achats, puis
+     ouvrir le panier boutique. Prix non confirmé = demande dans le panier,
+     jamais facturée 0 $ : la caisse est bloquée jusqu'à confirmation. */
+  function slug(s){return String(s||'article').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)||'article';}
+  function lireJSON(cle,defaut){try{var v=JSON.parse(lireStockage(cle)||'null');return v==null?defaut:v;}catch(e){return defaut;}}
+  function ecrireJSON(cle,v){try{localStorage.setItem(cle,JSON.stringify(v));return true;}catch(e){return false;}}
+  function ajouter(article){
+    article=article||{};
+    var titre=String(article.title||article.name||'Article Bella Bay Academy').trim();
+    var prix=Number(String(article.priceCAD==null?(article.price==null?0:article.price):article.priceCAD).replace(',','.'));
+    if(!isFinite(prix)||prix<0)prix=0;
+    var confirme=article.confirmed!==false && article.confirmed!=='0' && prix>0;
+    var id=String(article.id||('bb-academy-'+slug(titre)));
+    var registre=lireJSON('bbCustomProductsV1',{});
+    if(!registre||typeof registre!=='object'||Array.isArray(registre))registre={};
+    registre[id]={id:id,title:confirme?titre:(titre+' — prix confirmé avant paiement'),priceCAD:confirme?prix:0,brand:'Bella Bay Academy',img:article.img||'logo-bb.png',digital:!!article.digital,contactOnly:!confirme,academyRequest:!confirme};
+    ecrireJSON('bbCustomProductsV1',registre);
+    var panier=lireJSON(CLE_PANIER,[]); if(!Array.isArray(panier))panier=[];
+    var ligne=null; panier.forEach(function(l){if(l&&l.id===id)ligne=l;});
+    if(ligne)ligne.qty=quantiteLigne(ligne)+1; else panier.push({id:id,qty:1});
+    ecrireJSON(CLE_PANIER,panier);
+    try{if(Array.isArray(global.bbCart)){global.bbCart.length=0;panier.forEach(function(l){global.bbCart.push(l);});}}catch(e){}
+    derniereSignature=null; majCompteurs(); gardeCaisse(); montrerAjout(titre,confirme);
+    return {id:id,quantite:quantite(),confirme:confirme,panier:panier};
+  }
+  function montrerAjout(titre,confirme){
+    if(typeof document==='undefined'||!document.body)return;
+    var ancien=document.getElementById('bb-panier-ajout'); if(ancien)ancien.remove();
+    var boite=document.createElement('div'); boite.id='bb-panier-ajout'; boite.setAttribute('role','status');
+    boite.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100000;background:#171014;color:#fdf2f5;border:1px solid #c9a45c;border-radius:16px;padding:14px 16px;font:600 14px Montserrat,Arial,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:min(94vw,560px);text-align:center';
+    var texte=document.createElement('div');
+    texte.textContent='🛍️ '+titre+' ajouté au panier boutique'+(confirme?'':' — prix confirmé avant paiement')+'. Tu peux continuer tes achats.';
+    var actions=document.createElement('div'); actions.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px';
+    var continuer=document.createElement('button'); continuer.type='button'; continuer.textContent='Continuer mes achats';
+    continuer.style.cssText='border:1px solid #c9a45c;background:transparent;color:#fdf2f5;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer';
+    continuer.onclick=function(){boite.remove();};
+    var voir=document.createElement('a'); voir.textContent='Voir mon panier boutique';
+    voir.href=(/(^|\/)index\.html$/.test(location.pathname)||location.pathname==='/')?'#panier':'index.html#panier';
+    voir.style.cssText='background:#c9a45c;color:#171014;border-radius:999px;padding:9px 14px;font-weight:800;text-decoration:none';
+    actions.appendChild(continuer); actions.appendChild(voir); boite.appendChild(texte); boite.appendChild(actions); document.body.appendChild(boite);
+  }
+  function gardeCaisse(){
+    if(typeof document==='undefined')return false;
+    var registre=lireJSON('bbCustomProductsV1',{});
+    var demande=lignesPanier().some(function(l){var p=registre&&registre[l.id];return !!(p&&p.academyRequest);});
+    var boutons=document.getElementById('bbPaypalButtons');
+    var note=document.getElementById('bb-panier-demande-note');
+    if(boutons)boutons.style.display=demande?'none':'';
+    if(demande&&boutons&&!note){
+      note=document.createElement('p'); note.id='bb-panier-demande-note';
+      note.textContent='💎 Une trousse de ton panier attend la confirmation de son prix avant paiement. Garde-la dans ton panier, continue tes achats, et on te confirme le total exact avant de payer.';
+      note.style.cssText='background:#fff8e6;border:1px solid #c9a45c;border-radius:12px;padding:12px;color:#5b2333;font:600 14px Montserrat,Arial,sans-serif';
+      boutons.parentNode.insertBefore(note,boutons);
+    } else if(!demande&&note){note.remove();}
+    return demande;
+  }
+  function brancherAjouts(){
+    if(typeof document==='undefined')return;
+    document.addEventListener('click',function(e){
+      var el=e.target&&e.target.closest?e.target.closest('.bb-add-cart,[data-bb-add]'):null;
+      if(!el)return;
+      e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+      var d=el.dataset||{};
+      ajouter({id:d.bbId||d.id||'',title:d.bbTitle||d.name||el.textContent.trim(),price:d.bbPrice||d.price||0,confirmed:d.bbConfirmed||d.confirmed,img:d.bbImg||'',digital:d.bbDigital==='1'||d.digital==='1'});
+    },true);
+  }
+
   function brancher() {
-    majCompteurs();
+    majCompteurs(); brancherAjouts(); gardeCaisse();
     try { global.addEventListener('storage', function (e) {
       if (!e || e.key === CLE_PANIER || e.key === CLE_PROMO || e.key === null) {
         derniereSignature = null; majCompteurs();
@@ -218,7 +289,7 @@
     /* Même onglet : localStorage n'émet pas « storage » chez l'émetteur.
        Un intervalle léger (1,5 s, lecture seule, DOM touché si changement)
        garde le compteur juste après un ajout boutique, sans backend. */
-    try { setInterval(majCompteurs, 1500); } catch (e) {}
+    try { setInterval(function(){majCompteurs();gardeCaisse();}, 1500); } catch (e) {}
   }
 
   global.BellaPanier = {
@@ -229,6 +300,8 @@
     libellePanier: libellePanier,
     messageRecap: messageRecap,
     majCompteurs: majCompteurs,
+    ajouter: ajouter,
+    gardeCaisse: gardeCaisse,
     codePromo: codePromo,
     lignes: lignesPanier,
     regleBella: 'Code BELLA : −10 % sur les produits physiques seulement (manuels PDF exclus). Taxes 0 $, livraison 0 $.'
