@@ -1,9 +1,9 @@
-/* Bella Bay — service worker application, modèle Academy captures.
+/* Bella Bay — service worker application, une page par section.
    Pages : réseau d'abord SANS cache HTTP (no-store), pour ne jamais
    resservir une vieille page avec d'anciennes heures.
    Cache seulement en secours hors ligne. Nouvelle version = anciens
    caches supprimés immédiatement. */
-var VERSION = 'bella-bay-app-2026-12-17-academy-captures-v5';
+var VERSION = 'bella-bay-app-2026-12-17-une-page-section-v6';
 var CACHE = VERSION;
 var STATIQUES = ['/manifest.webmanifest', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
 
