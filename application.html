@@ -2,115 +2,175 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger l'application Bella Bay</title>
-<meta name="description" content="Installez l'application officielle Bella Bay : boutique, Academy, manuels et coffrets, toujours à jour sur votre téléphone.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bella Bay — Application</title>
+<meta name="description" content="Bella Bay — Academy · Beauty Shop · Beauty Services. Bienvenue dans ta langue.">
 <meta name="theme-color" content="#241a1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#0d0d0d;color:#f7e8ee;text-align:center;padding:32px 18px 48px}
-  .logo{width:170px;height:170px;border-radius:36px;box-shadow:0 10px 40px rgba(255,77,166,.35)}
-  h1{font-size:30px;margin:22px 0 6px;color:#ffd9e8}
-  p{max-width:520px;margin:10px auto;line-height:1.55;color:#e8cfda;font-size:16px}
-  .btn{display:inline-block;margin:20px 6px 6px;padding:16px 30px;border:none;border-radius:999px;background:linear-gradient(135deg,#ff4da6,#d4af37);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;text-decoration:none;font-family:inherit}
-  .btn:active{transform:scale(.98)}
-  .carte{max-width:520px;margin:22px auto 0;background:#1a1216;border:1px solid #4a2b3a;border-radius:18px;padding:18px;text-align:left}
-  .carte h2{margin:0 0 8px;font-size:19px;color:#ffd9e8}
-  .carte li{margin:6px 0;line-height:1.5;color:#e8cfda}
-  .petit{font-size:13px;color:#b79aa7}
-  a{color:#ff8fc0}
+:root{--prune:#5b2333;--fonce:#241a1f;--noir:#171014;--or:#c9a45c;--orclair:#e8cf98;--rose:#8a5a6b;--rosepale:#f9e8ed;--fond:#fdf2f5;--texte:#2b2124}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--fond);color:var(--texte);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{text-decoration:none;color:inherit}
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(135deg,var(--noir),var(--prune) 60%,var(--fonce));border-bottom:2px solid var(--or);color:#fff}
+.appbar img{width:44px;height:44px;border-radius:50%;border:2px solid var(--or);object-fit:cover}
+.appbar .nom{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;letter-spacing:.28em;line-height:1}
+.appbar .sig{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--orclair);margin-top:4px}
+.appbar .panier{margin-left:auto;position:relative;width:44px;height:44px;border:1px solid var(--or);border-radius:50%;display:grid;place-items:center;color:var(--orclair)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--or);color:var(--fonce);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.hero{background:radial-gradient(700px 380px at 15% 0,var(--prune),transparent),radial-gradient(600px 340px at 95% 110%,rgba(201,164,92,.5),transparent),var(--fonce);color:var(--fond);text-align:center;padding:38px 20px 58px}
+.hero img{width:132px;height:132px;border-radius:50%;border:2px solid var(--or);object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.32em;font-size:clamp(34px,9vw,58px);margin:18px 0 4px;color:#fff}
+.hero .bienvenue{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,6vw,34px);color:var(--rosepale);margin:12px 0 16px}
+.pills span{display:inline-block;background:var(--fond);color:var(--prune);border:1px solid var(--or);border-radius:999px;padding:8px 16px;margin:3px;font-size:13px}
+main{max-width:860px;margin:0 auto;padding:0 16px}
+.section{display:none;animation:fade .35s ease}
+.section.actif{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.titre{font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;color:var(--prune);text-align:center;margin:30px 0 6px}
+.titre::after{content:"";display:block;width:74px;height:2px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--or),#b76e79,transparent)}
+.sous{text-align:center;color:var(--rose);font-weight:300;margin:8px 0 20px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:-34px 0 8px;position:relative;z-index:2}
+.grille.plat{margin-top:0}
+.carte{background:#fff;border:1px solid #f3d3dc;border-radius:24px;padding:28px 18px;text-align:center;box-shadow:0 18px 40px rgba(91,35,51,.10)}
+.carte .icone{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--prune),var(--fonce));border:1px solid var(--or);display:grid;place-items:center;color:var(--orclair)}
+.carte h2,.carte h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:0 0 6px;color:var(--prune)}
+.carte p{color:var(--rose);font-weight:300;line-height:1.5;margin:0 0 16px;font-size:14px}
+.prix{font-size:21px;color:var(--prune);margin:8px 0 16px}
+.btn{display:inline-block;background:var(--prune);color:var(--fond);border:1px solid var(--or);border-radius:999px;padding:13px 28px;letter-spacing:.06em;font-family:Montserrat,Arial,sans-serif;font-size:15px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn.clair{background:#fff;color:var(--prune)}
+.vedette{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding:0;text-align:left}
+.vedette img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.vedette .txt{padding:28px 24px}
+@media(max-width:560px){.vedette{grid-template-columns:1fr}.vedette img{min-height:300px}}
+.chips{text-align:center;margin:6px 0 18px}
+.chips a{display:inline-block;background:#fff;border:1px solid var(--or);color:var(--prune);border-radius:999px;padding:10px 18px;margin:4px;font-size:14px}
+.install{text-align:center;margin:26px 0 6px}
+.petit{font-size:13px;color:var(--rose);font-weight:300;text-align:center;line-height:1.6}
+.foot{text-align:center;color:var(--rose);padding:30px 20px 10px;font-weight:300;font-size:13px;line-height:1.7}
+.navbas{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(180deg,#2e1d24,var(--fonce));border-top:2px solid var(--or);padding-bottom:env(safe-area-inset-bottom)}
+.navbas button{background:none;border:0;color:#d9c3cb;font-family:Montserrat,Arial,sans-serif;font-size:11px;letter-spacing:.04em;padding:10px 2px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;position:relative}
+.navbas button.actif{color:var(--orclair)}
+.navbas button.actif::before{content:"";position:absolute;top:-2px;left:22%;right:22%;height:3px;border-radius:3px;background:var(--or)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.carte .icone svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){.section{animation:none}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bella-patron.css">
 </head>
-<body class="bb-patron bb-app">
-  <img class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay">
-  <h1>L'application Bella Bay</h1>
-  <p>La boutique, l'Academy, les manuels et les coffrets, directement sur votre téléphone. L'application se met à jour toute seule : vous avez toujours la dernière version.</p>
+<body>
+<header class="appbar">
+  <img src="/logo-bb.png" alt="Logo Bella Bay">
+  <div><div class="nom">BELLA BAY</div><div class="sig">Academy · Beauty Shop · Beauty Services</div></div>
+  <a class="panier" href="panier.html" aria-label="Mon panier"><svg viewBox="0 0 24 24"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg><span class="badge" id="badge" hidden>0</span></a>
+</header>
 
-  <button class="btn" id="bb-install" hidden>📲 Télécharger l'application</button>
-  <p id="bb-etat" class="petit"></p>
-
-  <div class="carte" id="bb-ios" hidden>
-    <h2>Sur iPhone ou iPad (Safari)</h2>
-    <ol>
-      <li>Touchez le bouton <strong>Partager</strong> en bas de Safari.</li>
-      <li>Choisissez <strong>« Sur l'écran d'accueil »</strong>.</li>
-      <li>Touchez <strong>Ajouter</strong> : l'icône Bella Bay apparaît sur votre écran.</li>
-    </ol>
+<section class="section actif" id="sec-accueil">
+  <div class="hero">
+    <img src="/logo-bb.png" alt="Logo officiel Bella Bay">
+    <h1>BELLA BAY</h1>
+    <div class="bienvenue">Bienvenue dans ta langue 💎</div>
+    <div class="pills"><span>884 h</span><span>dès 69 $ CAD</span><span>FR · EN · AR · IT · ES</span></div>
   </div>
+  <main>
+    <div class="grille">
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1 13H5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><h2>Boutique</h2><p>Extensions, soins, maquillage, coffrets.</p><button class="btn" data-onglet="boutique">Magasiner</button></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div><h2>Academy</h2><p>Manuels professionnels, 884 h.</p><button class="btn" data-onglet="academy">Découvrir</button></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><h2>Élèves</h2><p>Mes modules, mes manuels, ma progression.</p><button class="btn" data-onglet="eleves">Mon espace</button></div>
+      <div class="carte"><div class="icone"><svg viewBox="0 0 24 24"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></div><h2>Panier</h2><p id="resume-panier">Ton panier boutique, un seul endroit.</p><button class="btn" data-onglet="panier">Voir</button></div>
+    </div>
+    <div class="install">
+      <button class="btn" id="bb-install" hidden>Installer l'application</button>
+      <p class="petit" id="bb-etat"></p>
+      <p class="petit" id="bb-ios" hidden>Sur iPhone : Partager → « Sur l'écran d'accueil » → Ajouter.</p>
+    </div>
+  </main>
+</section>
 
-  <div class="carte" id="bb-android" hidden>
-    <h2>Sur Android (Chrome)</h2>
-    <ol>
-      <li>Touchez le bouton <strong>Télécharger l'application</strong> ci-dessus.</li>
-      <li>Confirmez <strong>Installer</strong>.</li>
-      <li>L'icône Bella Bay apparaît sur votre écran d'accueil.</li>
-    </ol>
-  </div>
+<section class="section" id="sec-boutique">
+  <main>
+    <h2 class="titre">Boutique</h2><p class="sous">Disponible sur commande 💎</p>
+    <div class="chips"><a href="index.html#boutique">Extensions</a><a href="index.html#boutique">Soins</a><a href="index.html#boutique">Maquillage</a><a href="index.html#boutique">Cils</a><a href="index.html#boutique">Coffrets</a></div>
+    <div class="carte vedette">
+      <img src="img/bb-ext-wig-straight-13x4.jpg" alt="Perruque Silky Straight Bella Bay">
+      <div class="txt"><h3>Perruque Silky Straight 13x4</h3><p>Le style du moment, lisse et lumineux.</p><div class="prix">179,99 $ CAD<br><small>BELLA −10 % = 161,99 $</small></div><a class="btn" href="produit/bb-ext-wig-straight-13x4.html">Voir la perruque</a></div>
+    </div>
+    <p style="text-align:center;margin:24px 0"><a class="btn clair" href="index.html#boutique">Toute la boutique</a></p>
+  </main>
+</section>
 
-  <div class="carte">
-    <h2>Mises à jour et suivi</h2>
-    <ul>
-      <li>Mises à jour automatiques à chaque ouverture, rien à réinstaller.</li>
-      <li>Même boutique, mêmes prix et même paiement sécurisé que sur bellabay.ca.</li>
-      <li>Une question ? WhatsApp 514-582-2856 · bellabay.coiffure@gmail.com</li>
-    </ul>
-  </div>
+<section class="section" id="sec-academy">
+  <main>
+    <h2 class="titre">Academy</h2><p class="sous">Programme complet 884 h · bienvenue dans ta langue</p>
+    <div class="grille plat">
+      <div class="carte"><h3>Coiffure</h3><div class="prix">89 $ CAD</div><a class="btn" href="https://payhip.com/BellaBayAcademy">Choisir</a></div>
+      <div class="carte"><h3>Esthétique</h3><div class="prix">89 $ CAD</div><a class="btn" href="https://payhip.com/BellaBayAcademy">Choisir</a></div>
+      <div class="carte"><h3>Vente · Gestion</h3><div class="prix">69 $ CAD</div><a class="btn" href="https://payhip.com/BellaBayAcademy">Choisir</a></div>
+      <div class="carte"><h3>Pack toutes langues</h3><div class="prix">199 $ CAD</div><a class="btn" href="https://payhip.com/b/FIieo">Choisir</a></div>
+    </div>
+    <p style="text-align:center;margin:24px 0"><a class="btn clair" href="pamphlets.html">Pamphlets officiels</a> <a class="btn clair" href="academie.html">L'Academy</a></p>
+  </main>
+</section>
 
-  <p style="margin-top:26px"><a href="/">← Retour à la boutique bellabay.ca</a></p>
+<section class="section" id="sec-eleves">
+  <main>
+    <h2 class="titre">Espace élèves</h2><p class="sous">Tes modules, tes manuels, ta progression.</p>
+    <div class="grille plat">
+      <div class="carte"><h3>Mes 21 modules</h3><p>884 h, à ton rythme.</p><a class="btn" href="espace-etudiant.html">Entrer</a></div>
+      <div class="carte"><h3>Mes manuels</h3><p>FR · EN · AR · IT · ES</p><a class="btn" href="espace-etudiant.html">Ouvrir</a></div>
+      <div class="carte"><h3>Trousses</h3><p>Coiffure · Esthétique · Maquillage</p><a class="btn" href="trousses.html">Voir</a></div>
+      <div class="carte"><h3>Bella IA</h3><p>Une question ? Elle t'aide.</p><a class="btn" href="bella-ia.html">Parler</a></div>
+    </div>
+  </main>
+</section>
+
+<section class="section" id="sec-panier">
+  <main>
+    <h2 class="titre">Mon panier</h2><p class="sous" id="panier-sous">Un seul panier : boutique, Academy, trousses.</p>
+    <div class="carte"><h3 id="panier-total">Panier vide</h3><p>Continue tes achats, tout reste ici.</p><a class="btn" href="panier.html">Voir mon panier boutique</a><br><br><button class="btn clair" data-onglet="boutique">Continuer mes achats</button></div>
+  </main>
+</section>
+
+<p class="foot">Bella Bay — Academy · Beauty Shop · Beauty Services<br>Attestation privée Bella Bay Academy, pas un DEP · <a href="langues.html">Toutes les langues</a> · <a href="/">bellabay.ca</a></p>
+
+<nav class="navbas" aria-label="Sections de l'application">
+  <button class="actif" data-onglet="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Accueil</button>
+  <button data-onglet="boutique"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1 13H5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>Boutique</button>
+  <button data-onglet="academy"><svg viewBox="0 0 24 24"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>Academy</button>
+  <button data-onglet="eleves"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Élèves</button>
+  <button data-onglet="panier"><svg viewBox="0 0 24 24"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Panier</button>
+</nav>
 
 <script>
 (function(){
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').then(function(reg){
-      reg.update();
-      reg.addEventListener('updatefound', function(){
-        var nouveau = reg.installing;
-        if (!nouveau) return;
-        nouveau.addEventListener('statechange', function(){
-          if (nouveau.state === 'installed' && navigator.serviceWorker.controller) {
-            nouveau.postMessage('SKIP_WAITING');
-          }
-        });
-      });
-    }).catch(function(){});
+  function onglet(nom){
+    document.querySelectorAll('.section').forEach(function(s){s.classList.toggle('actif',s.id==='sec-'+nom)});
+    document.querySelectorAll('.navbas button').forEach(function(b){b.classList.toggle('actif',b.dataset.onglet===nom)});
+    window.scrollTo({top:0,behavior:'smooth'});
   }
-  var btn = document.getElementById('bb-install');
-  var etat = document.getElementById('bb-etat');
-  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-  if (standalone) {
-    etat.textContent = '✅ Vous utilisez déjà l\'application Bella Bay. Merci !';
-    return;
-  }
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (ios) document.getElementById('bb-ios').hidden = false;
-  else document.getElementById('bb-android').hidden = false;
-
-  var promptDiffere = null;
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    promptDiffere = e;
-    btn.hidden = false;
-  });
-  btn.addEventListener('click', function(){
-    if (!promptDiffere) return;
-    promptDiffere.prompt();
-    promptDiffere.userChoice.then(function(choix){
-      if (choix.outcome === 'accepted') {
-        btn.hidden = true;
-        etat.textContent = '✅ Installation en cours, bienvenue chez Bella Bay !';
-      }
-      promptDiffere = null;
-    });
-  });
-  window.addEventListener('appinstalled', function(){
-    btn.hidden = true;
-    etat.textContent = '✅ Application installée. Retrouvez Bella Bay sur votre écran d\'accueil !';
-  });
+  document.querySelectorAll('[data-onglet]').forEach(function(b){b.addEventListener('click',function(){onglet(b.dataset.onglet)})});
+  var h=(location.hash||'').replace('#','');
+  if(['boutique','academy','eleves','panier'].indexOf(h)>-1) onglet(h);
+  try{
+    var panier=JSON.parse(localStorage.getItem('bbCart')||'[]');
+    var n=0,total=0;
+    (Array.isArray(panier)?panier:[]).forEach(function(a){var q=Number(a.qty||a.quantite||1)||1;n+=q;total+=(Number(a.prix||a.price||0)||0)*q});
+    if(n>0){
+      var badge=document.getElementById('badge');badge.hidden=false;badge.textContent=n;
+      document.getElementById('resume-panier').textContent=n+' article'+(n>1?'s':'')+' dans ton panier.';
+      document.getElementById('panier-total').textContent=n+' article'+(n>1?'s':'')+(total>0?' · '+total.toFixed(2).replace('.',',')+' $ CAD':'');
+    }
+  }catch(e){}
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})}
+  var btn=document.getElementById('bb-install'),etat=document.getElementById('bb-etat');
+  if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){etat.textContent='✅ Tu utilises déjà l\'application Bella Bay.';return}
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('bb-ios').hidden=false;
+  var differe=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();differe=e;btn.hidden=false});
+  btn.addEventListener('click',function(){if(!differe)return;differe.prompt();differe.userChoice.then(function(c){if(c.outcome==='accepted'){btn.hidden=true;etat.textContent='✅ Installation en cours, bienvenue chez Bella Bay !'}differe=null})});
 })();
 </script>
 </body>

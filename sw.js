@@ -2,7 +2,7 @@
    Stratégie de mise à jour : réseau d'abord pour les pages (jamais de
    vieille version coincée), cache seulement pour les icônes et le
    manifest. Chaque nouvelle version remplace l'ancienne immédiatement. */
-var VERSION = 'bella-bay-app-2026-12-17-patron-v3';
+var VERSION = 'bella-bay-app-2026-12-17-app-belle-v4';
 var CACHE = VERSION;
 var STATIQUES = ['/manifest.webmanifest', '/bella-patron.css', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
 
