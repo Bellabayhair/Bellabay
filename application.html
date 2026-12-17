@@ -75,6 +75,17 @@ footer img{width:76px;height:76px;object-fit:cover;background:#000;border-radius
 .navbas a{color:#e9d5dc;text-align:center;font-size:12px;font-weight:600;padding:12px 2px 13px}
 .navbas a.actif{color:var(--orclair)}
 .navbas .ico{display:block;font-size:20px;margin-bottom:3px}
+
+/* Deux pages demandées : 1 hero jusqu'au trait horizontal, 2 catégories encadrées or */
+html{scroll-snap-type:y proximity}
+.page1{scroll-snap-align:start;min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:center;padding:34px 22px 42px;border-bottom:4px solid var(--or)}
+.page1 .logo{width:min(230px,52vw)}
+.page1 .sur{margin:24px 0 8px}
+.page1 p{margin-top:22px}
+.trait{width:min(680px,86%);height:2px;background:linear-gradient(90deg,transparent,var(--orclair),transparent);margin:34px auto 0}
+.page2{scroll-snap-align:start;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px 0 36px}
+.page2 .arches{margin:0}
+@media(max-height:760px){.page1 .logo{width:170px}.page1 h1{font-size:48px}.page1 p{font-size:17px;line-height:1.45}.badges span{padding:11px 20px;font-size:16px}.trait{margin-top:22px}}
 </style>
 </head>
 <body>
@@ -85,22 +96,24 @@ footer img{width:76px;height:76px;object-fit:cover;background:#000;border-radius
   </nav>
 </header>
 
-<div class="hero" id="accueil">
+<div class="hero page1" id="accueil">
   <img class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay — coquillage nacré et BB doré">
   <div class="sur">Bella Bay Academy</div>
   <h1><em>Reine</em> de la beauté, ça commence par ici.</h1>
   <p>La beauté, apprise avec rigueur, de Québec vers le monde. Coiffure, esthétique, maquillage, cosmétologie, vente, gestion et langues : une formation privée complète, 100&nbsp;% en ligne, manuels en français, en anglais et en italien, pratique guidée à domicile et évaluations internes.</p>
-  <div class="badges"><span>32 cours</span><span>Catalogue 884 h</span><span>Programme complet 884 h</span><span>21 modules vidéo</span><span>Canada + international</span></div>
+  <div class="badges"><span>32 cours</span><span>Catalogue 884 h</span><span>Programme complet 884 h</span><span>21 modules vidéo</span><span>Canada + international</span></div><div class="trait" aria-hidden="true"></div>
 </div>
 
 <main>
+  <section class="page2" id="categories" aria-label="Catégories">
   <div class="arches" aria-label="Formations vedettes">
-    <a class="arche" href="#formations" style="background-image:url('/images/manuel-1-coiffure.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H</div><span class="btn">Voir les<br>détails</span></a>
+    <a class="arche" href="#formations" style="background-image:url('/img/balayage-ice-cool-tones.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Coiffure</h2><div class="h">385 H</div><span class="btn">Voir les<br>détails</span></a>
     <a class="arche" href="#formations" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Esthétique</h2><div class="h">352 H</div><span class="btn">Voir les<br>détails</span></a>
     <a class="arche" href="#formations" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Maquillage</h2><div class="h">MARIÉE · SOIRÉE</div><span class="btn">Voir les<br>détails</span></a>
     <a class="arche" href="#formations" style="background-image:url('/images/manuel-lot-3.jpg')"><img class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H</div><span class="btn">Voir le<br>complet</span></a>
   </div>
   <p class="note">Images de présentation Bella Bay. Maquillage 36 h : inclus dans l’Esthétique 352 h, aussi offert seul.</p>
+  </section>
 
   <section class="bloc" id="boutique">
     <div class="sur2">Beauty Shop</div><h2 class="titre">Boutique</h2>
