@@ -86,7 +86,7 @@
         en: {
             chip: '💰 My budget',
             intro1: 'With pleasure 💰 Here are our prices, from lowest to highest: our items start at ',
-            intro2: ' (lip balm, tweezers, little treats…), lots of choice in the mid range between $25 and $75, and our premium pieces — wigs and extensions — at $100 and more.',
+            intro2: ' (lip balm, tweezers, little treats…), lots of choice in the mid range between $25 and $75, and our pieces — wigs and extensions — at $100 and more.',
             intro3: 'Tell me your budget and I will pull out what fits:',
             etPlus: '$100 and more',
             pourBudget: 'For a budget of ',
@@ -142,7 +142,7 @@
     }
 
     /* Affiche les pièces à 100 $ et plus (tri croissant). */
-    function afficherPremium() {
+    function afficherPieces100() {
         var tous = produits().filter(function (p) { return prix(p) != null && prix(p) >= 100; });
         if (!tous.length || typeof bbAiAddMsg !== 'function') return;
         var tries = tous.slice().sort(function (a, b) { return prix(a) - prix(b); });
@@ -153,7 +153,7 @@
 
     /* Fonctions globales appelées par les boutons des messages (style du site). */
     window.bbBudgetTier = function (n) {
-        if (n === 100) { afficherPremium(); return; }
+        if (n === 100) { afficherPieces100(); return; }
         afficherPlafond(n);
     };
     window.bbBudgetOpen = function () {

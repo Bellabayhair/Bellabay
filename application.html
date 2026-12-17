@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bella Bay — Academy · Beauty Shop · Beauty Services</title>
-<meta name="description" content="Bella Bay — Academy · Beauty Shop · Beauty Services. Bienvenue dans ta langue. Programme complet 884 h, boutique beauté, campus virtuel premium, espace élèves et panier partagé.">
+<meta name="description" content="Bella Bay — Academy · Beauty Shop · Beauty Services. Bienvenue dans ta langue. Programme complet 884 h, boutique beauté, campus virtuel, espace élèves et panier partagé.">
 <meta name="theme-color" content="#241a1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -156,7 +156,7 @@ h2.titre,.sous{text-shadow:0 2px 18px rgba(255,255,255,.95),0 1px 3px rgba(255,2
 footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:28px;margin:24px 16px 0}
 @media(max-width:560px){.page::before{background-position:center top}}
 
-/* Campus premium — mêmes images du site, une page par section */
+/* Campus — mêmes images du site, une page par section */
 #page-campus::before{background-image:linear-gradient(180deg,rgba(36,26,31,.16),rgba(253,242,245,.78) 50%,rgba(249,234,217,.93)),url('/images/manuel-lot-3.jpg')}
 .hero.campus-hero{background-image:linear-gradient(180deg,rgba(91,35,51,.20),rgba(36,26,31,.60)),url('/images/manuel-lot-3.jpg')}
 .navbas{grid-template-columns:repeat(6,1fr)}
@@ -175,7 +175,7 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
 .passeport p{font-weight:300;line-height:1.65}
 @media(max-width:560px){.campus-plan{gap:11px}.salle{min-height:320px;padding:20px 11px 24px}}
 
-/* Amélioration campus premium — visuel, navigation, images (2026-12-17) */
+/* Amélioration campus — visuel, navigation, images (2026-12-17) */
 header{background:rgba(36,26,31,.94);backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
 .marque img{width:46px;height:46px}
 .marque .nom{font-size:33px}
@@ -262,7 +262,7 @@ body.sur-panier .panier-flottant{display:none}
       <a class="porte porte-eleves" href="#eleves"><h3>Élèves</h3><p>Modules, manuels, Bella IA.</p><span class="btn">Entrer</span></a>
     </div>
     <div class="portes" style="grid-template-columns:1fr">
-      <a class="porte" href="#campus" style="background-image:linear-gradient(180deg,rgba(36,26,31,.18),rgba(36,26,31,.74)),url('/images/manuel-lot-3.jpg')"><h3>Campus premium</h3><p>Hall doré, salon-lab, spa, bibliothèque et lounge élèves.</p><span class="btn">Visiter</span></a>
+      <a class="porte" href="#campus" style="background-image:linear-gradient(180deg,rgba(36,26,31,.18),rgba(36,26,31,.74)),url('/images/manuel-lot-3.jpg')"><h3>Campus</h3><p>Hall doré, salon-lab, spa, bibliothèque et lounge élèves.</p><span class="btn">Visiter</span></a>
     </div>
     <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#boutique">Boutique →</a></nav>
   </main>
@@ -358,15 +358,15 @@ body.sur-panier .panier-flottant{display:none}
       </div>
       <p class="note"><a href="/pamphlets.html"><strong>Pamphlets officiels Bella Bay</strong></a></p>
     </section>
-    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#campus">Campus premium →</a></nav>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#campus">Campus →</a></nav>
   </main>
 </section>
 
-<!-- PAGE 5 · CAMPUS PREMIUM -->
-<section class="page" id="page-campus" aria-label="Campus premium">
+<!-- PAGE 5 · CAMPUS -->
+<section class="page" id="page-campus" aria-label="Campus">
   <div class="hero campus-hero">
     <img loading="lazy" decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
-    <div class="sur">Campus virtuel premium</div>
+    <div class="sur">Campus virtuel</div>
     <h1>Entre dans le <em>palais</em> Bella Bay.</h1>
     <p>Le campus virtuel en préparation, avec les mêmes images que le site. Aujourd’hui, tout se vit 100 % en ligne, chez toi.</p>
     <div class="badges"><span>884 h</span><span>21 modules</span><span>FR · EN · AR · IT · ES</span><span>En préparation</span></div>
@@ -397,7 +397,7 @@ body.sur-panier .panier-flottant{display:none}
       <p class="note">Glisse les images du doigt. Mêmes images que bellabay.ca.</p>
     </section>
     <section class="bloc">
-      <div class="sur2">Expérience premium</div><h2 class="titre">Ce qui reste à vivre</h2>
+      <div class="sur2">L'expérience</div><h2 class="titre">Ce qui reste à vivre</h2>
       <div class="grille">
         <div class="carte"><h3>Bibliothèque</h3><p>Manuels PDF FR · EN · AR · IT · ES, pamphlets officiels, dès 69 $ CAD.</p><a class="btn prune" href="/pamphlets.html">Ouvrir</a></div>
         <div class="carte"><h3>Lounge élèves</h3><p>Progression, examens internes, attestations et accompagnement à ton rythme.</p><a class="btn prune" href="#eleves">Entrer</a></div>
@@ -475,7 +475,7 @@ body.sur-panier .panier-flottant{display:none}
     var pilule=document.querySelector('nav.pills a[data-page="'+p+'"]');
     if(pilule&&pilule.scrollIntoView)pilule.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     document.body.classList.toggle('sur-panier',p==='panier');
-    document.title='Bella Bay — '+({accueil:'Accueil',boutique:'Boutique',academy:'Academy',eleves:'Élèves',campus:'Campus premium',panier:'Panier'})[p];
+    document.title='Bella Bay — '+({accueil:'Accueil',boutique:'Boutique',academy:'Academy',eleves:'Élèves',campus:'Campus',panier:'Panier'})[p];
     window.scrollTo(0,0);
     if(p==='panier')rendrePanier();
   }

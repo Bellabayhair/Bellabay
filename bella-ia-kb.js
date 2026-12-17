@@ -4847,8 +4847,8 @@ var BB_AI_KB = [
       "creme"
     ],
     "a": {
-      "fr": "Le Rouge à lèvres crème luxe Bella Bay Magical Mauve est à 27,99 $ : une couleur riche au fini velours, pour un effet premium. Nos 3 rouges crème luxe sont à 27,99 $ chacun.",
-      "en": "The Bella Bay luxury cream lipstick in Magical Mauve is $27.99: a rich colour with a velvet finish, for a premium effect. Our 3 luxury cream lipsticks are $27.99 each."
+      "fr": "Le Rouge à lèvres crème luxe Bella Bay Magical Mauve est à 27,99 $ : une couleur riche au fini velours. Nos 3 rouges crème luxe sont à 27,99 $ chacun.",
+      "en": "The Bella Bay luxury cream lipstick in Magical Mauve is $27.99: a rich colour with a velvet finish. Our 3 luxury cream lipsticks are $27.99 each."
     },
     "p": [
       "bb-luxury-lipstick-magical-mauve"
