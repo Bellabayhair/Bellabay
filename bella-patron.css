@@ -1,0 +1,38 @@
+/* BELLA BAY — Modèle patron du site bellabay.ca
+   Même modèle partout : pamphlets, espace élèves, Payhip (visuels).
+   Palette relevée sur le site : prune, or, rose poudré, fond rosé.
+   Typographies du site : Cormorant Garamond + Montserrat. */
+:root{
+  --bb-prune:#5b2333; --bb-prune-fonce:#241a1f; --bb-noir:#171014;
+  --bb-or:#c9a45c; --bb-or-clair:#e8cf98; --bb-or-pale:#f5d98b;
+  --bb-rose:#8a5a6b; --bb-rose-pale:#f9e8ed; --bb-fond:#fdf2f5;
+  --bb-texte:#2b2124; --bb-accent:#d63384;
+}
+.bb-patron{font-family:Montserrat,Arial,sans-serif;color:var(--bb-texte);background:var(--bb-fond)}
+.bb-hero{background:radial-gradient(900px 500px at 15% 0,var(--bb-prune),transparent),radial-gradient(800px 500px at 90% 100%,rgba(201,164,92,.45),transparent),var(--bb-prune-fonce);color:var(--bb-fond);text-align:center;padding:56px 20px 64px}
+.bb-hero img.bb-logo{width:150px;height:150px;border-radius:50%;border:2px solid var(--bb-or);object-fit:cover}
+.bb-hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.35em;font-size:clamp(38px,7vw,72px);margin:22px 0 6px;color:#fff}
+.bb-sub{letter-spacing:.18em;font-weight:300;color:var(--bb-or-clair);text-transform:uppercase;font-size:13px}
+.bb-welcome{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,4vw,40px);color:var(--bb-rose-pale);margin:26px 0 18px}
+.bb-pills span{display:inline-block;background:var(--bb-fond);color:var(--bb-prune);border:1px solid var(--bb-or);border-radius:999px;padding:9px 20px;margin:4px;font-size:14px}
+.bb-grid{max-width:1080px;margin:-34px auto 10px;padding:0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.bb-card{background:#fff;border:1px solid #f3d3dc;border-radius:22px;padding:34px 20px;text-align:center;box-shadow:0 18px 40px rgba(91,35,51,.10)}
+.bb-card h2,.bb-card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:600;margin:0 0 8px;color:var(--bb-prune)}
+.bb-card h2::after,.bb-section-title::after{content:"";display:block;width:74px;height:2px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,var(--bb-or),#b76e79,transparent)}
+.bb-price{font-size:22px;color:var(--bb-prune);margin:10px 0 20px}
+.bb-lang{color:#8c6d2d;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+a.bb-btn,.bb-btn{display:inline-block;background:var(--bb-prune);color:var(--bb-fond);text-decoration:none;border:1px solid var(--bb-or);border-radius:999px;padding:13px 30px;letter-spacing:.08em;font-family:Montserrat,Arial,sans-serif;cursor:pointer;transition:transform .35s,box-shadow .35s}
+a.bb-btn:hover,.bb-btn:hover{background:var(--bb-accent);transform:translateY(-2px);box-shadow:0 12px 26px rgba(183,110,121,.28)}
+.bb-foot{text-align:center;color:var(--bb-rose);padding:34px 20px 48px;font-weight:300}
+.bb-foot a{color:var(--bb-prune)}
+/* Espace élèves : même patron sur l'existant, sans changer la structure */
+body.bb-patron header{background:linear-gradient(135deg,var(--bb-noir),var(--bb-prune) 55%,var(--bb-prune-fonce))!important;border-bottom:2px solid var(--bb-or)}
+body.bb-patron header h1{color:var(--bb-or-clair)!important;letter-spacing:.12em}
+body.bb-patron nav{background:var(--bb-rose-pale)!important;border-bottom:1px solid #f3d3dc!important}
+body.bb-patron nav button{border-color:var(--bb-or)!important;color:var(--bb-prune)!important}
+body.bb-patron nav button.actif{background:var(--bb-prune)!important;color:var(--bb-or-clair)!important}
+body.bb-patron .btn{background:var(--bb-prune)!important;border:1px solid var(--bb-or)!important;color:var(--bb-fond)!important}
+body.bb-patron .btn.alt{background:#fff!important;color:var(--bb-prune)!important}
+body.bb-patron .carte{border:1px solid #f3d3dc!important;border-radius:22px!important;box-shadow:0 18px 40px rgba(91,35,51,.08)}
+body.bb-patron h1,body.bb-patron h2,body.bb-patron h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--bb-prune)}
+@media (prefers-reduced-motion:reduce){a.bb-btn,.bb-btn{transition:none}}
