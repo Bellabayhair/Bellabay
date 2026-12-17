@@ -10,6 +10,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="/logo-bb.png">
+<link rel="preload" as="image" href="/images/manuel-2-esthetique.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--fonce:#241a1f;--noir:#171014;--prune:#5b2333;--or:#c9a45c;--orclair:#e8cf98;--rose:#e8b7c3;--fond:#fdf2f5;--texte:#2b2124}
@@ -171,20 +174,76 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
 .passeport h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:42px;margin:14px 0 8px}
 .passeport p{font-weight:300;line-height:1.65}
 @media(max-width:560px){.campus-plan{gap:11px}.salle{min-height:320px;padding:20px 11px 24px}}
+
+/* Amélioration campus premium — visuel, navigation, images (2026-12-17) */
+header{background:rgba(36,26,31,.94);backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
+.marque img{width:46px;height:46px}
+.marque .nom{font-size:33px}
+.marque .sig{font-size:8.5px}
+nav.pills{padding-top:10px;gap:8px}
+nav.pills a{padding:10px 19px;font-size:15.5px;min-height:44px;transition:background .25s,color .25s,transform .25s}
+nav.pills a:active{transform:scale(.97)}
+.progres{max-width:980px;margin:10px auto 0;height:3px;border-radius:99px;background:rgba(232,207,152,.22);overflow:hidden}
+.progres i{display:block;height:100%;width:16.66%;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--orclair));transition:width .45s ease}
+/* Accueil plein écran; les autres sections montrent leurs images tout de suite */
+.page:not(#page-accueil) .hero{min-height:0;padding:30px 20px 38px}
+.page:not(#page-accueil) .hero .logo{width:min(112px,30vw)}
+.page:not(#page-accueil) .hero .sur{margin-top:18px}
+.page:not(#page-accueil) .hero h1{font-size:clamp(42px,10.5vw,72px)}
+.page:not(#page-accueil) .hero p{font-size:clamp(16px,4.2vw,20px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(180deg,transparent,rgba(36,26,31,.34));pointer-events:none}
+/* Plan du campus : le parcours en un coup d'œil */
+.parcours{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;scroll-snap-type:x proximity}
+.parcours::-webkit-scrollbar{display:none}
+.parcours a{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);border:1.5px solid var(--or);border-radius:999px;padding:9px 18px 9px 10px;font-weight:600;color:var(--prune);box-shadow:0 10px 24px rgba(91,35,51,.10)}
+.parcours b{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f0d9a0,#d9b96f);color:var(--fonce);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px}
+/* Galerie campus : vraies images du site, défilement doux */
+.galerie{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.galerie::-webkit-scrollbar{display:none}
+.galerie figure{flex:0 0 min(76vw,340px);margin:0;scroll-snap-align:center;border:2.5px solid var(--or);border-radius:190px 190px 24px 24px;overflow:hidden;background:#fff;box-shadow:0 20px 42px rgba(91,35,51,.20)}
+.galerie img{width:100%;height:380px;object-fit:cover;display:block}
+.galerie figcaption{padding:15px 16px 17px;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:700;color:var(--prune);line-height:1.1}
+.galerie figcaption small{display:block;font-family:Montserrat,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#a87f2d;margin-top:6px}
+.salle{height:100%;transition:transform .3s ease,box-shadow .3s ease}
+.salle:active{transform:scale(.985)}
+.salle .mini{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--or);margin:0 auto 10px;background:#000}
+.salle h3,.salle p{text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.salle .btn{min-height:56px;display:inline-flex;align-items:center;justify-content:center}
+.arche{transition:transform .3s ease}
+.arche:active{transform:scale(.985)}
+/* Navigation du bas : icônes dorées, onglet actif en pilule */
+.navbas{background:rgba(36,26,31,.96);backdrop-filter:blur(14px);padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.navbas a{border-radius:18px;min-height:58px;gap:2px;transition:background .25s,color .25s}
+.navbas a.actif{background:linear-gradient(180deg,rgba(240,217,160,.20),rgba(201,164,92,.12))}
+.navbas a.actif::before{left:34%;right:34%}
+.navbas .ico{height:24px}
+.navbas .ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.panier-flottant{display:none;align-items:center;gap:8px;bottom:calc(88px + env(safe-area-inset-bottom))}
+body.panier-plein .panier-flottant{display:inline-flex}
+body.sur-panier .panier-flottant{display:none}
+.suivant{display:flex;justify-content:space-between;gap:12px;margin:34px 0 4px}
+.suivant a{flex:1;text-align:center;background:rgba(255,255,255,.92);border:1.5px solid var(--or);border-radius:999px;padding:15px 12px;font-weight:700;color:var(--prune)}
+.suivant a.plein{background:linear-gradient(180deg,#f0d9a0,#d9b96f);color:var(--fonce)}
+@media(max-width:420px){
+ .galerie img{height:340px}
+ .salle{min-height:300px}
+ .page:not(#page-accueil) .hero{padding:26px 16px 34px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="marque"><img decoding="async" src="/logo-bb.png" alt="Logo Bella Bay"><div><div class="nom">Bella Bay</div><div class="sig">Academy · Beauty Shop · Beauty Services</div></div></div>
+  <a class="marque" href="#accueil" aria-label="Bella Bay — retour à l’accueil"><img decoding="async" src="/logo-bb.png" alt="Logo Bella Bay"><div><div class="nom">Bella Bay</div><div class="sig">Academy · Beauty Shop · Beauty Services</div></div></a>
   <nav class="pills" aria-label="Sections de l’application">
     <a href="#accueil" data-page="accueil">Accueil</a><a href="#boutique" data-page="boutique">Boutique</a><a href="#academy" data-page="academy">Academy</a><a href="#eleves" data-page="eleves">Élèves</a><a href="#campus" data-page="campus">Campus</a><a href="#panier" data-page="panier">Panier · <span data-bb-cart-count>0</span></a>
   </nav>
+  <div class="progres" aria-hidden="true"><i id="progresBarre"></i></div>
 </header>
 
 <!-- PAGE 1 · ACCUEIL -->
 <section class="page" id="page-accueil" aria-label="Accueil">
   <div class="hero">
-    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay — coquillage nacré et BB doré">
+    <img decoding="async" fetchpriority="high" class="logo" src="/logo-bb.png" alt="Logo officiel Bella Bay — coquillage nacré et BB doré">
     <div class="sur">Bella Bay Academy</div>
     <h1><em>Reine</em> de la beauté, ça commence par ici.</h1>
     <p>Bienvenue dans ta langue. Boutique, Academy et espace élèves, de Québec vers le monde.</p>
@@ -205,13 +264,14 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
     <div class="portes" style="grid-template-columns:1fr">
       <a class="porte" href="#campus" style="background-image:linear-gradient(180deg,rgba(36,26,31,.18),rgba(36,26,31,.74)),url('/images/manuel-lot-3.jpg')"><h3>Campus premium</h3><p>Hall doré, salon-lab, spa, bibliothèque et lounge élèves.</p><span class="btn">Visiter</span></a>
     </div>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#boutique">Boutique →</a></nav>
   </main>
 </section>
 
 <!-- PAGE 2 · BOUTIQUE -->
 <section class="page" id="page-boutique" aria-label="Boutique">
   <div class="hero boutique-hero">
-    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
+    <img loading="lazy" decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
     <div class="sur">Beauty Shop</div>
     <h1>La <em>boutique</em> des reines.</h1>
     <p>Ajoute au panier, continue tes achats. On confirme personnellement avant le paiement.</p>
@@ -232,13 +292,14 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
         <div class="carte"><h3>Bella IA</h3><p>Dis-moi ton budget et ton style, je te guide vers le bon choix.</p><a class="btn prune" href="/bella-ia.html">Parler à Bella IA</a></div>
       </div>
     </section>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#academy">Academy →</a></nav>
   </main>
 </section>
 
 <!-- PAGE 3 · ACADEMY -->
 <section class="page" id="page-academy" aria-label="Academy">
   <div class="hero academy-hero">
-    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
+    <img loading="lazy" decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
     <div class="sur">Bella Bay Academy</div>
     <h1>Trois livres, <em>deux volets</em> chacun.</h1>
     <p>Formation privée complète, 100 % en ligne, au Québec, Canada.</p>
@@ -272,13 +333,14 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
       <p class="note"><a href="/pamphlets.html"><strong>Pamphlets officiels</strong></a> · <a href="https://payhip.com/BellaBayAcademy"><strong>Tous les manuels</strong></a></p>
       <div class="carte"><p><strong>Attestation privée Bella Bay Academy, pas un DEP.</strong> Évaluations internes, attestation de la formation réellement suivie.</p></div>
     </section>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#eleves">Élèves →</a></nav>
   </main>
 </section>
 
 <!-- PAGE 4 · ÉLÈVES -->
 <section class="page" id="page-eleves" aria-label="Élèves">
   <div class="hero eleves-hero">
-    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
+    <img loading="lazy" decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
     <div class="sur">Espace élèves</div>
     <h1>Ton <em>parcours</em>, à ton rythme.</h1>
     <p>Modules, manuels, trousses et Bella IA, au même endroit.</p>
@@ -296,13 +358,14 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
       </div>
       <p class="note"><a href="/pamphlets.html"><strong>Pamphlets officiels Bella Bay</strong></a></p>
     </section>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#campus">Campus premium →</a></nav>
   </main>
 </section>
 
 <!-- PAGE 5 · CAMPUS PREMIUM -->
 <section class="page" id="page-campus" aria-label="Campus premium">
   <div class="hero campus-hero">
-    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
+    <img loading="lazy" decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
     <div class="sur">Campus virtuel premium</div>
     <h1>Entre dans le <em>palais</em> Bella Bay.</h1>
     <p>Le campus virtuel en préparation, avec les mêmes images que le site. Aujourd’hui, tout se vit 100 % en ligne, chez toi.</p>
@@ -310,12 +373,29 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
     <div class="trait" aria-hidden="true"></div>
   </div>
   <main>
+    <section class="bloc" style="margin-top:28px">
+      <div class="sur2">Plan du campus</div><h2 class="titre">Ton parcours</h2>
+      <nav class="parcours" aria-label="Plan du campus">
+        <a href="#academy"><b>1</b>Salon-Lab</a><a href="#academy"><b>2</b>Spa Academy</a><a href="#academy"><b>3</b>Atelier Makeup</a><a href="#boutique"><b>4</b>Boutique</a><a href="/pamphlets.html"><b>5</b>Bibliothèque</a><a href="#eleves"><b>6</b>Lounge élèves</a>
+      </nav>
+    </section>
     <div class="campus-plan" aria-label="Salles du campus">
-      <a class="salle" href="#academy" style="background-image:url('/img/balayage-ice-cool-tones.jpg')"><h3>Salon-Lab</h3><p>Coiffure, couleur, extensions. Pratique guidée à domicile.</p><span class="btn">Coiffure 385 H</span></a>
-      <a class="salle" href="#academy" style="background-image:url('/images/manuel-2-esthetique.jpg')"><h3>Spa Academy</h3><p>Esthétique, soins, rituels de beauté.</p><span class="btn">Esthétique 352 H</span></a>
-      <a class="salle" href="#academy" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><h3>Atelier Makeup</h3><p>Maquillage mariée, soirée, cosmétologie.</p><span class="btn">Voir l’atelier</span></a>
-      <a class="salle" href="#boutique" style="background-image:url('/img/pink-luxury-box.jpg')"><h3>Boutique Campus</h3><p>Coffrets, trousses et coups de cœur, au panier partagé.</p><span class="btn">Boutique</span></a>
+      <a class="salle" href="#academy" style="background-image:url('/img/balayage-ice-cool-tones.jpg');background-position:center 22%"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h3>Salon-Lab</h3><p>Coiffure, couleur, extensions. Pratique guidée à domicile.</p><span class="btn">Coiffure 385 H</span></a>
+      <a class="salle" href="#academy" style="background-image:url('/images/manuel-2-esthetique.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h3>Spa Academy</h3><p>Esthétique, soins, rituels de beauté.</p><span class="btn">Esthétique 352 H</span></a>
+      <a class="salle" href="#academy" style="background-image:url('/images/manuel-3-cosmetologie.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h3>Atelier Makeup</h3><p>Maquillage mariée, soirée, cosmétologie.</p><span class="btn">Voir l’atelier</span></a>
+      <a class="salle" href="#boutique" style="background-image:url('/img/pink-luxury-box.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h3>Boutique Campus</h3><p>Coffrets, trousses et coups de cœur, au panier partagé.</p><span class="btn">Boutique</span></a>
     </div>
+    <section class="bloc">
+      <div class="sur2">Galerie</div><h2 class="titre">Le campus en images</h2>
+      <div class="galerie" aria-label="Galerie du campus">
+        <figure><img loading="lazy" decoding="async" src="/images/manuel-lot-3.jpg" alt="Lot des trois manuels Bella Bay Academy"><figcaption>Bibliothèque<small>Collection complète</small></figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="/img/balayage-ice-cool-tones.jpg" alt="Balayage coiffure Bella Bay"><figcaption>Salon-Lab<small>Coiffure · 385 H</small></figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="/images/manuel-2-esthetique.jpg" alt="Manuel esthétique Bella Bay Academy"><figcaption>Spa Academy<small>Esthétique · 352 H</small></figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="/images/manuel-3-cosmetologie.jpg" alt="Manuel cosmétologie Bella Bay Academy"><figcaption>Atelier Makeup<small>Mariée · Soirée</small></figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="/img/pink-luxury-box.jpg" alt="Coffret rose luxe Bella Bay"><figcaption>Boutique Campus<small>Coffrets · Trousses</small></figcaption></figure>
+      </div>
+      <p class="note">Glisse les images du doigt. Mêmes images que bellabay.ca.</p>
+    </section>
     <section class="bloc">
       <div class="sur2">Expérience premium</div><h2 class="titre">Ce qui reste à vivre</h2>
       <div class="grille">
@@ -333,13 +413,14 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
         <div class="actions"><a class="btn" href="#academy">Voir l’Academy</a><a class="btn clair" href="#boutique">Voir la boutique</a></div>
       </div>
     </section>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#panier">Panier →</a></nav>
   </main>
 </section>
 
 <!-- PAGE 6 · PANIER -->
 <section class="page" id="page-panier" aria-label="Panier">
   <div class="hero panier-hero">
-    <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
+    <img loading="lazy" decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay">
     <div class="sur">Panier boutique</div>
     <h1>Tes <em>coups de cœur</em>.</h1>
     <p>Boutique et Academy dans le même panier. Continue tes achats, puis finalise en douceur.</p>
@@ -354,18 +435,19 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
       </div>
       <p class="note">Code BELLA : −10 % sur les produits physiques. On confirme personnellement avant le paiement.</p>
     </section>
+    <nav class="suivant" aria-label="Page suivante"><a class="plein" href="#accueil">← Accueil</a></nav>
   </main>
 </section>
 
 <footer><img decoding="async" src="/logo-bb.png" alt="Logo Bella Bay"><p><strong>Bella Bay — Academy · Beauty Shop · Beauty Services</strong><br>Bienvenue dans ta langue · bellabay.ca</p></footer>
 <a class="panier-flottant" href="#panier">Panier · <span data-bb-cart-count>0</span></a>
 <nav class="navbas" aria-label="Application Bella Bay">
-  <a href="#accueil" data-page="accueil"><span class="ico">⌂</span>Accueil</a>
-  <a href="#boutique" data-page="boutique"><span class="ico">♡</span>Boutique</a>
-  <a href="#academy" data-page="academy"><span class="ico">✦</span>Academy</a>
-  <a href="#eleves" data-page="eleves"><span class="ico">◎</span>Élèves</a>
-  <a href="#campus" data-page="campus"><span class="ico">✧</span>Campus</a>
-  <a href="#panier" data-page="panier"><span class="ico">🛍</span>Panier<span class="badge-nb" data-bb-cart-count>0</span></a>
+  <a href="#accueil" data-page="accueil"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/></svg></span>Accueil</a>
+  <a href="#boutique" data-page="boutique"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.5 15.6 4.5 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 7.5 2.9c0 5.7-7.5 10.6-7.5 10.6Z"/></svg></span>Boutique</a>
+  <a href="#academy" data-page="academy"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 21 9l-9 4.5L3 9Z"/><path d="M7 11.2V16c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4.8"/><path d="M21 9v5"/></svg></span>Academy</a>
+  <a href="#eleves" data-page="eleves"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg></span>Élèves</a>
+  <a href="#campus" data-page="campus"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5v-8a7 7 0 0 1 14 0v8"/><path d="M3.5 20.5h17"/><path d="M12 5.5V3"/></svg></span>Campus</a>
+  <a href="#panier" data-page="panier"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1.2 12H6.7Z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/></svg></span>Panier<span class="badge-nb" data-bb-cart-count>0</span></a>
 </nav>
 <script src="/bella-panier-partage.js" defer></script>
 <script>
@@ -384,8 +466,14 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
       if(el)el.classList.toggle('active',nom===p);
     });
     document.querySelectorAll('[data-page]').forEach(function(a){
-      a.classList.toggle('actif',a.getAttribute('data-page')===p);
+      var actif=a.getAttribute('data-page')===p;
+      a.classList.toggle('actif',actif);
+      if(actif)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
+    var barre=document.getElementById('progresBarre');
+    if(barre)barre.style.width=((PAGES.indexOf(p)+1)/PAGES.length*100)+'%';
+    var pilule=document.querySelector('nav.pills a[data-page="'+p+'"]');
+    if(pilule&&pilule.scrollIntoView)pilule.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     document.body.classList.toggle('sur-panier',p==='panier');
     document.title='Bella Bay — '+({accueil:'Accueil',boutique:'Boutique',academy:'Academy',eleves:'Élèves',campus:'Campus premium',panier:'Panier'})[p];
     window.scrollTo(0,0);
@@ -419,10 +507,46 @@ footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:
     }
     zone.innerHTML=html;
   }
+  function aller(delta){
+    var i=PAGES.indexOf(pageDemandee())+delta;
+    if(i<0)i=0; if(i>=PAGES.length)i=PAGES.length-1;
+    location.hash=PAGES[i];
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')aller(1);
+    if(e.key==='ArrowLeft')aller(-1);
+  });
+  var departX=null,departY=null;
+  document.addEventListener('touchstart',function(e){
+    var t=e.changedTouches[0]; departX=t.clientX; departY=t.clientY;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(departX==null)return;
+    var t=e.changedTouches[0],dx=t.clientX-departX,dy=t.clientY-departY;
+    departX=departY=null;
+    if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;
+    if(e.target.closest&&e.target.closest('.galerie,.parcours,nav.pills,.arches,.campus-plan'))return;
+    aller(dx<0?1:-1);
+  },{passive:true});
+  function majPanierFlottant(){
+    var n=0;
+    document.querySelectorAll('[data-bb-cart-count]').forEach(function(el){
+      n=Math.max(n,parseInt(el.textContent,10)||0);
+    });
+    document.body.classList.toggle('panier-plein',n>0);
+  }
+  if(window.MutationObserver){
+    var observateur=new MutationObserver(majPanierFlottant);
+    document.querySelectorAll('[data-bb-cart-count]').forEach(function(el){
+      observateur.observe(el,{childList:true,characterData:true,subtree:true});
+    });
+  }
   window.addEventListener('hashchange',montrer);
-  window.addEventListener('storage',function(){rendrePanier();});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)rendrePanier();});
+  window.addEventListener('storage',function(){rendrePanier();majPanierFlottant();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){rendrePanier();majPanierFlottant();}});
   montrer();
+  majPanierFlottant();
+  setTimeout(majPanierFlottant,600);
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('/sw.js').then(function(reg){reg.update();}).catch(function(){});
     var recharge=false;

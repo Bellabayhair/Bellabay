@@ -3,7 +3,7 @@
    resservir une vieille page avec d'anciennes heures.
    Cache seulement en secours hors ligne. Nouvelle version = anciens
    caches supprimés immédiatement. */
-var VERSION = 'bella-bay-app-2026-12-17-campus-premium-v9';
+var VERSION = 'bella-bay-app-2026-12-17-campus-premium-v10';
 var CACHE = VERSION;
 var STATIQUES = ['/manifest.webmanifest', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
 
