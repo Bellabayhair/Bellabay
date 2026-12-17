@@ -9,8 +9,8 @@
  "scope": "/",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0d0d0d",
- "theme_color": "#0d0d0d",
+ "background_color": "#241a1f",
+ "theme_color": "#241a1f",
  "categories": [
   "shopping",
   "beauty",

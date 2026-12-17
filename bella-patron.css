@@ -36,3 +36,22 @@ body.bb-patron .btn.alt{background:#fff!important;color:var(--bb-prune)!importan
 body.bb-patron .carte{border:1px solid #f3d3dc!important;border-radius:22px!important;box-shadow:0 18px 40px rgba(91,35,51,.08)}
 body.bb-patron h1,body.bb-patron h2,body.bb-patron h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--bb-prune)}
 @media (prefers-reduced-motion:reduce){a.bb-btn,.bb-btn{transition:none}}
+/* Application + Bella IA + PWA : même modèle patron que le site */
+body.bb-patron{background:var(--bb-fond)}
+body.bb-patron .bb-head,body.bb-patron .hero{background:radial-gradient(900px 500px at 15% 0,var(--bb-prune),transparent),radial-gradient(800px 500px at 90% 100%,rgba(201,164,92,.45),transparent),var(--bb-prune-fonce);color:var(--bb-fond);border-bottom:2px solid var(--bb-or)}
+body.bb-patron .bb-head img,body.bb-patron img.logo{border-radius:50%;border:2px solid var(--bb-or);object-fit:cover}
+body.bb-patron .card,body.bb-patron .chat{border:1px solid #f3d3dc!important;border-radius:22px!important;box-shadow:0 18px 40px rgba(91,35,51,.08)}
+body.bb-patron .btn.secondaire,body.bb-patron .btn.alt{background:#fff!important;color:var(--bb-prune)!important}
+body.bb-patron input,body.bb-patron select,body.bb-patron textarea{border:1px solid #e5c3cd;border-radius:14px;font-family:Montserrat,Arial,sans-serif}
+body.bb-patron input:focus,body.bb-patron select:focus,body.bb-patron textarea:focus{outline:2px solid var(--bb-or);outline-offset:1px}
+body.bb-patron a{color:var(--bb-prune)}
+body.bb-patron .badge,body.bb-patron .price{color:var(--bb-prune)}
+/* Page application (fond sombre d'origine) : hero patron prune/or */
+body.bb-patron.bb-app{background:radial-gradient(900px 500px at 15% 0,var(--bb-prune),transparent),radial-gradient(800px 500px at 90% 100%,rgba(201,164,92,.45),transparent),var(--bb-prune-fonce);color:var(--bb-fond);font-family:Montserrat,Arial,sans-serif}
+body.bb-patron.bb-app h1{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.14em;color:#fff}
+body.bb-patron.bb-app .carte{background:rgba(255,255,255,.96);color:var(--bb-texte);text-align:left}
+body.bb-patron.bb-app .carte h2{font-family:"Cormorant Garamond",Georgia,serif;color:var(--bb-prune)}
+body.bb-patron.bb-app .carte li{color:var(--bb-texte)}
+body.bb-patron.bb-app p{color:var(--bb-rose-pale)}
+body.bb-patron.bb-app .petit{color:var(--bb-or-clair)}
+body.bb-patron.bb-app a{color:var(--bb-or-clair)}
