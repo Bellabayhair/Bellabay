@@ -132,6 +132,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orclair);outline-of
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 body.sur-panier .panier-flottant{display:none}
+
+/* Images de fond luxe — une ambiance par section, modèle bellabay.ca */
+.page{isolation:isolate}
+.page::before{content:"";position:fixed;inset:0;z-index:-1;background-position:center;background-size:cover;background-repeat:no-repeat;transform:scale(1.02)}
+#page-accueil::before{background-image:linear-gradient(180deg,rgba(36,26,31,.18),rgba(253,242,245,.78) 52%,rgba(249,234,217,.92)),url('/images/manuel-2-esthetique.jpg')}
+#page-boutique::before{background-image:linear-gradient(180deg,rgba(36,26,31,.16),rgba(253,242,245,.80) 52%,rgba(249,234,217,.93)),url('/img/pink-luxury-box.jpg')}
+#page-academy::before{background-image:linear-gradient(180deg,rgba(36,26,31,.18),rgba(253,242,245,.79) 52%,rgba(249,234,217,.92)),url('/images/manuel-lot-3.jpg')}
+#page-eleves::before{background-image:linear-gradient(180deg,rgba(36,26,31,.18),rgba(253,242,245,.80) 52%,rgba(249,234,217,.93)),url('/images/manuel-3-cosmetologie.jpg')}
+#page-panier::before{background-image:linear-gradient(180deg,rgba(36,26,31,.20),rgba(253,242,245,.82) 50%,rgba(249,234,217,.94)),url('/img/panier-mixte-250.jpg')}
+.hero.academy-hero{background-image:linear-gradient(180deg,rgba(91,35,51,.22),rgba(36,26,31,.58)),url('/images/manuel-lot-3.jpg')}
+.hero.eleves-hero{background-image:linear-gradient(180deg,rgba(91,35,51,.26),rgba(36,26,31,.58)),url('/images/manuel-3-cosmetologie.jpg')}
+.hero.panier-hero{background-image:linear-gradient(180deg,rgba(91,35,51,.30),rgba(36,26,31,.62)),url('/img/pink-luxury-box.jpg');background-position:center;background-size:cover}
+.carte{background:rgba(255,255,255,.93);backdrop-filter:blur(8px)}
+.sur2,h2.titre,.sous,.note{position:relative}
+h2.titre,.sous{text-shadow:0 2px 18px rgba(255,255,255,.95),0 1px 3px rgba(255,255,255,.9)}
+.porte{background-position:center;background-size:cover;box-shadow:0 22px 44px rgba(91,35,51,.24)}
+.porte-boutique{background-image:linear-gradient(180deg,rgba(36,26,31,.20),rgba(36,26,31,.72)),url('/img/pink-luxury-box.jpg')}
+.porte-eleves{background-image:linear-gradient(180deg,rgba(36,26,31,.20),rgba(36,26,31,.72)),url('/images/manuel-3-cosmetologie.jpg')}
+footer{background:rgba(253,242,245,.78);backdrop-filter:blur(8px);border-radius:28px;margin:24px 16px 0}
+@media(max-width:560px){.page::before{background-position:center top}}
 </style>
 </head>
 <body>
@@ -160,8 +180,8 @@ body.sur-panier .panier-flottant{display:none}
       <a class="arche" href="#academy" style="background-image:url('/images/manuel-lot-3.jpg')"><img loading="lazy" decoding="async" class="mini" src="/logo-bb.png" alt=""><h2>Ventes</h2><div class="h">147 H</div><span class="btn">Voir le<br>complet</span></a>
     </div>
     <div class="portes">
-      <a class="porte" href="#boutique"><h3>Boutique</h3><p>Extensions, soins, cils, coffrets.</p><span class="btn">Entrer</span></a>
-      <a class="porte" href="#eleves"><h3>Élèves</h3><p>Modules, manuels, Bella IA.</p><span class="btn">Entrer</span></a>
+      <a class="porte porte-boutique" href="#boutique"><h3>Boutique</h3><p>Extensions, soins, cils, coffrets.</p><span class="btn">Entrer</span></a>
+      <a class="porte porte-eleves" href="#eleves"><h3>Élèves</h3><p>Modules, manuels, Bella IA.</p><span class="btn">Entrer</span></a>
     </div>
   </main>
 </section>
@@ -195,7 +215,7 @@ body.sur-panier .panier-flottant{display:none}
 
 <!-- PAGE 3 · ACADEMY -->
 <section class="page" id="page-academy" aria-label="Academy">
-  <div class="hero">
+  <div class="hero academy-hero">
     <img decoding="async" class="logo" src="/logo-bb.png" alt="Logo Bella Bay Academy">
     <div class="sur">Bella Bay Academy</div>
     <h1>Trois livres, <em>deux volets</em> chacun.</h1>
