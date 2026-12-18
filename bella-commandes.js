@@ -647,6 +647,9 @@
         try {
             var saved = JSON.parse(store.getItem(CUSTOM_KEY) || '{}');
             var n = 0;
+            /* Produit fournisseur confirmé 17 déc. 2026 : Silhouet-Tone Blu Stream XV.
+               Registre intégré pour que ?ajout= et le panier le reconnaissent sans index.html. */
+            if (!reg['bb-silhouet-tone-blu-stream-xv']) { reg['bb-silhouet-tone-blu-stream-xv'] = {id:'bb-silhouet-tone-blu-stream-xv', title:"Vaporisateur facial Silhouet-Tone Blu Stream XV avec base — Bella Bay", brand:'Silhouet-Tone', category:'esthetique', priceCAD:999.99, price:'999,99 $ CAD', img:"https://bellabay.ca/img/blu-stream-xv.jpg", desc:"Vaporisateur facial professionnel Silhouet-Tone Blu Stream XV (410136, 110 V) avec base pneumatique (410152), certifié QPS, documentation bilingue français-anglais. Appareil sur commande, expédié directement à la cliente au Québec par Purolator avec suivi, généralement en 24 h et au maximum 48 à 72 h selon la région, après paiement. Prix 999,99 $ CAD; taxes et frais de livraison confirmés à la commande avant l'expédition. Photo du fournisseur : la poignée montrée est un accessoire optionnel non inclus."}; n++; }
             Object.keys(saved || {}).forEach(function (k) {
                 if (!reg[k]) { reg[k] = saved[k]; n++; }
             });
