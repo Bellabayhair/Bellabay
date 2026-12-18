@@ -2089,5 +2089,28 @@ body.bbDockDown .chatFab{bottom:68px!important}
 <a style="display:block;color:#111;text-decoration:none;font-weight:700;font-size:14px;padding:7px 8px" href="https://bellabay.ca/application.html">Application · Voyage · Voitures</a>
 </nav></div>
 <script>(function(){var b=document.getElementById('bbUniversBtn'),n=document.getElementById('bbUniversNav');if(b&&n){b.addEventListener('click',function(e){e.stopPropagation();n.style.display=n.style.display==='block'?'none':'block';});}})();</script>
+<style id="bbPleinEcran20261218">
+/* Campus plein ecran, pas moitie : la scene prend tout l'ecran, options en descendant */
+html,body{margin:0!important;padding:0!important;height:100%!important;background:#12060f!important}
+.bb{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;background:#12060f!important}
+.scene{width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;scroll-snap-align:none!important}
+.world,.bg{background-size:cover!important;background-repeat:no-repeat!important;background-position:center center}
+#bbIntro{position:absolute!important;inset:0!important;height:100%!important}
+body.bbFsOn .scene,.bb:fullscreen .scene,.bb:-webkit-full-screen .scene{width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;margin:0!important}
+</style>
+<script>
+(function(){ /* camera telephone : l'image remplit l'ecran et suit l'avatar, Academy a gauche, Residences a droite */
+ function pan(){try{
+  var w=document.getElementById('world'),av=document.getElementById('avatar');
+  if(!w||!av)return;
+  if(window.innerHeight>window.innerWidth){
+    var x=parseFloat(av.style.left)||50;
+    x=Math.max(0,Math.min(100,x));
+    w.style.backgroundPosition=x+'% center';
+  }else{w.style.backgroundPosition='center center';}
+ }catch(e){}}
+ setInterval(pan,250);window.addEventListener('resize',pan);pan();
+})();
+</script>
 </body>
 </html>
