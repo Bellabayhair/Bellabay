@@ -63,5 +63,6 @@ const montant=document.getElementById('montant'),pour=document.getElementById('p
 function maj(){const m=montant.value?montant.value+' $ CA':'montant libre';const texte='Bonjour Bella Bay, je veux un certificat-cadeau de '+m+(pour.value?' pour '+pour.value:'')+(de.value?', de la part de '+de.value:'')+'. Merci de me confirmer le paiement PayPal. Je comprends que le PDF numéroté sera envoyé manuellement après confirmation du paiement.';document.getElementById('whatsapp').href='https://wa.me/15145822856?text='+encodeURIComponent(texte);document.getElementById('courriel').href='mailto:bellabay.coiffure@gmail.com?subject='+encodeURIComponent('Certificat-cadeau Bella Bay')+'&body='+encodeURIComponent(texte);}
 [montant,pour,de].forEach(function(el){el.addEventListener('input',maj)});maj();
 </script>
-<script src="bella-paiements.js" defer></script></body>
+<script src="bella-paiements.js" defer></script><script src="/bella-ia-24.js" defer></script>
+</body>
 </html>

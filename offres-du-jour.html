@@ -1054,4 +1054,5 @@ const q=document.getElementById('q');let f='';
 function apply(){const s=q.value.toLowerCase();document.querySelectorAll('#grid .card').forEach(c=>{c.style.display=(!f||c.dataset.cat===f)&&c.dataset.name.includes(s)?'':'none'})}
 q.addEventListener('input',apply);
 document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f=b.dataset.f;apply()});
-</script></body></html>
+</script><script src="/bella-ia-24.js" defer></script>
+</body></html>

@@ -36,4 +36,5 @@ function upd(){let t=0;items.forEach((it,i)=>{t+=it[1]*qty[i];document.getElemen
 rows.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));upd()});upd();
 document.getElementById('share').onclick=()=>{const sel=items.filter((_,i)=>qty[i]).map((it,i)=>qty[i]+' × '+it[0]).join(', ')||'je compose mon panier';const t=upd();window.open('https://wa.me/15145822856?text='+encodeURIComponent('Bonjour Bella Bay, voici ma sélection Objectif 300 $ : '+sel+' — total estimé '+fmt(t)+' (code BELLA). Page : https://bellabay.ca/objectif-300.html'),' _blank')};
 document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText('https://bellabay.ca/objectif-300.html?utm_source=partage&utm_medium=lien&utm_campaign=objectif300');e.target.textContent='Lien copié ✓'}catch(_){e.target.textContent='bellabay.ca/objectif-300.html'}};
-</script></body></html>
+</script><script src="/bella-ia-24.js" defer></script>
+</body></html>

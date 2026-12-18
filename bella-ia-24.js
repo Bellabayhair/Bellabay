@@ -1,0 +1,157 @@
+/* Bella IA — Service clientele 24/24, partout sauf Campus et Ecole.
+   2026-12-18. Bouton fixe bas-droite + panneau de discussion simple.
+   Reponses honnetes seulement : prix reels, attestation privee (pas un DEP),
+   confirmation personnelle avant paiement. Aucune donnee envoyee. */
+(function () {
+  "use strict";
+  if (window.__bbIa24) return;
+  window.__bbIa24 = true;
+
+  var chemin = (location.pathname || "").toLowerCase();
+  var exclus = ["campus", "academie", "academy", "espace-etudiant", "classes", "/manuels/", "bb-kids"];
+  for (var i = 0; i < exclus.length; i++) {
+    if (chemin.indexOf(exclus[i]) !== -1) return;
+  }
+
+  var BASE = "https://bellabay.ca";
+  var css = document.createElement("style");
+  css.textContent =
+    "#bb-ia24-btn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99990;display:flex;align-items:center;gap:8px;background:#fffdf8;color:#111;border:2px solid #c9a45c;border-radius:0;padding:8px 14px 8px 8px;font:700 15px Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28)}" +
+    "#bb-ia24-btn img{width:30px;height:30px;border-radius:50%;object-fit:cover}" +
+    "#bb-ia24-btn small{display:block;font-size:10px;font-weight:600;color:#8c6d2d;letter-spacing:.08em}" +
+    "#bb-ia24-panel{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:99991;width:min(360px,calc(100vw - 28px));max-height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#fffdf8;color:#111;border:2px solid #c9a45c;border-radius:0;box-shadow:0 18px 44px rgba(0,0,0,.32);font-family:Montserrat,Arial,sans-serif;overflow:hidden}" +
+    "#bb-ia24-panel.ouvert{display:flex}" +
+    ".bb-ia24-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ead9c2;background:#111;color:#fff}" +
+    ".bb-ia24-head img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #c9a45c}" +
+    ".bb-ia24-head b{font-size:16px}.bb-ia24-head small{display:block;color:#e8cf98;font-size:11px;letter-spacing:.06em}" +
+    "#bb-ia24-close{margin-left:auto;background:none;border:1px solid #c9a45c;color:#fff;width:32px;height:32px;font-size:16px;cursor:pointer;border-radius:0}" +
+    "#bb-ia24-msgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}" +
+    ".bb-ia24-msg{max-width:88%;padding:10px 12px;border:1px solid #ead9c2;border-radius:0;background:#fff;color:#111;white-space:pre-line}" +
+    ".bb-ia24-msg.moi{align-self:flex-end;background:#111;color:#fff;border-color:#c9a45c}" +
+    ".bb-ia24-msg a{color:#8c6d2d;font-weight:700}" +
+    "#bb-ia24-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}" +
+    "#bb-ia24-chips button{background:#fff;color:#111;border:1px solid #c9a45c;border-radius:0;padding:8px 10px;font:600 12px Montserrat,Arial,sans-serif;cursor:pointer}" +
+    "#bb-ia24-form{display:flex;border-top:1px solid #ead9c2}" +
+    "#bb-ia24-input{flex:1;border:0;padding:14px;font:400 14px Montserrat,Arial,sans-serif;color:#111;background:#fff;min-width:0}" +
+    "#bb-ia24-send{background:#111;color:#e8cf98;border:0;border-left:1px solid #c9a45c;padding:0 18px;font:700 14px Montserrat,Arial,sans-serif;cursor:pointer}";
+  document.head.appendChild(css);
+
+  /* Retire un ancien bouton fixe Bella IA pour ne pas doubler. */
+  Array.prototype.forEach.call(document.querySelectorAll("button,a,div"), function (el) {
+    if (el.id === "bb-ia24-btn") return;
+    var t = (el.textContent || "").trim();
+    if (t === "✨ Bella IA" || t === "Bella IA") {
+      var s = window.getComputedStyle(el);
+      if (s.position === "fixed") el.style.display = "none";
+    }
+  });
+
+  var btn = document.createElement("button");
+  btn.id = "bb-ia24-btn";
+  btn.type = "button";
+  btn.setAttribute("aria-label", "Bella IA, service clientele 24 sur 24");
+  btn.innerHTML = '<img src="' + BASE + '/logo-bb.png" alt="Bella Bay"><span>Bella IA<small>SERVICE CLIENTÈLE · 24/24</small></span>';
+
+  var panel = document.createElement("section");
+  panel.id = "bb-ia24-panel";
+  panel.setAttribute("aria-label", "Bella IA service clientele");
+  panel.innerHTML =
+    '<div class="bb-ia24-head"><img src="' + BASE + '/logo-bb.png" alt="Bella Bay">' +
+    "<div><b>Bella IA</b><small>SERVICE CLIENTÈLE · 24/24</small></div>" +
+    '<button id="bb-ia24-close" type="button" aria-label="Fermer">×</button></div>' +
+    '<div id="bb-ia24-msgs"></div><div id="bb-ia24-chips"></div>' +
+    '<form id="bb-ia24-form"><input id="bb-ia24-input" type="text" placeholder="Écris ta question…" autocomplete="off">' +
+    '<button id="bb-ia24-send" type="submit">Envoyer</button></form>';
+
+  function monter() {
+    if (!document.body) return;
+    document.body.appendChild(btn);
+    document.body.appendChild(panel);
+    majVisibilite();
+  }
+  if (document.body) monter();
+  else document.addEventListener("DOMContentLoaded", monter);
+
+  /* Dans l'application : cachee sur Campus, Academy et Eleves. */
+  function majVisibilite() {
+    var h = (location.hash || "").toLowerCase();
+    var cache = /campus|academy|academie|eleves|élèves/.test(h);
+    btn.style.display = cache ? "none" : "flex";
+    if (cache) panel.classList.remove("ouvert");
+  }
+  window.addEventListener("hashchange", majVisibilite);
+
+  var msgs, chips;
+  function dire(texte, moi) {
+    var d = document.createElement("div");
+    d.className = "bb-ia24-msg" + (moi ? " moi" : "");
+    d.innerHTML = texte;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  var REPONSES = [
+    [/manuel|formation|cours|academy|académie|ecole|école|884|diplome|diplôme|dep|certif/i,
+     "🎓 Bella Bay Academy : programme complet <b>884 h</b>, manuels PDF <b>69 $ · 89 $ · 199 $ CAD</b>, livrés tout de suite après paiement.\nAttestation privée Bella Bay — ce n'est pas un DEP.\n<a href=\"" + BASE + "/academie.html\">Voir l'Academy</a>"],
+    [/prix|code|promo|rabais|bella -10|10 ?%/i,
+     "🏷️ Code <b>BELLA</b> : <b>-10 %</b> sur les produits physiques seulement. Les manuels PDF gardent leur prix.\nOn confirme toujours le total avec toi avant paiement."],
+    [/livraison|delai|délai|expedition|expédition|stock|commande/i,
+     "📦 Produits physiques : <b>disponibles sur commande</b>. On confirme personnellement la disponibilité, le délai et le total avant paiement — aucune surprise.\nManuels PDF : immédiats après paiement."],
+    [/paiement|payer|paypal|carte/i,
+     "💳 Paiement sécurisé par PayPal ou carte bancaire (via PayPal), après confirmation personnelle de ta commande."],
+    [/service|rendez|coiffure|maquillage|esthetique|esthétique|domicile/i,
+     "💄 Services Bella Bay : coiffure, esthétique et maquillage.\n<a href=\"" + BASE + "/services.html\">Voir les services</a> — on confirme ton rendez-vous personnellement."],
+    [/boutique|produit|cheveux|extension|perruque|bijou|sac|vetement|vêtement|parfum/i,
+     "🛍️ La boutique Bella Bay : cheveux, extensions, maquillage, bijoux, vêtements et accessoires.\n<a href=\"" + BASE + "/#boutique\">Découvrir la boutique</a>"],
+    [/voyage|billet|hotel|hôtel|voiture|location/i,
+     "✈️ Voyage, billets, hôtels et location de voiture arrivent chez Bella Bay avec nos partenaires. Écris-nous et on te répond personnellement dès que c'est officiel."],
+    [/campus|logement|appartement|residence|résidence/i,
+     "🏖️ Le Campus Bella Bay se visite ici : <a href=\"" + BASE + "/campus.html\">Entrer au Campus</a>"],
+    [/bonjour|allo|salut|hello|hi\b/i,
+     "Bonjour et bienvenue chez Bella Bay 💛 Je suis Bella IA, là pour toi 24/24. Academy, boutique, services ou ta commande — dis-moi ce que tu cherches."],
+    [/merci/i, "Avec grand plaisir 💛 Autre chose pour toi ?"]
+  ];
+  var DEFAUT = "Je te réponds tout de suite pour l'Academy, la boutique, les services et les commandes 💛\nPour une réponse personnelle de Bella Bay : <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a> ou <a href=\"mailto:bellabay.coiffure@gmail.com\">bellabay.coiffure@gmail.com</a>";
+
+  function repondre(q) {
+    for (var i = 0; i < REPONSES.length; i++) {
+      if (REPONSES[i][0].test(q)) { dire(REPONSES[i][1]); return; }
+    }
+    dire(DEFAUT);
+  }
+
+  var ouvertUneFois = false;
+  btn.addEventListener("click", function () {
+    msgs = document.getElementById("bb-ia24-msgs");
+    chips = document.getElementById("bb-ia24-chips");
+    panel.classList.toggle("ouvert");
+    if (panel.classList.contains("ouvert") && !ouvertUneFois) {
+      ouvertUneFois = true;
+      dire("Bonjour et bienvenue chez Bella Bay 💛\nJe suis <b>Bella IA</b>, ton service clientèle <b>24/24</b>. Comment je peux t'aider ?");
+      ["🎓 Academy · manuels", "🛍️ Boutique", "💄 Services", "📦 Ma commande", "💬 Parler à Bella Bay"].forEach(function (label) {
+        var c = document.createElement("button");
+        c.type = "button";
+        c.textContent = label;
+        c.addEventListener("click", function () {
+          dire(label, true);
+          if (label.indexOf("Parler") !== -1) dire(DEFAUT);
+          else repondre(label);
+        });
+        chips.appendChild(c);
+      });
+    }
+  });
+  panel.addEventListener("click", function (e) {
+    if (e.target && e.target.id === "bb-ia24-close") panel.classList.remove("ouvert");
+  });
+  panel.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("bb-ia24-input");
+    var q = (input.value || "").trim();
+    if (!q) return;
+    msgs = document.getElementById("bb-ia24-msgs");
+    dire(q.replace(/</g, "&lt;"), true);
+    input.value = "";
+    repondre(q);
+  });
+})();

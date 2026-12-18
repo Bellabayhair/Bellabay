@@ -50,3 +50,13 @@
     nav.insertBefore(bloc, nav.firstChild);
   }
 })();
+
+/* Bella IA service clientele 24/24 — chargee partout sauf Campus et Ecole
+   (le widget s'exclut lui-meme de ces pages). 2026-12-18. */
+(function () {
+  if (document.querySelector('script[src$="bella-ia-24.js"]')) return;
+  var s = document.createElement("script");
+  s.src = "/bella-ia-24.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();
