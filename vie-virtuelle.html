@@ -14,22 +14,22 @@ button{font:inherit;cursor:pointer}.top{position:relative;width:100%;aspect-rati
 .logo{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 12px #0009);z-index:5}
 .badge{position:absolute;top:8px;left:8px;z-index:5;background:#160a12cc;border:1px solid #e8b4c8;border-radius:999px;padding:6px 10px;font-size:12px}
 .music{position:absolute;top:8px;right:8px;z-index:6;border:1px solid #ffd7e6;background:#ff4f9acc;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700}
-#bella{position:absolute;z-index:4;left:50%;bottom:2%;width:12%;max-width:92px;aspect-ratio:92/165;pointer-events:none;transform:translateX(-50%);transition:left 2.6s ease-in-out,bottom 2.6s;filter:drop-shadow(0 10px 14px #000a);animation:walkbob .55s infinite alternate ease-in-out}#bella img{width:100%;height:88%;object-fit:cover;object-position:top;border-radius:50% 50% 18px 18px;border:2px solid #ffd7e6}#outfit{display:block;text-align:center;background:#160a12dd;border:1px solid var(--outfit,#ff6fae);border-radius:999px;font-size:clamp(7px,1.8vw,10px);padding:2px 4px;white-space:nowrap;margin-top:-14px;position:relative}@keyframes walkbob{from{margin-bottom:0;rotate:-1.5deg}to{margin-bottom:9px;rotate:1.5deg}}
-#bella .hair{position:absolute;left:18px;top:0;width:38px;height:82px;background:linear-gradient(#6b3a1f,#c98a4b,#6b3a1f);border-radius:50% 50% 45% 45%;animation:sway .55s infinite alternate ease-in-out;transform-origin:top center}
+#bella{position:absolute;z-index:4;left:50%;bottom:2%;width:12%;max-width:92px;aspect-ratio:92/165;pointer-events:none;transform:translateX(-50%);transition:left 4.8s cubic-bezier(.45,.05,.25,1),bottom 4.8s cubic-bezier(.45,.05,.25,1);will-change:left,bottom}#bella::after{content:"";position:absolute;left:18%;right:18%;bottom:13%;height:9px;border-radius:50%;background:#160a1266;filter:blur(5px);z-index:0;transition:transform 1.7s ease-in-out,opacity 1.7s ease-in-out}#bella.walking::after{transform:scaleX(.88);opacity:.72}#bella img{position:relative;z-index:1;width:100%;height:88%;object-fit:cover;object-position:top;border-radius:16px;border:0;box-shadow:0 12px 22px #0007;-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);transform-origin:50% 92%;animation:breath 3.8s ease-in-out infinite alternate}#bella.walking img{animation:naturalWalk 1.7s ease-in-out infinite alternate}#outfit{display:block;text-align:center;background:#160a12dd;border:1px solid var(--outfit,#ff6fae);border-radius:999px;font-size:clamp(7px,1.8vw,10px);padding:2px 4px;white-space:nowrap;margin-top:-14px;position:relative;z-index:2;transition:opacity .45s ease,transform .45s ease,border-color .9s ease,background-color .9s ease}#outfit.fading{opacity:0;transform:translateY(2px)}@keyframes naturalWalk{from{transform:translateY(0) rotate(-.55deg) scaleX(var(--face,1))}to{transform:translateY(-2.5px) rotate(.55deg) scaleX(var(--face,1))}}@keyframes breath{from{transform:translateY(0) rotate(-.18deg) scaleX(var(--face,1))}to{transform:translateY(-1px) rotate(.18deg) scaleX(var(--face,1))}}
+#bella .hair{position:absolute;left:18px;top:0;width:38px;height:82px;background:linear-gradient(#6b3a1f,#c98a4b,#6b3a1f);border-radius:50% 50% 45% 45%;animation:sway 1.7s infinite alternate ease-in-out;transform-origin:top center}
 #bella .head{position:absolute;left:27px;top:8px;width:20px;height:24px;background:#f2c29b;border-radius:50%}
 #bella .dress{position:absolute;left:17px;top:42px;width:40px;height:58px;background:var(--outfit,#ff6fae);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);border-radius:12px}
-#bella .arm{position:absolute;top:46px;width:10px;height:48px;background:#f2c29b;border-radius:99px;transform-origin:top center;animation:swing .55s infinite alternate ease-in-out}
+#bella .arm{position:absolute;top:46px;width:10px;height:48px;background:#f2c29b;border-radius:99px;transform-origin:top center;animation:swing 1.7s infinite alternate ease-in-out}
 #bella .arm.l{left:12px}#bella .arm.r{right:12px;animation-direction:alternate-reverse}
-#bella .leg{position:absolute;top:96px;width:11px;height:50px;background:#eab086;border-radius:99px;transform-origin:top center;animation:swing .55s infinite alternate ease-in-out}
+#bella .leg{position:absolute;top:96px;width:11px;height:50px;background:#eab086;border-radius:99px;transform-origin:top center;animation:swing 1.7s infinite alternate ease-in-out}
 #bella .leg.l{left:24px}#bella .leg.r{right:24px;animation-direction:alternate-reverse}
-@keyframes swing{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-#bella.swim{animation:bob 1s infinite alternate ease-in-out}@keyframes bob{from{margin-bottom:0}to{margin-bottom:12px}}
-#bella.dance{animation:dance .45s infinite alternate ease-in-out}@keyframes dance{from{transform:translateX(-50%) rotate(-5deg)}to{transform:translateX(-50%) rotate(5deg) translateY(-8px)}}
+@keyframes swing{from{transform:rotate(8deg)}to{transform:rotate(-8deg)}}@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+#bella.swim img{animation:bob 2.6s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(1px) rotate(-.4deg) scaleX(var(--face,1))}to{transform:translateY(-3px) rotate(.4deg) scaleX(var(--face,1))}}
+#bella.dance img{animation:dance 1.9s ease-in-out infinite alternate}@keyframes dance{from{transform:translateY(0) rotate(-1.6deg) scaleX(var(--face,1))}to{transform:translateY(-3px) rotate(1.6deg) scaleX(var(--face,1))}}
 .enter{position:absolute;z-index:7;left:50%;bottom:10px;transform:translateX(-50%);background:linear-gradient(90deg,#ff4f9a,#ff8fbe);color:#fff;border:2px solid #ffe3ee;border-radius:999px;padding:12px 34px;font-weight:900;letter-spacing:.12em;box-shadow:0 8px 28px #ff4f9a88}
 main{padding:10px 10px 92px;background:linear-gradient(#24101d,#160a12)}
 h1{font-family:Georgia,serif;letter-spacing:.18em;text-align:center;margin:4px 0 2px;font-size:26px;color:#ffe9c9}.sub{text-align:center;color:#ffb9d4;margin:0 0 10px}
 .zone{position:relative;border-radius:22px;overflow:hidden;border:1px solid #e8b4c866;box-shadow:0 14px 40px #0008}
-.zone img{width:100%;height:42vh;min-height:260px;object-fit:cover;display:block}
+.zone img{width:100%;height:42vh;min-height:260px;object-fit:cover;display:block;transition:opacity .65s ease}.zone img.fading{opacity:.22}
 .zone .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,#160a12e8)}
 .zone h2{margin:0;font-family:Georgia,serif}.zone p{margin:3px 0 0;color:#ffe3ee}
 .actions{display:flex;gap:8px;overflow:auto;padding:10px 2px}.actions button{white-space:nowrap;border:1px solid #e8b4c8;background:#3a1830;color:#fff;border-radius:999px;padding:10px 14px;font-weight:700}
@@ -39,6 +39,7 @@ h1{font-family:Georgia,serif;letter-spacing:.18em;text-align:center;margin:4px 0
 nav{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;display:flex;justify-content:space-around;background:#160a12e8;backdrop-filter:blur(12px);border:1px solid #e8b4c877;border-radius:999px;padding:8px 4px}
 nav button{background:none;border:0;color:#ffd7e6;font-size:11px;font-weight:700}nav span{display:block;font-size:18px}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:30;background:#fff;color:#571334;border-radius:999px;padding:10px 16px;font-weight:800;transition:.3s;pointer-events:none;max-width:92vw;text-align:center}.toast.show{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){#bella,#bella img,#outfit,.zone img{animation:none!important;transition-duration:.01ms!important}}
 @media(min-width:800px){.top{max-height:72vh}.zone img{height:56vh}main{max-width:1100px;margin:auto}}
 </style></head><body>
 <section class="top" aria-label="Campus Bella Bay image large entière">
@@ -80,19 +81,42 @@ beachclub:{n:'Beach Club',icon:'🎶',img:'data:image/jpeg;base64,/9j/4AAQSkZJRg
 let audioCtx,musicOn=false,oscNodes=[];
 function click(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.12);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.13)}catch(e){}}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function go(k){click();let z=Z[k],b=document.getElementById('bella');b.style.left=z.x+'%';b.style.bottom=z.y+'%';b.style.setProperty('--outfit',z.outfit);document.getElementById('outfit').textContent='Tenue '+z.n;b.className=(k=='pool'||k=='mer')?'swim':(k=='beachclub'?'dance':'');document.getElementById('zoneImg').src=z.img;document.getElementById('zoneTitle').textContent=z.icon+' '+z.n;document.getElementById('zoneText').textContent=z.t;document.querySelectorAll('#grid button').forEach(x=>x.classList.toggle('active',x.dataset.k==k));let ac=document.getElementById('actions');ac.innerHTML='';z.a.forEach(a=>{let btn=document.createElement('button');btn.textContent=a;btn.onclick=()=>{click();toast(a+' — démo, aucun paiement réel');if(a=='Danser')b.className='dance';if(a.startsWith('Nager'))b.className='swim'};ac.appendChild(btn)});localStorage.setItem('bb-zone',k)}
+let cur={x:50,y:2},curZone=null,walkTimer,outfitTimer,zoneTimer,tourTimer,resumeTimer,tourOn=false,entered=false;
+function renderZone(k){let z=Z[k],b=document.getElementById('bella'),zi=document.getElementById('zoneImg');
+ if(zi.dataset.k!==k){zi.classList.add('fading');clearTimeout(zoneTimer);zoneTimer=setTimeout(()=>{zi.src=z.img;zi.dataset.k=k;zi.onload=()=>zi.classList.remove('fading');setTimeout(()=>zi.classList.remove('fading'),350)},300)}
+ document.getElementById('zoneTitle').textContent=z.icon+' '+z.n;document.getElementById('zoneText').textContent=z.t;
+ let ac=document.getElementById('actions');ac.innerHTML='';z.a.forEach(a=>{let btn=document.createElement('button');btn.textContent=a;btn.onclick=()=>{click();toast(a+' — démo, aucun paiement réel');b.classList.remove('swim','dance');if(a=='Danser')b.classList.add('dance');if(a.startsWith('Nager'))b.classList.add('swim');setTimeout(()=>b.classList.remove('swim','dance'),5200)};ac.appendChild(btn)})}
+function go(k,opts={}){let z=Z[k];if(!z)return 0;if(!opts.silent)click();
+ let b=document.getElementById('bella'),badge=document.getElementById('outfit');
+ let dx=z.x-cur.x,dy=z.y-cur.y,dist=Math.hypot(dx,dy*1.35);
+ let travel=opts.instant?0:Math.round(Math.min(7200,Math.max(3600,3200+dist*65)));
+ if(entered&&!opts.fromTour&&!opts.instant){tourOn=false;clearTimeout(tourTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{tourOn=true;scheduleTour(2600)},14000)}
+ clearTimeout(walkTimer);clearTimeout(outfitTimer);
+ b.classList.remove('swim','dance');b.classList.toggle('walking',travel>0);b.classList.toggle('paused',travel===0);
+ b.style.setProperty('--face',dx<-1?-1:1);
+ b.style.transitionDuration=travel+'ms,'+travel+'ms';
+ requestAnimationFrame(()=>{b.style.left=z.x+'%';b.style.bottom=z.y+'%'});
+ cur={x:z.x,y:z.y};curZone=k;
+ document.querySelectorAll('#grid button').forEach(x=>x.classList.toggle('active',x.dataset.k==k));
+ let changeOutfit=()=>{badge.classList.add('fading');setTimeout(()=>{b.style.setProperty('--outfit',z.outfit);badge.textContent='Tenue '+z.n;badge.classList.remove('fading')},travel?420:0)};
+ if(travel)outfitTimer=setTimeout(changeOutfit,Math.max(700,travel*.55));else{b.style.setProperty('--outfit',z.outfit);badge.textContent='Tenue '+z.n}
+ localStorage.setItem('bb-zone',k);
+ if(travel){walkTimer=setTimeout(()=>{b.classList.remove('walking');b.classList.add('paused');if(k=='pool'||k=='mer')b.classList.add('swim');if(k=='beachclub')b.classList.add('dance');renderZone(k)},travel)}
+ else renderZone(k);
+ return travel}
 let grid=document.getElementById('grid'),nav=document.getElementById('nav');
 Object.entries(Z).forEach(([k,z])=>{let b=document.createElement('button');b.dataset.k=k;b.textContent=z.icon+' '+z.n;b.onclick=()=>go(k);grid.appendChild(b)});
 [['academy','Accueil'],['academy','Academy'],['residences','Résidences'],['boutique','Boutique'],['spa','Spa'],['gym','Gym'],['beachclub','Beach Club']].forEach(([k,n])=>{let b=document.createElement('button');b.innerHTML='<span>'+Z[k].icon+'</span>'+n;b.onclick=()=>{go(k);window.scrollTo({top:0,behavior:'smooth'})};nav.appendChild(b)});
-let tour=['academy','residences','pool','gym','restaurant','boutique','spa','mer','beachclub'],ti=0,timer;
-function startTour(){clearInterval(timer);timer=setInterval(()=>{go(tour[ti++%tour.length])},4200)}
-document.getElementById('enter').onclick=e=>{e.target.style.display='none';click();toggleMusic(true);go('academy');startTour();toast('Bienvenue au Campus Bella Bay')};
+let tour=['academy','residences','pool','gym','restaurant','boutique','spa','mer','beachclub'],ti=1;
+function scheduleTour(delay){clearTimeout(tourTimer);if(!tourOn)return;tourTimer=setTimeout(()=>{let travel=go(tour[ti++%tour.length],{silent:true,fromTour:true});scheduleTour(travel+4600)},delay)}
+function startTour(){tourOn=true;scheduleTour(4600)}
+document.getElementById('enter').onclick=e=>{e.target.style.display='none';entered=true;click();toggleMusic(true);go('academy',{silent:true});startTour();toast('Bienvenue au Campus Bella Bay')};
 function toggleMusic(force){musicOn=force===true?true:!musicOn;document.getElementById('musicBtn').textContent=musicOn?'♪ Musique ON':'♪ Musique';if(musicOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();[261.6,329.6,392].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.015;o.connect(g).connect(audioCtx.destination);o.start();oscNodes.push(o)})}catch(e){}}else{oscNodes.forEach(o=>{try{o.stop()}catch(e){}});oscNodes=[]}}
 document.getElementById('musicBtn').onclick=()=>{click();toggleMusic()};
 document.getElementById('own').onchange=e=>{let f=e.target.files[0];if(f){let a=new Audio(URL.createObjectURL(f));a.loop=true;a.play();toast('Votre musique joue')}};
 
-document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{click();go(b.dataset.go);toast(Z[b.dataset.go].n+' — Bella y va')});
+document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{go(b.dataset.go);toast(Z[b.dataset.go].n+' — Bella y va doucement')});
 document.getElementById('miniMap').onclick=()=>{click();document.getElementById('map').scrollIntoView({behavior:'smooth'})};
 document.getElementById('fsBtn').onclick=async()=>{click();try{await document.querySelector('.top').requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){toast('Tournez le téléphone en paysage')}};
-go(localStorage.getItem('bb-zone')||'academy');
+go(localStorage.getItem('bb-zone')||'academy',{instant:true,silent:true});
 </script></body></html>
