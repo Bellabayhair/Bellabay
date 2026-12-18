@@ -175,4 +175,28 @@ function bbAct(a){clearInterval(bbTimer);bb.className='';if(a==='nager'){bbOutfi
 document.addEventListener('click',e=>{if(/ENTRER|Entrer/.test(e.target.textContent||''))setTimeout(bbPromenade,350)});
 window.addEventListener('load',()=>setTimeout(bbPromenade,700));setTimeout(bbPromenade,1200);
 </script>
+
+<style id="bb-game2035">
+#bb-scene{position:fixed;inset:0;z-index:9980;background:linear-gradient(#7dd7ff 0 38%,#ffd6ef 38% 58%,#ff9fd2 58%);transition:.6s;overflow:hidden}
+#bb-scene:before{content:attr(data-icon);position:absolute;right:4vw;top:12vh;font-size:34vw;opacity:.28;filter:drop-shadow(0 20px 30px #0005)}
+#bb-scene:after{content:attr(data-title);position:absolute;left:18px;top:74px;font:900 34px Georgia;color:white;text-shadow:0 3px 18px #a1005c}
+#bb-map{position:fixed;top:118px;left:10px;z-index:9996;display:grid;grid-template-columns:repeat(3,64px);gap:6px;background:#160818cc;border:2px solid #e8cf98;border-radius:18px;padding:8px}
+#bb-map button{height:52px;border-radius:13px;border:1px solid #ffb7dc;background:#3b1030;color:white;font-size:22px}#bb-map small{display:block;font-size:9px}
+#bb-avatar-create{position:fixed;top:12px;right:10px;z-index:9997;background:#160818dd;color:white;border:2px solid #e8cf98;border-radius:999px;padding:11px 14px;font-weight:900}
+#bb-bella{width:150px!important;height:318px!important;bottom:86px!important}
+#bb-status{bottom:150px!important;font-size:17px}
+#bb-actions{bottom:82px!important}
+</style>
+<div id="bb-scene" data-icon="🏫" data-title="Bella Bay Campus 2035"></div>
+<button id="bb-avatar-create" onclick="bbCreate()">👑 Créer mon avatar</button>
+<div id="bb-map" aria-label="Carte Map campus">
+<button onclick="bbGo('academy')">🎓<small>Academy</small></button><button onclick="bbGo('residences')">🏠<small>Résidence</small></button><button onclick="bbGo('gym')">🏋️<small>Gym</small></button>
+<button onclick="bbGo('restaurant')">🍽️<small>Restaurant</small></button><button onclick="bbGo('pool')">🏊<small>Piscine</small></button><button onclick="bbGo('beach')">🏖️<small>Mer</small></button>
+<button onclick="bbGo('boutique')">🛍️<small>Boutique</small></button><button onclick="bbGo('club')">🪩<small>Beach Club</small></button><button onclick="bbGo('spa')">💆<small>Spa</small></button></div>
+<script>
+const BBSC={academy:['🏫','Bella Bay Academy','#8ed8ff','#ffb7dc','#ff7eb6','cours'],residences:['🏠','BB Résidences','#ffd6ef','#fff0f7','#ffb7dc','marcher'],gym:['🏋️','Gym Bella Bay','#b8f7ff','#ffe3f2','#ff9fd2','gym'],restaurant:['🍽️','Restaurant Bella Bay','#ffe0b3','#ffd6ef','#c96f4a','soiree'],pool:['🏊','Piscine Bella Bay','#7dd7ff','#b8f7ff','#00c2c7','nager'],beach:['🌊','Mer & Plage Bella Bay','#7dd7ff','#ffe8b3','#ffd166','nager'],boutique:['🛍️','Boutique Bella Bay','#ffd6ef','#fff0f7','#e8cf98','shopping'],club:['🪩','Beach Club Bella Bay · adultes','#160818','#7b1e4f','#ff2f92','club'],spa:['💆','Spa & Détente','#d9f7e8','#ffd6ef','#b794e6','marcher']};
+function bbGo(k){const x=BBSC[k],sc=document.getElementById('bb-scene');sc.dataset.icon=x[0];sc.dataset.title=x[1];sc.style.background=`linear-gradient(${x[2]} 0 38%,${x[3]} 38% 58%,${x[4]} 58%)`;if(x[5]==='club'){bbOutfit('#7b1e4f','#160818','🪩 Bella danse au Beach Club · espace adultes/événements');bbMove(45,'🪩 Bella danse au Beach Club');bb.classList.add('gym')}else bbAct(x[5])}
+function bbCreate(){const n=prompt('Prénom de ton avatar','Bella');if(n)bbStatus.textContent='👑 Avatar '+n+' prêt · choisis une zone sur la carte';bbPromenade()}
+setTimeout(()=>bbGo('academy'),1600);
+</script>
 </body></html>
