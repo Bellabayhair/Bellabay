@@ -585,8 +585,8 @@ var BB_AI_KB = [
       "prix"
     ],
     "a": {
-      "fr": "Pour un premier achat, une seule mèche en 16 ou 18 pouces est le meilleur rapport qualité-prix : volume immédiat et longueur naturelle. Le code BELLA donne -10 % sur tout le panier. Commence par {{p:bb-ext-weft-body-wave-16}} ou {{p:bb-ext-weft-straight-18}}, et ajoute une closure plus tard si tu le souhaites.",
-      "en": "For a first purchase, a single weft in 16 or 18 inches is the best value: instant volume and natural length. The BELLA code gives 10% off the whole cart. Start with {{p:bb-ext-weft-body-wave-16}} or {{p:bb-ext-weft-straight-18}}, and add a closure later if you wish."
+      "fr": "Pour un premier achat, une seule mèche en 16 ou 18 pouces est le meilleur rapport qualité-prix : volume immédiat et longueur naturelle. Le code BELLA donne -10 % sur les produits physiques seulement (manuels PDF exclus). Commence par {{p:bb-ext-weft-body-wave-16}} ou {{p:bb-ext-weft-straight-18}}, et ajoute une closure plus tard si tu le souhaites.",
+      "en": "For a first purchase, a single weft in 16 or 18 inches is the best value: instant volume and natural length. The BELLA code gives 10% off physical products only (PDF manuals excluded). Start with {{p:bb-ext-weft-body-wave-16}} or {{p:bb-ext-weft-straight-18}}, and add a closure later if you wish."
     },
     "p": [
       "bb-ext-weft-body-wave-16",
