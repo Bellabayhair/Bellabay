@@ -1,0 +1,81 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bella Bay Campus 3D 2035</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#16051f;font-family:system-ui;color:#fff}#c{position:fixed;inset:0}.hud{position:fixed;z-index:5}.top{top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}.card{background:rgba(20,0,35,.72);border:1px solid #f6c177;border-radius:16px;padding:9px 12px;backdrop-filter:blur(8px)}button{pointer-events:auto;background:linear-gradient(135deg,#ff4fa3,#ffb3d9);border:0;border-radius:999px;padding:10px 14px;font-weight:800;color:#2b0020;margin:3px}#prompt{left:50%;transform:translateX(-50%);bottom:118px;text-align:center;max-width:92vw}#actions{left:50%;transform:translateX(-50%);bottom:62px;display:flex;flex-wrap:wrap;justify-content:center;width:96vw}#joy{left:18px;bottom:18px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid #fff6;touch-action:none}#stick{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:#ff4fa3}#map{right:12px;bottom:14px;width:132px;height:132px;border-radius:50%;border:2px solid #f6c177;background:#123}#panel{right:10px;top:76px;width:min(320px,88vw);display:none;max-height:70vh;overflow:auto}.small{font-size:12px;opacity:.9}select,input{padding:8px;border-radius:10px;border:0;margin:3px}</style></head><body>
+<div id="c"></div>
+<div class="hud top"><div class="card"><b>BB BELLA BAY CAMPUS 3D</b><div class="small" id="clock">Matin</div></div><div class="card"><span id="money">💎 254 · 🪙 1000</span><br><button onclick="togglePanel()">📱 Téléphone</button></div></div>
+<canvas id="map" class="hud" width="264" height="264"></canvas>
+<div id="prompt" class="hud card">Touchez le joystick ou WASD/flèches. Glissez l’écran pour caméra 360°, pincez/molette pour zoom.</div>
+<div id="actions" class="hud"></div><div id="joy" class="hud"><div id="stick"></div></div>
+<div id="panel" class="hud card"><h3>📱 Bella Phone</h3><div id="missions"></div><hr><b>Créer mon avatar</b><br><input id="name" placeholder="Prénom"><select id="hair"><option value="0x6b3410">Cheveux bruns</option><option value="0xf2c14e">Blonds</option><option value="0x111111">Noirs</option><option value="0xff4fa3">Rose</option></select><select id="outfit"><option value="0xff4fa3">Rose Bella</option><option value="0x00c2c7">Bikini turquoise</option><option value="0x7c3aed">Sport violet</option><option value="0xd4af37">Robe dorée</option><option value="0x111827">Uniforme Academy</option><option value="0xc4b5fd">Pyjama lavande</option></select><button onclick="customize()">Appliquer</button><hr><button onclick="weather()">🌦 Météo</button><button onclick="save()">💾 Sauvegarder</button><p class="small">Démo interactive locale. Multijoueur réel non implémenté. Aucun paiement réel.</p><div id="chat"></div></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);scene.fog=new THREE.Fog(0xffc0dd,60,180);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.getElementById('c').appendChild(renderer.domElement);
+const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(40,60,20);sun.castShadow=true;scene.add(sun,new THREE.AmbientLight(0xffd6ec,1.1));
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.08});
+function box(x,y,z,w,h,d,c,parent=scene){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
+function cyl(x,y,z,r,h,c,parent=scene){let m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat(c));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+function label(text,x,y,z,color='#fff'){let cv=document.createElement('canvas');cv.width=512;cv.height=128;let g=cv.getContext('2d');g.fillStyle='rgba(20,0,35,.78)';g.beginPath();g.roundRect(8,18,496,92,28);g.fill();g.strokeStyle='#f6c177';g.lineWidth=5;g.stroke();g.fillStyle=color;g.font='bold 42px system-ui';g.textAlign='center';g.fillText(text,256,78);let s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));s.position.set(x,y,z);s.scale.set(14,3.5,1);scene.add(s);return s}
+// ground, beach, ocean, pool, paths
+let ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0xf7d7a8));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+let ocean=box(0,.08,-72,180,.16,42,0x00b7d4);let pool=box(-38,.12,28,26,.24,16,0x18c8e8);box(0,.06,0,10,.12,130,0xfff1f7);box(0,.07,0,130,.12,9,0xffe4f1);
+for(let i=0;i<46;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*140;if(Math.abs(x)<9||Math.abs(z)<8)continue;cyl(x,2.5,z,.28,5,0x8a5a2b);let top=new THREE.Mesh(new THREE.ConeGeometry(2.6,3.2,8),mat(0x16a34a));top.position.set(x,6.5,z);scene.add(top)}
+const zones=[
+{name:'Academy',x:-42,z:-28,c:0x2b103f,icon:'🎓',acts:['Entrer en classe','Cours coiffure','Examen']},
+{name:'Résidences',x:42,z:-28,c:0xff8fc7,icon:'🏠',acts:['Entrer chambre','S’asseoir','Pyjama']},
+{name:'Beach Club',x:-42,z:48,c:0x00a8b5,icon:'🏖',acts:['Nager','Bronzer','Danser']},
+{name:'Centre commercial',x:42,z:18,c:0xd4af37,icon:'🛍',acts:['Shopping','Ajouter au panier','Robe dorée']},
+{name:'Beauty Center',x:-42,z:8,c:0xff4fa3,icon:'💄',acts:['Coiffure','Maquillage','Ongles']},
+{name:'Restaurant',x:28,z:48,c:0x7c2d12,icon:'🍽',acts:['Commander','Manger','Discuter']},
+{name:'Centre sportif',x:0,z:42,c:0x2563eb,icon:'🏋',acts:['Gym','Courir','Basket']},
+{name:'Spa',x:-18,z:-48,c:0x8b5cf6,icon:'🌸',acts:['Soin spa','Se détendre']},
+{name:'Promenade océan',x:0,z:-58,c:0x0891b2,icon:'🌊',acts:['Marcher plage','Nager mer']}];
+zones.forEach(z=>{box(z.x,5,z.z,22,10,16,z.c);box(z.x,10.4,z.z,24,.8,18,0xf6c177);for(let i=-2;i<=2;i++)box(z.x+i*4,5,z.z+8.1,2.4,5,.2,0xbfefff);label(z.icon+' '+z.name,z.x,13,z.z)});
+// interiors far area
+const rooms={};zones.forEach((z,i)=>{let x=180+i*34;rooms[z.name]=x;box(x,0,120,30,.3,24,0xffe4f1);box(x,5,132,30,10,.5,z.c);label(z.name+' intérieur',x,11,120);for(let j=0;j<5;j++)box(x-10+j*5,1,124,3,2,2,[0xff4fa3,0xd4af37,0xffffff,0x8b5cf6,0x00c2c7][j])});
+function person(name,color,hair=0x6b3410){let g=new THREE.Group();let body=cyl(0,1.55,0,.48,1.5,color,g);let head=new THREE.Mesh(new THREE.SphereGeometry(.48,24,18),mat(0xf2c29b));head.position.y=2.75;g.add(head);let hairM=new THREE.Mesh(new THREE.SphereGeometry(.52,24,12,0,Math.PI*2,0,Math.PI*.62),mat(hair));hairM.position.y=2.9;g.add(hairM);
+let limbs=[];[-.65,.65].forEach(x=>{let a=cyl(x,1.75,0,.16,1.25,0xf2c29b,g);a.geometry.translate(0,-.5,0);limbs.push(a)});[-.28,.28].forEach(x=>{let l=cyl(x,.75,0,.2,1.5,color,g);l.geometry.translate(0,-.65,0);limbs.push(l)});
+let tag=label(name,0,3.8,0);g.add(tag);tag.scale.set(5,1.25,1);scene.add(g);return{g,body,limbs,name,target:null,speed:2+Math.random(),phase:Math.random()*9}}
+let player=person(localStorage.bbName||'Bella',0xff4fa3);player.g.position.set(0,0,18);
+let npcs=['Luna','Mila','Sofia','Étudiante Ana','Professeure Kim','Visiteur Leo'].map((n,i)=>{let p=person(n,[0x00c2c7,0xd4af37,0x8b5cf6,0x22c55e,0x111827,0x2563eb][i]);p.g.position.set(-30+i*12,0,-8+i*4);return p});
+let keys={},joy={x:0,y:0},yaw=0,pitch=.42,dist=17,state={money:1000,gems:254,xp:0,done:{},inside:null,sitting:false,swim:false};
+try{Object.assign(state,JSON.parse(localStorage.bbCampus3d||'{}'))}catch(e){}
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let drag=null,pinch=0;renderer.domElement.addEventListener('pointerdown',e=>drag=[e.clientX,e.clientY]);addEventListener('pointerup',()=>drag=null);addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-drag[0])*.006;pitch=Math.max(.12,Math.min(1.15,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]}});
+addEventListener('wheel',e=>dist=Math.max(7,Math.min(34,dist+e.deltaY*.02)));
+let joyEl=document.getElementById('joy'),stick=document.getElementById('stick');joyEl.addEventListener('pointermove',e=>{if(e.buttons){let r=joyEl.getBoundingClientRect(),x=e.clientX-r.left-56,y=e.clientY-r.top-56,m=Math.hypot(x,y)||1,s=Math.min(38,m);joy.x=x/m*s/38;joy.y=y/m*s/38;stick.style.left=36+joy.x*34+'px';stick.style.top=36+joy.y*34+'px'}});joyEl.addEventListener('pointerup',()=>{joy={x:0,y:0};stick.style.left='36px';stick.style.top='36px'});
+let rain=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xbfefff,size:.18}));{let a=[];for(let i=0;i<900;i++)a.push((Math.random()-.5)*160,Math.random()*35,(Math.random()-.5)*160);rain.geometry.setAttribute('position',new THREE.Float32BufferAttribute(a,3));rain.visible=false;scene.add(rain)}
+window.weather=()=>{rain.visible=!rain.visible;msg(rain.visible?'🌦 Pluie tropicale 2035':'☀ Soleil Bella Bay')};
+window.togglePanel=()=>{let p=document.getElementById('panel');p.style.display=p.style.display=='block'?'none':'block';renderMissions()};
+window.customize=()=>{let n=document.getElementById('name').value;if(n)localStorage.bbName=n;player.body.material=mat(+document.getElementById('outfit').value);msg('Avatar personnalisé : '+(n||'Bella'));save()};
+window.save=()=>{localStorage.bbCampus3d=JSON.stringify(state);msg('💾 Progression sauvegardée sur cet appareil')};
+function msg(t){document.getElementById('prompt').textContent=t}
+function reward(k,xp=20,coins=25){if(!state.done[k]){state.done[k]=1;state.xp+=xp;state.money+=coins;msg(`✅ Mission réussie +${xp} XP +${coins} pièces`);save()}else msg('Déjà fait — continue ton exploration!');hud()}
+function hud(){document.getElementById('money').textContent=`💎 ${state.gems} · 🪙 ${state.money} · ⭐ ${state.xp} XP`}
+function renderMissions(){document.getElementById('missions').innerHTML='<b>Missions du jour</b><br>'+zones.map(z=>`${state.done[z.name]?'✅':'⬜'} Visiter ${z.name}`).join('<br>')}
+function act(a,z){state.sitting=a.includes('asseoir')||a.includes('Bronzer')||a.includes('Manger');state.swim=a.includes('Nager')||a.includes('baigner');
+ if(a.startsWith('Entrer')){player.g.position.set(rooms[z.name],0,118);state.inside=z.name;msg('Bienvenue à l’intérieur : '+z.name)}
+ else if(a=='Examen'){let r=prompt('Examen Academy : avant une coloration, que faut-il vérifier? A) Test d’allergie B) Rien');msg(r&&r.toUpperCase().includes('A')?'🎓 Réussi! +30 XP':'Réponse : A) Test d’allergie');if(r&&r.toUpperCase().includes('A'))reward('examen',30,40)}
+ else if(a=='Ajouter au panier'){msg('🛍 Ajouté au panier démo — aucun paiement réel');reward(z.name)}
+ else if(a.includes('Robe'))player.body.material=mat(0xd4af37);else if(a.includes('Pyjama'))player.body.material=mat(0xc4b5fd);
+ else msg(z.icon+' '+a+' — Bella est en pleine action!');reward(z.name);hud()}
+function actions(z){let el=document.getElementById('actions');el.innerHTML='';if(!z)return;z.acts.concat(['Parler','Se lever']).forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>act(a,z);el.appendChild(b)})}
+let lastZone='';function nearest(){let p=player.g.position;if(state.inside)return zones.find(z=>z.name==state.inside);return zones.map(z=>[Math.hypot(p.x-z.x,p.z-z.z),z]).sort((a,b)=>a[0]-b[0])[0][1]}
+function animatePerson(p,dt,t,moving){let s=moving?Math.sin(t*9+p.phase):Math.sin(t*2+p.phase)*.12;p.limbs[0].rotation.x=s;p.limbs[1].rotation.x=-s;p.limbs[2].rotation.x=-s;p.limbs[3].rotation.x=s;p.g.position.y=state.swim&&p==player?-.55+Math.sin(t*3)*.12:(moving?Math.abs(Math.sin(t*9+p.phase))*.12:0);if(state.sitting&&p==player){p.limbs[2].rotation.x=p.limbs[3].rotation.x=-1.4;p.g.position.y=-.55}}
+let clock=new THREE.Clock(),day=.32;
+function loop(){requestAnimationFrame(loop);let dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;day=(day+dt/240)%1;let ang=day*Math.PI*2;sun.position.set(Math.cos(ang)*70,Math.max(8,Math.sin(ang)*70),30);sun.intensity=.5+Math.max(0,Math.sin(ang))*2;scene.background=new THREE.Color().setHSL(.58,.75,.25+Math.max(0,Math.sin(ang))*.45);
+document.getElementById('clock').textContent=(day<.3?'🌅 Matin — étudiants vers Academy':day<.55?'☀ Après-midi — cours, plage, piscine':day<.78?'🌇 Soir — lumières, restaurants, événements':'🌙 Nuit — Beach Club et résidences')+(rain.visible?' · pluie':'');
+let mx=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),mz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=Math.hypot(mx,mz)>.08;
+if(moving&&!state.sitting){let sp=(keys.shift?11:6)*dt,sin=Math.sin(yaw),cos=Math.cos(yaw);player.g.position.x+=(mx*cos-mz*sin)*sp;player.g.position.z+=(mx*sin+mz*cos)*sp;player.g.rotation.y=Math.atan2(mx*cos-mz*sin,mx*sin+mz*cos)}
+if(!state.inside){player.g.position.x=Math.max(-82,Math.min(82,player.g.position.x));player.g.position.z=Math.max(-88,Math.min(72,player.g.position.z))}
+animatePerson(player,dt,t,moving);
+npcs.forEach((p,i)=>{if(!p.target||p.g.position.distanceTo(p.target)<2){let z=zones[(i+Math.floor(day*8))%zones.length];p.target=new THREE.Vector3(z.x+(Math.random()-.5)*14,0,z.z+12+Math.random()*8)}let d=p.target.clone().sub(p.g.position);d.y=0;let l=d.length();if(l>.2){d.normalize();p.g.position.addScaledVector(d,p.speed*dt);p.g.rotation.y=Math.atan2(d.x,d.z)}animatePerson(p,dt,t,l>.2)});
+let z=nearest(),d=state.inside?0:Math.hypot(player.g.position.x-z.x,player.g.position.z-z.z);
+if(z.name!=lastZone&&d<24){lastZone=z.name;msg(z.icon+' '+z.name+' — choisissez une action');actions(z)}if(d>=24&&lastZone){lastZone='';actions(null)}
+if(rain.visible)rain.position.y=-(t*9%20);
+camera.position.set(player.g.position.x+Math.sin(yaw)*Math.cos(pitch)*dist,player.g.position.y+Math.sin(pitch)*dist+2,player.g.position.z+Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(player.g.position.x,2.4,player.g.position.z);
+// minimap
+let g=document.getElementById('map').getContext('2d');g.clearRect(0,0,264,264);g.fillStyle='#f7d7a8';g.fillRect(0,0,264,264);g.fillStyle='#00b7d4';g.fillRect(0,0,264,48);zones.forEach(z=>{g.fillStyle='#ff4fa3';g.beginPath();g.arc(132+z.x*1.35,132+z.z*1.35,7,0,7);g.fill();g.fillStyle='#220033';g.font='bold 15px system-ui';g.fillText(z.icon,124+z.x*1.35,138+z.z*1.35)});g.fillStyle='#fff';g.beginPath();g.arc(132+player.g.position.x*1.35,132+player.g.position.z*1.35,8,0,7);g.fill();g.strokeStyle='#ff006e';g.stroke();
+renderer.render(scene,camera)}
+hud();loop();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
