@@ -62,13 +62,21 @@ main{padding-top:22px}
 .entrance .side{position:absolute;top:14px;font:700 13px Arial;letter-spacing:.14em;color:#171114;background:rgba(255,247,250,.94);border:2px solid #c9a227;padding:9px 12px}
 .entrance .side.left{left:14px}.entrance .side.right{right:14px}
 @media(max-width:760px){.entrance .bg{height:72vh;min-height:480px}.entrance .side{font-size:11px;padding:7px 8px}}
+
+/* Correction entrée choisie : image entière, Academy à gauche et Résidences à droite visibles aussi sur téléphone */
+.entrance .bg{height:auto;min-height:0;aspect-ratio:16/9;background-size:contain;background-color:#1a0b16}
+.entrance .veil{position:static;padding:16px 18px 20px;background:linear-gradient(90deg,#fff7fa,#ffe3f0 50%,#e8fbff)}
+.entrance .campus-word{font-size:clamp(34px,7vw,64px);color:#171114;text-shadow:none}
+.entrance .better{color:#8a1450;text-shadow:none}
+.entrance .side{text-decoration:none;z-index:2}
+@media(max-width:760px){.entrance .bg{height:auto;min-height:0}}
 </style>
 <header><img src="https://bellabay.ca/logo-bb.png" alt="Bella Bay"><b>BELLA BAY</b>
 <nav><a href="https://bellabay.ca/academie.html">ACADEMY</a><a href="https://bellabay.ca/campus.html">CAMPUS</a><a href="https://bellabay.ca/application.html#boutique">BOUTIQUE</a><a href="https://bellabay.ca/application.html">SERVICES</a></nav></header>
 <main>
 <section class="entrance" aria-label="Entrée du campus Bella Bay">
 <div class="bg" role="img" aria-label="Entrée du campus Bella Bay — Academy à gauche, Résidences à droite, piscine, palmiers et mer"></div>
-<span class="side left">🎓 ACADEMY</span><span class="side right">🏠 RÉSIDENCES</span>
+<a class="side left" href="https://bellabay.ca/academie.html">🎓 ACADEMY</a><a class="side right" href="https://bellabay.ca/campus.html">🏠 RÉSIDENCES</a>
 <div class="veil"><p class="campus-word">CAMPUS</p><p class="better">For a better life</p><a class="enter-btn" href="https://bellabay.ca/campus.html">♪ ENTRER</a></div>
 </section>
 <section class="duo">
