@@ -265,7 +265,7 @@
 .avatar.do-pool img,.avatar.do-pool .outfitLayer{animation:poolLean .8s ease-in-out infinite alternate}
 .avatar.do-basket img,.avatar.do-basket .outfitLayer{animation:basketJump .65s ease-in-out infinite alternate}
 .avatar.do-chat img,.avatar.do-chat .outfitLayer{animation:chatGesture .55s ease-in-out infinite alternate}
-.avatar.do-sleep{opacity:0!important}.sleepScene{position:absolute;inset:0;background-size:cover;background-position:center;animation:sleepZoom 7s ease-in-out infinite alternate}@keyframes sleepZoom{from{transform:scale(1)}to{transform:scale(1.035)}}.npc.companion.do-sleep{opacity:0!important}
+.avatar.do-sleep{opacity:0!important}.sleepScene{position:absolute;inset:0;background-size:cover;background-position:center;animation:none}@keyframes sleepZoom{from{transform:none}to{transform:none}}.npc.companion.do-sleep{opacity:0!important}
 .avatar.do-sleep img,.avatar.do-sleep .outfitLayer{transform:rotate(-76deg) translateY(2%) scale(.96);transform-origin:50% 50%}
 .avatar.do-sleep .shadow,.avatar.do-sleep .nameplate,.avatar.do-sleep .outfitLabel{display:none!important}
 .npc.companion.do-sleep img{transform:rotate(-76deg) translateY(2%) scale(.96)}
@@ -442,7 +442,7 @@ function depth(){return Math.max(0,Math.min(1,(pos.y-R().ymin)/(99-R().ymin)))}
 function draw(bob){const d=depth(),h=36+d*50;
  avatar.style.left=pos.x+'%';avatar.style.top=pos.y+'%';avatar.style.height=h+'%';
  avatarImg.style.transform=`scaleX(${facing}) translateY(${bob||0}px)`;
- world.style.transform=`scale(1.045) translate(${(50-pos.x)*0.035}%,${(82-pos.y)*0.03}%)`;
+ world.style.transform='none'; /* vue stable : aucun zoom, aucun deplacement du campus */
 }
 function collide(p){p.x=Math.max(6,Math.min(94,p.x));p.y=Math.max(R().ymin,Math.min(99,p.y));
  for(const[cx,cy,rx,ry]of R().obs){const dx=(p.x-cx)/rx,dy=(p.y-cy)/ry,q=dx*dx+dy*dy;
@@ -1857,7 +1857,6 @@ body.bbDockDown .chatFab{bottom:68px!important}
  if(!scene||!world||!av)return;
  function pct(v,d){var n=parseFloat(v);return isNaN(n)?d:n}
  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
- var camX=0,camY=0;
  function frame(){
    var inside=exit&&exit.style.display!=='none'&&exit.offsetParent!==null;
    var x=pct(av.style.left,50),y=pct(av.style.top,92);
@@ -1868,12 +1867,8 @@ body.bbDockDown .chatFab{bottom:68px!important}
      var ny=pct(n.style.top,88),nh=clamp(18+(ny-52)*0.55,18,42);
      if(Math.abs(pct(n.style.height,nh)-nh)>0.05)n.style.height=nh+'%';
    });
-   /* Caméra derrière elle, nette : la ville suit en douceur, sans zoom flou.
-      À l'intérieur d'un lieu, retour au plan fixe propre. */
-   var tx=inside?0:clamp((50-x)*0.09,-4.2,4.2);
-   var ty=inside?0:clamp((84-y)*0.07,-2.4,2.4);
-   camX+=(tx-camX)*0.055;camY+=(ty-camY)*0.055;
-   world.style.transform='scale(1.09) translate('+camX.toFixed(3)+'%,'+camY.toFixed(3)+'%)';
+   /* Vue stable : le campus ne zoome pas, ne part pas, ne revient pas. */
+   world.style.transform='none';
    requestAnimationFrame(frame);
  }
  requestAnimationFrame(frame);
@@ -1882,8 +1877,8 @@ body.bbDockDown .chatFab{bottom:68px!important}
 
 <style>
 #bbIntro{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden;font-family:Georgia,serif;color:#fff}
-#bbIntro .bg{position:absolute;inset:-6%;background-size:cover;background-position:center;transform:scale(1.28) translateY(2%);filter:saturate(1.15) contrast(1.05);animation:bbPush 9s ease-out forwards}
-@keyframes bbPush{to{transform:scale(1.02) translateY(0)}}
+#bbIntro .bg{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#12060f;transform:none;filter:saturate(1.08) contrast(1.03);animation:none}
+@keyframes bbPush{to{transform:none}}
 #bbIntro .sun{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,rgba(255,170,60,.0),rgba(255,45,150,.14) 55%,rgba(10,0,25,.55) 100%);mix-blend-mode:screen;animation:bbGlow 4s ease-in-out infinite alternate}
 @keyframes bbGlow{from{opacity:.55}to{opacity:1}}
 #bbIntro .bar{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:5;transition:height 1.2s ease}
@@ -1897,11 +1892,11 @@ body.bbDockDown .chatFab{bottom:68px!important}
 #bbIntro .center{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:18px 20px max(26px,env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,transparent)}
 #bbIntro .logoI{width:clamp(64px,14vw,110px);height:auto;filter:drop-shadow(0 4px 18px #000);opacity:0;animation:bbFade 1.2s ease 2.6s forwards}
 #bbIntro h1{margin:.08em 0 0;font-size:clamp(30px,7.5vw,72px);letter-spacing:.06em;line-height:1;color:#fff;text-shadow:0 0 18px rgba(255,46,154,.8),0 4px 30px #000;opacity:0;animation:bbTitle 1.4s ease 3s forwards}
-#bbIntro h2{margin:0;font-size:clamp(20px,5.5vw,48px);letter-spacing:.55em;text-indent:.55em;color:#ffe3a3;text-shadow:0 0 16px rgba(232,196,118,.9),0 3px 20px #000;opacity:0;animation:bbFade 1.2s ease 3.9s forwards}
-#bbIntro .tag{margin-top:14px;font-style:italic;font-size:clamp(15px,3.8vw,26px);color:#ffeef8;text-shadow:0 2px 14px #000;opacity:0;animation:bbFade 1.2s ease 4.6s forwards}
+#bbIntro h2{margin:0;font-size:clamp(20px,5.5vw,48px);letter-spacing:.55em;text-indent:.55em;color:#ffe3a3;text-shadow:0 0 16px rgba(232,196,118,.9),0 3px 20px #000;opacity:0;animation:bbFade .9s ease .2s forwards}
+#bbIntro .tag{margin-top:14px;font-style:italic;font-size:clamp(15px,3.8vw,26px);color:#ffeef8;text-shadow:0 2px 14px #000;opacity:0;animation:bbFade .9s ease .5s forwards}
 @keyframes bbFade{to{opacity:1}}
 @keyframes bbTitle{from{opacity:0;transform:scale(1.14);letter-spacing:.3em}to{opacity:1;transform:scale(1);letter-spacing:.14em}}
-#bbIntro .btns{margin-top:26px;display:flex;flex-direction:column;gap:10px;align-items:center;opacity:0;animation:bbFade 1s ease 5.2s forwards}
+#bbIntro .btns{margin-top:26px;display:flex;flex-direction:column;gap:10px;align-items:center;opacity:0;animation:bbFade .9s ease .8s forwards}
 #bbEnter{font:700 clamp(18px,4.5vw,26px) Georgia,serif;letter-spacing:.12em;color:#1a0512;background:linear-gradient(135deg,#ffe3a3,#e8c476 45%,#ff8fd0);border:2px solid #fff3d6;border-radius:999px;padding:16px 42px;cursor:pointer;box-shadow:0 0 30px rgba(255,143,208,.75)}
 #bbEnter:active{transform:scale(.97)}
 #bbSkip{background:none;border:none;color:#ffeef8;font:italic 15px Georgia,serif;text-decoration:underline;cursor:pointer;text-shadow:0 2px 10px #000}
@@ -2007,6 +2002,80 @@ body.bbDockDown .chatFab{bottom:68px!important}
   }catch(e){}
  }
  setInterval(tick,2000);tick();drawQueue();
+})();
+</script>
+
+<style id="bb-campus-stable-sans-zoom">
+/* Stabilisation finale : vue complete et fixe, aucun zoom instable. */
+.world,.bb:fullscreen .world,.bb:-webkit-full-screen .world,body.bbFsOn .world{
+ background-size:contain!important;background-repeat:no-repeat!important;
+ background-position:center center!important;transform:none!important;animation:none!important}
+.sleepScene{background-size:contain!important;background-repeat:no-repeat!important;
+ background-position:center center!important;transform:none!important;animation:none!important}
+#bbIntro .bg{background-size:contain!important;background-repeat:no-repeat!important;
+ background-position:center center!important;transform:none!important;animation:none!important}
+</style>
+
+<script id="bb-entrer-avatar-promene">
+/* ENTRER -> l'avatar se promene en action, comme un film.
+   Meme image complete, Academy a gauche, Residences a droite, camera stable sans zoom.
+   Elle contourne la fontaine BB (collide du moteur), puis s'arrete cote Residences.
+   Tout toucher de l'utilisatrice annule la promenade d'entree et lui rend le controle. */
+(function(){
+  var started=false, active=false, timer=null, safety=null;
+  var route=[[30,90],[34,80],[44,67],[60,66],[72,76],[70,88]];
+  var idx=0;
+  function cancel(){
+    if(!active) return;
+    active=false;
+    if(timer) clearInterval(timer);
+    if(safety) clearTimeout(safety);
+    document.removeEventListener('pointerdown', onTouch, false);
+    document.removeEventListener('keydown', onTouch, false);
+  }
+  function onTouch(e){
+    if(e.target && (e.target.id==='bbMusicBtn' || e.target.id==='chatFab')) return;
+    cancel(); /* le clic de Bella garde son effet normal dans le moteur */
+  }
+  function next(){
+    if(!active) return;
+    try{
+      if(typeof room!=='undefined' && room!=='campus'){ cancel(); return; }
+      if(typeof target!=='undefined' && target) return; /* elle marche encore */
+      if(idx>=route.length){
+        cancel();
+        try{ facing=-1; if(typeof draw==='function') draw(0); }catch(e){}
+        try{ if(typeof announce==='function') announce(myName()+' se promène dans le campus'); }catch(e){}
+        return;
+      }
+      var p=route[idx++];
+      target=(typeof collide==='function')?collide({x:p[0],y:p[1]}):{x:p[0],y:p[1]};
+      pending=null; pendingAction=null;
+    }catch(e){ cancel(); }
+  }
+  function start(){
+    if(started) return; started=true;
+    setTimeout(function(){
+      try{
+        if(typeof room!=='undefined' && room!=='campus') return;
+        if(typeof showScene==='function') showScene();
+        var scene=document.getElementById('scene');
+        if(scene){ try{scene.focus({preventScroll:true});}catch(e){} }
+        var av=document.getElementById('avatar');
+        if(av){ av.style.display='block'; av.style.visibility='visible'; av.style.opacity='1'; }
+        active=true; idx=0;
+        document.addEventListener('pointerdown', onTouch, false);
+        document.addEventListener('keydown', onTouch, false);
+        next();
+        timer=setInterval(next,140);
+        safety=setTimeout(cancel,20000);
+      }catch(e){}
+    }, 650);
+  }
+  ['bbEnter','bbSkip'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b) b.addEventListener('click', start);
+  });
 })();
 </script>
 </body>
