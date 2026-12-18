@@ -119,4 +119,91 @@ document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{go(b.dataset.go);toa
 document.getElementById('miniMap').onclick=()=>{click();document.getElementById('map').scrollIntoView({behavior:'smooth'})};
 document.getElementById('fsBtn').onclick=async()=>{click();try{await document.querySelector('.top').requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){toast('Tournez le téléphone en paysage')}};
 go(localStorage.getItem('bb-zone')||'academy',{instant:true,silent:true});
-</script></body></html>
+</script><style>
+#pages{display:none}body.category-open #pages{display:block}body.category-open .top,body.category-open main,body.category-open .rotate-hint{display:none}
+.page{display:none;position:relative;height:100dvh;min-height:100svh;overflow:hidden;background:#160a12}
+.page.active{display:block;animation:pageIn .65s ease both}@keyframes pageIn{from{opacity:.25;transform:scale(1.015)}to{opacity:1;transform:none}}
+.page .pageImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.page::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#160a1255,transparent 28%,transparent 50%,#160a12d9 88%,#160a12f2);pointer-events:none}
+.pageHead{position:absolute;z-index:8;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pageHead button,.pageCount{background:#160a12b8;border:1px solid #ffd7e688;color:#fff;border-radius:999px;padding:8px 12px;font-weight:800;backdrop-filter:blur(10px)}
+.pageCount{font-size:12px;letter-spacing:.08em}
+.pageDots{position:absolute;z-index:8;top:calc(max(10px,env(safe-area-inset-top)) + 48px);left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.pageDots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:#ffffff88}.pageDots button.on{width:20px;border-radius:99px;background:#ff6fae}
+.pageSheet{position:absolute;z-index:7;left:12px;right:12px;bottom:92px;padding:16px;border:1px solid #ffd7e655;border-radius:24px;background:#160a12a8;backdrop-filter:blur(14px);box-shadow:0 18px 44px #0009}
+.pageSheet .kicker{margin:0;color:#ffb9d4;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.pageSheet h2{margin:3px 0 4px;font-family:Georgia,serif;font-size:clamp(34px,10vw,54px);line-height:1;color:#ffe9c9}
+.pageSheet p{margin:0;color:#ffe3ee;font-size:15px;line-height:1.45}
+.pageActions{display:flex;gap:8px;overflow-x:auto;padding:13px 1px 2px;scrollbar-width:none}.pageActions::-webkit-scrollbar{display:none}
+.pageActions button{white-space:nowrap;border:1px solid #ffd7e6;background:linear-gradient(145deg,#ff4f9a,#ff8fbe);color:#fff;border-radius:999px;padding:11px 15px;font-weight:900;box-shadow:0 8px 22px #ff4f9a55}
+.pageNav{position:absolute;z-index:8;left:12px;right:12px;top:46%;display:flex;justify-content:space-between;pointer-events:none}
+.pageNav button{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid #ffd7e688;background:#160a12aa;color:#fff;font-size:24px;backdrop-filter:blur(10px)}
+#bella.inpage{width:25%;max-width:150px;bottom:31%;z-index:6}#bella.inpage #outfit{font-size:11px;padding:4px 7px}
+nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:0 0 auto;padding:2px 10px;border-radius:999px}nav button.active{background:#ff4f9a;color:#fff}
+@media(min-width:800px){.pageSheet{left:50%;right:auto;transform:translateX(-50%);width:min(760px,92vw)}#bella.inpage{width:150px}}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+</style>
+<script>
+Z.monunivers={n:'Mon Univers',icon:'🌍',img:Z.residences.img,outfit:'#ff6fae',x:50,y:5,t:'Ton avatar, tes tenues, ta progression et ta musique Bella Bay.',a:['Changer tenue','Mon avatar','Ma progression','Ma musique']};
+const ORDER=['academy','residences','pool','mer','gym','restaurant','boutique','spa','beachclub','monunivers'];
+const DESC={academy:'Cours de coiffure, esthétique, maquillage et examens démo, dans la grande Academy Bella Bay.',residences:'Ta chambre, tes suites et ta vie étudiante face à l’Academy.',pool:'Nage, bronzer et détente au bord de la piscine turquoise.',mer:'Promenade lente sur la plage, baignade et coucher de soleil.',gym:'Entraînement, basket et tenue de sport dans le centre sportif.',restaurant:'Commander, manger et discuter entre amies en tenue de soirée.',boutique:'Shopping Bella Bay en robe dorée. Ajouter au panier démo, aucun paiement réel.',spa:'Soin, relaxation et coin détente rose poudré.',beachclub:'Bar/club événements, musique et danse en tenue de soirée.',monunivers:'Ton avatar, tes tenues, ta progression et ta propre musique.'};
+let outfitCycle=[['Robe dorée','#d4af37'],['Tenue sport','#ff7a59'],['Bikini turquoise','#19c2c2'],['Robe de soirée','#8e1f4f'],['Pyjama lavande','#c9a7eb'],['Uniforme Academy','#2b2b3a']],outfitI=0;
+function actionDo(k,a){let b=document.getElementById('bella');click();
+ if(a=='Mon Univers'){go('monunivers');return}
+ if(a=='Ma musique'){document.getElementById('own').click();toast('Choisis ta musique personnelle');return}
+ if(a=='Changer tenue'){let o=outfitCycle[outfitI++%outfitCycle.length],badge=document.getElementById('outfit');badge.classList.add('fading');setTimeout(()=>{b.style.setProperty('--outfit',o[1]);badge.textContent=o[0];badge.classList.remove('fading')},420);toast('Tenue : '+o[0]);return}
+ if(a=='Mon avatar'){toast('Avatar Bella Bay — personnalisation démo sauvegardée sur cet appareil');return}
+ if(a=='Ma progression'){toast('Progression démo : zone '+Z[k].n+' sauvegardée sur cet appareil');return}
+ toast(a+' — démo, aucun paiement réel');b.classList.remove('swim','dance');
+ if(a=='Danser')b.classList.add('dance');if(a.startsWith('Nager'))b.classList.add('swim');
+ setTimeout(()=>b.classList.remove('swim','dance'),5200)}
+(function buildPages(){let wrap=document.createElement('div');wrap.id='pages';wrap.setAttribute('aria-live','polite');document.querySelector('main').before(wrap);
+ ORDER.forEach((k,i)=>{let z=Z[k],sec=document.createElement('section');sec.className='page';sec.id='page-'+k;sec.dataset.k=k;
+ sec.innerHTML='<img class="pageImg" alt="Grande illustration '+z.n+' Bella Bay"><div class="pageHead"><button class="backHome">← Campus</button><span class="pageCount">'+(i+1)+' / '+ORDER.length+'</span></div><div class="pageDots"></div><div class="pageNav"><button class="prev" aria-label="Page précédente">‹</button><button class="next" aria-label="Page suivante">›</button></div><div class="pageSheet"><p class="kicker">Bella Bay Campus · 2035</p><h2></h2><p class="desc"></p><div class="pageActions"></div></div>';
+ sec.querySelector('.pageImg').src=z.img;sec.querySelector('h2').textContent=z.icon+' '+z.n;sec.querySelector('.desc').textContent=DESC[k];
+ let dots=sec.querySelector('.pageDots');ORDER.forEach((dk,di)=>{let d=document.createElement('button');d.className=di==i?'on':'';d.setAttribute('aria-label',Z[dk].n);d.onclick=()=>go(dk);dots.appendChild(d)});
+ let ac=sec.querySelector('.pageActions');z.a.forEach(a=>{let btn=document.createElement('button');btn.textContent=a;btn.onclick=()=>actionDo(k,a);ac.appendChild(btn)});
+ sec.querySelector('.backHome').onclick=()=>showHome();
+ sec.querySelector('.prev').onclick=()=>go(ORDER[(i-1+ORDER.length)%ORDER.length]);
+ sec.querySelector('.next').onclick=()=>go(ORDER[(i+1)%ORDER.length]);
+ let tx=null;sec.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+ sec.addEventListener('touchend',e=>{if(tx===null||e.target.closest('button'))return;let dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)<55)return;go(ORDER[(i+(dx<0?1:-1)+ORDER.length)%ORDER.length])},{passive:true});
+ wrap.appendChild(sec)});
+ let grid=document.getElementById('grid');grid.innerHTML='';ORDER.forEach(k=>{let b=document.createElement('button');b.dataset.k=k;b.textContent=Z[k].icon+' '+Z[k].n;b.onclick=()=>go(k);grid.appendChild(b)});
+ let nav=document.getElementById('nav');nav.innerHTML='';let hb=document.createElement('button');hb.dataset.k='home';hb.className='active';hb.innerHTML='<span>🏡</span>Accueil';hb.onclick=()=>showHome();nav.appendChild(hb);
+ ORDER.forEach(k=>{let b=document.createElement('button');b.dataset.k=k;b.innerHTML='<span>'+Z[k].icon+'</span>'+Z[k].n;b.onclick=()=>go(k);nav.appendChild(b)});
+ document.addEventListener('keydown',e=>{if(!document.body.classList.contains('category-open'))return;let i=ORDER.indexOf(curZone);if(e.key=='ArrowRight')go(ORDER[(i+1)%ORDER.length]);if(e.key=='ArrowLeft')go(ORDER[(i-1+ORDER.length)%ORDER.length]);if(e.key=='Escape')showHome()});
+})();
+function showHome(){click();tourOn=false;clearTimeout(tourTimer);document.body.classList.remove('category-open');
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ let b=document.getElementById('bella'),z=Z[curZone]||Z.academy;document.querySelector('.top').appendChild(b);b.classList.remove('inpage','walking','swim','dance');b.classList.add('paused');
+ b.style.transitionDuration='700ms,700ms';b.style.left=z.x+'%';b.style.bottom=z.y+'%';cur={x:z.x,y:z.y};
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.k=='home'));
+ history.replaceState(null,'','#accueil');window.scrollTo({top:0,behavior:'smooth'})}
+function go(k,opts={}){let z=Z[k];if(!z)return 0;if(!opts.silent)click();
+ let b=document.getElementById('bella'),badge=document.getElementById('outfit'),page=document.getElementById('page-'+k);
+ let travel=opts.instant?0:4200;
+ if(entered&&!opts.fromTour&&!opts.instant){tourOn=false;clearTimeout(tourTimer);clearTimeout(resumeTimer);resumeTimer=setTimeout(()=>{tourOn=true;scheduleTour(3000)},18000)}
+ clearTimeout(walkTimer);clearTimeout(outfitTimer);
+ document.body.classList.add('category-open');
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x===page));
+ page.appendChild(b);b.classList.add('inpage');b.classList.remove('swim','dance');b.classList.toggle('walking',travel>0);b.classList.toggle('paused',travel===0);
+ b.style.setProperty('--face',1);b.style.transitionDuration='0ms,0ms';b.style.left=travel?'27%':'54%';b.style.bottom='31%';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transitionDuration=travel+'ms,'+travel+'ms';b.style.left='54%'}));
+ cur={x:z.x,y:z.y};curZone=k;
+ document.querySelectorAll('#grid button').forEach(x=>x.classList.toggle('active',x.dataset.k==k));
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.k==k));
+ let changeOutfit=()=>{badge.classList.add('fading');setTimeout(()=>{b.style.setProperty('--outfit',z.outfit);badge.textContent='Tenue '+z.n;badge.classList.remove('fading')},travel?420:0)};
+ if(travel)outfitTimer=setTimeout(changeOutfit,Math.max(800,travel*.52));else{b.style.setProperty('--outfit',z.outfit);badge.textContent='Tenue '+z.n}
+ localStorage.setItem('bb-zone',k);history.replaceState(null,'','#'+k);window.scrollTo(0,0);
+ if(travel){walkTimer=setTimeout(()=>{b.classList.remove('walking');b.classList.add('paused');if(k=='pool'||k=='mer')b.classList.add('swim');if(k=='beachclub')b.classList.add('dance')},travel)}
+ else{if(k=='pool'||k=='mer')b.classList.add('swim');if(k=='beachclub')b.classList.add('dance')}
+ return travel}
+tour=ORDER.slice();ti=1;
+function scheduleTour(delay){clearTimeout(tourTimer);if(!tourOn)return;tourTimer=setTimeout(()=>{let travel=go(tour[ti++%tour.length],{silent:true,fromTour:true});scheduleTour(travel+5200)},delay)}
+function startTour(){tourOn=true;scheduleTour(5200)}
+document.getElementById('enter').onclick=e=>{e.target.style.display='none';entered=true;click();toggleMusic(true);go('academy',{silent:true});startTour();toast('Bienvenue au Campus Bella Bay')};
+document.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{go(b.dataset.go);toast(Z[b.dataset.go].n+' — page plein écran')});
+let startHash=location.hash.replace('#','');if(Z[startHash])go(startHash,{instant:true,silent:true});
+</script>
+</body></html>
