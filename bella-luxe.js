@@ -25,3 +25,28 @@
   }, { threshold: 0.12 });
   cibles.forEach(function (el) { obs.observe(el); });
 })();
+
+/* Bella Bay Academy en premier a l'accueil — 2026-12-18.
+   Ajoute seulement : bouton Academy en premier dans l'encadre dore
+   des boutons d'accueil (meme style btn-gold), et Academy en premier
+   dans le menu. Rien d'autre n'est modifie ni supprime. */
+(function () {
+  var boutons = document.querySelector(".hero-buttons");
+  if (boutons && !boutons.querySelector("[data-bb-academy-accueil]")) {
+    var a = document.createElement("a");
+    a.href = "academie.html";
+    a.className = "btn-gold";
+    a.setAttribute("data-bb-academy-accueil", "1");
+    a.textContent = "\uD83C\uDF93 Bella Bay Academy";
+    a.addEventListener("click", function () {
+      if (typeof window.bbWelcomeAudio === "function") window.bbWelcomeAudio();
+    });
+    boutons.insertBefore(a, boutons.firstChild);
+  }
+  var nav = document.querySelector("nav");
+  var academy = nav && nav.querySelector('a[data-i18n="nav.academie"]');
+  var bloc = academy && academy.closest ? academy.closest("span.bb-dropdown") : null;
+  if (nav && bloc && nav.firstElementChild !== bloc) {
+    nav.insertBefore(bloc, nav.firstChild);
+  }
+})();
