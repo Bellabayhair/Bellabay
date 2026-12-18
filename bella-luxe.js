@@ -26,12 +26,12 @@
   cibles.forEach(function (el) { obs.observe(el); });
 })();
 
-/* Bella Bay Academy EN PREMIER dans l'encadre dore de l'accueil.
-   Correction 2026-12-18 : l'ancienne version visait .hero-buttons une seule
-   fois, trop tot / sans filet, et le bouton n'apparaissait pas sur le
-   telephone. Ici : attente du DOM, recherche du vrai bouton Boutique
-   (texte ou lien), style dore garanti, reinsertion si la page le retire.
-   Clic -> academie.html (page Academy deja creee). Rien d'autre touche. */
+/* Bella Bay Academy EN PREMIER, Campus JUSTE A COTE, dans l'encadre
+   dore de l'accueil. Correction 2026-12-18 : attente du DOM, recherche
+   du vrai bouton Boutique (texte ou lien), style dore garanti,
+   reinsertion si la page retire un bouton. Academy -> academie.html,
+   Campus -> academy-campus.html (section Academy a gauche, Campus a
+   cote, puis ENTRER vers campus.html). Base intacte, rien d'autre touche. */
 (function () {
   "use strict";
   function texte(el){return (el.textContent||"").replace(/\s+/g," ").trim().toLowerCase();}
@@ -43,15 +43,11 @@
     }
     return null;
   }
-  function poser(){
-    if(document.querySelector("[data-bb-academy-accueil]")) return true;
-    var boutique=trouverBoutique();
-    var conteneur=document.querySelector(".hero-buttons")||(boutique&&boutique.parentElement);
-    if(!conteneur) return false;
+  function bouton(href,attr,label,boutique){
     var a=document.createElement("a");
-    a.href="/academie.html";
-    a.setAttribute("data-bb-academy-accueil","1");
-    a.textContent="\uD83C\uDF93 Bella Bay Academy";
+    a.href=href;
+    a.setAttribute(attr,"1");
+    a.textContent=label;
     if(boutique&&boutique.className) a.className=boutique.className;
     a.style.cssText="display:flex;align-items:center;justify-content:center;gap:8px;"+
       "background:linear-gradient(135deg,#f3dfae,#d9b96a);color:#111!important;"+
@@ -62,8 +58,27 @@
     a.addEventListener("click",function(){
       if(typeof window.bbWelcomeAudio==="function"){try{window.bbWelcomeAudio();}catch(e){}}
     });
-    if(boutique&&boutique.parentElement===conteneur) conteneur.insertBefore(a,boutique);
-    else conteneur.insertBefore(a,conteneur.firstChild);
+    return a;
+  }
+  function poser(){
+    var academy=document.querySelector("[data-bb-academy-accueil]");
+    var campus=document.querySelector("[data-bb-campus-accueil]");
+    if(academy&&campus) return true;
+    var boutique=trouverBoutique();
+    var conteneur=document.querySelector(".hero-buttons")||(boutique&&boutique.parentElement)||(academy&&academy.parentElement);
+    if(!conteneur) return false;
+    if(!academy){
+      academy=bouton("/academie.html","data-bb-academy-accueil","\uD83C\uDF93 Bella Bay Academy",boutique);
+      if(boutique&&boutique.parentElement===conteneur) conteneur.insertBefore(academy,boutique);
+      else conteneur.insertBefore(academy,conteneur.firstChild);
+    }
+    if(!campus){
+      campus=bouton("/academy-campus.html","data-bb-campus-accueil","\uD83C\uDF34 Bella Bay Campus",boutique);
+      /* Campus juste a cote / juste apres Academy, avant Boutique. */
+      if(academy.parentElement===conteneur) conteneur.insertBefore(campus,academy.nextSibling);
+      else if(boutique&&boutique.parentElement===conteneur) conteneur.insertBefore(campus,boutique);
+      else conteneur.appendChild(campus);
+    }
     return true;
   }
   function menu(){
@@ -77,7 +92,7 @@
     var essais=0;
     var iv=setInterval(function(){ essais++; poser(); menu(); if(essais>40) clearInterval(iv); },300);
     if(window.MutationObserver&&document.body){
-      var obs=new MutationObserver(function(){ if(!document.querySelector("[data-bb-academy-accueil]")) poser(); });
+      var obs=new MutationObserver(function(){ if(!document.querySelector("[data-bb-academy-accueil]")||!document.querySelector("[data-bb-campus-accueil]")) poser(); });
       obs.observe(document.body,{childList:true,subtree:true});
       setTimeout(function(){obs.disconnect();},20000);
     }
