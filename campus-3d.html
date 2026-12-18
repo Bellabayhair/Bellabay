@@ -1,81 +1,115 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bella Bay Campus 3D 2035</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#16051f;font-family:system-ui;color:#fff}#c{position:fixed;inset:0}.hud{position:fixed;z-index:5}.top{top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}.card{background:rgba(20,0,35,.72);border:1px solid #f6c177;border-radius:16px;padding:9px 12px;backdrop-filter:blur(8px)}button{pointer-events:auto;background:linear-gradient(135deg,#ff4fa3,#ffb3d9);border:0;border-radius:999px;padding:10px 14px;font-weight:800;color:#2b0020;margin:3px}#prompt{left:50%;transform:translateX(-50%);bottom:118px;text-align:center;max-width:92vw}#actions{left:50%;transform:translateX(-50%);bottom:62px;display:flex;flex-wrap:wrap;justify-content:center;width:96vw}#joy{left:18px;bottom:18px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid #fff6;touch-action:none}#stick{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:#ff4fa3}#map{right:12px;bottom:14px;width:132px;height:132px;border-radius:50%;border:2px solid #f6c177;background:#123}#panel{right:10px;top:76px;width:min(320px,88vw);display:none;max-height:70vh;overflow:auto}.small{font-size:12px;opacity:.9}select,input{padding:8px;border-radius:10px;border:0;margin:3px}</style></head><body>
-<div id="c"></div>
-<div class="hud top"><div class="card"><b>BB BELLA BAY CAMPUS 3D</b><div class="small" id="clock">Matin</div></div><div class="card"><span id="money">💎 254 · 🪙 1000</span><br><button onclick="togglePanel()">📱 Téléphone</button></div></div>
-<canvas id="map" class="hud" width="264" height="264"></canvas>
-<div id="prompt" class="hud card">Touchez le joystick ou WASD/flèches. Glissez l’écran pour caméra 360°, pincez/molette pour zoom.</div>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bella Bay Campus 2035</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1b0718;font-family:Georgia,serif;color:#fff8ec}#c{position:fixed;inset:0}.hud{position:fixed;z-index:5}.glass{background:linear-gradient(145deg,rgba(43,10,38,.78),rgba(20,8,28,.62));border:1px solid rgba(246,193,119,.85);box-shadow:0 10px 35px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.25);backdrop-filter:blur(14px);border-radius:20px}
+#top{top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand{padding:10px 14px}.brand b{letter-spacing:.18em;font-size:15px;color:#ffe3ae}.brand small{display:block;font-family:system-ui;letter-spacing:.12em;color:#ffd7ea;margin-top:3px}.stats{padding:9px 12px;text-align:right;font-family:system-ui;font-weight:700}
+button{pointer-events:auto;border:1px solid rgba(255,227,174,.9);background:linear-gradient(135deg,#fff0d6,#f6c177 45%,#e88bb5);color:#35102b;border-radius:999px;padding:9px 13px;font-weight:800;margin:3px;box-shadow:0 5px 16px rgba(0,0,0,.25)}button:active{transform:scale(.96)}
+#prompt{left:50%;transform:translateX(-50%);bottom:132px;padding:9px 14px;text-align:center;font-family:system-ui;font-size:13px;max-width:92vw}#actions{left:50%;transform:translateX(-50%);bottom:76px;display:flex;flex-wrap:wrap;justify-content:center;width:97vw}
+#joy{left:16px;bottom:16px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(43,10,38,.45));border:1px solid #f6c177;touch-action:none}#stick{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f6a8c9 55%,#b83280)}
+#map{right:12px;bottom:14px;width:118px;height:118px;border-radius:50%;border:2px solid #f6c177;box-shadow:0 10px 30px #0008}
+#panel{right:10px;top:82px;width:min(330px,90vw);display:none;max-height:72vh;overflow:auto;padding:14px;font-family:system-ui}#panel h3{font-family:Georgia;color:#ffe3ae}input,select{padding:9px;border-radius:10px;border:1px solid #f6c177;margin:3px;background:#fff8ec}
+#zone{left:12px;top:92px;padding:8px 12px;font-family:system-ui;font-size:12px}.small{font-size:12px;opacity:.92}
+@media(max-width:600px){.brand b{font-size:12px}.stats{font-size:12px}#map{width:92px;height:92px}#joy{width:92px;height:92px}#stick{left:27px;top:27px}#prompt{bottom:150px;font-size:12px}#actions{bottom:104px}button{padding:8px 10px;font-size:12px}}
+</style></head><body><div id="c"></div>
+<div class="hud" id="top"><div class="glass brand"><b>BB · BELLA BAY</b><small>CAMPUS 2035 · BEAUTY WITHOUT BORDERS</small></div><div class="glass stats"><span id="money">◆ 254 · ● 1000</span><br><button onclick="togglePanel()">Bella Phone</button></div></div>
+<div id="zone" class="hud glass">Campus · <span id="clock">Coucher de soleil</span></div>
+<canvas id="map" class="hud" width="236" height="236"></canvas>
+<div id="prompt" class="hud glass">Joystick pour marcher · glisser pour caméra 360° · approchez un lieu</div>
 <div id="actions" class="hud"></div><div id="joy" class="hud"><div id="stick"></div></div>
-<div id="panel" class="hud card"><h3>📱 Bella Phone</h3><div id="missions"></div><hr><b>Créer mon avatar</b><br><input id="name" placeholder="Prénom"><select id="hair"><option value="0x6b3410">Cheveux bruns</option><option value="0xf2c14e">Blonds</option><option value="0x111111">Noirs</option><option value="0xff4fa3">Rose</option></select><select id="outfit"><option value="0xff4fa3">Rose Bella</option><option value="0x00c2c7">Bikini turquoise</option><option value="0x7c3aed">Sport violet</option><option value="0xd4af37">Robe dorée</option><option value="0x111827">Uniforme Academy</option><option value="0xc4b5fd">Pyjama lavande</option></select><button onclick="customize()">Appliquer</button><hr><button onclick="weather()">🌦 Météo</button><button onclick="save()">💾 Sauvegarder</button><p class="small">Démo interactive locale. Multijoueur réel non implémenté. Aucun paiement réel.</p><div id="chat"></div></div>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);scene.fog=new THREE.Fog(0xffc0dd,60,180);
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;document.getElementById('c').appendChild(renderer.domElement);
-const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(40,60,20);sun.castShadow=true;scene.add(sun,new THREE.AmbientLight(0xffd6ec,1.1));
-const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.08});
-function box(x,y,z,w,h,d,c,parent=scene){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
-function cyl(x,y,z,r,h,c,parent=scene){let m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,20),mat(c));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
-function label(text,x,y,z,color='#fff'){let cv=document.createElement('canvas');cv.width=512;cv.height=128;let g=cv.getContext('2d');g.fillStyle='rgba(20,0,35,.78)';g.beginPath();g.roundRect(8,18,496,92,28);g.fill();g.strokeStyle='#f6c177';g.lineWidth=5;g.stroke();g.fillStyle=color;g.font='bold 42px system-ui';g.textAlign='center';g.fillText(text,256,78);let s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));s.position.set(x,y,z);s.scale.set(14,3.5,1);scene.add(s);return s}
-// ground, beach, ocean, pool, paths
-let ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0xf7d7a8));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-let ocean=box(0,.08,-72,180,.16,42,0x00b7d4);let pool=box(-38,.12,28,26,.24,16,0x18c8e8);box(0,.06,0,10,.12,130,0xfff1f7);box(0,.07,0,130,.12,9,0xffe4f1);
-for(let i=0;i<46;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*140;if(Math.abs(x)<9||Math.abs(z)<8)continue;cyl(x,2.5,z,.28,5,0x8a5a2b);let top=new THREE.Mesh(new THREE.ConeGeometry(2.6,3.2,8),mat(0x16a34a));top.position.set(x,6.5,z);scene.add(top)}
+<div id="panel" class="hud glass"><h3>Bella Phone</h3><div id="missions"></div><hr><b>Créer mon avatar</b><br><input id="name" placeholder="Prénom"><select id="hair"><option value="0x6b3410">Cheveux bruns</option><option value="0xf2c14e">Blonds</option><option value="0x171717">Noirs</option><option value="0xe88bb5">Rose poudré</option></select><select id="outfit"><option value="0xe88bb5">Rose Bella</option><option value="0x19c8c5">Bikini turquoise</option><option value="0x7c3aed">Sport</option><option value="0xd4af37">Robe dorée</option><option value="0x1f2937">Uniforme Academy</option><option value="0xc4b5fd">Pyjama lavande</option></select><button onclick="customize()">Appliquer</button><hr><button onclick="weather()">Météo</button><button onclick="save()">Sauvegarder</button><p class="small">Démo interactive. Multijoueur réel non implémenté. Aucun paiement réel.</p></div>
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+<script>
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xf7b7c8,55,150);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,400);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.getElementById('c').appendChild(renderer.domElement);
+// sunset sky dome
+const sky=new THREE.Mesh(new THREE.SphereGeometry(220,32,18),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float h=normalize(v).y*.5+.5;vec3 a=vec3(1.,.55,.62),b=vec3(1.,.82,.62),c=vec3(.38,.55,.95);vec3 col=mix(a,b,smoothstep(.35,.58,h));col=mix(col,c,smoothstep(.58,.9,h));gl_FragColor=vec4(col,1.);}'}));scene.add(sky);
+const sun=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshBasicMaterial({color:0xfff0b8}));sun.position.set(0,28,-130);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffe8f2,0x5b7fa6,1.25));
+const dl=new THREE.DirectionalLight(0xffc98f,2.2);dl.position.set(-35,55,-45);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);scene.add(dl);
+const M=(c,r=.65,m=.05)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function box(x,y,z,w,h,d,c,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+function cyl(x,y,z,r,h,c,parent=scene){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),M(c));o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function sign(text,x,y,z,w=10){const cv=document.createElement('canvas');cv.width=1024;cv.height=160;const g=cv.getContext('2d');g.fillStyle='#2b0a26';g.fillRect(0,0,1024,160);g.strokeStyle='#f6c177';g.lineWidth=8;g.strokeRect(10,10,1004,140);g.fillStyle='#ffe3ae';g.font='bold 62px Georgia';g.textAlign='center';g.fillText(text,512,102);const t=new THREE.CanvasTexture(cv);const o=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.156),new THREE.MeshBasicMaterial({map:t}));o.position.set(x,y,z);scene.add(o);return o}
+// ground, promenade, beach, ocean, pool
+const ground=new THREE.Mesh(new THREE.CircleGeometry(78,64),M(0xf3d9b8,.9));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+box(0,.06,0,13,.12,92,0xf7e7d0);box(0,.08,0,2.2,.14,92,0xe88bb5);
+const ocean=new THREE.Mesh(new THREE.PlaneGeometry(260,90,80,24),new THREE.MeshPhysicalMaterial({color:0x12b8c7,roughness:.12,metalness:.05,transparent:true,opacity:.88}));ocean.rotation.x=-Math.PI/2;ocean.position.set(0,.12,-92);scene.add(ocean);
+const pool=new THREE.Mesh(new THREE.CylinderGeometry(10,10,.35,48),new THREE.MeshPhysicalMaterial({color:0x20d6dd,roughness:.08,transparent:true,opacity:.9}));pool.position.set(0,.25,-28);scene.add(pool);
+const poolRim=new THREE.Mesh(new THREE.TorusGeometry(10,.35,12,64),M(0xfff4df,.35,.2));poolRim.rotation.x=Math.PI/2;poolRim.position.copy(pool.position);scene.add(poolRim);
+function building(x,z,w,h,d,color,label,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+ box(0,h/2,0,w,h,d,color,g);box(0,h+.45,0,w+1.2,.9,d+1.2,0x2b0a26,g);box(0,h+1.05,0,w*.55,.35,d*.55,0xf6c177,g);
+ for(let f=0;f<Math.floor(h/3);f++)for(let i=-2;i<=2;i++){const win=box(i*w/5.4,2.2+f*3,d/2+.06,1.25,1.7,.12,0xbfefff,g);win.material=new THREE.MeshStandardMaterial({color:0xbfefff,emissive:0xffc98f,emissiveIntensity:.55,roughness:.15,metalness:.3});box(i*w/5.4,1.15+f*3,d/2+.55,1.7,.16,1,0xfff4df,g)}
+ for(let i=-2;i<=2;i++)cyl(i*w/5.4,2.2,d/2+1,.18,4.4,0xfff4df,g);
+ const s=sign(label,x,h+2,z+d/2+.8,Math.min(15,w));s.rotation.y=ry;return g}
 const zones=[
-{name:'Academy',x:-42,z:-28,c:0x2b103f,icon:'🎓',acts:['Entrer en classe','Cours coiffure','Examen']},
-{name:'Résidences',x:42,z:-28,c:0xff8fc7,icon:'🏠',acts:['Entrer chambre','S’asseoir','Pyjama']},
-{name:'Beach Club',x:-42,z:48,c:0x00a8b5,icon:'🏖',acts:['Nager','Bronzer','Danser']},
-{name:'Centre commercial',x:42,z:18,c:0xd4af37,icon:'🛍',acts:['Shopping','Ajouter au panier','Robe dorée']},
-{name:'Beauty Center',x:-42,z:8,c:0xff4fa3,icon:'💄',acts:['Coiffure','Maquillage','Ongles']},
-{name:'Restaurant',x:28,z:48,c:0x7c2d12,icon:'🍽',acts:['Commander','Manger','Discuter']},
-{name:'Centre sportif',x:0,z:42,c:0x2563eb,icon:'🏋',acts:['Gym','Courir','Basket']},
-{name:'Spa',x:-18,z:-48,c:0x8b5cf6,icon:'🌸',acts:['Soin spa','Se détendre']},
-{name:'Promenade océan',x:0,z:-58,c:0x0891b2,icon:'🌊',acts:['Marcher plage','Nager mer']}];
-zones.forEach(z=>{box(z.x,5,z.z,22,10,16,z.c);box(z.x,10.4,z.z,24,.8,18,0xf6c177);for(let i=-2;i<=2;i++)box(z.x+i*4,5,z.z+8.1,2.4,5,.2,0xbfefff);label(z.icon+' '+z.name,z.x,13,z.z)});
-// interiors far area
-const rooms={};zones.forEach((z,i)=>{let x=180+i*34;rooms[z.name]=x;box(x,0,120,30,.3,24,0xffe4f1);box(x,5,132,30,10,.5,z.c);label(z.name+' intérieur',x,11,120);for(let j=0;j<5;j++)box(x-10+j*5,1,124,3,2,2,[0xff4fa3,0xd4af37,0xffffff,0x8b5cf6,0x00c2c7][j])});
-function person(name,color,hair=0x6b3410){let g=new THREE.Group();let body=cyl(0,1.55,0,.48,1.5,color,g);let head=new THREE.Mesh(new THREE.SphereGeometry(.48,24,18),mat(0xf2c29b));head.position.y=2.75;g.add(head);let hairM=new THREE.Mesh(new THREE.SphereGeometry(.52,24,12,0,Math.PI*2,0,Math.PI*.62),mat(hair));hairM.position.y=2.9;g.add(hairM);
-let limbs=[];[-.65,.65].forEach(x=>{let a=cyl(x,1.75,0,.16,1.25,0xf2c29b,g);a.geometry.translate(0,-.5,0);limbs.push(a)});[-.28,.28].forEach(x=>{let l=cyl(x,.75,0,.2,1.5,color,g);l.geometry.translate(0,-.65,0);limbs.push(l)});
-let tag=label(name,0,3.8,0);g.add(tag);tag.scale.set(5,1.25,1);scene.add(g);return{g,body,limbs,name,target:null,speed:2+Math.random(),phase:Math.random()*9}}
-let player=person(localStorage.bbName||'Bella',0xff4fa3);player.g.position.set(0,0,18);
-let npcs=['Luna','Mila','Sofia','Étudiante Ana','Professeure Kim','Visiteur Leo'].map((n,i)=>{let p=person(n,[0x00c2c7,0xd4af37,0x8b5cf6,0x22c55e,0x111827,0x2563eb][i]);p.g.position.set(-30+i*12,0,-8+i*4);return p});
-let keys={},joy={x:0,y:0},yaw=0,pitch=.42,dist=17,state={money:1000,gems:254,xp:0,done:{},inside:null,sitting:false,swim:false};
-try{Object.assign(state,JSON.parse(localStorage.bbCampus3d||'{}'))}catch(e){}
+{name:'Academy',x:-25,z:-8,acts:['Entrer','Cours','Examen','Parler']},
+{name:'Résidences',x:25,z:-8,acts:['Entrer','Dormir','Décorer','Tenue pyjama']},
+{name:'Pool',x:0,z:-28,acts:['Nager','Bronzer','Tenue bikini']},
+{name:'Beach Club',x:-24,z:-42,acts:['Danser','Événement','Tenue soirée']},
+{name:'Boutique',x:24,z:-42,acts:['Entrer','Shopping','Ajouter au panier']},
+{name:'Beauty Center',x:-25,z:18,acts:['Coiffure','Maquillage','Ongles']},
+{name:'Restaurant',x:25,z:18,acts:['Commander','Manger','Discuter']},
+{name:'Gym',x:-25,z:42,acts:['Entraînement','Basket','Tenue sport']},
+{name:'Spa',x:25,z:42,acts:['Soin spa','Se détendre','S’asseoir']},
+{name:'Mer',x:0,z:-58,acts:['Nager mer','Promenade','Bronzer']}];
+building(-25,-8,20,15,13,0xf6d7e4,'BB BELLA BAY ACADEMY');building(25,-8,20,15,13,0xfff0d6,'BB RESIDENCES');
+building(-24,-42,17,8,11,0x2b0a26,'BEACH CLUB');building(24,-42,17,9,11,0xf9e2ef,'BOUTIQUE BELLA BAY');
+building(-25,18,18,10,12,0xfde7f3,'BEAUTY CENTER');building(25,18,18,9,12,0xfff3df,'RESTAURANT');
+building(-25,42,18,10,12,0xe7f7f7,'CENTRE SPORTIF');building(25,42,18,9,12,0xf3e8ff,'SPA BELLA BAY');
+// palms, lamps, umbrellas, loungers
+function palm(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);const trunk=cyl(0,3.2,0,.28,6.4,0x8a5a36,g);trunk.rotation.z=.12;for(let i=0;i<9;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.55,5.2,6),M(0x1f9d74,.8));leaf.position.set(Math.cos(i)*1.7,6.7,Math.sin(i)*1.7);leaf.rotation.z=Math.cos(i)*1.15;leaf.rotation.x=-Math.sin(i)*1.15;leaf.castShadow=true;g.add(leaf)}}
+for(let i=0;i<34;i++){const a=i/34*Math.PI*2;palm(Math.cos(a)*(38+Math.random()*18),Math.sin(a)*48-5,.85+Math.random()*.5)}
+for(let z=-48;z<=52;z+=12){[-8,8].forEach(x=>{cyl(x,2,z,.09,4,0x2b0a26);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),new THREE.MeshBasicMaterial({color:0xffe3ae}));bulb.position.set(x,4.15,z);scene.add(bulb)})}
+for(let i=0;i<8;i++){const x=-14+i*4;box(x,.35,-18,1.5,.25,3.2,0xffffff);cyl(x,1.5,-19,.06,2.4,0xf6c177);const um=new THREE.Mesh(new THREE.ConeGeometry(1.8,.7,24),M(i%2?0xe88bb5:0xfff4df));um.position.set(x,2.8,-19);scene.add(um)}
+// elegant stylized characters
+function person(name,color,hairColor,x,z){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const dress=new THREE.Mesh(new THREE.CylinderGeometry(.38,.78,1.55,24),M(color,.45,.08));dress.position.y=1.25;dress.castShadow=true;g.add(dress);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.36,.55,8,18),M(color,.45));torso.position.y=2.25;g.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.38,28,22),M(0xf2c7a5,.55));head.position.y=3.05;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.43,28,22),M(hairColor,.7));hair.scale.set(1,1.25,.92);hair.position.set(0,3.12,-.08);g.add(hair);
+ const face=new THREE.Mesh(new THREE.SphereGeometry(.34,28,22),M(0xf6cdb0,.55));face.position.set(0,3.02,.12);g.add(face);
+ const arms=[],legs=[];
+ [-1,1].forEach(s=>{const a=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.75,6,14),M(0xf2c7a5));a.position.set(s*.55,2.25,0);a.rotation.z=s*.25;g.add(a);arms.push(a);
+ const l=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.8,6,14),M(0xf2c7a5));l.position.set(s*.25,.55,0);g.add(l);legs.push(l);
+ const shoe=box(s*.25,.08,.18,.28,.16,.55,0x2b0a26,g)});
+ const belt=new THREE.Mesh(new THREE.TorusGeometry(.42,.07,10,32),M(0xf6c177,.25,.7));belt.rotation.x=Math.PI/2;belt.position.y=1.95;g.add(belt);
+ return {name,g,dress,torso,hair,arms,legs,target:new THREE.Vector3(x,0,z),speed:2.2}}
+const player=person('Bella',0xe88bb5,0x6b3410,0,18);player.g.scale.setScalar(1.12);
+const npcs=[person('Luna',0x19c8c5,0x171717,-12,-18),person('Mila',0xd4af37,0xf2c14e,12,-18),person('Sofia',0xc4b5fd,0x6b3410,-14,28),person('Étudiante',0xffffff,0x171717,14,28),person('Professeure',0x1f2937,0xf2c14e,-18,2),person('Visiteuse',0xff8fab,0x6b3410,18,2)];
+let keys={},joy={x:0,y:0},camA=0,camD=17,rain=false,coins=1000,gems=254,xp=0,visited=new Set(),t=0;
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-let drag=null,pinch=0;renderer.domElement.addEventListener('pointerdown',e=>drag=[e.clientX,e.clientY]);addEventListener('pointerup',()=>drag=null);addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-drag[0])*.006;pitch=Math.max(.12,Math.min(1.15,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]}});
-addEventListener('wheel',e=>dist=Math.max(7,Math.min(34,dist+e.deltaY*.02)));
-let joyEl=document.getElementById('joy'),stick=document.getElementById('stick');joyEl.addEventListener('pointermove',e=>{if(e.buttons){let r=joyEl.getBoundingClientRect(),x=e.clientX-r.left-56,y=e.clientY-r.top-56,m=Math.hypot(x,y)||1,s=Math.min(38,m);joy.x=x/m*s/38;joy.y=y/m*s/38;stick.style.left=36+joy.x*34+'px';stick.style.top=36+joy.y*34+'px'}});joyEl.addEventListener('pointerup',()=>{joy={x:0,y:0};stick.style.left='36px';stick.style.top='36px'});
-let rain=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:0xbfefff,size:.18}));{let a=[];for(let i=0;i<900;i++)a.push((Math.random()-.5)*160,Math.random()*35,(Math.random()-.5)*160);rain.geometry.setAttribute('position',new THREE.Float32BufferAttribute(a,3));rain.visible=false;scene.add(rain)}
-window.weather=()=>{rain.visible=!rain.visible;msg(rain.visible?'🌦 Pluie tropicale 2035':'☀ Soleil Bella Bay')};
-window.togglePanel=()=>{let p=document.getElementById('panel');p.style.display=p.style.display=='block'?'none':'block';renderMissions()};
-window.customize=()=>{let n=document.getElementById('name').value;if(n)localStorage.bbName=n;player.body.material=mat(+document.getElementById('outfit').value);msg('Avatar personnalisé : '+(n||'Bella'));save()};
-window.save=()=>{localStorage.bbCampus3d=JSON.stringify(state);msg('💾 Progression sauvegardée sur cet appareil')};
-function msg(t){document.getElementById('prompt').textContent=t}
-function reward(k,xp=20,coins=25){if(!state.done[k]){state.done[k]=1;state.xp+=xp;state.money+=coins;msg(`✅ Mission réussie +${xp} XP +${coins} pièces`);save()}else msg('Déjà fait — continue ton exploration!');hud()}
-function hud(){document.getElementById('money').textContent=`💎 ${state.gems} · 🪙 ${state.money} · ⭐ ${state.xp} XP`}
-function renderMissions(){document.getElementById('missions').innerHTML='<b>Missions du jour</b><br>'+zones.map(z=>`${state.done[z.name]?'✅':'⬜'} Visiter ${z.name}`).join('<br>')}
-function act(a,z){state.sitting=a.includes('asseoir')||a.includes('Bronzer')||a.includes('Manger');state.swim=a.includes('Nager')||a.includes('baigner');
- if(a.startsWith('Entrer')){player.g.position.set(rooms[z.name],0,118);state.inside=z.name;msg('Bienvenue à l’intérieur : '+z.name)}
- else if(a=='Examen'){let r=prompt('Examen Academy : avant une coloration, que faut-il vérifier? A) Test d’allergie B) Rien');msg(r&&r.toUpperCase().includes('A')?'🎓 Réussi! +30 XP':'Réponse : A) Test d’allergie');if(r&&r.toUpperCase().includes('A'))reward('examen',30,40)}
- else if(a=='Ajouter au panier'){msg('🛍 Ajouté au panier démo — aucun paiement réel');reward(z.name)}
- else if(a.includes('Robe'))player.body.material=mat(0xd4af37);else if(a.includes('Pyjama'))player.body.material=mat(0xc4b5fd);
- else msg(z.icon+' '+a+' — Bella est en pleine action!');reward(z.name);hud()}
-function actions(z){let el=document.getElementById('actions');el.innerHTML='';if(!z)return;z.acts.concat(['Parler','Se lever']).forEach(a=>{let b=document.createElement('button');b.textContent=a;b.onclick=()=>act(a,z);el.appendChild(b)})}
-let lastZone='';function nearest(){let p=player.g.position;if(state.inside)return zones.find(z=>z.name==state.inside);return zones.map(z=>[Math.hypot(p.x-z.x,p.z-z.z),z]).sort((a,b)=>a[0]-b[0])[0][1]}
-function animatePerson(p,dt,t,moving){let s=moving?Math.sin(t*9+p.phase):Math.sin(t*2+p.phase)*.12;p.limbs[0].rotation.x=s;p.limbs[1].rotation.x=-s;p.limbs[2].rotation.x=-s;p.limbs[3].rotation.x=s;p.g.position.y=state.swim&&p==player?-.55+Math.sin(t*3)*.12:(moving?Math.abs(Math.sin(t*9+p.phase))*.12:0);if(state.sitting&&p==player){p.limbs[2].rotation.x=p.limbs[3].rotation.x=-1.4;p.g.position.y=-.55}}
-let clock=new THREE.Clock(),day=.32;
-function loop(){requestAnimationFrame(loop);let dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;day=(day+dt/240)%1;let ang=day*Math.PI*2;sun.position.set(Math.cos(ang)*70,Math.max(8,Math.sin(ang)*70),30);sun.intensity=.5+Math.max(0,Math.sin(ang))*2;scene.background=new THREE.Color().setHSL(.58,.75,.25+Math.max(0,Math.sin(ang))*.45);
-document.getElementById('clock').textContent=(day<.3?'🌅 Matin — étudiants vers Academy':day<.55?'☀ Après-midi — cours, plage, piscine':day<.78?'🌇 Soir — lumières, restaurants, événements':'🌙 Nuit — Beach Club et résidences')+(rain.visible?' · pluie':'');
-let mx=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),mz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),moving=Math.hypot(mx,mz)>.08;
-if(moving&&!state.sitting){let sp=(keys.shift?11:6)*dt,sin=Math.sin(yaw),cos=Math.cos(yaw);player.g.position.x+=(mx*cos-mz*sin)*sp;player.g.position.z+=(mx*sin+mz*cos)*sp;player.g.rotation.y=Math.atan2(mx*cos-mz*sin,mx*sin+mz*cos)}
-if(!state.inside){player.g.position.x=Math.max(-82,Math.min(82,player.g.position.x));player.g.position.z=Math.max(-88,Math.min(72,player.g.position.z))}
-animatePerson(player,dt,t,moving);
-npcs.forEach((p,i)=>{if(!p.target||p.g.position.distanceTo(p.target)<2){let z=zones[(i+Math.floor(day*8))%zones.length];p.target=new THREE.Vector3(z.x+(Math.random()-.5)*14,0,z.z+12+Math.random()*8)}let d=p.target.clone().sub(p.g.position);d.y=0;let l=d.length();if(l>.2){d.normalize();p.g.position.addScaledVector(d,p.speed*dt);p.g.rotation.y=Math.atan2(d.x,d.z)}animatePerson(p,dt,t,l>.2)});
-let z=nearest(),d=state.inside?0:Math.hypot(player.g.position.x-z.x,player.g.position.z-z.z);
-if(z.name!=lastZone&&d<24){lastZone=z.name;msg(z.icon+' '+z.name+' — choisissez une action');actions(z)}if(d>=24&&lastZone){lastZone='';actions(null)}
-if(rain.visible)rain.position.y=-(t*9%20);
-camera.position.set(player.g.position.x+Math.sin(yaw)*Math.cos(pitch)*dist,player.g.position.y+Math.sin(pitch)*dist+2,player.g.position.z+Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(player.g.position.x,2.4,player.g.position.z);
-// minimap
-let g=document.getElementById('map').getContext('2d');g.clearRect(0,0,264,264);g.fillStyle='#f7d7a8';g.fillRect(0,0,264,264);g.fillStyle='#00b7d4';g.fillRect(0,0,264,48);zones.forEach(z=>{g.fillStyle='#ff4fa3';g.beginPath();g.arc(132+z.x*1.35,132+z.z*1.35,7,0,7);g.fill();g.fillStyle='#220033';g.font='bold 15px system-ui';g.fillText(z.icon,124+z.x*1.35,138+z.z*1.35)});g.fillStyle='#fff';g.beginPath();g.arc(132+player.g.position.x*1.35,132+player.g.position.z*1.35,8,0,7);g.fill();g.strokeStyle='#ff006e';g.stroke();
-renderer.render(scene,camera)}
-hud();loop();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+let drag=null;renderer.domElement.addEventListener('pointerdown',e=>drag=e.clientX);addEventListener('pointermove',e=>{if(drag!==null){camA+=(e.clientX-drag)*.008;drag=e.clientX}});addEventListener('pointerup',()=>drag=null);
+addEventListener('wheel',e=>camD=Math.max(8,Math.min(28,camD+e.deltaY*.02)));
+const joyEl=document.getElementById('joy'),stick=document.getElementById('stick');let joyId=null;
+joyEl.addEventListener('pointerdown',e=>{joyId=e.pointerId;joyEl.setPointerCapture(joyId)});joyEl.addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;const r=joyEl.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.min(34,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);joy.x=Math.cos(a)*m/34;joy.y=Math.sin(a)*m/34;stick.style.left=(r.width/2-20+Math.cos(a)*m)+'px';stick.style.top=(r.height/2-20+Math.sin(a)*m)+'px'});
+const endJoy=()=>{joyId=null;joy={x:0,y:0};stick.style.left='';stick.style.top=''};joyEl.addEventListener('pointerup',endJoy);joyEl.addEventListener('pointercancel',endJoy);
+function nearest(){let best=null,bd=1e9;zones.forEach(z=>{const d=Math.hypot(player.g.position.x-z.x,player.g.position.z-z.z);if(d<bd){bd=d;best=z}});return bd<15?best:null}
+let current='';function renderActions(){const z=nearest(),name=z?z.name:'';if(name===current)return;current=name;document.getElementById('zone').firstChild.textContent=(name||'Campus')+' · ';
+ document.getElementById('actions').innerHTML=z?z.acts.map(a=>`<button onclick="act('${a}')">${a}</button>`).join(''):'';
+ document.getElementById('prompt').textContent=z?`Vous êtes à ${z.name}. Choisissez une action.`:'Joystick pour marcher · glisser pour caméra 360° · approchez un lieu';if(z&&!visited.has(z.name)){visited.add(z.name);xp+=20;coins+=25;updateMoney();missions()}}
+window.act=a=>{xp+=15;if(a.includes('bikini'))setOutfit(0x19c8c5);if(a.includes('pyjama'))setOutfit(0xc4b5fd);if(a.includes('sport'))setOutfit(0x7c3aed);if(a.includes('soirée'))setOutfit(0xd4af37);if(a==='Examen')alert('Examen Academy : Quelle est la première étape avant une coloration ? Réponse : diagnostic et test de mèche. +30 XP'),xp+=30;if(a==='Ajouter au panier')alert('Ajouté au panier démo. Aucun paiement réel.');document.getElementById('prompt').textContent=a+' · +XP · Bella est en action.';updateMoney();missions()};
+function setOutfit(c){player.dress.material=M(c,.45,.08);player.torso.material=M(c,.45)}
+function updateMoney(){document.getElementById('money').textContent=`◆ ${gems} · ● ${coins} · XP ${xp}`}
+function missions(){document.getElementById('missions').innerHTML=`<b>Missions</b><br>Visiter les lieux : ${visited.size}/10<br>XP : ${xp}<br>Progression sauvegardée sur l’appareil.`}
+window.togglePanel=()=>{const p=document.getElementById('panel');p.style.display=p.style.display==='block'?'none':'block';missions()};
+window.customize=()=>{player.hair.material=M(parseInt(document.getElementById('hair').value));setOutfit(parseInt(document.getElementById('outfit').value));save()};
+window.weather=()=>rain=!rain;window.save=()=>localStorage.setItem('bb-campus-2035',JSON.stringify({coins,gems,xp,visited:[...visited]}));
+try{const s=JSON.parse(localStorage.getItem('bb-campus-2035')||'{}');coins=s.coins||coins;gems=s.gems||gems;xp=s.xp||0;visited=new Set(s.visited||[])}catch(e){}
+updateMoney();
+const rainGeo=new THREE.BufferGeometry(),rp=[];for(let i=0;i<900;i++)rp.push((Math.random()-.5)*120,Math.random()*35,(Math.random()-.5)*120);rainGeo.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));const rainPts=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xbfefff,size:.18}));rainPts.visible=false;scene.add(rainPts);
+function animatePerson(p,moving,time){const s=moving?Math.sin(time*9)*.65:Math.sin(time*2)*.06;p.arms[0].rotation.x=s;p.arms[1].rotation.x=-s;p.legs[0].rotation.x=-s;p.legs[1].rotation.x=s;p.g.position.y=moving?Math.abs(Math.sin(time*9))*.08:0;p.hair.rotation.z=Math.sin(time*3)*.04}
+function drawMap(){const cv=document.getElementById('map'),g=cv.getContext('2d');g.clearRect(0,0,236,236);g.fillStyle='#0e7490';g.fillRect(0,0,236,70);g.fillStyle='#f3d9b8';g.fillRect(0,70,236,166);g.fillStyle='#e88bb5';g.fillRect(112,70,12,166);zones.forEach(z=>{g.fillStyle='#2b0a26';g.beginPath();g.arc(118+z.x*2.2,128+z.z*1.55,6,0,7);g.fill();g.fillStyle='#ffe3ae';g.font='bold 11px system-ui';g.fillText(z.name[0],115+z.x*2.2,132+z.z*1.55)});g.fillStyle='#ff2f92';g.beginPath();g.arc(118+player.g.position.x*2.2,128+player.g.position.z*1.55,8,0,7);g.fill();g.strokeStyle='#fff';g.stroke()}
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ let mx=joy.x+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),mz=joy.y+(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);const len=Math.hypot(mx,mz),moving=len>.12;
+ if(moving){mx/=Math.max(1,len);mz/=Math.max(1,len);const sp=keys.shift?10:5.5,sin=Math.sin(camA),cos=Math.cos(camA);player.g.position.x+=(mx*cos-mz*sin)*sp*dt;player.g.position.z+=(mz*cos+mx*sin)*sp*dt;player.g.position.x=Math.max(-48,Math.min(48,player.g.position.x));player.g.position.z=Math.max(-66,Math.min(58,player.g.position.z));player.g.rotation.y=Math.atan2(mx*cos-mz*sin,mz*cos+mx*sin)}
+ animatePerson(player,moving,t);
+ npcs.forEach((n,i)=>{if(n.g.position.distanceTo(n.target)<1.2){const z=zones[(Math.floor(t/18)+i)%zones.length];n.target.set(z.x+(Math.random()-.5)*8,0,z.z+(Math.random()-.5)*8)}const dir=n.target.clone().sub(n.g.position);dir.y=0;dir.normalize();n.g.position.addScaledVector(dir,dt*n.speed);n.g.rotation.y=Math.atan2(dir.x,dir.z);animatePerson(n,true,t+i)});
+ ocean.position.y=.1+Math.sin(t*1.4)*.05;pool.position.y=.25+Math.sin(t*2)*.025;
+ const phase=(t%120)/120,labels=['Matin','Après-midi','Coucher de soleil','Soir · lumières'];document.getElementById('clock').textContent=labels[Math.min(3,Math.floor(phase*4))];dl.intensity=1.4+Math.sin(phase*Math.PI)*1.1;
+ rainPts.visible=rain;if(rain)rainPts.position.y=-(t*8%10);
+ camera.position.set(player.g.position.x+Math.sin(camA)*camD,8.5,player.g.position.z+Math.cos(camA)*camD);camera.lookAt(player.g.position.x,2.4,player.g.position.z);
+ renderActions();drawMap();renderer.render(scene,camera)}
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script></body></html>
