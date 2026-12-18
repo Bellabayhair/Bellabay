@@ -26,29 +26,64 @@
   cibles.forEach(function (el) { obs.observe(el); });
 })();
 
-/* Bella Bay Academy en premier a l'accueil — 2026-12-18.
-   Ajoute seulement : bouton Academy en premier dans l'encadre dore
-   des boutons d'accueil (meme style btn-gold), et Academy en premier
-   dans le menu. Rien d'autre n'est modifie ni supprime. */
+/* Bella Bay Academy EN PREMIER dans l'encadre dore de l'accueil.
+   Correction 2026-12-18 : l'ancienne version visait .hero-buttons une seule
+   fois, trop tot / sans filet, et le bouton n'apparaissait pas sur le
+   telephone. Ici : attente du DOM, recherche du vrai bouton Boutique
+   (texte ou lien), style dore garanti, reinsertion si la page le retire.
+   Clic -> academie.html (page Academy deja creee). Rien d'autre touche. */
 (function () {
-  var boutons = document.querySelector(".hero-buttons");
-  if (boutons && !boutons.querySelector("[data-bb-academy-accueil]")) {
-    var a = document.createElement("a");
-    a.href = "academie.html";
-    a.className = "btn-gold";
-    a.setAttribute("data-bb-academy-accueil", "1");
-    a.textContent = "\uD83C\uDF93 Bella Bay Academy";
-    a.addEventListener("click", function () {
-      if (typeof window.bbWelcomeAudio === "function") window.bbWelcomeAudio();
+  "use strict";
+  function texte(el){return (el.textContent||"").replace(/\s+/g," ").trim().toLowerCase();}
+  function trouverBoutique(){
+    var liens=document.querySelectorAll("a,button");
+    for(var i=0;i<liens.length;i++){
+      var t=texte(liens[i]);
+      if(t.indexOf("découvrir la boutique")!==-1||t.indexOf("decouvrir la boutique")!==-1||t==="discover the shop") return liens[i];
+    }
+    return null;
+  }
+  function poser(){
+    if(document.querySelector("[data-bb-academy-accueil]")) return true;
+    var boutique=trouverBoutique();
+    var conteneur=document.querySelector(".hero-buttons")||(boutique&&boutique.parentElement);
+    if(!conteneur) return false;
+    var a=document.createElement("a");
+    a.href="/academie.html";
+    a.setAttribute("data-bb-academy-accueil","1");
+    a.textContent="\uD83C\uDF93 Bella Bay Academy";
+    if(boutique&&boutique.className) a.className=boutique.className;
+    a.style.cssText="display:flex;align-items:center;justify-content:center;gap:8px;"+
+      "background:linear-gradient(135deg,#f3dfae,#d9b96a);color:#111!important;"+
+      "border:2px solid #c9a45c;border-radius:999px;padding:16px 28px;"+
+      "font:700 15px Montserrat,Arial,sans-serif;letter-spacing:.12em;"+
+      "text-transform:uppercase;text-decoration:none;text-align:center;"+
+      "box-shadow:0 10px 28px rgba(0,0,0,.28);margin:0 auto 14px;max-width:100%;box-sizing:border-box";
+    a.addEventListener("click",function(){
+      if(typeof window.bbWelcomeAudio==="function"){try{window.bbWelcomeAudio();}catch(e){}}
     });
-    boutons.insertBefore(a, boutons.firstChild);
+    if(boutique&&boutique.parentElement===conteneur) conteneur.insertBefore(a,boutique);
+    else conteneur.insertBefore(a,conteneur.firstChild);
+    return true;
   }
-  var nav = document.querySelector("nav");
-  var academy = nav && nav.querySelector('a[data-i18n="nav.academie"]');
-  var bloc = academy && academy.closest ? academy.closest("span.bb-dropdown") : null;
-  if (nav && bloc && nav.firstElementChild !== bloc) {
-    nav.insertBefore(bloc, nav.firstChild);
+  function menu(){
+    var nav=document.querySelector("nav");
+    var academy=nav&&nav.querySelector('a[data-i18n="nav.academie"]');
+    var bloc=academy&&academy.closest?academy.closest("span.bb-dropdown"):null;
+    if(nav&&bloc&&nav.firstElementChild!==bloc) nav.insertBefore(bloc,nav.firstChild);
   }
+  function lancer(){
+    poser(); menu();
+    var essais=0;
+    var iv=setInterval(function(){ essais++; poser(); menu(); if(essais>40) clearInterval(iv); },300);
+    if(window.MutationObserver&&document.body){
+      var obs=new MutationObserver(function(){ if(!document.querySelector("[data-bb-academy-accueil]")) poser(); });
+      obs.observe(document.body,{childList:true,subtree:true});
+      setTimeout(function(){obs.disconnect();},20000);
+    }
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",lancer);
+  else lancer();
 })();
 
 /* Bella IA service clientele 24/24 — chargee partout sauf Campus et Ecole
