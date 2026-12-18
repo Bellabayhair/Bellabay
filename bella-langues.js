@@ -202,7 +202,7 @@
     if (document.getElementById("bb-langues-bar")) return;
     var style = document.createElement("style");
     style.textContent =
-      "#bb-langues-bar{position:fixed;inset-inline-end:12px;bottom:12px;z-index:99999;" +
+      "#bb-langues-bar{position:fixed;inset-inline-end:12px;bottom:12px;z-index:99999;width:min(76vw,260px);" +
       "background:#14101c;color:#fff;border:2px solid #ffd166;border-radius:16px;" +
       "padding:10px 12px;max-width:min(92vw,340px);box-shadow:0 8px 28px rgba(0,0,0,.45);" +
       "font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}" +
@@ -213,19 +213,25 @@
       "{outline:3px solid #ff5d8f;outline-offset:2px}" +
       "#bb-langues-note{margin:8px 2px 0;font-size:.8rem;line-height:1.35;color:#ffe9a8}" +
       ".goog-te-banner-frame{display:none!important}body{top:0!important}" +
-      "@media(max-width:480px){#bb-langues-bar{inset-inline:8px;bottom:8px;max-width:none}}";
+      "#bb-langues-close{position:absolute;top:6px;inset-inline-end:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer}" +
+      "@media(max-width:480px){#bb-langues-bar{inset-inline-end:8px;bottom:8px;max-width:260px}}";
     document.head.appendChild(style);
 
     var bar = document.createElement("div");
     bar.id = "bb-langues-bar";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Langue de la page");
-    bar.appendChild(buildSelect("🌍 Bienvenue — choisis ta langue"));
+    var close=document.createElement("button");close.id="bb-langues-close";close.type="button";
+    close.setAttribute("aria-label","Fermer le choix de langue");close.textContent="✕";
+    close.addEventListener("click",function(){bar.remove();try{sessionStorage.setItem("bb-langues-ferme","1")}catch(e){}});
+    if(!(function(){try{return sessionStorage.getItem("bb-langues-ferme")==="1"}catch(e){return false}})()){
+      bar.appendChild(close);bar.appendChild(buildSelect("🌍 Bienvenue — choisis ta langue"));
     var p = document.createElement("p");
     p.id = "bb-langues-note"; p.setAttribute("role", "status"); p.setAttribute("aria-live", "polite");
     p.className = "notranslate"; p.setAttribute("translate", "no");
     bar.appendChild(p);
     document.body.appendChild(bar);
+    }
 
     var inline = document.getElementById("bb-langues-inline");
     if (inline) { inline.appendChild(buildSelect("🌍 Bienvenue — choisis ta langue")); }
