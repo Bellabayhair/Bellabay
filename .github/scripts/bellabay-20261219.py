@@ -33,7 +33,7 @@ body:not(.bb-etudiant) #modules,body:not(.bb-etudiant) #examens{display:none!imp
 </style>
 '''
 HOME_JS=r'''
-<script id="bb-20261219-js">
+<script id="bb-20261219b-js">
 (function(){
  var first=false;try{first=!localStorage.getItem('bb-accueil-vu-20261219');if(first)localStorage.setItem('bb-accueil-vu-20261219','1')}catch(e){}
  function hideFirstPopup(){
@@ -46,9 +46,9 @@ HOME_JS=r'''
   });
  }
  hideFirstPopup();var tries=0;var iv=setInterval(function(){hideFirstPopup();if(++tries>20)clearInterval(iv)},500);
- function enhance(){
+ function enhance(){var old=document.getElementById('bb-accueil-2026');if(old)old.remove();document.querySelectorAll('a').forEach(function(x){if(/Concours 250/.test(x.textContent||''))x.textContent='🎁 Concours des Fêtes — détails à confirmer'});document.querySelectorAll('[data-bb-buyable="0"]').forEach(function(c){if(/Ajouter au panier|Acheter maintenant/.test(c.textContent||'')){c.dataset.bbBuyable='1';c.querySelectorAll('.bb-badge').forEach(function(b){if(/À découvrir/.test(b.textContent))b.remove()})}});
   if(!document.getElementById('bb-compteurs-note')){
-   var all=[].slice.call(document.querySelectorAll('button,a')).find(function(x){return /Toutes les catégories/.test(x.textContent||'')});
+   var all=[].slice.call(document.querySelectorAll('button,a')).find(function(x){return /Toutes les catégories|Toutes nos catégories|Parcourir par catégorie/.test(x.textContent||'')});
    if(all&&all.parentElement){var n=document.createElement('p');n.id='bb-compteurs-note';n.className='bb-note';n.textContent='Compteurs alignés : le total du catalogue reste affiché, et les catégories peuvent se chevaucher (un même produit peut appartenir à plusieurs catégories).';all.parentElement.insertAdjacentElement('afterend',n)}
   }
   var buy=[].slice.call(document.querySelectorAll('button,a')).filter(function(x){return /Ajouter au panier|Acheter maintenant/.test(x.textContent||'')});
@@ -59,7 +59,7 @@ HOME_JS=r'''
   if(buy.length&&!document.getElementById('bb-buyable-toggle')){
    var t=document.createElement('button');t.id='bb-buyable-toggle';t.type='button';t.className='bb-buyable-toggle';t.textContent='Voir seulement : achetable maintenant';t.setAttribute('aria-pressed','false');
    t.onclick=function(){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));t.textContent=on?'Tout afficher (achetable + à découvrir)':'Voir seulement : achetable maintenant';document.querySelectorAll('[data-bb-buyable="0"]').forEach(function(c){c.style.display=on?'none':''})};
-   var anchor=document.getElementById('bb-compteurs-note')||buy[0];anchor.insertAdjacentElement('afterend',t);
+   var head=[].slice.call(document.querySelectorAll('h1,h2,h3')).find(function(x){return /La Boutique Intelligente/.test(x.textContent||'')});var anchor=document.getElementById('bb-compteurs-note')||head||buy[0];anchor.insertAdjacentElement('afterend',t);
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
@@ -122,7 +122,7 @@ s=re.sub(r'(<meta property="og:image" content=")[^"]*(")',r'\g<1>https://bellaba
 if 'rel="preload" as="image" href="'+img+'"' not in s:
     s=s.replace('</head>','<link rel="preload" as="image" href="'+img+'">\n</head>',1)
 s=lazy(s)
-if 'bb-20261219-js' not in s: s=s.replace('</body>',HOME_JS+'</body>',1)
+s=re.sub(r'<script id="bb-20261219-js">.*?</script>','',s,flags=re.S);s=s if 'bb-20261219b-js' in s else s.replace('</body>',HOME_JS+'</body>',1)
 after={k:len(re.findall(k,s,re.I)) for k in ['GTM-','paypal','Ajouter au panier']}
 print('INDEX apres',len(s),after)
 assert before['GTM-']==after['GTM-'] and before['paypal']==after['paypal'] and after['Ajouter au panier']>=before['Ajouter au panier'],'GTM/PayPal/produits modifiés'
