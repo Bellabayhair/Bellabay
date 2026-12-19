@@ -115,3 +115,5 @@
 (function(){var p=(location.pathname.split('/').pop()||'index.html').toLowerCase();if(p===''||p==='index.html'){var s=document.createElement('script');s.src='bella-coordonne.js?v=coord-2004';s.defer=true;document.head.appendChild(s);}})();
 
 /*BB-FINAL-PREMIUM-LOADER*/(function(){if(document.querySelector('script[src*="bella-final-premium"]'))return;var s=document.createElement('script');s.src='bella-final-premium.js?v=final-premium-2027';s.defer=true;document.body.appendChild(s);})();
+
+/*BB-WOW-DESIGNER-LOADER*/(function(){if(document.querySelector('script[src*="bella-wow"]'))return;var s=document.createElement('script');s.src='bella-wow.js?v=wow-2041';s.defer=true;document.body.appendChild(s);})();
