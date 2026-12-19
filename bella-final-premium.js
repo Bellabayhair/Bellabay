@@ -684,3 +684,25 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   }
  });
 })();
+
+/* Samira 2026-12-19 : enlever cartes catégories non nécessaires,
+   garder Academy star préférée (Reine, logo BB, programme fusionné). */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  var st=document.createElement('style');st.id='bb-retrait-cartes-categories';
+  st.textContent='.vitrines{display:none!important}';
+  document.head.appendChild(st);
+  function retirer(){
+   document.querySelectorAll('.vitrines').forEach(function(e){
+    var sec=e.closest('section'); if(sec)sec.style.display='none'; e.remove();
+   });
+   var star=document.getElementById('bb-star17');
+   if(star&&document.body.firstElementChild!==star)document.body.insertBefore(star,document.body.firstChild);
+  }
+  retirer();
+  var c=0,iv=setInterval(function(){retirer();if(++c>60)clearInterval(iv);},500);
+ });
+})();
