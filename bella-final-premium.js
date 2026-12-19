@@ -38,7 +38,7 @@
  var cats=[
   ['🏠','Accueil','Beauté technologique et bienvenue','index.html'],
   ['🎓','Academy','Bella donne le cours, classe rose','academie.html'],
-  ['🌴','Campus','Vie virtuelle futuriste 2035','campus.html'],
+  ['🌴','Campus','Vie virtuelle futuriste 2048','campus.html'],
   ['🛍️','Boutique','Ajouter au panier, confirmation écrite','boutique-client-eleve.html'],
   ['💎','Élèves','POV, suivis, modules et examens','espace-etudiant.html'],
   ['👑','Client','Bella IA répond, Pinky veille','espace-client.html'],
@@ -46,7 +46,7 @@
   ['✨','Univers','Tout Bella Bay coordonné','univers-bella-bay.html']
  ];
  var s=document.createElement('section');s.id='bb-final-premium';s.className='bb-final';s.setAttribute('aria-label','Toutes les catégories Bella Bay');
- s.innerHTML='<div class="bb-final-k">Bella Bay · Premium · 2035</div><h2>Tout ton univers, <em>rose poudré bébé.</em></h2><p>Clair, propre, précis et féminin : chaque catégorie est reliée, accompagnée par Bella IA, avec Pinky en sécurité 24/24 depuis son coin bureau en arrière du comptoir.</p><div class="bb-final-grid">'+cats.map(function(c){return '<a class="bb-final-card'+(page===c[3]?' on':'')+'" href="'+c[3]+'"><span aria-hidden="true">'+c[0]+'</span><b>'+c[1]+'</b><small>'+c[2]+'</small></a>'}).join('')+'</div><div class="bb-final-note">🎓 Academy 884 h · 32 cours · 21 modules — diplôme privé Bella Bay Academy. 🤖 Bella IA répond par écrit. 🐆 Pinky ne répond pas aux clientes : protection et sécurité seulement.</div>';
+ s.innerHTML='<div class="bb-final-k">Bella Bay · Premium · 2048</div><h2>Tout ton univers, <em>rose poudré bébé.</em></h2><p>Clair, propre, précis et féminin : chaque catégorie est reliée, accompagnée par Bella IA, avec Pinky en sécurité 24/24 depuis son coin bureau en arrière du comptoir.</p><div class="bb-final-grid">'+cats.map(function(c){return '<a class="bb-final-card'+(page===c[3]?' on':'')+'" href="'+c[3]+'"><span aria-hidden="true">'+c[0]+'</span><b>'+c[1]+'</b><small>'+c[2]+'</small></a>'}).join('')+'</div><div class="bb-final-note">🎓 Academy 884 h · 32 cours · 21 modules — diplôme privé Bella Bay Academy. 🤖 Bella IA répond par écrit. 🐆 Pinky ne répond pas aux clientes : protection et sécurité seulement.</div>';
  var parcours=document.getElementById('bb-parcours-guide');
  if(parcours&&parcours.parentNode)parcours.parentNode.insertBefore(s,parcours);else document.body.appendChild(s);
 

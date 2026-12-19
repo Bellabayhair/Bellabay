@@ -1,4 +1,4 @@
-/* Bella Bay visite royale 2035 — démo interactive, ajout seulement */
+/* Bella Bay visite royale 2048 — démo interactive, ajout seulement */
 (function(){
  var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
  if(!['academie.html','espace-etudiant.html','campus.html','vie-virtuelle.html'].includes(page))return;
@@ -31,7 +31,7 @@
  .bb-vr-menu{display:none;flex-wrap:wrap;gap:8px;margin:0 0 12px}.bb-vr-menu.show{display:flex}.bb-vr-status{font-weight:900;color:#7a2458;margin-top:10px}
  @media(max-width:640px){#bb-visite-royale{padding:6px}.bb-vr-stage{border-radius:22px}.bb-vr-img{aspect-ratio:16/9}.bb-vr-pinky{bottom:150px;width:64px;height:64px}.bb-vr-badge,.bb-vr-progress{font-size:12px;padding:6px 9px}}
  `;document.head.appendChild(css);
- var sec=document.createElement('section');sec.id='bb-visite-royale';sec.setAttribute('aria-label','Visite guidée royale Bella Bay 2035');
+ var sec=document.createElement('section');sec.id='bb-visite-royale';sec.setAttribute('aria-label','Visite guidée royale Bella Bay 2048');
  sec.innerHTML='<div class="bb-vr-stage"><img class="bb-vr-img" alt=""><div class="bb-vr-shade"></div><div class="bb-vr-top"><div class="bb-vr-badge">🏫 Visite virtuelle de l’école</div><div class="bb-vr-progress"></div></div><img class="bb-vr-pinky" alt="Pinky panthère exacte, sécurité 24/24"><div class="bb-vr-panel"><h2></h2><p></p><div class="bb-vr-menu"></div><div class="bb-vr-actions"><button type="button" data-a="prev">← Retour</button><button type="button" data-a="sit">🪑 S’asseoir</button><button type="button" class="main" data-a="next"></button></div><div class="bb-vr-status" aria-live="polite">Glisse pour tourner la tête ← →</div></div></div>';
  document.body.insertBefore(sec,document.body.firstChild);
  var i=0,seated=false,stage=sec.querySelector('.bb-vr-stage'),img=sec.querySelector('.bb-vr-img'),pinky=sec.querySelector('.pinky')||sec.querySelector('.bb-vr-pinky');
