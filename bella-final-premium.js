@@ -12,6 +12,14 @@
  .bb-coord,#bb-accueil-v2,.bb-final,.bb-future,.bb-cat-fab,#bb-parcours-guide,#bb-academy-v2{display:none!important}
  /* Structure verrouillée campus : image large entière, Map et catégories d'origine, aucune couche par-dessus */
  body.bb-page-campus #bb-visite-royale,body.bb-page-vie-virtuelle #bb-visite-royale{display:none!important}
+ /* Map campus visible immédiatement sous l'image large entière, cliquable, encadrée or */
+ body.bb-page-campus main,body.bb-page-vie-virtuelle main{display:flex!important;flex-direction:column!important}
+ body.bb-page-campus main>h1,body.bb-page-vie-virtuelle main>h1{order:-3}
+ body.bb-page-campus main>.sub,body.bb-page-vie-virtuelle main>.sub{order:-2}
+ body.bb-page-campus .map,body.bb-page-vie-virtuelle .map{order:-1;display:block!important;visibility:visible!important;opacity:1!important;margin:0 0 14px!important;border:2px solid var(--bb-or)!important;box-shadow:0 14px 34px rgba(160,70,110,.22),inset 0 0 0 1px #f7e7c8!important;background:#fff0f7!important;color:var(--bb-prune)!important}
+ body.bb-page-campus .map .grid button,body.bb-page-vie-virtuelle .map .grid button{min-height:48px!important;border:2px solid var(--bb-or)!important;color:var(--bb-prune)!important;font-size:13px!important}
+ body.bb-page-campus .minimap,body.bb-page-vie-virtuelle .minimap{width:auto!important;min-width:64px!important;height:48px!important;padding:0 12px!important;border:2px solid var(--bb-or)!important;border-radius:999px!important;font-weight:900!important}
+ body.bb-page-campus .minimap:after,body.bb-page-vie-virtuelle .minimap:after{content:" Map"}
  #zoneImg{object-fit:contain!important;background:#f8bfd6!important}
  .bb-academy-main{border:2px solid var(--bb-or)!important;box-shadow:inset 0 0 0 1px #f7e7c8!important}
  #bb-panier-campus{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:9999;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bb-or);border-radius:50%;background:rgba(255,240,247,.96);box-shadow:0 8px 22px rgba(122,36,88,.25),inset 0 0 0 1px #f3dfae;font-size:18px;text-decoration:none}
