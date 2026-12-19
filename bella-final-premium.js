@@ -706,3 +706,22 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   var c=0,iv=setInterval(function(){retirer();if(++c>60)clearInterval(iv);},500);
  });
 })();
+
+/* Références style seulement, sans copier logos/marques :
+   salon rose luxe, produits rose doré, beauté art. Academy star gardée. */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  if(document.getElementById('bb-style-rose-luxe'))return;
+  var st=document.createElement('style');st.id='bb-style-rose-luxe';
+  st.textContent=
+  '#bb-star17 .badges span{background:linear-gradient(120deg,rgba(255,179,212,.32),rgba(244,194,125,.38));border-color:#e8cf9a}'+
+  '#bb-star17 h1 em{background:linear-gradient(90deg,#ffb3d4,#f4c27d);-webkit-background-clip:text;background-clip:text;color:transparent}'+
+  '#bb-programme-academy .box{background:linear-gradient(165deg,#fffafc,#ffe9f3 55%,#f7dcc0)!important;border-color:#c9a45c!important}'+
+  '#bb-programme-academy .liens a{background:linear-gradient(95deg,#ffb3d4,#ffd9e9 52%,#f4c27d)!important}'+
+  '#bb-royaume-reine .box{background:linear-gradient(165deg,#fffafc,#ffe9f3 58%,#f7dcc0)!important}';
+  document.head.appendChild(st);
+ });
+})();
