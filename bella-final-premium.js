@@ -238,3 +238,36 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retirer);else retirer();
  var essais=0,iv=setInterval(function(){retirer();if(++essais>40)clearInterval(iv);},300);
 })();
+
+/* Samira 2026-12-19 00:02/00:49 : enlever POV mains/pieds + panneau
+   Avancer + nav bas invisible. Academy propre plein ecran, aucun panneau bas.
+   Classe visite : image entiere dezoomee, panneau reduit. */
+(function(){
+ var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ var css=document.createElement('style');css.id='bb-nettoyage-0049';
+ css.textContent=
+  'html,body{background:linear-gradient(180deg,#fbd3e4,#f8bfd6 55%,#fbe3cf)!important;overflow-x:hidden!important}'+
+  '.bb-pov,.bb-pov-panel,nav.bb-espaces,nav.bottomnav{display:none!important}'+
+  'body{padding-bottom:0!important}'+
+  '.bb-academy-main{height:100svh!important;background:#ffdce9!important}'+
+  '.bb-academy-main img{object-fit:contain!important;object-position:center!important;background:#ffdce9!important}'+
+  '.bb-academy-main div{display:none!important}'+
+  '#bb-visite-royale .bb-vr-img{object-fit:contain!important;object-position:50% 42%!important;animation:none!important;transform:none!important}'+
+  '#bb-visite-royale .bb-vr-stage{background:linear-gradient(180deg,#ffe4f1,#ffd3e7)!important}'+
+  '#bb-visite-royale .bb-vr-panel{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:8px 10px!important;max-height:27svh!important;overflow:auto!important;border:2px solid #c9a45c!important;background:rgba(255,250,253,.96)!important}'+
+  '#bb-visite-royale .bb-vr-panel h2{font-size:20px!important;margin:0 0 3px!important;color:#571b42!important}'+
+  '#bb-visite-royale .bb-vr-panel p{font-size:13px!important;line-height:1.35!important;margin:0 0 7px!important;color:#571b42!important}'+
+  '#bb-visite-royale .bb-vr-actions{gap:7px!important}'+
+  '#bb-visite-royale .bb-vr-actions button,#bb-visite-royale .bb-vr-actions a{min-height:42px!important;padding:8px 13px!important;border:2px solid #c9a45c!important;color:#4d1738!important;background:#fff7fb!important;font-weight:900!important}'+
+  '#bb-visite-royale .bb-vr-actions .main{background:linear-gradient(90deg,#ff8fc4,#f4c27d)!important;color:#2b0a20!important}'+
+  '.card,article.card,[class*="cat-"],[class*="categorie"],[class*="category"],[class*="tile"]{border:2px solid #c9a45c!important}'+
+  'img{max-width:100%}';
+ document.head.appendChild(css);
+ function nettoyer(){
+   document.querySelectorAll('.bb-pov,nav.bb-espaces,nav.bottomnav').forEach(function(el){el.remove();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nettoyer);else nettoyer();
+ var n=0,iv=setInterval(function(){nettoyer();if(++n>60)clearInterval(iv);},250);
+ new MutationObserver(nettoyer).observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(function(){nettoyer();},15000);
+})();

@@ -16,15 +16,15 @@
  var css=document.createElement('style');css.textContent=`
  #bb-visite-royale{position:relative;z-index:8;margin:0;padding:0;background:linear-gradient(180deg,#fff5fa,#ffd9ea);color:#571b42;font-family:Montserrat,Arial,sans-serif}
  .bb-vr-stage{position:relative;height:100svh;min-height:100svh;overflow:hidden;border-radius:0;border:1px solid #e8b36a;box-shadow:0 28px 80px rgba(190,80,135,.35);background:#ffe4f1;touch-action:pan-y}
- .bb-vr-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:linear-gradient(180deg,#fff5fa,#ffd9ea);animation:bbBellaFloat 5s ease-in-out infinite;transition:opacity .5s ease;user-select:none;-webkit-user-drag:none}
+ .bb-vr-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 42%;background:linear-gradient(180deg,#fff5fa,#ffd9ea);animation:bbBellaFloat 5s ease-in-out infinite;transition:opacity .5s ease;user-select:none;-webkit-user-drag:none}
  .bb-vr-stage.seated .bb-vr-img{animation:none}@keyframes bbBellaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.bb-vr-img{animation:none}}
  .bb-vr-shade{display:none}
  .bb-vr-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
  .bb-vr-badge,.bb-vr-progress{background:rgba(255,250,253,.92);border:1px solid #ffc7e2;border-radius:999px;padding:9px 13px;font-weight:1000;color:#7a2458;box-shadow:0 10px 28px rgba(87,27,66,.18)}
  .bb-vr-pinky{position:absolute;right:16px;bottom:168px;width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid #f4c27d;box-shadow:0 16px 38px rgba(87,27,66,.35);display:none}
- .bb-vr-panel{position:absolute;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0;padding:12px 14px;border-radius:26px;background:rgba(255,250,253,.94);border:1px solid #ffc7e2;box-shadow:0 18px 48px rgba(87,27,66,.25)}
- .bb-vr-panel h2{font-family:Georgia,serif;font-size:clamp(20px,5vw,28px);line-height:1;margin:0 0 6px;color:#7a2458}.bb-vr-panel p{margin:0 0 12px;color:#6d3554;font-size:16px;line-height:1.45}
- .bb-vr-actions{display:flex;flex-wrap:wrap;gap:9px}.bb-vr-actions button,.bb-vr-actions a{min-height:50px;padding:12px 16px;border-radius:999px;border:1px solid #ef6fae;background:#fff;color:#7a2458;font:1000 15px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer}
+ .bb-vr-panel{position:absolute;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));margin:0;padding:8px 10px;max-height:27svh;overflow:auto;border-radius:26px;background:rgba(255,250,253,.94);border:1px solid #ffc7e2;box-shadow:0 18px 48px rgba(87,27,66,.25)}
+ .bb-vr-panel h2{font-family:Georgia,serif;font-size:clamp(18px,4.6vw,24px);line-height:1.05;margin:0 0 3px;color:#7a2458}.bb-vr-panel p{margin:0 0 7px;color:#571b42;font-size:13px;line-height:1.35}
+ .bb-vr-actions{display:flex;flex-wrap:wrap;gap:7px}.bb-vr-actions button,.bb-vr-actions a{min-height:42px;padding:8px 13px;border-radius:999px;border:1px solid #ef6fae;background:#fff;color:#7a2458;font:1000 15px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer}
  .bb-vr-actions .main{background:linear-gradient(90deg,#ff8fc4,#f4c27d);border-color:#e8b36a;color:#571b42}
  .bb-vr-menu{display:none;flex-wrap:wrap;gap:8px;margin:0 0 12px}.bb-vr-menu.show{display:flex}.bb-vr-status{font-weight:900;color:#7a2458;margin-top:10px}
  @media(max-width:640px){#bb-visite-royale{padding:0}.bb-vr-stage{border-radius:0}.bb-vr-pinky{bottom:150px;width:64px;height:64px}.bb-vr-badge,.bb-vr-progress{font-size:12px;padding:6px 9px}}
