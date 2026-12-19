@@ -142,3 +142,48 @@
   mo.observe(document.body,{childList:true,subtree:true});
   setTimeout(function(){mo.disconnect();init()},12000);
 })();
+
+/* Nettoyage demandé par Samira (2026-12-18) : bloc Bienvenue retiré de
+   l'affichage principal mais rangé dans le panneau repliable (rien détruit),
+   panier flottant masqué, seul le signe clavardage Bella IA reste en haut. */
+(function(){
+  if(document.getElementById('bb-eleve-nettoyage-style'))return;
+  var css=document.createElement('style');
+  css.id='bb-eleve-nettoyage-style';
+  css.textContent=
+  '.bb-cart-flottant-parfait{display:none!important}'+
+  '#bb-bella-ia-haut{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:10040;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid rgba(232,179,106,.95);background:rgba(43,10,32,.92);color:#ffe9f4;font:800 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.42)}'+
+  '#bb-bella-ia-haut:focus-visible{outline:3px solid #e8b36a;outline-offset:2px}';
+  document.head.appendChild(css);
+
+  function nettoyer(){
+    /* Bloc Bienvenue + boutons + note langue : déplacé, pas détruit. */
+    var bloc=document.querySelector('#acces-eleves > .carte');
+    if(bloc && !bloc.dataset.bbRange){
+      var archive=document.querySelector('.bb-eleve-archive-body');
+      if(archive){ bloc.dataset.bbRange='1'; archive.appendChild(bloc); }
+    }
+    /* Panier flottant : masqué partout sur cette page. */
+    document.querySelectorAll('a,button,div').forEach(function(el){
+      if(el.id==='bb-bella-ia-haut')return;
+      var txt=(el.textContent||'').trim();
+      if(!/^Panier\s*[·•]\s*\d+$/.test(txt))return;
+      var pos=getComputedStyle(el).position;
+      if(pos==='fixed'||pos==='absolute')el.style.setProperty('display','none','important');
+    });
+    /* Signe clavardage Bella IA, en haut seulement. */
+    if(!document.getElementById('bb-bella-ia-haut')){
+      var a=document.createElement('a');
+      a.id='bb-bella-ia-haut';
+      a.href='#app';
+      a.setAttribute('aria-label','Clavardage Bella IA — aide écrite');
+      a.textContent='💬 Bella IA';
+      document.body.appendChild(a);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nettoyer);
+  else nettoyer();
+  var mo=new MutationObserver(nettoyer);
+  mo.observe(document.body,{childList:true,subtree:true});
+  setTimeout(function(){mo.disconnect();nettoyer()},12000);
+})();
