@@ -45,7 +45,7 @@
  +'<figure><img src="'+IMGS[1]+'" alt="Main qui pousse les portes vitrées de l\'Academy"></figure>'
  +'<figure><img src="'+IMGS[2]+'" alt="Bella enseigne à ses étudiantes dans la classe rose"></figure>'
  +'<div class="bbv2-veil"><div class="bbv2-step" id="bbv2-step">1 · L\'EXTÉRIEUR</div><h1 id="bbv2-title">Bienvenue à l\'Academy</h1><p id="bbv2-sub">Reine de la beauté, ça commence par ici.</p></div></div>'
- +'<nav class="bbv2-cta"><a class="bbv2-go" href="#formations">Voir les formations</a><a class="bbv2-visit" href="espace-etudiant.html">Visite virtuelle de l\'école</a></nav>'
+ +'<nav class="bbv2-cta"><a class="bbv2-go" href="#formations">Voir les formations</a></nav>'
  +'<h2>884 h · 32 cours · 21 modules</h2><nav class="bbv2-cats">'
  +'<a class="wide" href="#formations"><b>🎓 Formations</b><span>Coiffure 385 h · Esthétique 352 h · Vente et gestion 147 h.</span></a>'
  +'<a href="campus.html"><b>🌴 Campus</b><span>Résidences, piscine, gym, vie étudiante.</span></a>'
