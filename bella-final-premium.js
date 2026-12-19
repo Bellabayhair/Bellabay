@@ -16,8 +16,23 @@
  .bb-final-card.on{background:linear-gradient(145deg,#ff9fcb,#ffd9a8);border-color:#e8b36a}
  .bb-final-card span{display:block;font-size:34px;margin-bottom:8px}.bb-final-card b{display:block;font-size:18px;margin-bottom:5px}.bb-final-card small{display:block;font-size:13px;line-height:1.4;color:#8a5572}
  .bb-final-note{margin-top:16px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(232,179,106,.65);font-size:14px;line-height:1.5}
- .bb-cat-fab{position:fixed;left:12px;bottom:82px;z-index:9998;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid #e8b36a;background:linear-gradient(90deg,#fff,#ffd9ea);color:#7a2458!important;font:1000 14px Montserrat,Arial,sans-serif;text-decoration:none;box-shadow:0 14px 36px rgba(190,80,135,.35)}
+ .bb-cat-fab{position:fixed;left:12px;bottom:154px;z-index:9998;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid #e8b36a;background:linear-gradient(90deg,#fff,#ffd9ea);color:#7a2458!important;font:1000 14px Montserrat,Arial,sans-serif;text-decoration:none;box-shadow:0 14px 36px rgba(190,80,135,.35)}
  @media(max-width:760px){.bb-final{margin:16px 10px 104px;padding:22px 14px}.bb-final-grid{grid-template-columns:repeat(2,1fr);gap:10px}.bb-final-card{min-height:122px;padding:15px 12px}.bb-cat-fab{bottom:76px}}
+
+ .bb-future{max-width:1120px;margin:22px auto;padding:24px 18px;border-radius:34px;color:#571b42;background:linear-gradient(135deg,#fffafd,#ffe0ef 55%,#e6fbff);border:1px solid rgba(232,179,106,.9);box-shadow:0 24px 70px rgba(190,80,135,.24);font-family:Montserrat,Arial,sans-serif}
+ .bb-future h2{font-family:Georgia,serif;font-size:clamp(32px,7vw,56px);line-height:1;margin:10px 0;color:#7a2458}.bb-future-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+ .bb-future-card{padding:18px 14px;border-radius:24px;background:rgba(255,255,255,.88);border:1px solid rgba(239,111,174,.35);color:#571b42}.bb-future-card span{font-size:34px;display:block}.bb-future-card b{display:block;margin:8px 0 4px}.bb-future-card small{color:#7b4565;line-height:1.4}
+ .bb-future a{display:inline-flex;margin-top:16px;padding:13px 18px;border-radius:999px;background:linear-gradient(90deg,#ff8fc4,#f4c27d);color:#571b42!important;font-weight:1000;text-decoration:none}
+ @media(max-width:760px){.bb-future{margin:16px 10px}.bb-future-grid{grid-template-columns:repeat(2,1fr)}}
+ /* Contraste lisible : rose poudré, texte prune, prix visibles */
+ body{color:#571b42}
+ [class*="card"],[class*="product"],[class*="produit"],[class*="item"]{color:#571b42}
+ [class*="card"] p,[class*="card"] li,[class*="card"] small,[class*="product"] p,[class*="product"] small{color:#6d3554!important}
+ [class*="price"],[class*="prix"],.price,.prix{color:#7a2458!important;background:#fff0f7!important;border:1px solid #ffc7e2;border-radius:999px;padding:4px 10px;font-weight:1000!important;text-shadow:none!important}
+ .bb-empty-card{background:linear-gradient(145deg,#fffafd,#ffd9ea 60%,#ffe9cf)!important;min-height:150px;position:relative}
+ .bb-empty-card:before{content:"✦ Bella Bay";display:flex;align-items:center;justify-content:center;min-height:82px;margin-bottom:10px;border-radius:20px;background:radial-gradient(circle at 50% 35%,#fff,transparent 38%),linear-gradient(135deg,#ffb7d9,#f4c27d);color:#7a2458;font:italic 700 24px Georgia,serif}
+ .bb-panier-integre{position:fixed!important;top:72px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:9997!important;transform:scale(.92);transform-origin:top right}
+ .bb-coord img.bg{filter:saturate(.82) brightness(1.06)!important;animation:none!important}
  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bb-final-card{transition:none}}
  `;document.head.appendChild(css);
  var cats=[
@@ -34,5 +49,16 @@
  s.innerHTML='<div class="bb-final-k">Bella Bay · Premium · 2035</div><h2>Tout ton univers, <em>rose poudré bébé.</em></h2><p>Clair, propre, précis et féminin : chaque catégorie est reliée, accompagnée par Bella IA, avec Pinky en sécurité 24/24 depuis son coin bureau en arrière du comptoir.</p><div class="bb-final-grid">'+cats.map(function(c){return '<a class="bb-final-card'+(page===c[3]?' on':'')+'" href="'+c[3]+'"><span aria-hidden="true">'+c[0]+'</span><b>'+c[1]+'</b><small>'+c[2]+'</small></a>'}).join('')+'</div><div class="bb-final-note">🎓 Academy 884 h · 32 cours · 21 modules — diplôme privé Bella Bay Academy. 🤖 Bella IA répond par écrit. 🐆 Pinky ne répond pas aux clientes : protection et sécurité seulement.</div>';
  var parcours=document.getElementById('bb-parcours-guide');
  if(parcours&&parcours.parentNode)parcours.parentNode.insertBefore(s,parcours);else document.body.appendChild(s);
+
+ var fut=document.createElement('section');fut.className='bb-future';fut.setAttribute('aria-label','Beauté futuriste Bella Bay');
+ fut.innerHTML='<div class="bb-final-k">Beauté futuriste · Royal Dubaï</div><h2>Le futur, en rose poudré.</h2><div class="bb-future-grid">'
+ +'<div class="bb-future-card"><span>🪞</span><b>Miroirs intelligents</b><small>Diagnostic doux, lumière parfaite.</small></div>'
+ +'<div class="bb-future-card"><span>✨</span><b>Sans miroir</b><small>Maquillage guidé par hologramme.</small></div>'
+ +'<div class="bb-future-card"><span>🌸</span><b>Maquillage à l’air</b><small>Teint léger, précis, féminin.</small></div>'
+ +'<div class="bb-future-card"><span>👑</span><b>Appareils premium</b><small>Technologie beauté, niveau royal.</small></div></div>'
+ +'<a href="campus.html">🌴 Visite virtuelle du campus</a>';
+ s.parentNode.insertBefore(fut,s);
+ document.querySelectorAll('[class*="card"],[class*="product"],article').forEach(function(el){if(!el.querySelector('img,video')&&el.textContent.trim().length<220)el.classList.add('bb-empty-card')});
+ document.querySelectorAll('a,button,div').forEach(function(el){var t=(el.textContent||'').trim();if(/^Panier\s*[·•-]?\s*\d+$/i.test(t))el.classList.add('bb-panier-integre')});
  var fab=document.createElement('a');fab.className='bb-cat-fab';fab.href='#bb-final-premium';fab.textContent='✦ Catégories';fab.setAttribute('aria-label','Voir toutes les catégories Bella Bay');document.body.appendChild(fab);
 })();
