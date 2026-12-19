@@ -155,3 +155,6 @@
     repondre(q);
   });
 })();
+
+/* 2026-12-19 : nouvel accueil éditorial rose poudré, seulement sur l’accueil. */
+(function(){if(window.__bbAccueil2026)return;var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;window.__bbAccueil2026=true;var s=document.createElement('script');s.src='accueil-2026.js?v=20261219d';s.defer=true;document.head.appendChild(s);})();
