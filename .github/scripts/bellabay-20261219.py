@@ -96,7 +96,7 @@ if 'bb-20261219-css' not in s: s=s.replace('</head>',CSS+'</head>',1)
 m=re.search(r'<section class="hero"[^>]*>.*?</section>',s,re.S)
 assert m,'hero introuvable'
 hero=m.group(0);print('HERO avant',clean(hero))
-hero=re.sub(r'<a\b[^>]*class="[^"]*btn[^"]*"[^>]*>.*?</a>','',hero,flags=re.S|re.I)
+hero=re.sub(r'<a\b[^>]*class="(?![^"]*bb-gold-btn)[^"]*btn[^"]*"[^>]*>.*?</a>','',hero,flags=re.S|re.I)
 if re.search(r'<img\b',hero):
     def hero_img(mm):
         tag=mm.group(0)
@@ -110,8 +110,8 @@ if re.search(r'<img\b',hero):
 else:
     hero=hero.replace('</section>','<figure><img class="bb-hero-img" src="'+img+'" alt="Bella Bay Academy — image fournie pour le héros d’accueil" fetchpriority="high" decoding="async"></figure></section>',1)
 nav='<nav class="bb-hero-actions" aria-label="Actions principales"><a class="bb-gold-btn" href="#boutique">Voir la boutique</a><a class="bb-gold-btn" href="academie.html">Voir l’Academy</a></nav>'
-if 'bb-hero-actions' not in hero:
-    hero=re.sub(r'(</p>)',r'\1'+nav,hero,count=1)
+if True: hero=re.sub(r'<nav class="bb-hero-actions"[^>]*>\s*</nav>','',hero)
+hero=hero if 'Voir la boutique' in hero else re.sub(r'(</p>)',r'\1'+nav,hero,count=1)
 s=s[:m.start()]+hero+s[m.end():]
 print('HERO apres',clean(hero))
 s=s.replace('258 produits de qualité professionnelle, livrés partout dans le monde.','258 produits de qualité professionnelle. Frais, zones et délais de livraison confirmés avant le paiement.')
