@@ -39,7 +39,7 @@
  @media (prefers-reduced-motion:reduce){#bb-academy-v2 figure,#bb-academy-v2 figure img{transition:none}}`;
  document.head.appendChild(css);
  var s=document.createElement('section');s.id='bb-academy-v2';s.setAttribute('aria-label','Bella Bay Academy');
- s.innerHTML='<div class="bbv2-bar"><img src="logo-bb.png" alt="Logo officiel Bella Bay"><div class="bbv2-brand">BELLA BAY<small>ACADEMY · 2048</small></div><div class="bbv2-sp"></div><a class="bbv2-cart" href="panier.html" aria-label="Panier">🛍️ Panier</a></div>'
+ s.innerHTML='<div class="bbv2-bar"><img src="logo-bb.png" alt="Logo officiel Bella Bay"><div class="bbv2-brand">BELLA BAY<small>ACADEMY</small></div><div class="bbv2-sp"></div><a class="bbv2-cart" href="panier.html" aria-label="Panier">🛍️ Panier</a></div>'
  +'<div class="bbv2-main"><div class="bbv2-seq" aria-label="Entrée dans l\'Academy"><div class="bbv2-dots"><button class="on" data-i="0" aria-label="Extérieur"></button><button data-i="1" aria-label="Portes"></button><button data-i="2" aria-label="Classe"></button></div>'
  +'<figure class="on"><img src="'+IMGS[0]+'" alt="Extérieur de la Bella Bay Academy, étudiantes qui arrivent"></figure>'
  +'<figure><img src="'+IMGS[1]+'" alt="Main qui pousse les portes vitrées de l\'Academy"></figure>'
