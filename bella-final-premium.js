@@ -866,3 +866,32 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   new MutationObserver(function(){appliquer();}).observe(document.documentElement,{childList:true,subtree:true});
  });
 })();
+
+/* Samira 2026-12-19 : espace élèves accordé dans l'Academy, photo non
+   nécessaire retirée, Academy/résidences campus réaliste, entrée portes. */
+(function(){
+ if(!/academie|espace-etudiant/.test(location.pathname))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  var st=document.createElement('style');st.id='bb-espace-eleves-academy-0925';
+  st.textContent='#bb-academy-futur{display:none!important}'+
+  '#bb-academy-exterieur .texte .bb-eleves-badge{display:inline-block;margin-top:12px;padding:8px 16px;border:2px solid #c9a45c;border-radius:999px;background:linear-gradient(90deg,#ffb3d4,#f4c27d);color:#2b0a20;font-weight:900;font-size:14px}';
+  document.head.appendChild(st);
+  function appliquer(){
+   var futur=document.getElementById('bb-academy-futur');if(futur)futur.remove();
+   var ext=document.getElementById('bb-academy-exterieur');
+   if(ext){
+    var h=ext.querySelector('h2');if(h)h.textContent='Bella Bay Academy, de l’extérieur';
+    var p=ext.querySelector('.texte p');
+    if(p)p.textContent='Comme sur le campus : l’Academy et les résidences, entrée par les portes vitrées. Espace élèves accordé dans l’Academy, même style, même parcours.';
+    var texte=ext.querySelector('.texte');
+    if(texte&&!texte.querySelector('.bb-eleves-badge')){
+     var b=document.createElement('span');b.className='bb-eleves-badge';
+     b.textContent='🎓 Espace élèves · dans l’Academy';texte.appendChild(b);
+    }
+   }
+   document.querySelectorAll('nav.bb-espaces,nav.bottomnav,.bb-espaces,.bottomnav').forEach(function(el){el.remove();});
+  }
+  appliquer();var n=0,iv=setInterval(function(){appliquer();if(++n>160)clearInterval(iv);},500);
+ });
+})();
