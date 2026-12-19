@@ -1,0 +1,29 @@
+name: Officiel compagnie et Academy 20261219
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  officiel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Appliquer identite officielle SEO Academy
+        run: python .github/scripts/officiel-compagnie-academy-20261219.py
+      - name: Sauvegarder sur main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html academie.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Site officiel compagnie et Academy : identite, SEO, divisions, attestation privee"
+            git push
+          fi
