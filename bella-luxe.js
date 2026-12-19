@@ -115,3 +115,7 @@
 /*BB-FINAL-PREMIUM-LOADER*/(function(){if(document.querySelector('script[src*="bella-final-premium"]'))return;var s=document.createElement('script');s.src='bella-final-premium.js?v=panier-rose-or-2120';s.defer=true;document.body.appendChild(s);})();
 
 
+
+/*BB-PARCOURS-ACCUEIL-DEZOOME*/(function(){var p=location.pathname;if(!(p==='/'||/index\.html$/.test(p)))return;function poser(){if(document.getElementById('parcours-bella')||!document.body)return;var sec=document.createElement('section');sec.id='parcours-bella';sec.setAttribute('aria-label','Parcours Bella Bay');sec.style.cssText='background:linear-gradient(180deg,#f9d3df,#fff0f6);padding:14px 12px 18px;border-bottom:2px solid #d4af37';sec.innerHTML='<h2 style="margin:0 auto 10px;text-align:center;font-family:Georgia,serif;color:#57152f;font-size:clamp(22px,5vw,36px)">Bella Bay — le parcours</h2><iframe title="Parcours Bella Bay dézoomé" src="campus-scenes.html?v=dezoome-accueil-2140" loading="lazy" style="display:block;width:min(1180px,100%);height:min(76svh,700px);min-height:430px;margin:0 auto;border:2px solid #d4af37;border-radius:22px;background:#f7c9d8;box-shadow:0 18px 45px rgba(87,21,47,.18)"></iframe>';document.body.insertBefore(sec,document.body.firstChild);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser);else poser();})();
+
+/*BB-FOND-ROSE-POUDRE-BEBE*/(function(){var st=document.createElement('style');st.textContent='html,body{background:linear-gradient(180deg,#f8cdd9 0%,#fbdce6 45%,#f7c9d8 100%)!important}';document.head.appendChild(st);})();
