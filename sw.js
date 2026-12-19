@@ -1,9 +1,10 @@
 /* Bella Bay — service worker application, une page par section.
-   Pages : réseau d'abord SANS cache HTTP (no-store), pour ne jamais
-   resservir une vieille page avec d'anciennes heures.
+   Pages : réseau d'abord SANS cache HTTP (no-store).
    Cache seulement en secours hors ligne. Nouvelle version = anciens
-   caches supprimés immédiatement. */
-var VERSION = 'bella-bay-app-2026-12-19-accueil-v12';
+   caches supprimés immédiatement.
+   2026-12-19 : injecte le nouvel accueil éditorial (accueil-2026.js)
+   uniquement sur la page d'accueil, sans modifier index.html. */
+var VERSION = 'bella-bay-app-2026-12-19-accueil-v13';
 var CACHE = VERSION;
 var STATIQUES = ['/manifest.webmanifest', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
 
@@ -36,13 +37,26 @@ self.addEventListener('fetch', function (e) {
 
   var estPage = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/';
   if (estPage) {
-    /* Réseau d'abord, sans cache HTTP : la page fraîche gagne toujours. */
     e.respondWith(
       fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
         .then(function (rep) {
-          var copie = rep.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copie); });
-          return rep;
+          var estAccueil = url.pathname === '/' || url.pathname === '/index.html';
+          if (!estAccueil || !rep.ok) {
+            var copieSimple = rep.clone();
+            caches.open(CACHE).then(function (c) { c.put(req, copieSimple); });
+            return rep;
+          }
+          return rep.text().then(function (html) {
+            if (html.indexOf('accueil-2026.js') === -1 && html.indexOf('</body>') !== -1) {
+              html = html.replace('</body>', '<script src="accueil-2026.js?v=20261219e" defer></' + 'script></body>');
+            }
+            var entetes = new Headers(rep.headers);
+            entetes.delete('content-length');
+            var reponse = new Response(html, { status: rep.status, statusText: rep.statusText, headers: entetes });
+            var copie = reponse.clone();
+            caches.open(CACHE).then(function (c) { c.put(req, copie); });
+            return reponse;
+          });
         })
         .catch(function () {
           return caches.match(req).then(function (c) { return c || caches.match('/index.html'); });
@@ -51,7 +65,6 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  /* Autres ressources : cache d'abord, mise à jour en arrière-plan. */
   e.respondWith(
     caches.match(req).then(function (cache) {
       var reseau = fetch(req).then(function (rep) {
