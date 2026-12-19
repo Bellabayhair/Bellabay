@@ -116,3 +116,5 @@
 
 /*BB-FINAL-PREMIUM-LOADER*/(function(){if(document.querySelector('script[src*="bella-final-premium"]'))return;var s=document.createElement('script');s.src='bella-final-premium.js?v=retrait-wow-2045';s.defer=true;document.body.appendChild(s);})();
 
+
+/*BB-ACCUEIL-V2-LOADER*/(function(){var p=(location.pathname.split("/").pop()||"index.html").toLowerCase();if(p!==""&&p!=="index.html")return;if(document.querySelector("script[src*=\"bella-accueil-v2\"]"))return;var s=document.createElement("script");s.src="bella-accueil-v2.js?v=accueil-v2-2059";s.defer=true;document.body.appendChild(s);})();
