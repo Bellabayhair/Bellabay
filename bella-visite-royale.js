@@ -1,4 +1,4 @@
-/* Bella Bay visite virtuelle — étapes 2 à 8 gardées (demande Samira 2026-12-18). */
+/* Bella Bay visite virtuelle — étapes 2 à 8 gardées (demande Samira 2026-12-18). Glisser tactile gauche/droite : panoramique fluide, tourner la tête (2026-12-19). */
 (function(){
  var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
  if(!['academie.html','espace-etudiant.html','campus.html','vie-virtuelle.html'].includes(page))return;
@@ -15,9 +15,9 @@
  ];
  var css=document.createElement('style');css.textContent=`
  #bb-visite-royale{position:relative;z-index:8;margin:0;padding:0;background:linear-gradient(180deg,#fff5fa,#ffd9ea);color:#571b42;font-family:Montserrat,Arial,sans-serif}
- .bb-vr-stage{position:relative;height:100svh;min-height:100svh;overflow:hidden;border-radius:0;border:1px solid #e8b36a;box-shadow:0 28px 80px rgba(190,80,135,.35);background:#ffe4f1;touch-action:pan-y}
- .bb-vr-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 42%;background:linear-gradient(180deg,#fff5fa,#ffd9ea);animation:bbBellaFloat 5s ease-in-out infinite;transition:opacity .5s ease;user-select:none;-webkit-user-drag:none}
- .bb-vr-stage.seated .bb-vr-img{animation:none}@keyframes bbBellaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.bb-vr-img{animation:none}}
+ .bb-vr-stage{position:relative;height:100svh;min-height:100svh;overflow:hidden;border-radius:0;border:1px solid #e8b36a;box-shadow:0 28px 80px rgba(190,80,135,.35);background:#ffe4f1;touch-action:pan-y;cursor:grab;--bb-pan:0px}.bb-vr-stage.bb-dragging{cursor:grabbing}
+ .bb-vr-img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 42%;background:linear-gradient(180deg,#fff5fa,#ffd9ea);transform:translate3d(var(--bb-pan,0px),0,0) scale(1.38);transform-origin:50% 42%;will-change:transform;transition:transform .22s ease-out,opacity .5s ease;user-select:none;-webkit-user-drag:none;pointer-events:none}.bb-vr-stage.bb-dragging .bb-vr-img,.bb-vr-stage.bb-inertia .bb-vr-img{transition:none}
+ @media(prefers-reduced-motion:reduce){.bb-vr-img{transition:none}}
  .bb-vr-shade{display:none}
  .bb-vr-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
  .bb-vr-badge,.bb-vr-progress{background:rgba(255,250,253,.92);border:1px solid #ffc7e2;border-radius:999px;padding:9px 13px;font-weight:1000;color:#7a2458;box-shadow:0 10px 28px rgba(87,27,66,.18)}
@@ -30,11 +30,11 @@
  @media(max-width:640px){#bb-visite-royale{padding:0}.bb-vr-stage{border-radius:0}.bb-vr-pinky{bottom:150px;width:64px;height:64px}.bb-vr-badge,.bb-vr-progress{font-size:12px;padding:6px 9px}}
  `;document.head.appendChild(css);
  var sec=document.createElement('section');sec.id='bb-visite-royale';sec.setAttribute('aria-label','Visite virtuelle de l’école Bella Bay');
- sec.innerHTML='<div class="bb-vr-stage"><img class="bb-vr-img" alt=""><div class="bb-vr-shade"></div><div class="bb-vr-top"><div class="bb-vr-badge">🏫 Visite virtuelle de l’école</div><div class="bb-vr-progress"></div></div><img class="bb-vr-pinky" alt="Pinky panthère exacte, sécurité 24/24"><div class="bb-vr-panel"><h2></h2><p></p><div class="bb-vr-menu"></div><div class="bb-vr-actions"><button type="button" data-a="prev">← Retour</button><button type="button" data-a="sit">🪑 S’asseoir</button><button type="button" class="main" data-a="next"></button></div><div class="bb-vr-status" aria-live="polite">Glisse pour tourner la tête ← →</div></div></div>';
+ sec.innerHTML='<div class="bb-vr-stage" tabindex="0" role="application" aria-label="Visite virtuelle : glisse à gauche ou à droite pour tourner la tête"><img class="bb-vr-img" alt=""><div class="bb-vr-shade"></div><div class="bb-vr-top"><div class="bb-vr-badge">🏫 Visite virtuelle de l’école</div><div class="bb-vr-progress"></div></div><img class="bb-vr-pinky" alt="Pinky panthère exacte, sécurité 24/24"><div class="bb-vr-panel"><h2></h2><p></p><div class="bb-vr-menu"></div><div class="bb-vr-actions"><button type="button" data-a="prev">← Retour</button><button type="button" data-a="sit">🪑 S’asseoir</button><button type="button" class="main" data-a="next"></button></div><div class="bb-vr-status" aria-live="polite">Glisse pour tourner la tête ← →</div></div></div>';
  document.body.insertBefore(sec,document.body.firstChild);
  var i=0,seated=false,stage=sec.querySelector('.bb-vr-stage'),img=sec.querySelector('.bb-vr-img'),pinky=sec.querySelector('.pinky')||sec.querySelector('.bb-vr-pinky');
  function render(){
-  var s=scenes[i];img.src=IMG[s[2]];img.alt=s[0]+' — '+s[1];img.style.objectPosition='50% 50%';
+  var s=scenes[i];img.src=IMG[s[2]];img.alt=s[0]+' — '+s[1];setPan(0);
   sec.querySelector('h2').textContent=s[0];sec.querySelector('p').textContent=s[1];
   sec.querySelector('.bb-vr-progress').textContent=(i+2)+' / 9';
   sec.querySelector('[data-a="next"]').textContent=s[3]+' →';
@@ -53,10 +53,44 @@
   if(b.hasAttribute('data-youtube'))st.textContent='Écran prêt : aucune vidéo YouTube Academy validée reliée pour l’instant. Aucun lien inventé.';
   if(b.dataset.order)st.textContent=b.dataset.order+' commandé en démo. Aucun paiement.';
  });
- var down=false,startX=0;
- stage.addEventListener('pointerdown',function(e){down=true;startX=e.clientX});
- window.addEventListener('pointerup',function(){down=false});
- stage.addEventListener('pointermove',function(e){if(!down)return;var d=Math.max(-42,Math.min(42,(e.clientX-startX)/4));img.style.objectPosition=(50-d)+'% 50%';});
+ /* Tourner la tête : glisser tactile/souris gauche-droite, panoramique fluide avec inertie.
+    touch-action:pan-y laisse le défilement vertical de la page au navigateur;
+    le geste horizontal arrive ici en Pointer Events. */
+ var pan=0,dragId=null,startX=0,startPan=0,lastX=0,lastT=0,vel=0,raf=0;
+ function maxPan(){return Math.max(52,stage.clientWidth*0.185);}
+ function setPan(v){var m=maxPan();pan=Math.max(-m,Math.min(m,v));stage.style.setProperty('--bb-pan',pan.toFixed(1)+'px');}
+ function stopInertia(){if(raf)cancelAnimationFrame(raf);raf=0;stage.classList.remove('bb-inertia');}
+ function inertia(){stopInertia();if(Math.abs(vel)<0.03)return;stage.classList.add('bb-inertia');
+  var step=function(){pan+=vel*16;vel*=0.94;var m=maxPan();
+   if(pan>m){pan=m;vel=0;}if(pan<-m){pan=-m;vel=0;}
+   stage.style.setProperty('--bb-pan',pan.toFixed(1)+'px');
+   if(Math.abs(vel)>=0.03){raf=requestAnimationFrame(step);}else{raf=0;stage.classList.remove('bb-inertia');}};
+  raf=requestAnimationFrame(step);}
+ stage.addEventListener('pointerdown',function(e){
+  if(e.target.closest('button,a'))return;
+  stopInertia();dragId=e.pointerId;startX=lastX=e.clientX;startPan=pan;lastT=performance.now();vel=0;
+  stage.classList.add('bb-dragging');
+  try{stage.setPointerCapture(e.pointerId);}catch(err){}
+ });
+ stage.addEventListener('pointermove',function(e){
+  if(dragId===null||e.pointerId!==dragId)return;
+  var now=performance.now(),dt=Math.max(1,now-lastT);
+  vel=vel*0.65+((e.clientX-lastX)/dt)*0.35;lastX=e.clientX;lastT=now;
+  setPan(startPan+(e.clientX-startX)*1.08);
+  if(Math.abs(e.clientX-startX)>14){var st=sec.querySelector('.bb-vr-status');st.textContent=pan>8?'← Tu regardes à gauche. Glisse pour tourner la tête →':(pan<-8?'Tu regardes à droite. Glisse pour tourner la tête ← →':'Glisse pour tourner la tête ← →');}
+ });
+ function endDrag(e){
+  if(dragId===null||e.pointerId!==dragId)return;
+  dragId=null;stage.classList.remove('bb-dragging');
+  if(performance.now()-lastT>90)vel=0;
+  inertia();
+ }
+ stage.addEventListener('pointerup',endDrag);
+ stage.addEventListener('pointercancel',endDrag);
+ stage.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){stopInertia();setPan(pan+42);e.preventDefault();}
+  if(e.key==='ArrowRight'){stopInertia();setPan(pan-42);e.preventDefault();}
+ });
  render();
  var auto=setInterval(function(){if(i<scenes.length-1){i++;seated=false;render();}else{clearInterval(auto);sec.querySelector('.bb-vr-status').textContent='Tour terminé. À toi de commencer.';}},3600);
  sec.addEventListener('pointerdown',function(){clearInterval(auto);},{once:true});

@@ -252,7 +252,7 @@
   '.bb-academy-main{height:100svh!important;background:#ffdce9!important}'+
   '.bb-academy-main img{object-fit:contain!important;object-position:center!important;background:#ffdce9!important}'+
   '.bb-academy-main div{display:none!important}'+
-  '#bb-visite-royale .bb-vr-img{object-fit:contain!important;object-position:50% 42%!important;animation:none!important;transform:none!important}'+
+  '#bb-visite-royale .bb-vr-stage{touch-action:pan-y!important;cursor:grab!important}'+'#bb-visite-royale .bb-vr-img{object-fit:contain!important;object-position:50% 42%!important;animation:none!important;max-width:none!important;transform:translate3d(var(--bb-pan,0px),0,0) scale(1.38)!important;transform-origin:50% 42%!important;pointer-events:none!important}'+
   '#bb-visite-royale .bb-vr-stage{background:linear-gradient(180deg,#ffe4f1,#ffd3e7)!important}'+
   '#bb-visite-royale .bb-vr-panel{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;padding:8px 10px!important;max-height:27svh!important;overflow:auto!important;border:2px solid #c9a45c!important;background:rgba(255,250,253,.96)!important}'+
   '#bb-visite-royale .bb-vr-panel h2{font-size:20px!important;margin:0 0 3px!important;color:#571b42!important}'+
