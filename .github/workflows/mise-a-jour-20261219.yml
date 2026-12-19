@@ -1,0 +1,20 @@
+name: Mise à jour Bellabay 20261219
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appliquer héros Academy et P0/P1 gratuits
+        run: |
+          python3 -m pip install --quiet pillow || true
+          python3 .github/scripts/bellabay-20261219.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Héros Academy, Academy sans jeu et priorités P0/P1 gratuites"
+          git push
