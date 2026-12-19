@@ -225,3 +225,16 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retirer);else retirer();
  var essais=0,iv=setInterval(function(){retirer();if(++essais>40)clearInterval(iv);},300);
 })();
+
+/* Correction Samira 2026-12-18 22:47 : etapes 2 a 8 de la visite gardees,
+   navigation du bas enlevee (Academy / espace eleves). */
+(function(){
+ var page=(location.pathname.split('/').pop()||'').toLowerCase();
+ if(page!=='academie.html'&&page!=='espace-etudiant.html')return;
+ var css=document.createElement('style');css.id='bb-sans-nav-bas';
+ css.textContent='nav.bb-espaces,nav.bottomnav{display:none!important}body{padding-bottom:0!important}';
+ document.head.appendChild(css);
+ function retirer(){document.querySelectorAll('nav.bb-espaces,nav.bottomnav').forEach(function(el){el.remove();});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retirer);else retirer();
+ var essais=0,iv=setInterval(function(){retirer();if(++essais>40)clearInterval(iv);},300);
+})();
