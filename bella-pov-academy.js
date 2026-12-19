@@ -9,7 +9,7 @@
  var steps=[
   {img:IMG.entree,pos:'58% 45%',k:'👀 Tes yeux · Première personne',t:'Devant l’Academy',d:'Tu es Bella. Tu vois l’Academy devant toi, tes mains bougent et tes jambes avancent. Glisse ton doigt pour regarder autour.',btn:'🚶‍♀️ Avancer vers les portes'},
   {img:IMG.entree,pos:'62% 58%',k:'✋ Ta main · Les portes',t:'Ouvre les portes',d:'Ta main droite se lève vers la poignée dorée. Touche le bouton, les portes de verre rose s’ouvrent devant tes yeux.',btn:'✋ Ouvrir les portes',door:true},
-  {img:IMG.accueil,pos:'62% 50%',k:'💬 L’accueil · On parle de tout',t:'Bienvenue, Bella !',d:'« Formations, modules, examens, manuels, trousse, attestations… dis-moi tout, je t’aide. » Pinky veille à l’autre extrémité du comptoir, au cas où. 🐆',btn:'📚 Aller en classe',accueil:true},
+  {img:IMG.accueil,pos:'62% 50%',k:'💬 L’accueil · On parle de tout',t:'Bienvenue, Bella !',d:'« Formations, modules, examens, manuels, trousse, attestations… dis-moi tout, je t’aide. » Pinky ne répond pas aux clientes : elle reste dans le coin arrière du bureau, seulement en cas de besoin sécurité. 🐆',btn:'📚 Aller en classe',accueil:true},
   {img:IMG.classe,pos:'50% 50%',k:'📚 La classe · Ta tablette en main',t:'Entre en classe',d:'Tu t’assois à ta table rose, tablette en main. La professeure commence le cours devant toi.',btn:'☕ Aller à la cafétéria'},
   {img:IMG.cafeteria,pos:'50% 50%',k:'☕ La cafétéria · Pause fun',t:'Pause entre amies',d:'Smoothies roses, pâtisseries et vue sur la mer. Ta journée d’élève Bella Bay continue, en t’amusant.',btn:'↺ Recommencer la visite',cafe:true}
  ];
@@ -34,7 +34,7 @@
  .bb-pov-door:before{content:"";position:absolute;top:47%;width:12px;height:120px;border-radius:99px;background:linear-gradient(#ffe3a3,#c98b3d);box-shadow:0 4px 16px #0009}
  .bb-pov-door.l:before{right:16px}.bb-pov-door.r:before{left:16px}
  .bb-pov.opening .bb-pov-door.l{transform:rotateY(72deg)}.bb-pov.opening .bb-pov-door.r{transform:rotateY(-72deg)}
- .bb-pov-pinky{position:absolute;z-index:6;left:4%;bottom:35%;width:min(27vw,128px);display:none;text-align:center;filter:drop-shadow(0 16px 28px rgba(0,0,0,.5))}
+ .bb-pov-pinky{position:absolute;z-index:6;left:3%;bottom:47%;width:min(22vw,98px);display:none;text-align:center;filter:drop-shadow(0 16px 28px rgba(0,0,0,.5))}
  .bb-pov[data-step="2"] .bb-pov-pinky{display:block;animation:bbPinkyIn .7s ease both}
  @keyframes bbPinkyIn{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
  .bb-pov-pinky img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:50%;border:3px solid #e8b36a;background:#2b0a20}
@@ -58,7 +58,7 @@
  .bb-pov-next{flex:1;border:0;border-radius:18px;padding:15px 12px;background:linear-gradient(90deg,#ff7fbf,#e8b36a);color:#2b0a20;font-size:16px;font-weight:1000;cursor:pointer;box-shadow:0 12px 30px rgba(255,127,191,.35)}
  .bb-pov-back{width:52px;border-radius:18px;border:1px solid rgba(232,179,106,.8);background:rgba(255,240,247,.12);color:#fff;font-size:20px;cursor:pointer}
  .bb-pov-back:disabled{opacity:.35}
- @media(max-width:640px){.bb-pov{min-height:580px}.bb-pov-dots{top:calc(60px + env(safe-area-inset-top));max-width:96vw;overflow-x:auto;padding-bottom:2px}.bb-pov-dots button{white-space:nowrap}.bb-pov-pinky{bottom:39%;width:96px}.bb-pov-panel{padding:14px}.bb-pov-body{height:36svh}}
+ @media(max-width:640px){.bb-pov{min-height:580px}.bb-pov-dots{top:calc(60px + env(safe-area-inset-top));max-width:96vw;overflow-x:auto;padding-bottom:2px}.bb-pov-dots button{white-space:nowrap}.bb-pov-pinky{bottom:50%;width:82px}.bb-pov-panel{padding:14px}.bb-pov-body{height:36svh}}
  @media(prefers-reduced-motion:reduce){.bb-pov *{animation:none!important;transition:none!important}}
  `;
  document.head.appendChild(css);
@@ -66,7 +66,7 @@
  var legs='<svg viewBox="0 0 340 230" aria-hidden="true"><g class="bb-pov-leg a"><path d="M92 0 L150 0 L142 168 L104 168Z" fill="#ff8fc0"/><path d="M104 168 L142 168 L158 202 L92 202Z" fill="#f2b28c"/><path d="M86 202 Q126 188 166 202 L172 218 L92 218Z" fill="#e8b36a"/><path d="M150 202 L164 202 L160 228 L148 228Z" fill="#c98b3d"/></g><g class="bb-pov-leg b"><path d="M190 0 L248 0 L236 168 L198 168Z" fill="#ff7fbf"/><path d="M198 168 L236 168 L252 202 L186 202Z" fill="#f2b28c"/><path d="M180 202 Q220 188 260 202 L266 218 L186 218Z" fill="#e8b36a"/><path d="M244 202 L258 202 L254 228 L242 228Z" fill="#c98b3d"/></g><path d="M78 0 L262 0 L248 34 L92 34Z" fill="#ffb3d4"/></svg>';
  var s=document.createElement('section');s.className='bb-pov';s.dataset.step='0';s.setAttribute('aria-label','Parcours première personne Bella Bay Academy');
  s.innerHTML='<img class="bb-pov-scene" alt=""><div class="bb-pov-shade"></div><div class="bb-pov-doors" aria-hidden="true"><div class="bb-pov-door l"></div><div class="bb-pov-door r"></div></div>'+
- '<div class="bb-pov-pinky"><img alt="Panthère Pinky exacte, derrière l’autre extrémité du comptoir d’accueil"><span>🐆 Pinky · Sécurité 24/24</span></div>'+
+ '<div class="bb-pov-pinky"><img alt="Panthère Pinky exacte, coin arrière du bureau d’accueil, sécurité seulement en cas de besoin, ne répond pas aux clientes"><span>🐆 Pinky · Sécurité 24/24</span></div>'+
  '<div class="bb-pov-body" aria-hidden="true"><div class="bb-pov-legs">'+legs+'</div><div class="bb-pov-arm l">'+arm+'</div><div class="bb-pov-arm r">'+arm+'</div></div>'+
  '<div class="bb-pov-top"><div class="bb-pov-eye">👀👋🦵 Tu es Bella</div><button class="bb-pov-skip" type="button">Passer ↓</button></div>'+
  '<nav class="bb-pov-dots" aria-label="Étapes du parcours">'+['Devant','Portes','Accueil','Classe','Cafétéria'].map(function(x,i){return '<button type="button" data-go="'+i+'">'+x+'</button>'}).join('')+'</nav>'+
