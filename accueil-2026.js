@@ -74,3 +74,23 @@ if(l)l.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smoo
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',mount);}else{mount();}
 })();
+
+/* Ajustements Bella 2026-12-19 : moins élargi, plus de couleur, filtres, catégories en bas. */
+(function(){
+function enhance(){
+var root=document.getElementById('bb-accueil-2026');if(!root||root.dataset.bbEnhanced)return;root.dataset.bbEnhanced='1';
+var st=document.createElement('style');st.textContent='.bb26-wrap{max-width:1080px}.bb26-hero{gap:40px;padding:48px 0 42px}.bb26-title{font-size:clamp(36px,5vw,64px)}#bb-accueil-2026{background:linear-gradient(180deg,#f2d3cd,#f9e7e2 55%,#fff)}.bb26-card{border-top:4px solid #b76e79;background:#fff8f6}.bb26-card:nth-child(3n){border-top-color:#c6a15b}.bb26-card:nth-child(4n){border-top-color:#8e3b52}.bb26-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px;font-family:Arial,sans-serif}.bb26-filters button{background:#fff;border:1px solid #c6a15b;border-radius:2px;padding:10px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:#191114}.bb26-filters button.on{background:linear-gradient(135deg,#e7c98a,#c6a15b);font-weight:700}.bb26-card.hide{display:none}';document.head.appendChild(st);
+var eye=root.querySelector('.bb26-eyebrow');if(eye)eye.textContent='B.B · Bella Bay — Beauty Without Borders';
+var btns=root.querySelectorAll('.bb26-btn');if(btns[0])btns[0].textContent='Voir la boutique';if(btns[1])btns[1].textContent='Voir l’Academy';
+var cats=root.querySelector('#univers-bella-bay');var wrap=root.querySelector('.bb26-wrap');
+if(cats&&wrap){wrap.appendChild(cats);cats.style.paddingBottom='58px';}
+var map={Beauty:'beaute',Makeup:'beaute',Nails:'beaute',Spa:'beaute',Jewelry:'beaute',Hair:'cheveux',Extensions:'cheveux',Baby:'famille','BB Kids':'famille',Academy:'formation',Campus:'formation','Bella AI':'innovation',Pinky:'innovation'};
+var cards=root.querySelectorAll('.bb26-card');
+cards.forEach(function(c){var s=c.querySelector('span');c.dataset.cat=(s&&map[s.textContent.trim()])||'beaute';});
+var grid=root.querySelector('.bb26-grid');if(!grid)return;
+var bar=document.createElement('div');bar.className='bb26-filters';bar.setAttribute('aria-label','Filtrer les catégories Bella Bay');
+[['tous','Tous'],['beaute','Beauté'],['cheveux','Cheveux'],['famille','Famille'],['formation','Formation'],['innovation','Innovation']].forEach(function(f,i){var b=document.createElement('button');b.type='button';b.textContent=f[1];if(i===0)b.className='on';b.addEventListener('click',function(){bar.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');cards.forEach(function(c){c.classList.toggle('hide',f[0]!=='tous'&&c.dataset.cat!==f[0]);});});bar.appendChild(b);});
+grid.parentNode.insertBefore(bar,grid);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
+})();
