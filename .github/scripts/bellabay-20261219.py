@@ -3,10 +3,10 @@ import re
 p='index.html'
 s=open(p,encoding='utf-8').read()
 def counts(x):
-    return {'href':x.count('href='),'paypal':x.lower().count('paypal'),'academy':x.count('academy.html'),'campus':x.lower().count('campus'),'produits258':x.count('258 produits')}
+    return {'href':x.count('href='),'paypal':x.lower().count('paypal'),'academ':x.lower().count('academ'),'campus':x.lower().count('campus'),'produits258':x.count('258 produits')}
+s=re.sub(r'<!--BB-DESIGN-LUXE-1553-->.*?<!--/BB-DESIGN-LUXE-1553-->','',s,flags=re.S)
 avant=counts(s)
 print('AVANT',avant,'taille',len(s))
-s=re.sub(r'<!--BB-DESIGN-LUXE-1553-->.*?<!--/BB-DESIGN-LUXE-1553-->','',s,flags=re.S)
 for a,b in [('LIVRAISON RAPIDE','LIVRAISON SUIVIE'),('Livraison rapide','Livraison suivie')]:
     print('TEXTE',a,s.count(a))
     s=s.replace(a,b)
