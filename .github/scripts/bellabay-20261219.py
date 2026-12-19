@@ -4,7 +4,7 @@ img='images/academy-hero-20261219.png'
 shutil.copyfile(IMG_SRC,img)
 try:
     from PIL import Image
-    im=Image.open(IMG_SRC).convert('RGB')
+    im=Image.open(IMG_SRC).convert('RGB');im=im.crop((int(im.width*.07),int(im.height*.19),int(im.width*.93),int(im.height*.60)))
     if im.width>1200: im=im.resize((1200,int(im.height*1200/im.width)))
     im.save('images/academy-hero-20261219.webp','WEBP',quality=82,method=6)
     img='images/academy-hero-20261219.webp'
@@ -12,7 +12,7 @@ try:
 except Exception as e:
     print('IMAGE png (webp indisponible)',e,os.path.getsize(img))
 CSS=r'''
-<style id="bb-20261219-css">
+<style id="bb-20261219c-css">
 .bb-hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 8px}
 .bb-gold-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 24px;border:2px solid #c9a227;border-radius:999px;background:linear-gradient(135deg,#fff8df,#f3d97b 55%,#c9a227);color:#241a05!important;font-weight:800;text-decoration:none;box-shadow:0 0 0 3px rgba(201,162,39,.18),0 10px 28px rgba(0,0,0,.18)}
 .bb-gold-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -29,11 +29,11 @@ CSS=r'''
 .bb-gate input{width:min(100%,420px);min-height:50px;padding:12px;border-radius:12px;border:2px solid #c9a227;font-size:1rem}
 .bb-gate button{margin:10px 8px 0 0}
 body:not(.bb-etudiant) #modules,body:not(.bb-etudiant) #examens{display:none!important}
-@media(max-width:640px){.bb-hero-actions{flex-direction:column}.bb-gold-btn{width:100%}.bb-academy-futur{margin:28px 14px;padding:20px}}
+.hero p,.hero-content p{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.55)}@media(max-width:640px){.bb-hero-actions{flex-direction:column}.bb-gold-btn{width:100%}.bb-academy-futur{margin:28px 14px;padding:20px}}
 </style>
 '''
 HOME_JS=r'''
-<script id="bb-20261219b-js">
+<script id="bb-20261219c-js">
 (function(){
  var first=false;try{first=!localStorage.getItem('bb-accueil-vu-20261219');if(first)localStorage.setItem('bb-accueil-vu-20261219','1')}catch(e){}
  function hideFirstPopup(){
@@ -48,7 +48,7 @@ HOME_JS=r'''
  hideFirstPopup();var tries=0;var iv=setInterval(function(){hideFirstPopup();if(++tries>20)clearInterval(iv)},500);
  function enhance(){var old=document.getElementById('bb-accueil-2026');if(old)old.remove();document.querySelectorAll('a').forEach(function(x){if(/Concours 250/.test(x.textContent||''))x.textContent='🎁 Concours des Fêtes — détails à confirmer'});document.querySelectorAll('[data-bb-buyable="0"]').forEach(function(c){if(/Ajouter au panier|Acheter maintenant/.test(c.textContent||'')){c.dataset.bbBuyable='1';c.querySelectorAll('.bb-badge').forEach(function(b){if(/À découvrir/.test(b.textContent))b.remove()})}});
   if(!document.getElementById('bb-compteurs-note')){
-   var all=[].slice.call(document.querySelectorAll('button,a')).find(function(x){return /Toutes les catégories|Toutes nos catégories|Parcourir par catégorie/.test(x.textContent||'')});
+   var all=[].slice.call(document.querySelectorAll('button,a,h2,h3')).find(function(x){return /Toutes les catégories|Toutes nos catégories|Parcourir par catégorie/.test(x.textContent||'')});
    if(all&&all.parentElement){var n=document.createElement('p');n.id='bb-compteurs-note';n.className='bb-note';n.textContent='Compteurs alignés : le total du catalogue reste affiché, et les catégories peuvent se chevaucher (un même produit peut appartenir à plusieurs catégories).';all.parentElement.insertAdjacentElement('afterend',n)}
   }
   var buy=[].slice.call(document.querySelectorAll('button,a')).filter(function(x){return /Ajouter au panier|Acheter maintenant/.test(x.textContent||'')});
@@ -92,7 +92,7 @@ def lazy(s):
 s=open('index.html',encoding='utf-8').read()
 before={k:len(re.findall(k,s,re.I)) for k in ['GTM-','paypal','Ajouter au panier']}
 print('INDEX avant',len(s),before)
-if 'bb-20261219-css' not in s: s=s.replace('</head>',CSS+'</head>',1)
+if 'bb-20261219c-css' not in s: s=s.replace('</head>',CSS+'</head>',1)
 m=re.search(r'<section class="hero"[^>]*>.*?</section>',s,re.S)
 assert m,'hero introuvable'
 hero=m.group(0);print('HERO avant',clean(hero))
@@ -122,7 +122,7 @@ s=re.sub(r'(<meta property="og:image" content=")[^"]*(")',r'\g<1>https://bellaba
 if 'rel="preload" as="image" href="'+img+'"' not in s:
     s=s.replace('</head>','<link rel="preload" as="image" href="'+img+'">\n</head>',1)
 s=lazy(s)
-s=re.sub(r'<script id="bb-20261219-js">.*?</script>','',s,flags=re.S);s=s if 'bb-20261219b-js' in s else s.replace('</body>',HOME_JS+'</body>',1)
+s=re.sub(r'<script id="bb-20261219b-js">.*?</script>','',s,flags=re.S);s=s if 'bb-20261219c-js' in s else s.replace('</body>',HOME_JS+'</body>',1)
 after={k:len(re.findall(k,s,re.I)) for k in ['GTM-','paypal','Ajouter au panier']}
 print('INDEX apres',len(s),after)
 assert before['GTM-']==after['GTM-'] and before['paypal']==after['paypal'] and after['Ajouter au panier']>=before['Ajouter au panier'],'GTM/PayPal/produits modifiés'
@@ -134,7 +134,7 @@ print('ACADEMY avant',len(a),{k:len(re.findall(k,a,re.I)) for k in ['BB-GAME','b
 print('JEU contexte',[clean(a[max(0,m.start()-500):m.start()+900]) for m in list(re.finditer('BB-GAME',a))[:3]]);a=re.sub(r'<script\b[^>]*>(?:(?!</script>).)*?(?:BB-GAME|bb-game-)(?:(?!</script>).)*?</script>','',a,flags=re.S|re.I);a=re.sub(r'<style\b[^>]*>(?:(?!</style>).)*?bb-game-(?:(?!</style>).)*?</style>','',a,flags=re.S|re.I);a=re.sub(r'<!--[^>]*BB-GAME[^>]*-->','',a);n=1
 print('bloc jeu retiré',n)
 a=re.sub(r'<script[^>]+src="[^"]*bella-pov-academy\.js[^"]*"[^>]*></script>','',a,flags=re.I)
-if 'bb-20261219-css' not in a: a=a.replace('</head>',CSS+'</head>',1)
+if 'bb-20261219c-css' not in a: a=a.replace('</head>',CSS+'</head>',1)
 section='''<section class="bb-academy-futur" id="classe-privee" aria-labelledby="bb-classe-titre"><div class="bb-academy-grid"><div><p>✦ Bella Bay Academy</p><h2 id="bb-classe-titre">Un avatar humain, une vraie classe</h2><p>Style futuriste, présence réaliste et accompagnement humain : ici, on apprend un métier, on pratique et on est évaluée sérieusement.</p><ul><li>Contenu de classe réservé aux étudiantes inscrites</li><li>Examens privés, avec vérification par Bella Bay</li><li>Accès par code étudiant personnel</li><li>Invitées : présentation, formations et inscription seulement — pas d’accès à la classe</li></ul></div><figure><img src="'''+img+'''" alt="Avatar humain réaliste de Bella Bay Academy" loading="lazy" decoding="async"></figure></div><div class="bb-gate"><h3>Entrée de la classe privée</h3><form id="bb-gate-form"><label for="bb-code-etudiant">Code étudiant</label><input id="bb-code-etudiant" name="code-etudiant" autocomplete="off" inputmode="text" placeholder="Code reçu de Bella Bay" required><br><button class="bb-gold-btn" type="submit">Entrer dans la classe</button><a class="bb-gold-btn" href="#inscription">Je suis invitée : m’inscrire</a><p id="bb-gate-msg" role="status">Sans code étudiant, les modules et les examens restent fermés.</p></form></div></section>'''
 if 'bb-academy-futur' not in a:
     if '<section id="formations"' in a: a=a.replace('<section id="formations"',section+'<section id="formations"',1)
