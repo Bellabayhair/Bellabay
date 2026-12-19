@@ -110,3 +110,6 @@
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+/* Bella Bay coordonné — charge l'accueil technologique sur la page d'accueil */
+(function(){var p=(location.pathname.split('/').pop()||'index.html').toLowerCase();if(p===''||p==='index.html'){var s=document.createElement('script');s.src='bella-coordonne.js?v=coord-2004';s.defer=true;document.head.appendChild(s);}})();
