@@ -31,7 +31,7 @@ CSS = """<style>
 .bb-off-form button{min-height:48px;border:0;border-radius:14px;padding:0 20px;background:linear-gradient(90deg,#ff5ca8,#8b5cf6);color:#fff;font-weight:900;cursor:pointer}
 .bb-off-note{font-size:.9rem;color:#dccfe8;line-height:1.55}
 .bb-off a:focus-visible,.bb-off input:focus-visible,.bb-off button:focus-visible{outline:3px solid #ffd7aa;outline-offset:3px}
-@media(max-width:640px){.bb-off-nav a{flex:1 1 42%;justify-content:center}.bb-off-form button{width:100%}}
+.bb-off,.bb-off p,.bb-off h2,.bb-off h3,.bb-off div,.bb-off article,.bb-off label{color:#fff8f1!important}.bb-off-eyebrow,.bb-off-card h3,.bb-off-legal a,.bb-off-form label{color:#ffd7aa!important}.bb-off-brand{color:#fff!important}.bb-off-phrase,.bb-off-phrase strong{color:#fff!important}.bb-off-sub,.bb-off-card p,.bb-off-legal,.bb-off-note{color:#f3eaf8!important}.bb-off-nav a,.bb-off-card a{color:#fff!important}.bb-off-price{color:#ffd7aa!important}@media(max-width:640px){.bb-off-nav a{flex:1 1 42%;justify-content:center}.bb-off-form button{width:100%}}
 @media(prefers-reduced-motion:reduce){.bb-off *{transition:none!important}}
 </style>"""
 
