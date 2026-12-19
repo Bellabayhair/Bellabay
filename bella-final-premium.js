@@ -208,3 +208,20 @@
    clearTimeout(timer);timer=setTimeout(corriger,350);
  }).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* Retrait demande Samira 2026-12-18 22:46 : image POV mains/pieds
+   retiree de l'Academy et de l'espace eleves. Contenu dessous conserve,
+   navigation du bas lisible. */
+(function(){
+ var page=(location.pathname.split('/').pop()||'').toLowerCase();
+ if(page!=='academie.html'&&page!=='espace-etudiant.html')return;
+ var css=document.createElement('style');css.id='bb-retrait-pov';
+ css.textContent='.bb-pov{display:none!important}'+
+  'nav.bb-espaces,nav.bottomnav{background:rgba(255,240,247,.98)!important;border:2px solid #c9a45c!important;opacity:1!important}'+
+  'nav.bb-espaces a,nav.bottomnav a,nav.bb-espaces a *,nav.bottomnav a *{color:#4d1738!important;opacity:1!important;font-weight:900!important;text-shadow:none!important}'+
+  'nav.bb-espaces a.actif,nav.bottomnav a.actif{background:linear-gradient(90deg,#ff8fc0,#e8b36a)!important;color:#2b0a20!important}';
+ document.head.appendChild(css);
+ function retirer(){document.querySelectorAll('.bb-pov').forEach(function(el){el.remove();});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retirer);else retirer();
+ var essais=0,iv=setInterval(function(){retirer();if(++essais>40)clearInterval(iv);},300);
+})();
