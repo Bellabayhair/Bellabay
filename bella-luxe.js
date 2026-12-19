@@ -117,3 +117,19 @@
 
 
 /*BB-FOND-ROSE-POUDRE-BEBE*/(function(){var st=document.createElement('style');st.textContent='html,body{background:linear-gradient(180deg,#f8cdd9 0%,#fbdce6 45%,#f7c9d8 100%)!important}';document.head.appendChild(st);})();
+
+/* Retrait demande Samira 2026-12-18 22:19 : couche hero coordonnee
+   Bienvenue chez Bella Bay + boutons + MUET retiree de l'accueil.
+   Accueil actuel dessous intact, rien d'autre touche. */
+(function(){
+  var page=(location.pathname.split('/').pop()||'index.html').toLowerCase(); if(!page)page='index.html';
+  if(page!=='index.html')return;
+  var st=document.createElement('style');
+  st.textContent='.bb-coord,#bbAudioFloat{display:none!important}';
+  document.head.appendChild(st);
+  function retirer(){
+    document.querySelectorAll('.bb-coord,#bbAudioFloat').forEach(function(el){el.remove();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retirer);else retirer();
+  var essais=0,iv=setInterval(function(){retirer();if(++essais>40)clearInterval(iv);},300);
+})();
