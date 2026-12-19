@@ -654,3 +654,33 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   var c=0,iv=setInterval(function(){appliquer();if(++c>24)clearInterval(iv);},500);
  });
 })();
+
+/* Samira 2026-12-19 : Monde de jeu bourgogne encore visible — retrait complet
+   Academy/espace élèves, jeu uniquement campus. Academy star préférée verrouillée. */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  var st=document.createElement('style');st.id='bb-retrait-monde-jeu';
+  st.textContent='.bb-game,.bb-game-panel,.bb-game-bg,.bb-game-scene,#bb-academy-v2{display:none!important}';
+  document.head.appendChild(st);
+  function retirer(){
+   document.querySelectorAll('.bb-game,#bb-academy-v2').forEach(function(e){e.remove();});
+   document.querySelectorAll('section,div').forEach(function(e){
+    if(e.id==='bb-star17'||e.id==='bb-programme-academy'||e.id==='bb-royaume-reine')return;
+    var t=(e.textContent||'');
+    if(/MONDE DE JEU/i.test(t)&&t.length<4000)e.remove();
+   });
+   var star=document.getElementById('bb-star17');
+   if(star&&document.body.firstElementChild!==star)document.body.insertBefore(star,document.body.firstChild);
+  }
+  retirer();
+  var c=0,iv=setInterval(function(){retirer();if(++c>120)clearInterval(iv);},500);
+  if(window.MutationObserver){
+   var mo=new MutationObserver(function(){retirer();});
+   mo.observe(document.body,{childList:true});
+   setTimeout(function(){mo.disconnect();},60000);
+  }
+ });
+})();
