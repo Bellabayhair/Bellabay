@@ -28,7 +28,7 @@ section.hero .hero-stats>*{border:0!important;padding:0!important;text-align:cen
 section.hero .bb-hero-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important;margin:30px auto 10px!important}
 section.hero .bb-gold-btn,section.hero a[href*="campus"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:54px!important;padding:15px 28px!important;border-radius:2px!important;background:linear-gradient(180deg,#e3c47c,#c9a24b)!important;color:#241407!important;border:1px solid #a97f2f!important;box-shadow:none!important;font-weight:700!important;font-size:.82rem!important;letter-spacing:.14em!important;text-transform:uppercase!important;text-decoration:none!important}
 section.hero a[href*="campus"]{background:#fffaf5!important;color:#6d4c14!important;border:1px solid #b08a3e!important;margin:0!important}
-section.hero a[href*="academie"]{display:none!important}
+section.hero a[href*="academie"]:not(.bb-gold-btn){display:none!important}
 section.hero *:has(>a[href*="academie"]),section.hero *:has(>*>a[href*="academie"]),section.hero *:has(>a[href*="campus"]),section.hero *:has(>*>a[href*="campus"]){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
 section.hero figure:empty{display:none!important}
 section.hero .bb-academy-large{display:block!important;width:min(980px,100%)!important;max-width:980px!important;height:auto!important;aspect-ratio:16/10!important;object-fit:cover!important;object-position:center!important;border-radius:2px!important;border:1px solid #c9a24b!important;margin:34px auto 0!important;box-shadow:0 18px 44px rgba(52,31,42,.16)!important}
