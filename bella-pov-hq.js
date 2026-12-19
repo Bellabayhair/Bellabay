@@ -6,7 +6,7 @@
  var labels=['Academy','Portes','Accueil','Classe','Cafétéria'];
  var css=document.createElement('style');css.id='bb-pov-hq-style';css.textContent=`
  .bb-pov{background:#ffdce9!important}
- .bb-pov-scene{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;filter:saturate(1.08) brightness(1.04) contrast(1.02)!important}
+ .bb-pov-scene{inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;background:#ffdce9!important;filter:saturate(1.05) brightness(1.02) contrast(1.02)!important}
  .bb-pov-shade{background:linear-gradient(180deg,rgba(255,220,233,.18),transparent 28%,transparent 72%,rgba(255,183,213,.30))!important}
  .bb-pov-body{display:none!important} /* mains/jambes haute qualité intégrées aux scènes */
  .bb-pov-top{top:calc(10px + env(safe-area-inset-top))!important;left:10px!important;right:10px!important}
@@ -67,7 +67,7 @@
   function apply(){
     var step=Math.max(0,Math.min(4,+pov.dataset.step||0));
     var img=pov.querySelector('.bb-pov-scene');
-    if(img&&img.dataset.hqStep!=String(step)){
+    if(img&&(img.dataset.hqStep!=String(step)||img.src!==scenes[step])){
       img.dataset.hqStep=String(step);img.src=scenes[step];
       img.alt=labels[step]+' — vue première personne haute qualité, mains et jambes de Bella visibles';
       img.style.objectPosition=step===1?'center 42%':'center';
@@ -75,7 +75,7 @@
     var title=pov.querySelector('.bb-pov-t');if(title)title.textContent=labels[step];
     var eye=pov.querySelector('.bb-pov-eye');if(eye)eye.textContent='👑 Bella';
   }
-  new MutationObserver(apply).observe(pov,{attributes:true,attributeFilter:['data-step']});
+  new MutationObserver(apply).observe(pov,{attributes:true,attributeFilter:['data-step','src'],subtree:true});
   apply();setTimeout(apply,250);setTimeout(apply,900);
   return true;
  }
