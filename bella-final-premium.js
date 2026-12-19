@@ -63,3 +63,13 @@
  var fab=document.createElement('a');fab.className='bb-cat-fab';fab.href='#bb-final-premium';fab.textContent='✦ Catégories';fab.setAttribute('aria-label','Voir toutes les catégories Bella Bay');document.body.appendChild(fab);
 })();
 
+
+/* Clientes et eleves : image entiere contain + tableau flottant, aucun crop. */
+(function(){var page=(location.pathname.split('/').pop()||'').toLowerCase();if(page!=='espace-client.html'&&page!=='espace-etudiant.html')return;if(document.getElementById('bb-tableau-client'))return;
+var imgs=[].slice.call(document.images).filter(function(im){return (im.naturalWidth||im.width)>500});var img=imgs[0];if(!img)return;
+img.style.objectFit='contain';img.style.width='100%';img.style.height='auto';img.style.maxHeight='72svh';img.style.background='#fff0f7';
+var wrap=img.parentElement;if(getComputedStyle(wrap).position==='static')wrap.style.position='relative';
+var board=document.createElement('nav');board.id='bb-tableau-client';board.setAttribute('aria-label','Tableau Bella Bay');
+board.style.cssText='position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:10px;border-radius:20px;background:rgba(255,250,253,.94);border:1px solid #ffc7e2;box-shadow:0 14px 36px rgba(87,27,66,.22);font-family:Montserrat,Arial,sans-serif;z-index:5';
+board.innerHTML=[['👑 Profil','#'],['🎓 Formations','academie.html'],['🏫 Visite virtuelle de l’école','campus.html'],['🛍️ Panier','boutique-client-eleve.html'],['💬 Bella IA','#']].map(function(x){return '<a href="'+x[1]+'" style="padding:9px 12px;border-radius:999px;background:#fff;border:1px solid #ef6fae;color:#7a2458;font-weight:900;font-size:13px;text-decoration:none">'+x[0]+'</a>'}).join('');
+wrap.appendChild(board);})();

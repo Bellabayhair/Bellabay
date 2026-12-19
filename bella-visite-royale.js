@@ -13,26 +13,26 @@
   ['🪞 À côté','Miroir sans miroir. Maquillage holographique dans l’air.','miroir','Aller en classe'],
   ['💎 Classe','Bella donne le cours. Assieds-toi avec tes amies.','classe','Aller à la cafétéria'],
   ['🌸 Cafétéria','Assieds-toi. Commande en démo, aucun paiement.','cafeteria','Mon monde privé'],
-  ['✨ Suivi privé','Études, progression, vie sociale et privée.','prive','Recommencer']
+  ['✨ Suivi privé','Études, progression, vie sociale et privée.','prive','Commencer']
  ];
  var css=document.createElement('style');css.textContent=`
  #bb-visite-royale{position:relative;z-index:8;margin:0 auto 18px;max-width:1180px;padding:12px;background:linear-gradient(180deg,#fff5fa,#ffd9ea);color:#571b42;font-family:Montserrat,Arial,sans-serif}
- .bb-vr-stage{position:relative;height:min(82svh,760px);min-height:560px;overflow:hidden;border-radius:34px;border:1px solid #e8b36a;box-shadow:0 28px 80px rgba(190,80,135,.35);background:#ffe4f1;touch-action:pan-y}
- .bb-vr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.12);transition:object-position .18s ease,transform .6s ease;user-select:none;-webkit-user-drag:none}
- .bb-vr-stage.seated .bb-vr-img{transform:scale(1.18) translateY(3%)}
- .bb-vr-shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(87,27,66,.72))}
+ .bb-vr-stage{position:relative;height:auto;min-height:0;overflow:hidden;border-radius:34px;border:1px solid #e8b36a;box-shadow:0 28px 80px rgba(190,80,135,.35);background:#ffe4f1;touch-action:pan-y}
+ .bb-vr-img{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:50% 50%;background:linear-gradient(180deg,#fff5fa,#ffd9ea);animation:bbBellaFloat 5s ease-in-out infinite;transition:opacity .5s ease;user-select:none;-webkit-user-drag:none}
+ .bb-vr-stage.seated .bb-vr-img{animation:none}@keyframes bbBellaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.bb-vr-img{animation:none}}
+ .bb-vr-shade{display:none}
  .bb-vr-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
  .bb-vr-badge,.bb-vr-progress{background:rgba(255,250,253,.92);border:1px solid #ffc7e2;border-radius:999px;padding:9px 13px;font-weight:1000;color:#7a2458;box-shadow:0 10px 28px rgba(87,27,66,.18)}
  .bb-vr-pinky{position:absolute;right:16px;bottom:168px;width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid #f4c27d;box-shadow:0 16px 38px rgba(87,27,66,.35);display:none}
- .bb-vr-panel{position:absolute;left:14px;right:14px;bottom:14px;padding:16px;border-radius:26px;background:rgba(255,250,253,.94);border:1px solid #ffc7e2;box-shadow:0 18px 48px rgba(87,27,66,.25)}
- .bb-vr-panel h2{font-family:Georgia,serif;font-size:clamp(30px,7vw,52px);line-height:1;margin:0 0 6px;color:#7a2458}.bb-vr-panel p{margin:0 0 12px;color:#6d3554;font-size:16px;line-height:1.45}
+ .bb-vr-panel{position:relative;margin:10px;padding:12px 14px;border-radius:26px;background:rgba(255,250,253,.94);border:1px solid #ffc7e2;box-shadow:0 18px 48px rgba(87,27,66,.25)}
+ .bb-vr-panel h2{font-family:Georgia,serif;font-size:clamp(20px,5vw,28px);line-height:1;margin:0 0 6px;color:#7a2458}.bb-vr-panel p{margin:0 0 12px;color:#6d3554;font-size:16px;line-height:1.45}
  .bb-vr-actions{display:flex;flex-wrap:wrap;gap:9px}.bb-vr-actions button,.bb-vr-actions a{min-height:50px;padding:12px 16px;border-radius:999px;border:1px solid #ef6fae;background:#fff;color:#7a2458;font:1000 15px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer}
  .bb-vr-actions .main{background:linear-gradient(90deg,#ff8fc4,#f4c27d);border-color:#e8b36a;color:#571b42}
  .bb-vr-menu{display:none;flex-wrap:wrap;gap:8px;margin:0 0 12px}.bb-vr-menu.show{display:flex}.bb-vr-status{font-weight:900;color:#7a2458;margin-top:10px}
- @media(max-width:640px){#bb-visite-royale{padding:8px}.bb-vr-stage{min-height:600px;height:86svh;border-radius:28px}.bb-vr-pinky{bottom:196px;width:76px;height:76px}}
+ @media(max-width:640px){#bb-visite-royale{padding:6px}.bb-vr-stage{border-radius:22px}.bb-vr-img{aspect-ratio:16/9}.bb-vr-pinky{bottom:150px;width:64px;height:64px}.bb-vr-badge,.bb-vr-progress{font-size:12px;padding:6px 9px}}
  `;document.head.appendChild(css);
  var sec=document.createElement('section');sec.id='bb-visite-royale';sec.setAttribute('aria-label','Visite guidée royale Bella Bay 2035');
- sec.innerHTML='<div class="bb-vr-stage"><img class="bb-vr-img" alt=""><div class="bb-vr-shade"></div><div class="bb-vr-top"><div class="bb-vr-badge">👑 Bella · Royal Dubaï 2035</div><div class="bb-vr-progress"></div></div><img class="bb-vr-pinky" alt="Pinky panthère exacte, sécurité 24/24"><div class="bb-vr-panel"><h2></h2><p></p><div class="bb-vr-menu"></div><div class="bb-vr-actions"><button type="button" data-a="prev">← Retour</button><button type="button" data-a="sit">🪑 S’asseoir</button><button type="button" class="main" data-a="next"></button></div><div class="bb-vr-status" aria-live="polite">Glisse pour tourner la tête ← →</div></div></div>';
+ sec.innerHTML='<div class="bb-vr-stage"><img class="bb-vr-img" alt=""><div class="bb-vr-shade"></div><div class="bb-vr-top"><div class="bb-vr-badge">🏫 Visite virtuelle de l’école</div><div class="bb-vr-progress"></div></div><img class="bb-vr-pinky" alt="Pinky panthère exacte, sécurité 24/24"><div class="bb-vr-panel"><h2></h2><p></p><div class="bb-vr-menu"></div><div class="bb-vr-actions"><button type="button" data-a="prev">← Retour</button><button type="button" data-a="sit">🪑 S’asseoir</button><button type="button" class="main" data-a="next"></button></div><div class="bb-vr-status" aria-live="polite">Glisse pour tourner la tête ← →</div></div></div>';
  document.body.insertBefore(sec,document.body.firstChild);
  var i=0,seated=false,stage=sec.querySelector('.bb-vr-stage'),img=sec.querySelector('.bb-vr-img'),pinky=sec.querySelector('.pinky')||sec.querySelector('.bb-vr-pinky');
  function render(){
@@ -49,7 +49,7 @@
  }
  sec.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;var st=sec.querySelector('.bb-vr-status');
-  if(b.dataset.a==='next'){i=i===scenes.length-1?0:i+1;seated=false;render();}
+  if(b.dataset.a==='next'&&i<scenes.length-1){i++;seated=false;render();}
   if(b.dataset.a==='prev'){i=Math.max(0,i-1);seated=false;render();}
   if(b.dataset.a==='sit'){seated=!seated;stage.classList.toggle('seated',seated);st.textContent=seated?'Assise avec tes amies. Vue à hauteur de table.':'Debout. Tu peux te promener.';}
   if(b.hasAttribute('data-youtube'))st.textContent='Écran prêt : aucune vidéo YouTube Academy validée reliée pour l’instant. Aucun lien inventé.';
@@ -60,4 +60,7 @@
  window.addEventListener('pointerup',function(){down=false});
  stage.addEventListener('pointermove',function(e){if(!down)return;var d=Math.max(-42,Math.min(42,(e.clientX-startX)/4));img.style.objectPosition=(50-d)+'% 50%';});
  render();
+ var auto=setInterval(function(){if(i<scenes.length-1){i++;seated=false;render();}else{clearInterval(auto);sec.querySelector('.bb-vr-status').textContent='Tour terminé. À toi de commencer.';}},3600);
+ sec.addEventListener('pointerdown',function(){clearInterval(auto);},{once:true});
+ sec.querySelector('[data-a="next"]').addEventListener('click',function(){clearInterval(auto);if(i===scenes.length-1){var cible=document.getElementById('bb-final-premium')||document.querySelector('main')||sec.nextElementSibling;if(cible)cible.scrollIntoView({behavior:'smooth'});}});
 })();
