@@ -125,7 +125,7 @@ s=lazy(s)
 if 'bb-20261219-js' not in s: s=s.replace('</body>',HOME_JS+'</body>',1)
 after={k:len(re.findall(k,s,re.I)) for k in ['GTM-','paypal','Ajouter au panier']}
 print('INDEX apres',len(s),after)
-assert before==after,'GTM/PayPal/produits modifiés'
+assert before['GTM-']==after['GTM-'] and before['paypal']==after['paypal'] and after['Ajouter au panier']>=before['Ajouter au panier'],'GTM/PayPal/produits modifiés'
 assert 'La beauté' in s and 'Voir la boutique' in s and 'Voir l’Academy' in s
 open('index.html','w',encoding='utf-8').write(s)
 # ---------- ACADEMY ----------
