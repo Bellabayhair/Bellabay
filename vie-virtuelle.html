@@ -149,6 +149,7 @@ const ORDER=['academy','residences','pool','mer','gym','restaurant','boutique','
 const DESC={academy:'Cours de coiffure, esthétique, maquillage et examens démo, dans la grande Academy Bella Bay.',residences:'Ta chambre, tes suites et ta vie étudiante face à l’Academy.',pool:'Nage, bronzer et détente au bord de la piscine turquoise.',mer:'Promenade lente sur la plage, baignade et coucher de soleil.',gym:'Entraînement, basket et tenue de sport dans le centre sportif.',restaurant:'Commander, manger et discuter entre amies en tenue de soirée.',boutique:'Shopping Bella Bay en robe dorée. Ajouter au panier démo, aucun paiement réel.',spa:'Soin, relaxation et coin détente rose poudré.',beachclub:'Bar/club événements, musique et danse en tenue de soirée.',monunivers:'Ton avatar, tes tenues, ta progression et ta propre musique.'};
 let outfitCycle=[['Robe dorée','#d4af37'],['Tenue sport','#ff7a59'],['Bikini turquoise','#19c2c2'],['Robe de soirée','#8e1f4f'],['Pyjama lavande','#c9a7eb'],['Uniforme Academy','#2b2b3a']],outfitI=0;
 function actionDo(k,a){let b=document.getElementById('bella');click();
+ if(k=='boutique'&&(a=='Essayer tenue'||a=='Ajouter au panier')){if(window.bbBoutiqueChoice){window.bbBoutiqueChoice(a)}else{toast('Boutique — statut confirmé avant paiement')}return}
  if(a=='▶ Voir Bella'){location.href='bella-presentatrice.html';return}
  if(a=='Espace élèves'){toast('Espace élèves — Bella étudie en classe');b.classList.add('paused');return}
  if(a=='Formations'){toast('Formation — Bella suit son cours en classe');b.classList.add('paused');return}
@@ -193,8 +194,8 @@ function go(k,opts={}){let z=Z[k];if(!z)return 0;if(!opts.silent)click();
  document.body.classList.add('category-open');
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x===page));
  page.appendChild(b);b.classList.add('inpage');b.classList.remove('swim','dance');b.classList.toggle('walking',travel>0);b.classList.toggle('paused',travel===0);
- b.style.setProperty('--face',1);b.style.transitionDuration='0ms,0ms';b.style.left=travel?'27%':'54%';b.style.bottom='31%';
- requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transitionDuration=travel+'ms,'+travel+'ms';b.style.left='54%'}));
+ b.style.setProperty('--face',1);b.style.transitionDuration='0ms,0ms';b.style.left=travel?'27%':'54%';b.style.bottom='31%';let pimg=page.querySelector('.pageImg');if(pimg){pimg.style.transition='transform '+(travel||600)+'ms ease';pimg.style.transform='scale(1.14) translateX('+(travel?'4%':'-1.5%')+')'}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transitionDuration=travel+'ms,'+travel+'ms';b.style.left='54%';if(pimg)pimg.style.transform='scale(1.14) translateX(-1.5%)'}));
  cur={x:z.x,y:z.y};curZone=k;
  document.querySelectorAll('#grid button').forEach(x=>x.classList.toggle('active',x.dataset.k==k));
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.k==k));

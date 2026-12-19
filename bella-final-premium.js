@@ -48,3 +48,92 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser);else poser();
 })();
+
+/* Jeu campus : caméra suit Bella de face, portes qui s'ouvrent,
+   boutique = vêtements réellement affichés en boutique, statut honnête. */
+(function(){
+ var page=(location.pathname.split('/').pop()||'').toLowerCase();
+ if(page!=='campus.html'&&page!=='vie-virtuelle.html')return;
+ var css=document.createElement('style');css.textContent=`
+  #bella{transform:translateX(-50%) scaleX(var(--bb-dir,1))!important}
+  #bella img{object-position:top center!important}
+  .pageImg{will-change:transform}
+  .bb-door{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex}
+  .bb-door i{flex:1;background:linear-gradient(90deg,rgba(255,240,247,.92),rgba(249,215,229,.75));
+    border:2px solid #c9a45c;transition:transform 1s ease}
+  .bb-door.open i:first-child{transform:translateX(-102%)}
+  .bb-door.open i:last-child{transform:translateX(102%)}
+  #bb-boutique-choice{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    z-index:9998;max-width:560px;margin:0 auto;padding:16px;border-radius:24px;
+    background:rgba(255,240,247,.97);border:2px solid #c9a45c;color:#5b2144;
+    font-family:Montserrat,Arial,sans-serif;box-shadow:0 20px 55px rgba(122,36,88,.35)}
+  #bb-boutique-choice h3{margin:0 0 6px;font-size:18px}
+  #bb-boutique-choice p{margin:0 0 12px;font-size:13px;line-height:1.45}
+  .bb-bc-item{display:flex;align-items:center;gap:10px;padding:10px;margin:0 0 10px;
+    border:2px solid #c9a45c;border-radius:16px;background:#fff7fa}
+  .bb-bc-item b{flex:1;font-size:14px}
+  .bb-bc-item small{display:block;font-weight:600;color:#7a2458}
+  .bb-bc-item button{min-height:44px;padding:10px 12px;border-radius:999px;border:2px solid #c9a45c;
+    background:linear-gradient(135deg,#f7b8d2,#f3dfae);color:#4d1738;font-weight:900;cursor:pointer}
+  #bb-boutique-choice .bb-bc-close{width:100%;min-height:44px;border-radius:999px;
+    border:1px solid #c9a45c;background:#fff;color:#5b2144;font-weight:800;cursor:pointer}
+ `;
+ document.head.appendChild(css);
+ /* Face caméra : Bella se tourne dans le sens de sa marche */
+ var lastLeft=null;
+ setInterval(function(){
+   var b=document.getElementById('bella'); if(!b)return;
+   var left=parseFloat(b.style.left)||50;
+   if(lastLeft!==null&&Math.abs(left-lastLeft)>0.5)
+     b.style.setProperty('--bb-dir',left<lastLeft?-1:1);
+   lastLeft=left;
+ },250);
+ /* Portes : s'ouvrent quand Bella entre dans Academy / Résidences / Boutique */
+ var lastPage='';
+ setInterval(function(){
+   var active=document.querySelector('.page.active');
+   var id=active?active.id:'';
+   if(id&&id!==lastPage){
+     lastPage=id;
+     if(/academy|residences|boutique/.test(id)){
+       var door=document.createElement('div');door.className='bb-door';
+       door.innerHTML='<i></i><i></i>';active.appendChild(door);
+       requestAnimationFrame(function(){requestAnimationFrame(function(){door.classList.add('open')})});
+       setTimeout(function(){door.remove()},1300);
+     }
+   }
+ },300);
+ /* Boutique : seuls les vêtements affichés en boutique, statut honnête, aucune fausse vente */
+ var items=[
+  {nom:'Tablier logo BB',statut:'Non confirmé vendable — prix confirmé avant paiement',tenue:'Tablier logo BB'},
+  {nom:'Sac logo BB',statut:'Non confirmé vendable — prix confirmé avant paiement',tenue:'Sac logo BB'}
+ ];
+ window.bbBoutiqueChoice=function(mode){
+   var old=document.getElementById('bb-boutique-choice'); if(old)old.remove();
+   var panel=document.createElement('div');panel.id='bb-boutique-choice';
+   panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Boutique Bella Bay');
+   panel.innerHTML='<h3>🛍️ Boutique — se changer ou acheter</h3>'+
+    '<p>Les tenues du jeu sont un essayage virtuel. Voici les articles vestimentaires affichés en boutique, avec leur statut réel. Aucune vente sans confirmation écrite avant paiement.</p>'+
+    items.map(function(it,i){
+      return '<div class="bb-bc-item"><b>'+it.nom+'<small>'+it.statut+'</small></b>'+
+      '<button type="button" data-bc="changer" data-i="'+i+'">Se changer</button>'+
+      '<button type="button" data-bc="panier" data-i="'+i+'">Ajouter au panier</button></div>';
+    }).join('')+'<button type="button" class="bb-bc-close">Fermer</button>';
+   document.body.appendChild(panel);
+   panel.querySelector('.bb-bc-close').onclick=function(){panel.remove()};
+   panel.querySelectorAll('[data-bc]').forEach(function(btn){
+     btn.onclick=function(){
+       var it=items[parseInt(btn.dataset.i,10)];
+       if(btn.dataset.bc==='changer'){
+         var badge=document.getElementById('outfit');
+         if(badge)badge.textContent=it.tenue;
+         panel.querySelector('p').textContent='Bella essaie : '+it.nom+' (essayage virtuel, aucun achat).';
+       }else{
+         var n=parseInt(localStorage.getItem('bb-panier-demo')||'0',10)+1;
+         localStorage.setItem('bb-panier-demo',String(n));
+         panel.querySelector('p').textContent=it.nom+' ajouté au panier démo ('+n+'). Statut non confirmé : disponibilité, prix livré et retours confirmés par écrit avant tout paiement. Aucune vente conclue.';
+       }
+     };
+   });
+ };
+})();
