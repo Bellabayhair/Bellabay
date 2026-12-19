@@ -62,3 +62,5 @@
  document.querySelectorAll('a,button,div').forEach(function(el){var t=(el.textContent||'').trim();if(/^Panier\s*[·•-]?\s*\d+$/i.test(t))el.classList.add('bb-panier-integre')});
  var fab=document.createElement('a');fab.className='bb-cat-fab';fab.href='#bb-final-premium';fab.textContent='✦ Catégories';fab.setAttribute('aria-label','Voir toutes les catégories Bella Bay');document.body.appendChild(fab);
 })();
+
+/*BB-WOW-DESIGNER-LOADER*/(function(){if(document.querySelector('script[src*="bella-wow"]'))return;var s=document.createElement('script');s.src='bella-wow.js?v=wow-2041';s.defer=true;document.body.appendChild(s);})();
