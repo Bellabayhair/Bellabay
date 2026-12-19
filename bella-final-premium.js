@@ -779,3 +779,90 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   var c=0,iv=setInterval(function(){appliquer();if(++c>120)clearInterval(iv);},500);
  });
 })();
+
+/* Samira 2026-12-19 : logo BB sans fond noir, transparent exact, plus beau. */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  if(document.getElementById('bb-logo-transparent'))return;
+  var st=document.createElement('style');st.id='bb-logo-transparent';
+  st.textContent=
+  '#bb-star17 .logo{background:transparent!important;padding:0!important;box-shadow:none!important;filter:drop-shadow(0 14px 28px rgba(201,164,92,.55)) drop-shadow(0 4px 10px rgba(77,23,56,.35))}'+
+  '.vitrine::before{background-color:transparent!important;border:none!important;filter:drop-shadow(0 8px 16px rgba(201,164,92,.6))}';
+  document.head.appendChild(st);
+ });
+})();
+
+/* Samira 2026-12-19 09:22 : correction Academy — image complète dézoomée,
+   texte lisible, navigation du bas retirée partout, Academy extérieure
+   réaliste comme sur le campus. Structure verrouillée conservée. */
+(function(){
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  if(!document.getElementById('bb-correction-academy-0922')){
+   var st=document.createElement('style');st.id='bb-correction-academy-0922';
+   st.textContent=
+   'html,body{overflow-x:hidden!important;max-width:100%!important}body{padding-bottom:0!important}'+
+   'nav.bb-espaces,nav.bottomnav,.bb-espaces,.bottomnav{display:none!important;visibility:hidden!important}'+
+   '#bb-visite-royale,.bb-academy-main,.bb-pov,.bb-pov-panel{display:none!important}'+
+   '#bb-academy-exterieur{max-width:980px;margin:0 auto;padding:14px;background:linear-gradient(180deg,#ffeef6,#fff7fb)}'+
+   '#bb-academy-exterieur .cadre{border:3px solid #c9a45c;border-radius:28px;overflow:hidden;background:#fff7fb;box-shadow:0 18px 50px rgba(160,80,120,.22)}'+
+   '#bb-academy-exterieur img{width:100%;height:auto;max-height:none;display:block;object-fit:contain;object-position:center;background:#ffe9f3}'+
+   '#bb-academy-exterieur .texte{padding:16px 18px 18px;color:#4d1738;text-align:center}'+
+   '#bb-academy-exterieur h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,7vw,48px);line-height:1.08;color:#4d1738}'+
+   '#bb-academy-exterieur p{margin:8px auto 0;max-width:680px;font-size:16px;line-height:1.5;color:#5c2447}'+
+   '#bb-classes-adresse{width:100%;box-sizing:border-box}'+
+   '#bb-classes-adresse .cadre{width:100%;box-sizing:border-box}'+
+   '#bb-classes-adresse img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important}'+
+   '#bb-classes-adresse .texte{padding:16px 18px 6px;color:#4d1738;text-align:center}'+
+   '#bb-classes-adresse h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,7vw,48px);line-height:1.08;color:#4d1738}'+
+   '#bb-classes-adresse .texte p{margin:8px auto 10px;max-width:680px;font-size:16px;line-height:1.5;color:#5c2447}'+
+   '#bb-academy-futur .hero img.main{height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important}'+
+   '#bb-academy-futur .cap{position:static!important}'+
+   '#bb-academy-futur figure img{height:auto!important;object-fit:contain!important}';
+   document.head.appendChild(st);
+  }
+  var isAcademy=/academie|espace-etudiant/.test(location.pathname);
+  function appliquer(){
+   document.querySelectorAll('nav.bb-espaces,nav.bottomnav,.bb-espaces,.bottomnav').forEach(function(el){el.remove();});
+   if(!isAcademy)return;
+   document.querySelectorAll('#bb-visite-royale,.bb-academy-main,.bb-pov,.bb-pov-panel').forEach(function(el){el.remove();});
+   var star=document.getElementById('bb-star17');
+   var vit=document.querySelector('.vitrines');
+   var vitSec=vit?vit.closest('section'):null;
+   if(star&&window.__bbAcademyImg&&window.__bbAcademyImg.entree){
+    var ext=document.getElementById('bb-academy-exterieur');
+    if(!ext){
+     ext=document.createElement('section');ext.id='bb-academy-exterieur';
+     ext.innerHTML='<div class="cadre"><img alt="Bella Bay Academy vue de l’extérieur, entrée vitrée réaliste comme sur le campus"><div class="texte"><h2>Bella Bay Academy, de l’extérieur</h2><p>Comme sur le campus, à côté des résidences : une Academy de beauté réaliste, rose poudré, champagne et or rosé.</p></div></div>';
+     ext.querySelector('img').src=window.__bbAcademyImg.entree;
+    }
+    if(star.nextSibling!==ext)star.parentNode.insertBefore(ext,star.nextSibling);
+    if(vitSec&&ext.nextSibling!==vitSec)ext.parentNode.insertBefore(vitSec,ext.nextSibling);
+   }
+   var classes=document.getElementById('bb-classes-adresse');
+   if(classes){
+    var img=classes.querySelector('img');
+    if(img&&window.__bbAcademyImg&&window.__bbAcademyImg.classe&&img.dataset.bbComplete!=='1'){
+     img.src=window.__bbAcademyImg.classe;img.dataset.bbComplete='1';
+     img.alt='La beauté a son adresse — Bella donne le cours aux élèves dans la classe rose Bella Bay Academy, image complète';
+    }
+    if(!classes.querySelector('.texte')){
+     var t=document.createElement('div');t.className='texte';
+     t.innerHTML='<h2>La beauté a son adresse.</h2><p>Formations 884 h, manuels dès 69 $ CAD, classes virtuelles et attestation privée — depuis le Québec, pour le monde entier.</p>';
+     var cadre=classes.querySelector('.cadre');
+     if(cadre)cadre.insertBefore(t,cadre.firstChild);
+    }
+    var cap=classes.querySelector('figcaption');
+    if(cap)cap.textContent='Les classes Bella Bay Academy — image complète, dézoomée';
+   }
+   var futur=document.getElementById('bb-academy-futur');
+   if(futur){var hero=futur.querySelector('.hero');if(hero)hero.style.display='none';}
+  }
+  appliquer();
+  var n=0,iv=setInterval(function(){appliquer();if(++n>160)clearInterval(iv);},500);
+  new MutationObserver(function(){appliquer();}).observe(document.documentElement,{childList:true,subtree:true});
+ });
+})();
