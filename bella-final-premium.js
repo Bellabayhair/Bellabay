@@ -367,3 +367,80 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   render();
  });
 })();
+
+/* Samira 2026-12-19 (2e correction) : Academy on ne veut pas ça.
+   - Image jeu campus retirée de l'Academy / espace élèves (jeu = campus seulement).
+   - Fond bourgogne remplacé par rose poudré bébé.
+   - Bloc « espace élèves » retiré, fusionné dans le programme Academy.
+   - Photos réalistes Academy futur seulement. Panier unique discret. */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  var st=document.createElement('style');st.id='bb-academy-rose-fusion';
+  st.textContent=
+  'html,body{background:linear-gradient(180deg,#ffe9f3 0%,#ffd9e9 55%,#fbe7d3 100%)!important;color:#4d1738!important}'+
+  'header,nav{background:linear-gradient(120deg,#ffd9e9,#fff0f6 60%,#fbe7d3)!important;color:#4d1738!important}'+
+  'header a,nav a{color:#4d1738!important}'+
+  /* bloc espace élèves fusionné : présentation retirée, contenu gardé dans le DOM */
+  '#espace-eleves,.bb-dash{display:none!important}'+
+  'img.bb-campus-hero{display:none!important}'+
+  /* cartes bourgogne -> rose poudré bébé, texte prune lisible */
+  'body section,body article,body .card,body .bb-eleve-card{background:linear-gradient(165deg,#fff7fb,#ffe9f3 60%,#fbe7d3)!important;color:#4d1738!important;border:2px solid #c9a45c!important}'+
+  'body section h1,body section h2,body section h3,body section h4,body section p,body section li,body article h2,body article h3,body article p{color:#4d1738!important}'+
+  /* programme Academy fusionné */
+  '#bb-programme-academy{max-width:980px;margin:6px auto 14px;padding:0 14px}'+
+  '#bb-programme-academy .box{background:linear-gradient(165deg,#fff7fb,#ffe9f3 60%,#fbe7d3);border:3px solid #c9a45c;border-radius:28px;padding:18px;box-shadow:0 18px 50px rgba(160,80,120,.20);color:#4d1738}'+
+  '#bb-programme-academy h2{margin:0 0 6px;font-size:clamp(26px,6vw,40px)}'+
+  '#bb-programme-academy p{margin:0 0 14px;font-size:16px;line-height:1.45}'+
+  '#bb-programme-academy .liens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}'+
+  '#bb-programme-academy .liens a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px;border:2px solid #c9a45c;border-radius:999px;background:linear-gradient(90deg,#ffb3d4,#f4c27d);color:#2b0a20!important;font-weight:900;text-decoration:none;text-align:center}'+
+  '@media(max-width:640px){#bb-programme-academy .liens{grid-template-columns:repeat(2,1fr)}}'+
+  /* panier unique discret : anciens paniers masqués, vrai panier réduit */
+  '.bb-cart-fab,#bb-cart-open,.bb-cart-btn{display:none!important}'+
+  '#bb-panier-reel{padding:9px 14px!important;font-size:14px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}';
+  document.head.appendChild(st);
+
+  function fusionner(){
+   /* retirer image jeu campus + héros monde de jeu injectés par d'autres couches */
+   document.querySelectorAll('img.bb-campus-hero').forEach(function(e){e.remove();});
+   document.querySelectorAll('img').forEach(function(im){
+    var a=(im.alt||'')+' '+(im.className||'');
+    if(/campus bella bay|monde de jeu/i.test(a)&&!im.closest('#bb-academy-futur'))im.remove();
+   });
+   document.querySelectorAll('section,div').forEach(function(e){
+    if(e.id==='bb-academy-futur'||e.id==='bb-programme-academy')return;
+    var t=(e.textContent||'');
+    if(/MONDE DE JEU/.test(t)&&t.length<900)e.style.display='none';
+   });
+   /* programme Academy fusionné, une seule fois, juste après les photos futur */
+   if(!document.getElementById('bb-programme-academy')){
+    var s=document.createElement('section');s.id='bb-programme-academy';
+    s.innerHTML='<div class="box"><h2>Programme Academy</h2>'+
+     '<p>884 h · 32 cours · 21 modules. Formations, modules, manuels, trousse, examens et inscription — tout est ici, dans le programme Academy. Diplôme privé Bella Bay Academy.</p>'+
+     '<div class="liens">'+
+     '<a href="academie.html#formations">Formations</a>'+
+     '<a href="academie.html#modules">Mes 21 modules</a>'+
+     '<a href="academie.html#manuels">Mes manuels</a>'+
+     '<a href="academie.html#trousse">Trousse</a>'+
+     '<a href="academie.html#examens">Examens</a>'+
+     '<a href="academie.html#inscription">Inscription</a>'+
+     '</div></div>';
+    var futur=document.getElementById('bb-academy-futur');
+    if(futur&&futur.parentNode)futur.parentNode.insertBefore(s,futur.nextSibling);
+    else document.body.insertBefore(s,document.body.firstChild);
+   }
+   /* photos futur en premier, avant tout le reste */
+   var f=document.getElementById('bb-academy-futur');
+   if(f&&document.body.firstElementChild!==f)document.body.insertBefore(f,document.body.firstChild);
+  }
+  fusionner();
+  var n=0,iv=setInterval(function(){fusionner();if(++n>24)clearInterval(iv);},500);
+  if(window.MutationObserver){
+   var mo=new MutationObserver(function(){fusionner();});
+   mo.observe(document.body,{childList:true});
+   setTimeout(function(){mo.disconnect();},15000);
+  }
+ });
+})();
