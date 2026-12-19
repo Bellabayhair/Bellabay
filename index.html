@@ -1393,7 +1393,7 @@ body:not(.bb-etudiant) #modules,body:not(.bb-etudiant) #examens{display:none!imp
             <p style="margin-top:14px;font-size:13px;color:#5b2333;"><strong>Livraison rapide</strong> partout au Canada et dans le monde — coffrets, maquillage, shampooing et accessoires prêts à partir.</p>
             <a class="bb-scroll-cue" href="#boutique" data-i18n="hero.scroll" aria-label="Défiler vers la boutique">Défiler</a>
         </div>
-    <figure><img class="bb-hero-img" src="images/academy-hero-20261219.webp" alt="Bella Bay Academy — image fournie pour le héros d’accueil" fetchpriority="high" decoding="async"></figure></section>
+    <figure><img class="bb-hero-img" fetchpriority="high" decoding="async" class="bb-hero-img" src="images/academy-hero-20261219.webp" alt="Bella Bay Academy — image fournie pour le héros d’accueil" fetchpriority="high" decoding="async"></figure></section>
 
 <section aria-label="Bella Bay Academy" style="background:linear-gradient(160deg,#14100f 0%,#33202a 60%,#4a2436 100%);color:#fdf6f8;padding:44px 18px;text-align:center;">
   <p style="letter-spacing:3px;text-transform:uppercase;color:#c9a45c;font-weight:700;font-size:11.5px;margin:0 0 10px;">🎓 Bella Bay Academy · Québec, Canada</p>
@@ -10617,7 +10617,9 @@ function bbV5Collection(slug){
 <script src="bella-pinky-securite.js?v=5"></script>
 <script src="bella-panier-partage.js" defer></script>
 
-<script id="bb-20261219-js">
+
+
+<script id="bb-20261219b-js">
 (function(){
  var first=false;try{first=!localStorage.getItem('bb-accueil-vu-20261219');if(first)localStorage.setItem('bb-accueil-vu-20261219','1')}catch(e){}
  function hideFirstPopup(){
@@ -10630,9 +10632,9 @@ function bbV5Collection(slug){
   });
  }
  hideFirstPopup();var tries=0;var iv=setInterval(function(){hideFirstPopup();if(++tries>20)clearInterval(iv)},500);
- function enhance(){
+ function enhance(){var old=document.getElementById('bb-accueil-2026');if(old)old.remove();document.querySelectorAll('a').forEach(function(x){if(/Concours 250/.test(x.textContent||''))x.textContent='🎁 Concours des Fêtes — détails à confirmer'});document.querySelectorAll('[data-bb-buyable="0"]').forEach(function(c){if(/Ajouter au panier|Acheter maintenant/.test(c.textContent||'')){c.dataset.bbBuyable='1';c.querySelectorAll('.bb-badge').forEach(function(b){if(/À découvrir/.test(b.textContent))b.remove()})}});
   if(!document.getElementById('bb-compteurs-note')){
-   var all=[].slice.call(document.querySelectorAll('button,a')).find(function(x){return /Toutes les catégories/.test(x.textContent||'')});
+   var all=[].slice.call(document.querySelectorAll('button,a')).find(function(x){return /Toutes les catégories|Toutes nos catégories|Parcourir par catégorie/.test(x.textContent||'')});
    if(all&&all.parentElement){var n=document.createElement('p');n.id='bb-compteurs-note';n.className='bb-note';n.textContent='Compteurs alignés : le total du catalogue reste affiché, et les catégories peuvent se chevaucher (un même produit peut appartenir à plusieurs catégories).';all.parentElement.insertAdjacentElement('afterend',n)}
   }
   var buy=[].slice.call(document.querySelectorAll('button,a')).filter(function(x){return /Ajouter au panier|Acheter maintenant/.test(x.textContent||'')});
@@ -10643,7 +10645,7 @@ function bbV5Collection(slug){
   if(buy.length&&!document.getElementById('bb-buyable-toggle')){
    var t=document.createElement('button');t.id='bb-buyable-toggle';t.type='button';t.className='bb-buyable-toggle';t.textContent='Voir seulement : achetable maintenant';t.setAttribute('aria-pressed','false');
    t.onclick=function(){var on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',String(on));t.textContent=on?'Tout afficher (achetable + à découvrir)':'Voir seulement : achetable maintenant';document.querySelectorAll('[data-bb-buyable="0"]').forEach(function(c){c.style.display=on?'none':''})};
-   var anchor=document.getElementById('bb-compteurs-note')||buy[0];anchor.insertAdjacentElement('afterend',t);
+   var head=[].slice.call(document.querySelectorAll('h1,h2,h3')).find(function(x){return /La Boutique Intelligente/.test(x.textContent||'')});var anchor=document.getElementById('bb-compteurs-note')||head||buy[0];anchor.insertAdjacentElement('afterend',t);
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
