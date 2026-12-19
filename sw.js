@@ -3,7 +3,7 @@
    resservir une vieille page avec d'anciennes heures.
    Cache seulement en secours hors ligne. Nouvelle version = anciens
    caches supprimés immédiatement. */
-var VERSION = 'bella-bay-app-2026-12-17-campus-v11';
+var VERSION = 'bella-bay-app-2026-12-19-accueil-v12';
 var CACHE = VERSION;
 var STATIQUES = ['/manifest.webmanifest', '/logo-bb.png', '/apple-touch-icon.png', '/favicon.ico'];
 
@@ -34,27 +34,28 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate' || /\.html$/.test(url.pathname) || url.pathname === '/') {
+  var estPage = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/';
+  if (estPage) {
+    /* Réseau d'abord, sans cache HTTP : la page fraîche gagne toujours. */
     e.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function (rep) {
-        if (rep.ok) {
+      fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (rep) {
           var copie = rep.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copie); });
-        }
-        return rep;
-      }).catch(function () {
-        return caches.match(req).then(function (cache) {
-          return cache || caches.match('/application.html');
-        });
-      })
+          return rep;
+        })
+        .catch(function () {
+          return caches.match(req).then(function (c) { return c || caches.match('/index.html'); });
+        })
     );
     return;
   }
 
+  /* Autres ressources : cache d'abord, mise à jour en arrière-plan. */
   e.respondWith(
     caches.match(req).then(function (cache) {
       var reseau = fetch(req).then(function (rep) {
-        if (rep.ok) {
+        if (rep && rep.status === 200) {
           var copie = rep.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copie); });
         }
