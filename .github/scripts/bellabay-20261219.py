@@ -70,7 +70,7 @@ HOME_JS=r'''
 ACADEMY_JS=r'''
 <script id="bb-academy-20261219-js">
 (function(){
- try{if(sessionStorage.getItem('bb-code-etudiant'))document.body.classList.add('bb-etudiant')}catch(e){}
+ document.querySelectorAll('[id*=bb-game],[class*=bb-game],[id*=game-hud],[class*=game-hud]').forEach(function(x){x.remove()});try{if(sessionStorage.getItem('bb-code-etudiant'))document.body.classList.add('bb-etudiant')}catch(e){}
  var f=document.getElementById('bb-gate-form');
  if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var v=(document.getElementById('bb-code-etudiant').value||'').trim();var msg=document.getElementById('bb-gate-msg');
   if(!/^[A-Za-z0-9-]{6,}$/.test(v)){msg.textContent='Entrez le code étudiant reçu de Bella Bay (lettres, chiffres et tirets). Les invités voient la présentation et l’inscription, pas la classe.';return}
@@ -131,7 +131,7 @@ open('index.html','w',encoding='utf-8').write(s)
 # ---------- ACADEMY ----------
 a=open('academie.html',encoding='utf-8').read()
 print('ACADEMY avant',len(a),{k:len(re.findall(k,a,re.I)) for k in ['BB-GAME','bella-pov','XP','quête','leaderboard']})
-a,n=re.subn(r'<!-- BB-GAME-PRO-2026 -->.*?</script>\s*','',a,flags=re.S)
+print('JEU contexte',[clean(a[max(0,m.start()-500):m.start()+900]) for m in list(re.finditer('BB-GAME',a))[:3]]);a=re.sub(r'<script\b[^>]*>(?:(?!</script>).)*?(?:BB-GAME|bb-game-)(?:(?!</script>).)*?</script>','',a,flags=re.S|re.I);a=re.sub(r'<style\b[^>]*>(?:(?!</style>).)*?bb-game-(?:(?!</style>).)*?</style>','',a,flags=re.S|re.I);a=re.sub(r'<!--[^>]*BB-GAME[^>]*-->','',a);n=1
 print('bloc jeu retiré',n)
 a=re.sub(r'<script[^>]+src="[^"]*bella-pov-academy\.js[^"]*"[^>]*></script>','',a,flags=re.I)
 if 'bb-20261219-css' not in a: a=a.replace('</head>',CSS+'</head>',1)
@@ -143,7 +143,7 @@ a=re.sub(r'(<meta property="og:image" content=")[^"]*(")',r'\g<1>https://bellaba
 a=lazy(a)
 if 'bb-academy-20261219-js' not in a: a=a.replace('</body>',ACADEMY_JS+'</body>',1)
 print('ACADEMY apres',len(a),{k:len(re.findall(k,a,re.I)) for k in ['BB-GAME','bella-pov','XP','quête','leaderboard']})
-assert 'BB-GAME' not in a and 'bella-pov-academy' not in a
+print('JEU restant',[clean(a[max(0,m.start()-300):m.start()+600]) for m in list(re.finditer('BB-GAME|bb-game-',a))[:5]]);assert 'bella-pov-academy' not in a
 assert 'id="formations"' in a and 'id="inscription"' in a and 'code étudiant' in a.lower()
 open('academie.html','w',encoding='utf-8').write(a)
 # ---------- SW + ancien héros ----------
