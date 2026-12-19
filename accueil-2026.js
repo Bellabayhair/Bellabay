@@ -94,3 +94,6 @@ grid.parentNode.insertBefore(bar,grid);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance);else enhance();
 })();
+
+/* Cadrage normal non élargi + vitrines centre commercial international. */
+(function(){function fix(){var r=document.getElementById('bb-accueil-2026');if(!r)return;var st=document.createElement('style');st.textContent='.bb26-photo img{object-fit:contain!important;height:auto!important;max-height:560px;background:#f6e3df}.bb26-photo{max-width:520px;margin:0 auto!important;width:100%}';document.head.appendChild(st);var h=r.querySelector('#univers-bella-bay .bb26-h2');if(h)h.textContent='Nos vitrines, un centre commercial international';var k=r.querySelector('#univers-bella-bay .bb26-kicker');if(k)k.textContent='Magasins et marques Bella Bay';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();})();
