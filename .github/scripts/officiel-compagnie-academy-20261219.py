@@ -98,9 +98,7 @@ def insert_bottom(html, block):
     assert i >= 0, "fermeture body introuvable"
     return html[:i] + block + html[i:]
 
-def counts(html): html = html[html.lower().find('<body'):] if '<body' in html.lower() else html
-    low = html.lower()
-    return {"paypal": low.count("paypal"), "prix": html.count("$"), "produit": low.count("produit")}
+def counts(html): html = html[html.lower().find('<body'):] if '<body' in html.lower() else html; low = html.lower(); return {"paypal": low.count("paypal"), "prix": html.count("$"), "produit": low.count("produit")}
 
 def process(path, title, desc, url, jsonld, top, bottom):
     p = Path(path)
