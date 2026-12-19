@@ -444,3 +444,73 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   }
  });
 })();
+
+/* Samira 2026-12-19 : améliorer Academy rose fusion — premium chic luxury.
+   Couche par-dessus la base verrouillée 01652961 : aucun contenu retiré,
+   jeu toujours campus seulement, logo BB exact, panier unique discret. */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  if(document.getElementById('bb-academy-premium-chic'))return;
+  var st=document.createElement('style');st.id='bb-academy-premium-chic';
+  st.textContent=
+  ':root{--bb-rose:#ffd9e9;--bb-rose2:#ffe9f3;--bb-champ:#fbe7d3;--bb-or:#c9a45c;--bb-or2:#e8cf9a;--bb-prune:#4d1738}'+
+  'html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}'+
+  /* héros photo réaliste futur : cadre or fin, ombre douce, titre lisible */
+  '#bb-academy-futur{padding:16px 14px 4px}'+
+  '#bb-academy-futur .hero{border:2px solid var(--bb-or);border-radius:32px;box-shadow:0 24px 60px rgba(160,80,120,.28),inset 0 0 0 1px rgba(255,255,255,.65)}'+
+  '#bb-academy-futur .hero img.main{height:min(74svh,700px)}'+
+  '#bb-academy-futur .logo{width:68px;height:68px;top:12px;left:12px;box-shadow:0 8px 24px rgba(77,23,56,.22)}'+
+  '#bb-academy-futur .cap{left:12px;right:12px;bottom:12px;border:1.5px solid var(--bb-or);border-radius:22px;padding:15px 17px;background:linear-gradient(160deg,rgba(255,250,253,.97),rgba(255,233,243,.94));backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(77,23,56,.18)}'+
+  '#bb-academy-futur .cap .bb-eyebrow{display:block;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#9a6a1f;margin-bottom:5px}'+
+  '#bb-academy-futur .cap h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.01em;color:var(--bb-prune)}'+
+  '#bb-academy-futur .cap p{font-size:15.5px;line-height:1.5;color:#5c2447}'+
+  '#bb-academy-futur .bb-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}'+
+  '#bb-academy-futur .bb-badges span{font-size:12.5px;font-weight:900;color:var(--bb-prune);background:linear-gradient(90deg,#ffe9f3,#fbe7d3);border:1.5px solid var(--bb-or);border-radius:999px;padding:6px 11px}'+
+  /* galerie photos : encadrés or, légendes chic, aucune déformation */
+  '#bb-academy-futur .grid{gap:12px;margin-top:12px}'+
+  '#bb-academy-futur figure{border:2px solid var(--bb-or);border-radius:24px;box-shadow:0 16px 38px rgba(160,80,120,.20);background:linear-gradient(165deg,#fff7fb,#ffe9f3)}'+
+  '#bb-academy-futur figure img{object-fit:cover;object-position:center 35%}'+
+  '#bb-academy-futur figcaption{font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:600;letter-spacing:.02em;padding:11px 14px;color:var(--bb-prune)}'+
+  /* programme fusionné : carte premium, boutons tactiles lisibles */
+  '#bb-programme-academy{padding:0 14px;margin:14px auto 18px}'+
+  '#bb-programme-academy .box{border:2px solid var(--bb-or);border-radius:30px;padding:20px 18px;background:linear-gradient(165deg,#fffafc,#ffe9f3 58%,#fbe7d3);box-shadow:0 22px 54px rgba(160,80,120,.22),inset 0 0 0 1px rgba(255,255,255,.7)}'+
+  '#bb-programme-academy .bb-eyebrow{display:block;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#9a6a1f;margin-bottom:5px}'+
+  '#bb-programme-academy h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--bb-prune);line-height:1.08}'+
+  '#bb-programme-academy p{font-size:15.5px;line-height:1.55;color:#5c2447}'+
+  '#bb-programme-academy .liens{gap:11px}'+
+  '#bb-programme-academy .liens a{min-height:56px;font-size:15.5px;border:1.5px solid var(--bb-or);background:linear-gradient(95deg,#ffb3d4,#ffd9e9 55%,#f4c27d);box-shadow:0 8px 20px rgba(160,80,120,.18);transition:transform .15s ease,box-shadow .15s ease}'+
+  '#bb-programme-academy .liens a:active{transform:scale(.98)}'+
+  '#bb-programme-academy .liens a:focus-visible,#bb-panier-reel:focus-visible{outline:3px solid #9a6a1f;outline-offset:2px}'+
+  /* cartes du reste de la page : rose pâle, or fin, texte prune */
+  'body section,body article,body .card,body .bb-eleve-card{border-width:1.5px!important;border-radius:24px;box-shadow:0 14px 36px rgba(160,80,120,.14)}'+
+  'body p,body li{line-height:1.55}'+
+  /* panier unique, petit et discret, intégré */
+  '#bb-panier-reel{padding:8px 13px!important;font-size:13.5px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;background:linear-gradient(95deg,rgba(255,179,212,.96),rgba(244,194,125,.96))!important;border:1.5px solid var(--bb-or)!important;box-shadow:0 10px 26px rgba(77,23,56,.22)!important;backdrop-filter:blur(6px)}'+
+  '@media(max-width:640px){#bb-academy-futur .hero img.main{height:68svh}#bb-academy-futur figure img{height:320px}#bb-academy-futur .cap h1{font-size:30px}#bb-programme-academy h2{font-size:29px}}'+
+  '@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bb-programme-academy .liens a{transition:none}}';
+  document.head.appendChild(st);
+
+  function embellir(){
+   var cap=document.querySelector('#bb-academy-futur .cap');
+   if(cap&&!cap.querySelector('.bb-eyebrow')){
+    var e=document.createElement('span');e.className='bb-eyebrow';
+    e.textContent='Bella Bay Academy · Beauté du futur';
+    cap.insertBefore(e,cap.firstChild);
+    var b=document.createElement('div');b.className='bb-badges';
+    b.innerHTML='<span>884 h</span><span>32 cours</span><span>21 modules</span><span>Diplôme privé</span>';
+    cap.appendChild(b);
+   }
+   var box=document.querySelector('#bb-programme-academy .box');
+   if(box&&!box.querySelector('.bb-eyebrow')){
+    var e2=document.createElement('span');e2.className='bb-eyebrow';
+    e2.textContent='Tout ton parcours, ici';
+    box.insertBefore(e2,box.firstChild);
+   }
+  }
+  embellir();
+  var n=0,iv=setInterval(function(){embellir();if(++n>24)clearInterval(iv);},500);
+ });
+})();
