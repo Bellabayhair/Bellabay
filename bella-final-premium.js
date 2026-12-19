@@ -971,3 +971,54 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   var n=0,iv=setInterval(function(){appliquer();if(++n>80)clearInterval(iv);},600);
  });
 })();
+
+/* Samira 2026-12-19 09:37 : image Academy toujours pas complète sur téléphone.
+   Correction finale prioritaire : dézoomer, contain, aucune coupe.
+   Structure verrouillée inchangée, aucun contenu retiré. */
+(function(){
+ if(!/academie|espace-etudiant/.test(location.pathname))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  if(!document.getElementById('bb-image-complete-0940')){
+   var st=document.createElement('style');st.id='bb-image-complete-0940';
+   st.textContent=
+   'html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}' +
+   '*,*::before,*::after{box-sizing:border-box!important}' +
+   /* Toutes les vraies images Academy : cadre entier, jamais cover/zoom. */
+   '#bb-star17 .bg,#bb-academy-exterieur img,#bb-classes-adresse img,#bb-supports-visuels img,.vitrine img.bb-cat-photo,.star-card img.bb-cat-photo,#bb-academy-futur img{object-fit:contain!important;object-position:center center!important;transform:none!important;max-width:100%!important}' +
+   /* Extérieur + classes : la photo verticale entière tient dans la largeur du téléphone. */
+   '#bb-academy-exterieur,#bb-classes-adresse{width:100%!important;max-width:980px!important;margin-left:auto!important;margin-right:auto!important;padding-left:10px!important;padding-right:10px!important;overflow:visible!important}' +
+   '#bb-academy-exterieur .cadre,#bb-classes-adresse .cadre{width:100%!important;max-width:560px!important;margin:0 auto!important;overflow:hidden!important;background:#ffe9f3!important}' +
+   '#bb-academy-exterieur img,#bb-classes-adresse img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;background:#ffe9f3!important}' +
+   /* Supports : aucun recadrage par hauteur fixe. */
+   '#bb-supports-visuels figure{overflow:hidden!important;background:#ffe9f3!important}' +
+   '#bb-supports-visuels img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important}' +
+   /* Cartes Choisis ta couronne : image entière au-dessus, texte dessous, rien coupé. */
+   '.vitrine{height:auto!important;min-height:0!important;background:linear-gradient(180deg,#ffe9f3,#fff7fb 72%)!important}' +
+   '.vitrine img.bb-cat-photo{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3/4!important;background:#ffe9f3!important}' +
+   '.vitrine::after{display:none!important}' +
+   '.vitrine::before{bottom:158px!important}' +
+   '.star-card img.bb-cat-photo{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:3/4!important;background:#ffe9f3!important}' +
+   /* Héros Reine : fond entier visible, palette verrouillée gardée. */
+   '#bb-star17 .bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:#2b0a20!important}' +
+   '@media(max-width:640px){#bb-academy-exterieur,#bb-classes-adresse{padding-left:8px!important;padding-right:8px!important}#bb-academy-exterieur .cadre,#bb-classes-adresse .cadre{border-radius:22px!important}}';
+   document.head.appendChild(st);
+  }
+  function appliquer(){
+   /* Réaffirmer les sources complètes si une ancienne couche a remis une image zoomée. */
+   var g=window.__bbAcademyImg||{};
+   var ext=document.querySelector('#bb-academy-exterieur img');
+   if(ext&&g.entree&&ext.src!==g.entree)ext.src=g.entree;
+   var classe=document.querySelector('#bb-classes-adresse img');
+   if(classe&&g.classe&&classe.src!==g.classe)classe.src=g.classe;
+   document.querySelectorAll('#bb-academy-exterieur img,#bb-classes-adresse img,#bb-supports-visuels img,.vitrine img.bb-cat-photo,.star-card img.bb-cat-photo').forEach(function(img){
+    img.style.setProperty('object-fit','contain','important');
+    img.style.setProperty('object-position','center center','important');
+    img.style.setProperty('transform','none','important');
+    img.removeAttribute('width');img.removeAttribute('height');
+   });
+  }
+  appliquer();
+  var n=0,iv=setInterval(function(){appliquer();if(++n>80)clearInterval(iv);},600);
+ });
+})();
