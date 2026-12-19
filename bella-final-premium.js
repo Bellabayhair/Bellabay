@@ -137,3 +137,74 @@
    });
  };
 })();
+
+/* Contraste lisible — espace élèves / Academy (2026-12-18).
+   Corrige le texte blanc/pâle sur fond rose pâle (note du catalogue
+   des vidéos, notes de langue, titres pâles) et la navigation du bas
+   invisible. Aucun contenu retiré ni déplacé. */
+(function(){
+ var page=(location.pathname.split('/').pop()||'').toLowerCase();
+ if(page!=='espace-etudiant.html'&&page!=='academie.html'&&page!=='espace-client.html')return;
+ var css=document.createElement('style');css.id='bb-contraste-lisible';css.textContent=`
+  #catalogue-videos .note,.note{background:#fff0f6!important;color:#4d1738!important;
+    border-left:5px solid #c9a45c!important;font-weight:700!important}
+  nav.bb-espaces,nav.bottomnav{background:rgba(255,240,247,.98)!important;
+    border:2px solid #c9a45c!important;opacity:1!important}
+  nav.bb-espaces a,nav.bottomnav a{color:#4d1738!important;opacity:1!important;
+    font-weight:900!important;text-shadow:none!important}
+  nav.bb-espaces a.actif,nav.bottomnav a.actif{
+    background:linear-gradient(90deg,#ff8fc0,#e8b36a)!important;color:#2b0a20!important}
+ `;
+ document.head.appendChild(css);
+ function parseRGB(s){
+   var m=String(s||'').match(/rgba?\(([^)]+)\)/g); if(!m)return null;
+   var cols=m.map(function(x){
+     var p=x.replace(/rgba?\(|\)/g,'').split(',').map(parseFloat);
+     return {r:p[0],g:p[1],b:p[2],a:(p.length>3?p[3]:1)};
+   }).filter(function(c){return c.a>0.35});
+   if(!cols.length)return null;
+   var n=cols.length;
+   return {r:cols.reduce(function(t,c){return t+c.r},0)/n,
+           g:cols.reduce(function(t,c){return t+c.g},0)/n,
+           b:cols.reduce(function(t,c){return t+c.b},0)/n};
+ }
+ function lum(c){
+   function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+   return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);
+ }
+ function fondEffectif(el){
+   var n=el;
+   while(n&&n!==document.documentElement){
+     var st=getComputedStyle(n);
+     if(st.backgroundImage&&st.backgroundImage.indexOf('url(')>-1)return null;
+     var c=parseRGB(st.backgroundImage)||parseRGB(st.backgroundColor);
+     if(c)return c;
+     n=n.parentElement;
+   }
+   return {r:255,g:240,b:247};
+ }
+ function corriger(){
+   var els=document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,a,button,span,div,summary,label,td,th,small,strong,em');
+   els.forEach(function(el){
+     var direct='';
+     el.childNodes.forEach(function(n){if(n.nodeType===3)direct+=n.nodeValue});
+     if(!direct.trim())return;
+     if(el.closest('nav.bb-espaces,nav.bottomnav'))return;
+     var fond=fondEffectif(el); if(!fond)return;
+     var txt=parseRGB(getComputedStyle(el).color); if(!txt)return;
+     var lf=lum(fond),lt=lum(txt);
+     var ratio=(Math.max(lf,lt)+0.05)/(Math.min(lf,lt)+0.05);
+     if(ratio<4.5){
+       el.style.setProperty('color',lf>0.35?'#4d1738':'#fff7fb','important');
+       el.style.setProperty('opacity','1','important');
+       el.style.setProperty('text-shadow','none','important');
+     }
+   });
+ }
+ function lancer(){corriger();setTimeout(corriger,600);setTimeout(corriger,1800)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer);else lancer();
+ var timer=null;
+ new MutationObserver(function(){
+   clearTimeout(timer);timer=setTimeout(corriger,350);
+ }).observe(document.documentElement,{childList:true,subtree:true});
+})();
