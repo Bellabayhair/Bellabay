@@ -685,28 +685,6 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
  });
 })();
 
-/* Samira 2026-12-19 : enlever cartes catégories non nécessaires,
-   garder Academy star préférée (Reine, logo BB, programme fusionné). */
-(function(){
- var p=location.pathname;
- if(!/academie|espace-etudiant/.test(p))return;
- function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
- ready(function(){
-  var st=document.createElement('style');st.id='bb-retrait-cartes-categories';
-  st.textContent='.vitrines{display:none!important}';
-  document.head.appendChild(st);
-  function retirer(){
-   document.querySelectorAll('.vitrines').forEach(function(e){
-    var sec=e.closest('section'); if(sec)sec.style.display='none'; e.remove();
-   });
-   var star=document.getElementById('bb-star17');
-   if(star&&document.body.firstElementChild!==star)document.body.insertBefore(star,document.body.firstChild);
-  }
-  retirer();
-  var c=0,iv=setInterval(function(){retirer();if(++c>60)clearInterval(iv);},500);
- });
-})();
-
 /* Références style seulement, sans copier logos/marques :
    salon rose luxe, produits rose doré, beauté art. Academy star gardée. */
 (function(){
@@ -723,5 +701,40 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   '#bb-programme-academy .liens a{background:linear-gradient(95deg,#ffb3d4,#ffd9e9 52%,#f4c27d)!important}'+
   '#bb-royaume-reine .box{background:linear-gradient(165deg,#fffafc,#ffe9f3 58%,#f7dcc0)!important}';
   document.head.appendChild(st);
+ });
+})();
+
+/* Samira 2026-12-19 : Choisis ta couronne restaurée telle qu'elle était,
+   plus belle. Cartes arches or remises, structure verrouillée inchangée. */
+(function(){
+ var p=location.pathname;
+ if(!/academie|espace-etudiant/.test(p))return;
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  if(document.getElementById('bb-choisis-couronne'))return;
+  var st=document.createElement('style');st.id='bb-choisis-couronne';
+  st.textContent=
+  '#bb-couronne-titre{text-align:center;margin:0 auto 18px;padding:26px 16px 0;background:linear-gradient(180deg,#ffeef6,#fff7fb)}'+
+  '#bb-couronne-titre .surtitre{display:block;font-size:12px;font-weight:900;letter-spacing:.32em;color:#9a6a00}'+
+  '#bb-couronne-titre h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(34px,8.5vw,54px);line-height:1.08;margin:8px 0 6px;color:#4d1738}'+
+  '#bb-couronne-titre h2 em{color:#c2185b;font-style:italic}'+
+  '#bb-couronne-titre p{margin:0 auto;max-width:620px;font-size:16px;line-height:1.5;color:#5c2447}';
+  document.head.appendChild(st);
+  function appliquer(){
+   var vit=document.querySelector('.vitrines');
+   if(!vit)return;
+   var sec=vit.closest('section');
+   if(sec)sec.style.display='';
+   vit.style.display='';
+   if(!document.getElementById('bb-couronne-titre')){
+    var t=document.createElement('div');t.id='bb-couronne-titre';
+    t.innerHTML='<span class="surtitre">👑 BELLA BAY ACADEMY</span>'+
+     '<h2>Choisis <em>ta couronne.</em></h2>'+
+     '<p>Coiffure, esthétique, maquillage, ventes : choisis ta formation, ta couronne commence ici.</p>';
+    vit.parentNode.insertBefore(t,vit);
+   }
+  }
+  appliquer();
+  var c=0,iv=setInterval(function(){appliquer();if(++c>24)clearInterval(iv);},500);
  });
 })();
