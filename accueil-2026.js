@@ -17,7 +17,7 @@ function style(){
 }
 function hero(){
  var hs=document.querySelectorAll('h1'),h=null,i;
- for(i=0;i<hs.length;i++){if(/art de la beaut/i.test(txt(hs[i]))){h=hs[i];break;}}
+ for(i=0;i<hs.length;i++){if(/beaut.*adresse|art de la beaut/i.test(txt(hs[i]))){h=hs[i];break;}}
  if(!h)return null;
  var el=h,best=null,maxH=Math.max(980,window.innerHeight*1.7);
  while(el&&el!==document.body){
@@ -37,7 +37,7 @@ function cart(){
  var els=document.querySelectorAll('a,button,div,span'),found=null,i;
  for(i=0;i<els.length;i++){
   var t=txt(els[i]);
-  if(/^Panier\s*[\u00b7\u2022\-]?\s*\d*$/.test(t)&&els[i].getBoundingClientRect().width>0){found=els[i];break;}
+  if(t.length<24&&/Panier\s*[\u00b7\u2022\-]?\s*\d*$/.test(t)&&els[i].getBoundingClientRect().width>0){found=els[i];break;}
  }
  if(found){
   var el=found;
