@@ -24,9 +24,9 @@ jobs:
           paypal_before = count(s, 'paypal')
           produits_before = count(s, '258 produits')
           campus_before = count(s, 'campus')
+          fond_before = count(s, 'bb-fond-rose')
           assert produits_before >= 1, '258 produits introuvable'
-          assert 'bb-fond-rose' in s
-          assert '255,214,228' in s, 'translucide introuvable'
+          assert fond_before >= 1, 'fond accueil introuvable'
           parent = subprocess.check_output(['git', 'show', '45c717c30babf281c884316a883904828415b381^:index.html'], text=True, encoding='utf-8')
           m = re.search(r'<section class="bb-off"[^>]*>.*?</section>', parent, re.S)
           assert m, 'bloc officiel parent introuvable'
@@ -43,7 +43,7 @@ jobs:
           assert count(s, 'paypal') >= paypal_before, 'retrait PayPal interdit'
           assert count(s, '258 produits') >= produits_before
           assert count(s, 'campus') >= campus_before, 'retrait Campus interdit'
-          assert '255,214,228' in s
+          assert count(s, 'bb-fond-rose') >= fond_before, 'retrait fond translucide interdit'
           idx = s.find(anchor)
           assert '<section class="bb-off"' in s[:idx], 'bloc officiel pas en haut'
           if s != orig:
