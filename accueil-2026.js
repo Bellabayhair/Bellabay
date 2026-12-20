@@ -12,7 +12,7 @@ function style(){
  +"body .bb-hero-academy a.bb-voir,body .bb-hero-academy button.bb-voir{text-transform:none!important;letter-spacing:.01em}"
  +".bb-panier-rose{position:fixed!important;left:auto!important;right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:calc(100vw - 24px)!important;transform:none!important;z-index:9999!important}"
  +"html{scroll-padding-bottom:104px}body{padding-bottom:176px!important}"
- +".bb-hero-academy .bb-hero-academy{padding-bottom:0!important}@media(min-width:768px){.bb-hero-academy{padding-bottom:88px!important}}";
+ +".bb-hero-academy::before{content:''!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:linear-gradient(112deg,rgba(255,253,253,.60) 0%,rgba(251,240,243,.50) 42%,rgba(255,255,255,.62) 100%),url('/images/academy-hero-20261219.webp') center 16%/cover no-repeat!important}.bb-hero-academy *:not(a):not(button){background-color:transparent!important;background-image:none!important}.bb-hero-academy .bb-hero-academy{padding-bottom:0!important}@media(min-width:768px){.bb-hero-academy{padding-bottom:88px!important}}";
  document.head.appendChild(s);
 }
 function hero(){
