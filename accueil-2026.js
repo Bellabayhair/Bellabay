@@ -28,7 +28,7 @@ function hero(){
  return best;
 }
 function rename(el,label){
- if(!el)return;el.classList.add('bb-voir');
+ if(!el)return;el.classList.add('bb-voir');el.style.setProperty('text-transform','none','important');var sp=el.querySelectorAll('*');for(var q=0;q<sp.length;q++)sp[q].style.setProperty('text-transform','none','important');
  var done=false;
  (function walk(n){if(done)return;for(var i=0;i<n.childNodes.length;i++){var c=n.childNodes[i];if(c.nodeType===3&&/[A-Za-z]/.test(c.nodeValue)){c.nodeValue=label;done=true;return;}if(c.nodeType===1)walk(c);}})(el);
  if(!done)el.textContent=label;
