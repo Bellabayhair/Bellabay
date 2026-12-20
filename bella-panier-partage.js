@@ -358,7 +358,7 @@
       if (!p || p.academyRequest || p.confirmed === false || p.confirmed === '0') return null;
       var titre = String(p.title || p.name || '');
       var canon = idCanonique(l.id, titre);
-      var prix = Number(p.price);
+      var prix = Number(p.priceCAD != null ? p.priceCAD : p.price);
       if (!canon || !(prix > 0)) return null;
       lignes.push({ id: canon, titre: titre || canon, prix: Math.round(prix * 100) / 100,
         qty: Math.max(1, parseInt(l.qty, 10) || 1) });
