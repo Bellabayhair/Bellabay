@@ -1,0 +1,63 @@
+name: Accueil translucide 20261219
+'on':
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retirer le bloc officiel du haut et rendre le heros translucide
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          before_paypal = s.lower().count('paypal')
+          for t in ['258', '5,0/5', 'Livraison suivie', 'BELLA']:
+              assert t in s, t
+          pat = re.compile(r'<!--BELLA-BAY-OFFICIEL-2026-12-19-TOP-->.*?<!--/BELLA-BAY-OFFICIEL-2026-12-19-TOP-->', re.S)
+          found = pat.findall(s)
+          assert len(found) == 1, 'bloc officiel du haut introuvable ou en double'
+          styles = ''.join(re.findall(r'<style.*?</style>', found[0], re.S | re.I))
+          css = '''<style id="bella-bay-accueil-translucide-2026-12-19">
+          body{background:radial-gradient(900px 520px at 15% 0%,rgba(246,205,218,.75),transparent 60%),radial-gradient(800px 500px at 90% 8%,rgba(252,231,238,.9),transparent 55%),#fff8fa!important}
+          .bb-hero-translucide,main section:has(h1){background:linear-gradient(155deg,rgba(248,214,226,.68),rgba(252,237,242,.52) 55%,rgba(255,255,255,.38))!important;backdrop-filter:blur(16px) saturate(1.18);-webkit-backdrop-filter:blur(16px) saturate(1.18);border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 50px rgba(183,110,140,.16)}
+          .bb-hero-translucide :is(article,li),main section:has(h1) :is(article,li){background:rgba(255,255,255,.42)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+          div:has(>img[alt^="Bella Bay Academy"]),figure:has(>img[alt^="Bella Bay Academy"]){width:100%!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important}
+          img[alt^="Bella Bay Academy"]{display:block;width:100%!important;max-width:1120px!important;height:auto!important;margin:0 auto!important;object-fit:cover}
+          </style>'''
+          replacement = '<!--BELLA-BAY-ACCUEIL-TRANSLUCIDE-2026-12-19-->' + styles + css + '<!--/BELLA-BAY-ACCUEIL-TRANSLUCIDE-2026-12-19-->'
+          s = pat.sub(lambda _: replacement, s, count=1)
+          h1 = s.find('La beauté sans frontières')
+          assert h1 > 0
+          sections = list(re.finditer(r'<section\b[^>]*>', s[:h1], re.I))
+          if sections:
+              m = sections[-1]
+              tag = m.group(0)
+              if 'bb-hero-translucide' not in tag:
+                  if 'class="' in tag:
+                      newtag = tag.replace('class="', 'class="bb-hero-translucide ', 1)
+                  elif "class='" in tag:
+                      newtag = tag.replace("class='", "class='bb-hero-translucide ", 1)
+                  else:
+                      newtag = tag[:-1] + ' class="bb-hero-translucide">'
+                  s = s[:m.start()] + newtag + s[m.end():]
+          assert 'class="bb-officiel-top"' not in s
+          assert s.count('Identité officielle') >= 1
+          assert s.lower().count('paypal') == before_paypal, 'liens PayPal modifies'
+          for t in ['258', '5,0/5', 'Livraison suivie', 'BELLA']:
+              assert t in s, t
+          p.write_text(s, encoding='utf-8')
+          print('OK bloc du haut retire, heros translucide, PayPal conserve:', before_paypal)
+          PY
+      - name: Sauvegarder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
+          git commit -m "Accueil: retirer bloc officiel du haut, heros rose poudre translucide"
+          git push
