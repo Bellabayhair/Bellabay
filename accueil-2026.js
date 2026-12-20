@@ -6,13 +6,13 @@ function txt(e){return (e&&e.textContent||'').replace(/\s+/g,' ').trim();}
 function style(){
  if(document.getElementById('bb-academy-bg-style'))return;
  var s=document.createElement('style');s.id='bb-academy-bg-style';
- s.textContent=".bb-hero-academy{position:relative!important;isolation:isolate;overflow:hidden;padding-bottom:116px!important;background:linear-gradient(112deg,rgba(255,253,253,.85) 0%,rgba(251,240,243,.68) 42%,rgba(255,255,255,.81) 100%),url('/images/academy-hero-20261219.webp') center 16%/cover no-repeat!important}"
+ s.textContent=".bb-hero-academy{position:relative!important;isolation:isolate;overflow:hidden;padding-bottom:208px!important;background:linear-gradient(112deg,rgba(255,253,253,.60) 0%,rgba(251,240,243,.50) 42%,rgba(255,255,255,.62) 100%),url('/images/academy-hero-20261219.webp') center 16%/cover no-repeat!important}"
  +".bb-hero-academy::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 58%,rgba(255,255,255,.38) 72%,transparent 86%)}"
  +".bb-hero-academy>*{position:relative;z-index:1}"
- +".bb-hero-academy .bb-voir{text-transform:none!important;letter-spacing:.01em}"
- +".bb-panier-rose{position:fixed!important;left:auto!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:calc(100vw - 24px)!important;transform:none!important;z-index:9999!important}"
- +"html{scroll-padding-bottom:104px}body{padding-bottom:96px!important}"
- +"@media(min-width:768px){.bb-hero-academy{padding-bottom:88px!important}}";
+ +"body .bb-hero-academy a.bb-voir,body .bb-hero-academy button.bb-voir{text-transform:none!important;letter-spacing:.01em}"
+ +".bb-panier-rose{position:fixed!important;left:auto!important;right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:calc(100vw - 24px)!important;transform:none!important;z-index:9999!important}"
+ +"html{scroll-padding-bottom:104px}body{padding-bottom:176px!important}"
+ +".bb-hero-academy .bb-hero-academy{padding-bottom:0!important}@media(min-width:768px){.bb-hero-academy{padding-bottom:88px!important}}";
  document.head.appendChild(s);
 }
 function hero(){
@@ -59,7 +59,7 @@ function run(){
  style();
  var he=hero(),ok=false;
  if(he){
-  he.classList.add('bb-hero-academy');
+  he.classList.add('bb-hero-academy');var hp=he.parentElement;if(hp&&(hp.tagName==='SECTION'||hp.tagName==='DIV')&&txt(hp).length<1200&&hp.getBoundingClientRect().height<=Math.max(1100,window.innerHeight*1.9))hp.classList.add('bb-hero-academy');
   var imgs=he.querySelectorAll('img[src*="academy-hero"]');
   for(var i=0;i<imgs.length;i++){
    var p=imgs[i].parentElement;
