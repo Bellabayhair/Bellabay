@@ -31,7 +31,7 @@ jobs:
               assert 'paypal' not in matches[0].lower(), f'{name} contient PayPal'
               out = re.sub(pattern, '', out, count=1, flags=re.S)
               print('enleve:', name)
-          assert 'class="bb-off"' not in out, 'bloc officiel encore present'
+          assert 'aria-label="Identité officielle de la compagnie Bella Bay"' not in out, 'bloc officiel haut encore present'
           assert 'bella-bay-accueil-translucide' not in out, 'translucide encore present'
           assert 'bb-mobile-chevauchement' not in out, 'mobile nouveau encore present'
           after = {t: out.lower().count(t) for t in tokens}
