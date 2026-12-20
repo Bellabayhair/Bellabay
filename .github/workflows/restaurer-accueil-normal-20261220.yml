@@ -46,4 +46,5 @@ jobs:
           git rm .github/workflows/restaurer-accueil-normal-20261220.yml .github/workflows/enlever-bloc-officiel-accueil-20261220.yml
           git add index.html
           git commit -m "Accueil: remettre comme avant sauf Campus, enlever bloc officiel et translucide"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
