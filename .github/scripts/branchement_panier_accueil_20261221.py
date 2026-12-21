@@ -23,7 +23,7 @@ JS = r'''
   var renderedKey = '';
   function cart() {
     try {
-      var c = JSON.parse(localStorage.getItem('bbCart') || '[]');
+      var c = []; var keys = ['bbCart','bellaBayCartV1','bella_cart','cart']; for (var k = 0; k < keys.length; k++) { try { var v = JSON.parse(localStorage.getItem(keys[k]) || '[]'); if (Array.isArray(v) && v.length) { c = v; break; } } catch (e2) {} } c = c.map(function (i) { return { id: i.id || i.sku || i.nom || i.name, nom: i.nom || i.name || i.title || 'Produit Bella Bay', prix: Number(i.prix != null ? i.prix : (i.price != null ? i.price : i.montant) || 0), qty: Number(i.qty || i.quantite || i.quantity || 1), type: i.type || i.categorie }; });
       return Array.isArray(c) ? c : [];
     } catch (e) { return []; }
   }
@@ -33,7 +33,7 @@ JS = r'''
     });
   }
   function totals() {
-    if (window.BellaPanier && window.BellaPanier.total) return window.BellaPanier.total();
+    /* totaux sur panier normalise, memes regles que BellaPanier */
     var sous = 0, phys = 0;
     cart().forEach(function (i) {
       var l = Number(i.prix || 0) * (i.qty || 1);
@@ -154,7 +154,7 @@ def main():
     assert len(html) > 1000000, 'index.html anormalement petit : arret, rien touche'
     for ancre in ('bella-panier-partage.js', 'bella-paiements.js', 'bbPaypalButtons', 'Envoyer ma commande', '</body>'):
         print('ancre', repr(ancre), ':', html.count(ancre))
-    partage = PARTAGE.read_text(encoding='utf-8')
+    [print('contexte', a, repr(html[max(0, m.start()-100):m.start()+160])) for a in ('bellaBayCartV1','bbCart','bbPaypalButtons','bella-panier-partage.js') for m in list(re.finditer(re.escape(a), html))[:3]]; partage = PARTAGE.read_text(encoding='utf-8')
     m = re.search(r"CLIENT_ID\s*=\s*'([^']+)'", partage)
     assert m, 'CLIENT_ID PayPal introuvable dans bella-panier-partage.js'
     ACCUEIL_JS.write_text(JS.replace('__CLIENT_ID__', m.group(1)).lstrip('\n'), encoding='utf-8')
@@ -175,7 +175,7 @@ def main():
             assert pos > 0
             nouveau = nouveau[:pos] + zone + nouveau[pos:]
             print('zone inseree avant /body (ancre bouton absente)')
-    nouveau = nouveau.replace('bella-paypal-accueil.js?v=20261221', 'bella-paypal-accueil.js?v=20261221b'); scripts = ''
+    nouveau = nouveau.replace('bella-paypal-accueil.js?v=20261221b', 'bella-paypal-accueil.js?v=20261221c'); scripts = ''
     for nom in ('bella-panier-partage.js', 'bella-paiements.js', 'bella-paypal-accueil.js'):
         if not re.search(r'<script[^>]+src=[^>]*' + re.escape(nom), nouveau):
             scripts += '<script src="/' + nom + '?v=20261221" defer></script>\n'
