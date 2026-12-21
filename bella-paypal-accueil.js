@@ -1,0 +1,136 @@
+/* Bella Bay - PayPal du panier de l'accueil (21 dec. 2026).
+   Reutilise bbCart et les totaux exacts de bella-panier-partage.js
+   (window.BellaPanier.total) : promo BELLA -10 % produits physiques,
+   livraison 0 $, taxes 0 $, CAD. Panier manuels seulement : laisse
+   bella-panier-partage.js rendre ses boutons dans #bbPaypalButtons. */
+(function () {
+  'use strict';
+  if (window.__bbPaypalAccueil) return;
+  window.__bbPaypalAccueil = true;
+  var CLIENT_ID = 'BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q';
+  var sdkPromise = null;
+  var renderedKey = '';
+  function cart() {
+    try {
+      var c = JSON.parse(localStorage.getItem('bbCart') || '[]');
+      return Array.isArray(c) ? c : [];
+    } catch (e) { return []; }
+  }
+  function payables() {
+    return cart().filter(function (i) {
+      return i && i.type !== 'demande' && Number(i.prix) > 0;
+    });
+  }
+  function totals() {
+    if (window.BellaPanier && window.BellaPanier.total) return window.BellaPanier.total();
+    var sous = 0, phys = 0;
+    cart().forEach(function (i) {
+      var l = Number(i.prix || 0) * (i.qty || 1);
+      sous += l;
+      if (i.type !== 'manuel' && i.type !== 'demande') phys += l;
+    });
+    var promo = '';
+    try { promo = (localStorage.getItem('bbPromo') || '').toUpperCase(); } catch (e) {}
+    var rabais = promo === 'BELLA' ? Math.round(phys * 0.10 * 100) / 100 : 0;
+    return { sousTotal: sous, rabais: rabais, total: Math.round((sous - rabais) * 100) / 100 };
+  }
+  function loadSdk() {
+    if (window.paypal && window.paypal.Buttons) return Promise.resolve();
+    if (sdkPromise) return sdkPromise;
+    sdkPromise = new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(CLIENT_ID) +
+        '&currency=CAD&intent=capture&components=buttons&locale=fr_CA';
+      s.onload = res;
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return sdkPromise;
+  }
+  function render() {
+    var box = document.getElementById('bbPaypalButtons');
+    if (!box) return;
+    var items = cart();
+    var manuelsSeulement = items.length > 0 && items.every(function (i) { return i && i.type === 'manuel'; });
+    if (manuelsSeulement) return;
+    var its = payables();
+    var aDemande = items.some(function (i) { return i && i.type === 'demande'; });
+    if (!its.length || aDemande) {
+      if (box.dataset.bbPaypalAccueil) {
+        box.innerHTML = '';
+        delete box.dataset.bbPaypalAccueil;
+        renderedKey = '';
+      }
+      return;
+    }
+    var t = totals();
+    if (!(t.total > 0)) return;
+    var key = JSON.stringify([its.map(function (i) { return [i.id, i.nom, i.prix, i.qty || 1]; }), t.total]);
+    if (key === renderedKey && box.querySelector('iframe')) return;
+    loadSdk().then(function () {
+      if (!window.paypal || !window.paypal.Buttons) return;
+      var t2 = totals();
+      box.innerHTML = '';
+      box.dataset.bbPaypalAccueil = '1';
+      renderedKey = key;
+      var titre = document.createElement('p');
+      titre.textContent = 'Payer avec PayPal - total ' + t2.total.toFixed(2).replace('.', ',') + ' $ CAD';
+      titre.style.cssText = 'font-weight:700;text-align:center;margin:14px 0 8px;';
+      box.appendChild(titre);
+      var zone = document.createElement('div');
+      box.appendChild(zone);
+      window.paypal.Buttons({
+        style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'paypal' },
+        createOrder: function (data, actions) {
+          var tt = totals();
+          var lignes = payables();
+          var itemTotal = lignes.reduce(function (s, i) { return s + Number(i.prix) * (i.qty || 1); }, 0);
+          return actions.order.create({
+            intent: 'CAPTURE',
+            purchase_units: [{
+              description: 'Commande Bella Bay (bellabay.ca)',
+              amount: {
+                currency_code: 'CAD',
+                value: tt.total.toFixed(2),
+                breakdown: {
+                  item_total: { currency_code: 'CAD', value: itemTotal.toFixed(2) },
+                  discount: { currency_code: 'CAD', value: (tt.rabais || 0).toFixed(2) }
+                }
+              },
+              items: lignes.map(function (i) {
+                return {
+                  name: String(i.nom || 'Produit Bella Bay').slice(0, 127),
+                  quantity: String(i.qty || 1),
+                  unit_amount: { currency_code: 'CAD', value: Number(i.prix).toFixed(2) }
+                };
+              })
+            }]
+          });
+        },
+        onApprove: function (data, actions) {
+          return actions.order.capture().then(function (details) {
+            try {
+              localStorage.removeItem('bbCart');
+              localStorage.removeItem('bbPromo');
+            } catch (e) {}
+            box.innerHTML = '<p style="font-weight:700;text-align:center">Merci! Paiement PayPal confirme' +
+              (details && details.id ? ' (no ' + details.id + ')' : '') +
+              '. Bella Bay te contactera pour la suite.</p>';
+            renderedKey = '';
+            if (window.BellaPanier && window.BellaPanier.mettreAJourCompteurs) {
+              window.BellaPanier.mettreAJourCompteurs();
+            }
+          });
+        },
+        onError: function (err) { console.error('PayPal Bella Bay', err); }
+      }).render(zone);
+    }).catch(function (e) { console.error('PayPal Bella Bay', e); });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+  window.addEventListener('storage', render);
+  setInterval(render, 1200);
+})();
