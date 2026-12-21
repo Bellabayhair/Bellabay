@@ -146,3 +146,7 @@ _t=_p.read_text(encoding='utf-8')
 if 'bb-academy-rose' not in _t:
     _p.write_text(_t+ROSE,encoding='utf-8')
     print('Academy rose ajoutee')
+
+# Correction Bella 2026-12-21 : bloc du haut Academy retire, contenu conserve, apercu avant validation
+_p.write_text(_p.read_text(encoding='utf-8').replace(ROSE,''),encoding='utf-8')
+print('Bloc Academy du haut retire')
