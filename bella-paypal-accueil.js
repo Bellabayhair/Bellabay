@@ -12,7 +12,7 @@
   var renderedKey = '';
   function cart() {
     try {
-      var c = JSON.parse(localStorage.getItem('bbCart') || '[]');
+      var c = []; var keys = ['bbCart','bellaBayCartV1','bella_cart','cart']; for (var k = 0; k < keys.length; k++) { try { var v = JSON.parse(localStorage.getItem(keys[k]) || '[]'); if (Array.isArray(v) && v.length) { c = v; break; } } catch (e2) {} } c = c.map(function (i) { return { id: i.id || i.sku || i.nom || i.name, nom: i.nom || i.name || i.title || 'Produit Bella Bay', prix: Number(i.prix != null ? i.prix : (i.price != null ? i.price : i.montant) || 0), qty: Number(i.qty || i.quantite || i.quantity || 1), type: i.type || i.categorie }; });
       return Array.isArray(c) ? c : [];
     } catch (e) { return []; }
   }
@@ -22,7 +22,7 @@
     });
   }
   function totals() {
-    if (window.BellaPanier && window.BellaPanier.total) return window.BellaPanier.total();
+    /* totaux sur panier normalise, memes regles que BellaPanier */
     var sous = 0, phys = 0;
     cart().forEach(function (i) {
       var l = Number(i.prix || 0) * (i.qty || 1);
