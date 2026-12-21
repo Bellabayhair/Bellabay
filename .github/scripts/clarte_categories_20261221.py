@@ -105,7 +105,7 @@ JS = r'''
   function routage(){document.querySelectorAll('a').forEach(function(a){var t=(a.textContent||'').trim().toLowerCase();if(t.length>34)return;if((t.indexOf('academy')>-1||t.indexOf('académie')>-1)&&t.indexOf('espace')===-1)a.href='/academie.html';else if(t.indexOf('élèves')>-1||t.indexOf('eleves')>-1||t.indexOf('espace étudiant')>-1)a.href='/espace-client.html';else if(t.indexOf('client')>-1)a.href='/espace-etudiant.html';else if(t.indexOf('campus')>-1)a.href='/campus.html';});} function fetes(){var p=location.pathname;if(!(p==='/'||p.indexOf('index')>-1)||document.querySelector('.bb-fetes'))return;var d=document.createElement('div');d.className='bb-fetes';d.setAttribute('aria-hidden','true');d.style.cssText='position:absolute;top:0;left:0;right:0;height:72vh;pointer-events:none;z-index:1;opacity:.32;background:radial-gradient(circle at 18% 22%,rgba(255,215,160,.95) 0 3px,transparent 4px),radial-gradient(circle at 82% 18%,rgba(255,183,213,.95) 0 4px,transparent 5px),radial-gradient(circle at 64% 42%,rgba(255,235,190,.9) 0 2px,transparent 3px),linear-gradient(180deg,rgba(255,214,231,.55),rgba(255,248,243,0));';document.body.insertBefore(d,document.body.firstChild);} function digital(){var p=location.pathname;if(!(p==='/'||p.indexOf('index')>-1)||document.querySelector('.bb-digital'))return;var s=document.createElement('section');s.className='bb-categories bb-digital';s.innerHTML='<h2>BB Digital Factory - premier lot</h2><p>Guides et planners originaux Bella Bay, prix test approuves. Fichier original en controle qualite avant vente encaissable sur Payhip; aucun faux produit physique. Boutique existante : 21 produits Payhip BellaBayAcademy.</p><nav><a href="https://payhip.com/BellaBayAcademy">Planner salon Bella Bay - 14,99 $ CAD - voir Payhip</a><a href="https://payhip.com/BellaBayAcademy">Guide coloration prudente - 19,99 $ CAD - voir Payhip</a><a href="https://payhip.com/BellaBayAcademy">Planner beaute 90 jours - 24,99 $ CAD - voir Payhip</a></nav>';var c=document.querySelector('.bb-categories');if(c&&c.parentNode)c.parentNode.insertBefore(s,c);else document.body.appendChild(s);} function init() { routage(); bandeauEspace(); categories(); digital(); fetes(); flottants(); gardePrix(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  setInterval(function () { flottants(); gardePrix(); }, 2000);
+  setInterval(function () { routage(); flottants(); gardePrix(); }, 1500);
 })();
 '''
 
@@ -123,7 +123,7 @@ def main():
         if nom == 'index.html':
             assert len(html) > 1000000, 'index anormalement petit : arret'
         if 'bella-clarte-20261221.js' in html:
-            p.write_text(html.replace('bella-clarte-20261221.js?v=20261221b', 'bella-clarte-20261221.js?v=20261221c'), encoding='utf-8'); print('version b :', nom)
+            p.write_text(html.replace('bella-clarte-20261221.js?v=20261221c', 'bella-clarte-20261221.js?v=20261221d'), encoding='utf-8'); print('version b :', nom)
             continue
         pos = html.rfind('</body>')
         assert pos > 0, nom + ' sans /body : arret'
