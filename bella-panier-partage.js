@@ -475,3 +475,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', verifier);
   else verifier();
 })();
+
+/* Chargeur coordination audit 2026-12-20 : contourne l'ancien cache ?v=coord-2004. */
+(function(){if(/boutique-client-eleve/.test(location.pathname)&&!window.__bbCoordAudit){window.__bbCoordAudit=1;var s=document.createElement('script');s.src='bella-coordonne.js?v=20261220-1945';document.head.appendChild(s);}})();
