@@ -90,7 +90,7 @@ JS = r'''
       var n = btn;
       for (var d = 0; d < 6 && n; d++) {
         var t = (n.textContent || '').toLowerCase();
-        if (t.indexOf('prix a confirmer') > -1 || t.indexOf('prix \u00e0 confirmer') > -1) {
+        if ((t.indexOf('prix a confirmer') > -1 || t.indexOf('prix \u00e0 confirmer') > -1) && !/[0-9]+[.,][0-9]{2}\s*\$/.test(t)) {
           btn.classList.add('bb-prix-bloque');
           btn.setAttribute('aria-disabled', 'true');
           if (btn.tagName === 'BUTTON') btn.disabled = true;
@@ -123,7 +123,7 @@ def main():
         if nom == 'index.html':
             assert len(html) > 1000000, 'index anormalement petit : arret'
         if 'bella-clarte-20261221.js' in html:
-            print('deja branchee :', nom)
+            p.write_text(html.replace('bella-clarte-20261221.js?v=20261221', 'bella-clarte-20261221.js?v=20261221b'), encoding='utf-8'); print('version b :', nom)
             continue
         pos = html.rfind('</body>')
         assert pos > 0, nom + ' sans /body : arret'
