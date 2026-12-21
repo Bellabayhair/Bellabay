@@ -4,12 +4,12 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(180deg,#d8b4fe 0,#f5d0fe 42%,#fef08a 100%);color:#40224a}
 header{min-height:92vh;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .hero-panel{margin-top:2vh;background:rgba(255,255,255,.58);backdrop-filter:blur(8px);border:4px solid rgba(255,255,255,.9);border-radius:36px;padding:22px 30px;box-shadow:0 14px 40px rgba(64,34,74,.22);max-width:760px}
-h1{font-size:clamp(36px,7vw,72px);margin:0;color:#6d28a8;text-shadow:0 3px 0 #fff,0 7px 22px #38bdf888}
+h1{font-size:clamp(36px,7vw,72px);margin:0;color:#6d28a8;text-shadow:0 3px 0 #fff,0 7px 22px #facc1588}
 nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;position:sticky;top:0;background:#fff9;backdrop-filter:blur(8px);z-index:5}
-button{border:0;border-radius:999px;padding:14px 20px;font-size:18px;font-weight:700;background:#2563eb;color:white;cursor:pointer;box-shadow:0 4px 14px #0002}
+button{border:0;border-radius:999px;padding:14px 20px;font-size:18px;font-weight:700;background:#9333ea;color:white;cursor:pointer;box-shadow:0 4px 14px #0002}
 button.alt{background:#7c5cff}button.soft{background:white;color:#40224a}section{max-width:1100px;margin:22px auto;padding:24px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-radius:32px;box-shadow:0 10px 32px rgba(64,34,74,.16)}
 @media(max-width:700px){body{background-attachment:scroll;background-position:center center}header{min-height:78vh;padding:16px}.hero-panel{padding:16px}nav button{padding:10px 12px;font-size:15px}.grid{grid-template-columns:1fr}.world-card button{width:100%}}
-.logo-bb{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 24px #0003}.hero-img{width:100%;max-width:680px;border-radius:28px;border:4px solid #fff;box-shadow:0 12px 32px #0003}.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.world-card p{min-height:54px}.age{display:inline-block;background:#fce7f3;border-radius:999px;padding:4px 10px;font-weight:700}
+.logo-bb{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 24px #0003}.hero-img{width:100%;max-width:680px;border-radius:28px;border:4px solid #fff;box-shadow:0 12px 32px #0003}.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.world-card p{min-height:54px}.age{display:inline-block;background:#fef08a;border-radius:999px;padding:4px 10px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:white;border-radius:28px;padding:22px;box-shadow:0 8px 24px #0001;text-align:center}
 .big{font-size:64px}.hidden{display:none}#stage{min-height:340px;background:white;border-radius:28px;padding:24px;text-align:center;position:relative;overflow:hidden}
 .bubble{position:absolute;border-radius:50%;background:#9be7ffaa;border:3px solid white;cursor:pointer}.choice{margin:8px;font-size:34px;background:#e0f2fe}
@@ -97,14 +97,39 @@ nav .icon-btn{font-size:34px!important;min-width:62px;min-height:62px;padding:8p
 .zone{font-size:64px!important;line-height:1.1;background:linear-gradient(145deg,#fff,#fef08a);color:#581c87}
 #color .icon-btn{margin:4px}#theme{font-size:34px;text-align:center;background:#fff}
 @media(max-width:700px){.icon-btn{min-width:64px;min-height:64px;padding:10px 12px!important}nav .icon-btn{min-width:56px;min-height:56px;font-size:30px!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ages .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.world-card,.age-card{padding:10px 4px}.world-card button,.age-card button{font-size:42px;min-width:70px;min-height:70px}#gameGrid button,#stories button{font-size:40px;min-width:70px;min-height:70px}}
+
+/* Audit coordination fille/garçon : mauve/jaune neutre magique, pour tous */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.path{border-radius:28px;padding:14px 6px;background:linear-gradient(145deg,#fff,#f5d0fe)}
+.path.boy{background:linear-gradient(145deg,#fff,#fef08a)}
+.path.all{background:linear-gradient(145deg,#fef08a,#e9d5ff)}
+.path .big{font-size:clamp(42px,10vw,68px);line-height:1.1}
+.path button{margin:3px}
+@media(max-width:700px){.paths{gap:6px}.path{padding:10px 2px;border-radius:22px}.path .icon-btn{min-width:52px;min-height:52px;font-size:28px!important}}
+
+/* Dégradé mauve + jaune validé Bella : les deux bien visibles, fille et garçon */
+html{background:#a855f7}
+body{background:linear-gradient(135deg,#9333ea 0%,#c084fc 30%,#f5d0fe 48%,#fde047 72%,#facc15 100%)!important;background-image:linear-gradient(135deg,#9333ea 0%,#c084fc 30%,#f5d0fe 48%,#fde047 72%,#facc15 100%)!important;background-attachment:fixed!important;min-height:100vh}
+.hero-panel{background:rgba(255,255,255,.72)!important;border:3px solid rgba(255,255,255,.95)}
+section{background:rgba(255,255,255,.82)}
+nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92))}
+.path.girl{background:linear-gradient(145deg,#fff,#e9d5ff)}
+.path.boy{background:linear-gradient(145deg,#fff,#fef08a)}
+.path.all{background:linear-gradient(135deg,#e9d5ff,#fef08a)}
+@media(max-width:700px){body{background-attachment:scroll!important;background-image:linear-gradient(160deg,#9333ea 0%,#c084fc 28%,#f5d0fe 47%,#fde047 72%,#facc15 100%)!important}header{padding:6px}.hero-panel{background:rgba(255,255,255,.76)!important}}
 </style></head><body>
 <header><div class="hero-panel"><img class="logo-bb" src="assets/logo-officiel-bb-coquillage.png" alt="Logo officiel Bella Bay — coquillage BB"><div class="big">🌈🦄🐼🦕</div><h1>BB KIDS WORLD</h1><img class="hero-img" src="assets/media-generation-corriger-bella-la-licorne-exac-0-d541a6f2-d4ce-444d-a6be-ddbde89525cb.webp" alt="BB Kids World futuriste — Bella la licorne à 4 pattes, Pandy le panda, Dino et le livre de coloriage signature">
 <div class="chars"><div class="card"><div class="big">🦄</div><h3>Bella la licorne</h3><p>Imagination et créativité</p></div><div class="card"><div class="big">🐼</div><h3>Pandy le panda</h3><p>Gentillesse et découverte</p></div><div class="card"><div class="big">🦕</div><h3>Dino</h3><p>Curiosité et apprentissage</p></div></div>
+<div class="paths" aria-label="Univers pour les filles, les garçons et tous les enfants">
+<div class="path girl"><div class="big" aria-hidden="true">👧🦄</div><button class="icon-btn" aria-label="Coloriage pour elle" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn" aria-label="Maquillage et coiffure pour elle" title="Maquillage et coiffure" onclick="openWorld(12)">💄</button><button class="icon-btn" aria-label="Princesse et mode pour elle" title="Princesse et mode" onclick="openWorld(28)">👗</button></div>
+<div class="path boy"><div class="big" aria-hidden="true">👦🦕</div><button class="icon-btn" aria-label="Dino pour lui" title="Dino" onclick="openWorld(24)">🦕</button><button class="icon-btn" aria-label="Espace pour lui" title="Espace" onclick="openWorld(34)">🚀</button><button class="icon-btn" aria-label="Construction pour lui" title="Construction" onclick="openWorld(26)">🏗️</button></div>
+<div class="path all"><div class="big" aria-hidden="true">🌈🐼</div><button class="icon-btn" aria-label="Animaux pour tous" title="Animaux" onclick="openWorld(16)">🐼</button><button class="icon-btn" aria-label="Musique pour tous" title="Musique" onclick="openWorld(20)">🎵</button><button class="icon-btn" aria-label="Jeux pour tous" title="Jeux" onclick="show('games')">🎮</button></div>
+</div>
 <p><button class="icon-btn" aria-label="Jouer" title="Jouer" onclick="show('worlds')">▶️</button> <button class="icon-btn" aria-label="Apprendre" title="Apprendre" onclick="show('ages')">📚</button> <button class="icon-btn" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button> <button class="icon-btn" aria-label="Histoires" title="Histoires" onclick="show('tv')">📖</button> <button class="icon-btn" aria-label="Musique" title="Musique" onclick="openWorld(20)">🎵</button> <button class="icon-btn" aria-label="Mon univers" title="Mon univers" onclick="show('world')">🏡</button> <button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></p><p><b>Play • Create • Learn • Imagine</b></p>
 <p data-i="free">Jeux essentiels gratuits • Aucune publicité • Aucun achat pour les enfants • Aucun chat</p>
 <button onclick="setLang('fr')">Français</button> <button onclick="setLang('en')">English</button> <button onclick="setLang('ar')">العربية</button>
 <p><button class="icon-btn alt" aria-label="Je veux créer quelque chose" title="Je veux créer quelque chose" onclick="createSomething()">✨</button></p></div></header>
-<nav><button class="icon-btn soft" aria-label="Âges" title="Âges" onclick="show('ages')">👶</button><button class="icon-btn soft" aria-label="12 mondes" title="12 mondes" onclick="show('worlds')">🌈</button><button class="icon-btn soft" aria-label="40 jeux" title="40 jeux" onclick="show('games')">🎮</button><button class="icon-btn soft" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn soft" aria-label="BB Kids TV" title="BB Kids TV" onclick="show('tv')">📺</button><button class="icon-btn soft" aria-label="Monde virtuel" title="Monde virtuel" onclick="show('world')">🏝️</button><button class="icon-btn soft" aria-label="5 livres" title="5 livres" onclick="show('books')">📚</button><button class="icon-btn soft" aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button><button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></nav>
+<nav><button class="icon-btn soft" aria-label="Âges" title="Âges" onclick="show('ages')">👶</button><button class="icon-btn soft" aria-label="12 mondes" title="12 mondes" onclick="show('worlds')">🌈</button><button class="icon-btn soft" aria-label="40 jeux" title="40 jeux" onclick="show('games')">🎮</button><button class="icon-btn soft" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn soft" aria-label="BB Kids TV" title="BB Kids TV" onclick="show('tv')">📺</button><button class="icon-btn soft" aria-label="Monde virtuel" title="Monde virtuel" onclick="show('world')">🏝️</button><button class="icon-btn soft" aria-label="5 livres" title="5 livres" onclick="show('books')">📚</button><button class="icon-btn soft" aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button><a class="icon-btn soft" aria-label="Ancien BB Kids conservé" title="Ancien BB Kids conservé" href="existant-preserve.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">🧸</a><button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></nav>
 
 <section id="ages"><h2>Trois univers selon l’âge</h2><div class="grid">
 <div class="card age-card"><div class="big" aria-hidden="true">🌼</div><h3>BB Baby 0–3 ans</h3><p>Très gros boutons, sons doux, bulles, animaux, couleurs, formes.</p><button aria-label="BB Baby 0 à 3 ans" title="BB Baby 0 à 3 ans" onclick="filterAge('baby')">▶️</button></div>
@@ -130,7 +155,7 @@ nav .icon-btn{font-size:34px!important;min-width:62px;min-height:62px;padding:8p
 <section id="games"><h2>40 jeux gratuits</h2><div id="gameGrid" class="grid"></div><h3 id="gameTitle">Choisis un jeu</h3><div id="stage">⭐</div><p id="score"></p></section>
 
 <section id="color" aria-label="Studio de coloriage"><h2 aria-label="Studio de coloriage">🎨</h2>
-<select id="theme" aria-label="Choisir un dessin à colorier" onchange="drawOutline()"><option value="princess" aria-label="Princesse">👑</option><option value="animal" aria-label="Animal">🦁</option><option value="house" aria-label="Maison">🏠</option><option value="space" aria-label="Espace">🚀</option><option value="fashion" aria-label="Mode">👗</option></select>
+<select id="theme" aria-label="Choisir un dessin à colorier" onchange="drawOutline()"><option value="princess" aria-label="Princesse">👑</option><option value="animal" aria-label="Animal">🦁</option><option value="house" aria-label="Maison">🏠</option><option value="space" aria-label="Espace">🚀</option><option value="fashion" aria-label="Mode">👗</option><option value="dino" aria-label="Dinosaure">🦕</option><option value="makeup" aria-label="Maquillage">💄</option></select>
 <div id="palette"></div>
 <button class="icon-btn" aria-label="Pinceau" title="Pinceau" onclick="tool='brush'">🖌️</button><button class="icon-btn" aria-label="Remplissage" title="Remplissage" onclick="tool='fill'">🪣</button><button class="icon-btn" aria-label="Gomme" title="Gomme" onclick="tool='erase'">🧽</button>
 <button class="icon-btn" aria-label="Annuler" title="Annuler" onclick="undo()">↩️</button><button class="icon-btn" aria-label="Sauvegarder" title="Sauvegarder" onclick="saveArt()">💾</button><button class="icon-btn" aria-label="Télécharger" title="Télécharger" onclick="downloadArt()">⬇️</button><button class="icon-btn" aria-label="Imprimer" title="Imprimer" onclick="window.print()">🖨️</button>
@@ -138,7 +163,7 @@ nav .icon-btn{font-size:34px!important;min-width:62px;min-height:62px;padding:8p
 
 <section id="tv"><h2>📺 BB Kids TV — histoires animées originales</h2><p>Contenus originaux seulement, aucune vidéo externe aléatoire.</p><div class="grid" id="stories"></div><div class="card"><div id="storyIcon" class="big float">🌙</div><p id="story">Choisis une histoire.</p><button onclick="speakStory()">🔊 Écouter</button></div></section>
 
-<section id="world"><h2>🏝️ Monde virtuel — île magique</h2><div class="map" id="zones"></div><div class="card"><h3>Mon avatar</h3><div id="avatar" class="big">🧒</div><button class="icon-btn" aria-label="Avatar Dino" title="Avatar Dino" onclick="avatar('🧒🦕')">🦕</button><button class="icon-btn" aria-label="Avatar Licorne" title="Avatar Licorne" onclick="avatar('🧒🦄')">🦄</button><button class="icon-btn" aria-label="Avatar Espace" title="Avatar Espace" onclick="avatar('🧒🚀')">🚀</button><p>Aucun chat, aucun inconnu, aucune photo partagée.</p></div></section>
+<section id="world"><h2>🏝️ Monde virtuel — île magique</h2><div class="map" id="zones"></div><div class="card"><h3>Mon avatar</h3><div id="avatar" class="big">🧒</div><button class="icon-btn" aria-label="Avatar Dino" title="Avatar Dino" onclick="avatar('🧒🦕')">🦕</button><button class="icon-btn" aria-label="Avatar Licorne" title="Avatar Licorne" onclick="avatar('🧒🦄')">🦄</button><button class="icon-btn" aria-label="Avatar Espace" title="Avatar Espace" onclick="avatar('🧒🚀')">🚀</button><button class="icon-btn" aria-label="Avatar Panda" title="Avatar Panda" onclick="avatar('🧒🐼')">🐼</button><p>Aucun chat, aucun inconnu, aucune photo partagée.</p></div></section>
 
 <section id="books"><h2>📚 Livres BB Kids</h2><div class="card"><img class="hero-img" src="assets/media-generation-coffret-signature-bella-bay-ul-0-756ea7fa-64cb-4316-a415-72da0beaf607.webp" alt="Coffret signature Bella Bay — The Ultimate Coloring Book"><h3>🎀 BELLA BAY – THE ULTIMATE COLORING BOOK</h3><p><b>800 PAGES OF IMAGINATION</b> — One book. Endless creativity.</p><p>800 pages de coloriage, autocollants colorés et crayons de couleur inclus dans le coffret signature, couverture rigide, illustrations originales, plusieurs niveaux, 6 à 12 ans.</p><p>Présentation seulement sur cette page locale : aucun prix affiché, aucun achat enfant.</p><button class="icon-btn" aria-label="Colorier gratuitement en ligne" title="Colorier gratuitement en ligne" onclick="show('color')">🎨</button></div><h3>5 livres — 100 pages chacun</h3><div class="grid">
 <a class="card" href="livres/magical-princess-world.html">👑<h3>Magical Princess World</h3>100 pages imprimables</a>
@@ -170,11 +195,11 @@ function play(i){let g=games[i];gameTitle.textContent=g[2];gameTitle.setAttribut
  if(t=='color'){show('color');return} if(t=='story'){show('tv');return}
  if(t=='bubbles'){stage.innerHTML='';for(let k=0;k<12;k++){let b=document.createElement('button');b.className='bubble';let s=50+Math.random()*70;b.style.cssText=`left:${Math.random()*85}%;top:${Math.random()*75}%;width:${s}px;height:${s}px`;b.textContent='🫧';b.onclick=()=>{b.remove();score++;updateScore()};stage.appendChild(b)}return}
  if(t.startsWith('choice')){let opts=t.split(':')[1].split(',');stage.innerHTML=`<p>Trouve : ${opts[0]}</p>`+opts.sort(()=>Math.random()-.5).map(o=>`<button class="choice" onclick="answer('${o}','${opts[0]}')">${o}</button>`).join('');return}
- if(t=='memory'){let cards=['🍎','🍎','⭐','⭐','🦄','🦄'].sort(()=>Math.random()-.5);stage.innerHTML=cards.map(c=>`<button class="choice" onclick="this.textContent='${c}';score++;updateScore()">❓</button>`).join('');return}
+ if(t=='memory'){let cards=['🍎','🍎','⭐','⭐','🦄','🦄','🦕','🦕','🚀','🚀'].sort(()=>Math.random()-.5);stage.innerHTML=cards.map(c=>`<button class="choice" onclick="this.textContent='${c}';score++;updateScore()">❓</button>`).join('');return}
  if(t=='music'){stage.innerHTML=['🎵','🎶','🔔','🥁','🎹'].map((n,k)=>`<button class="choice" onclick="tone(${300+k*120})">${n}</button>`).join('');return}
  if(t=='count'||t=='quiz'){let a=2+Math.floor(Math.random()*7),b=1+Math.floor(Math.random()*7);stage.innerHTML=`<p>${'⭐'.repeat(a)}</p><p>${a} + ${b} = ?</p>`+[a+b,a+b+1,a+b-1].sort(()=>Math.random()-.5).map(x=>`<button class="choice" onclick="answer(${x},${a+b})">${x}</button>`).join('');return}
  if(t=='order'){stage.innerHTML=[3,1,2,4].map(n=>`<button class="choice" onclick="score++;updateScore();this.disabled=true">${n}</button>`).join('')+'<p>Appuie 1, 2, 3, 4</p>';return}
- stage.innerHTML=`<div class="big" id="scene">${g[2]}</div>`+['👑','🌸','⭐','🎀','🦄','🌈'].map(o=>`<button class="choice" onclick="scene.textContent+='${o}';score++;updateScore()">${o}</button>`).join('')}
+ stage.innerHTML=`<div class="big" id="scene">${g[2]}</div>`+['👑','💄','🌸','🦄','🦕','🚀','⚽','🎸','⭐','🌈'].map(o=>`<button class="choice" onclick="scene.textContent+='${o}';score++;updateScore()">${o}</button>`).join('')}
 function answer(x,y){if(x==y){score++;stage.innerHTML='<div class="big">🎉 Bravo !</div>'}else stage.innerHTML='<div class="big">💪 Essaie encore</div>';updateScore()}
 function updateScore(){document.getElementById('score').textContent='⭐ Score : '+score}
 function tone(f){let a=new AudioContext(),o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();o.stop(a.currentTime+.35)}
@@ -182,7 +207,7 @@ function tone(f){let a=new AudioContext(),o=a.createOscillator();o.frequency.val
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let drawing=false,history=[];
 ['#ff5fa2','#ff0000','#ff9800','#ffeb3b','#4caf50','#2196f3','#9c27b0','#000000','#ffffff','#8d6e63'].forEach(c=>{let b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label','Couleur '+c);b.title='Couleur';b.onclick=()=>color=c;palette.appendChild(b)});
 function drawOutline(){ctx.fillStyle='white';ctx.fillRect(0,0,800,600);ctx.strokeStyle='#111';ctx.lineWidth=6;ctx.font='220px serif';ctx.textAlign='center';
- let icon={princess:'👑',animal:'🦁',house:'🏠',space:'🚀',fashion:'👗'}[theme.value];ctx.strokeText(icon,400,360);
+ let icon={princess:'👑',animal:'🦁',house:'🏠',space:'🚀',fashion:'👗',dino:'🦕',makeup:'💄'}[theme.value];ctx.strokeText(icon,400,360);
  ctx.beginPath();ctx.arc(400,300,240,0,7);ctx.stroke();for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(100+i*85,80,28,0,7);ctx.stroke()}}
 drawOutline();
 function pos(e){let r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;return[(p.clientX-r.left)*800/r.width,(p.clientY-r.top)*600/r.height]}
@@ -200,8 +225,8 @@ stories.innerHTML=storyData.map((s,i)=>`<div class="card"><div class="big" aria-
 function openStory(i){storyIcon.textContent=storyData[i][0];currentStory=storyData[i][2];story.textContent=currentStory}
 function speakStory(){if(!currentStory)openStory(0);let u=new SpeechSynthesisUtterance(currentStory);u.lang=lang=='ar'?'ar':lang=='en'?'en':'fr-CA';speechSynthesis.speak(u)}
 // Monde
-const zoneData=[['🌈 Rainbow World','worlds'],['🦄 Magic Kingdom','worlds'],['🐼 Animal World','worlds'],['🦕 Dino Land','worlds'],['🎨 Art Studio','color'],['🔢 Number Kingdom','worlds'],['🔤 Language Land','worlds'],['🧩 Puzzle Island','worlds'],['🎵 Music World','worlds'],['🚀 Space Adventure','worlds'],['🏡 My Little World','world'],['🌸 Happy Place','happy']];
-zones.innerHTML=zoneData.map(z=>{let icon=z[0].split(' ')[0];return `<button class="zone" aria-label="${z[0]}" title="${z[0]}" onclick="show('${z[1]}')">${icon}</button>`}).join('');
+const zoneData=[['🌈 Rainbow World',"openWorld(21)"],['🦄 Magic Kingdom',"openWorld(11)"],['🐼 Animal World',"openWorld(16)"],['🦕 Dino Land',"openWorld(24)"],['🎨 Art Studio',"show('color')"],['🔢 Number Kingdom',"openWorld(32)"],['🔤 Language Land',"openWorld(39)"],['🧩 Puzzle Island',"openWorld(14)"],['🎵 Music World',"openWorld(20)"],['🚀 Space Adventure',"openWorld(34)"],['🏡 My Little World',"openWorld(13)"],['🌸 Happy Place',"show('happy')"]];
+zones.innerHTML=zoneData.map(z=>{let icon=z[0].split(' ')[0];return `<button class="zone" aria-label="${z[0]}" title="${z[0]}" onclick="${z[1]}">${icon}</button>`}).join('');
 function avatar(a){document.getElementById('avatar').textContent=a}
 function breathe(){breath.textContent='Inspire… 1, 2, 3… Expire doucement… 🌸'}
 function parentGate(){let a=3+Math.floor(Math.random()*6),b=2+Math.floor(Math.random()*6);if(prompt(`Parents seulement : ${a} + ${b} = ?`)!=a+b)return alert('Réponse incorrecte');
