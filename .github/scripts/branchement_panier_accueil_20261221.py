@@ -24,7 +24,7 @@ JS = r'''
   function cart() {
     try {
       var c = []; var keys = ['bbCart','bellaBayCartV1','bella_cart','cart']; for (var k = 0; k < keys.length; k++) { try { var v = JSON.parse(localStorage.getItem(keys[k]) || '[]'); if (Array.isArray(v) && v.length) { c = v; break; } } catch (e2) {} } c = c.map(function (i) { return { id: i.id || i.sku || i.nom || i.name, nom: i.nom || i.name || i.title || 'Produit Bella Bay', prix: Number(i.prix != null ? i.prix : (i.price != null ? i.price : i.montant) || 0), qty: Number(i.qty || i.quantite || i.quantity || 1), type: i.type || i.categorie }; });
-      if (Array.isArray(c) && c.length) return c; var els = document.querySelectorAll('button,a'); for (var j = 0; j < els.length; j++) { if ((els[j].textContent || '').indexOf('Envoyer ma commande') > -1) { var n = els[j]; for (var d = 0; d < 7 && n; d++) { var m = (n.innerText || '').match(/Total estim[^0-9]*([0-9]+[.,][0-9]{2})/); if (m) { var prix = parseFloat(m[1].replace(',', '.')); if (prix > 0) return [{ id: 'panier-accueil', nom: 'Commande Bella Bay', prix: prix, qty: 1, type: 'dom' }]; } n = n.parentNode; } } } return [];
+      if (Array.isArray(c) && c.length && c.some(function (i) { return i && i.type !== 'demande' && Number(i.prix) > 0; })) return c; var els = document.querySelectorAll('button,a'); for (var j = 0; j < els.length; j++) { if ((els[j].textContent || '').indexOf('Envoyer ma commande') > -1) { var n = els[j]; for (var d = 0; d < 7 && n; d++) { var m = (n.innerText || '').match(/Total estim[^0-9]*([0-9]+[.,][0-9]{2})/); if (m) { var prix = parseFloat(m[1].replace(',', '.')); if (prix > 0) return [{ id: 'panier-accueil', nom: 'Commande Bella Bay', prix: prix, qty: 1, type: 'dom' }]; } n = n.parentNode; } } } return [];
     } catch (e) { return []; }
   }
   function payables() {
@@ -175,7 +175,7 @@ def main():
             assert pos > 0
             nouveau = nouveau[:pos] + zone + nouveau[pos:]
             print('zone inseree avant /body (ancre bouton absente)')
-    nouveau = nouveau.replace('bella-paypal-accueil.js?v=20261221c', 'bella-paypal-accueil.js?v=20261221d'); scripts = ''
+    nouveau = nouveau.replace('bella-paypal-accueil.js?v=20261221d', 'bella-paypal-accueil.js?v=20261221e'); scripts = ''
     for nom in ('bella-panier-partage.js', 'bella-paiements.js', 'bella-paypal-accueil.js'):
         if not re.search(r'<script[^>]+src=[^>]*' + re.escape(nom), nouveau):
             scripts += '<script src="/' + nom + '?v=20261221" defer></script>\n'
