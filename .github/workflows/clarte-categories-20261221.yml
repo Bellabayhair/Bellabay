@@ -1,0 +1,30 @@
+name: Clarte categories garde prix 2026-12-21
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clarte:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+      - name: Sauvegarde branche avant clarte
+        run: |
+          git push origin HEAD:refs/heads/sauvegarde-avant-clarte-20261221 || echo "Branche de sauvegarde deja presente, conservee"
+      - name: Brancher clarte categories garde prix
+        run: python3 .github/scripts/clarte_categories_20261221.py
+      - name: Committer si changement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html espace-client.html espace-etudiant.html academie.html boutique.html bella-clarte-20261221.js 2>/dev/null || git add index.html bella-clarte-20261221.js
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Clarte mobile categories garde prix (sauvegarde-avant-clarte-20261221)"
+            git push
+          fi
