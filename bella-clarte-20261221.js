@@ -84,7 +84,7 @@
       var n = btn;
       for (var d = 0; d < 6 && n; d++) {
         var t = (n.textContent || '').toLowerCase();
-        if (t.indexOf('prix a confirmer') > -1 || t.indexOf('prix \u00e0 confirmer') > -1) {
+        if ((t.indexOf('prix a confirmer') > -1 || t.indexOf('prix \u00e0 confirmer') > -1) && !/[0-9]+[.,][0-9]{2}\s*\$/.test(t)) {
           btn.classList.add('bb-prix-bloque');
           btn.setAttribute('aria-disabled', 'true');
           if (btn.tagName === 'BUTTON') btn.disabled = true;
