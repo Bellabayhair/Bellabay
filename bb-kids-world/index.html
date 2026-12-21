@@ -6,7 +6,7 @@ header{min-height:92vh;padding:28px;text-align:center;display:flex;flex-directio
 .hero-panel{margin-top:2vh;background:rgba(255,255,255,.58);backdrop-filter:blur(8px);border:4px solid rgba(255,255,255,.9);border-radius:36px;padding:22px 30px;box-shadow:0 14px 40px rgba(64,34,74,.22);max-width:760px}
 h1{font-size:clamp(36px,7vw,72px);margin:0;color:#6d28a8;text-shadow:0 3px 0 #fff,0 7px 22px #facc1588}
 nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;position:sticky;top:0;background:#fff9;backdrop-filter:blur(8px);z-index:5}
-button{border:0;border-radius:999px;padding:14px 20px;font-size:18px;font-weight:700;background:#9333ea;color:white;cursor:pointer;box-shadow:0 4px 14px #0002}
+button{border:0;border-radius:999px;padding:14px 20px;font-size:18px;font-weight:700;background:#9333ea;color:white;cursor:pointer;box-shadow:0 4px 14px #0002;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:48px}
 button.alt{background:#7c5cff}button.soft{background:white;color:#40224a}section{max-width:1100px;margin:22px auto;padding:24px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-radius:32px;box-shadow:0 10px 32px rgba(64,34,74,.16)}
 @media(max-width:700px){body{background-attachment:scroll;background-position:center center}header{min-height:78vh;padding:16px}.hero-panel{padding:16px}nav button{padding:10px 12px;font-size:15px}.grid{grid-template-columns:1fr}.world-card button{width:100%}}
 .logo-bb{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff;padding:6px;box-shadow:0 8px 24px #0003}.hero-img{width:100%;max-width:680px;border-radius:28px;border:4px solid #fff;box-shadow:0 12px 32px #0003}.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.world-card p{min-height:54px}.age{display:inline-block;background:#fef08a;border-radius:999px;padding:4px 10px;font-weight:700}
@@ -192,7 +192,7 @@ function renderGames(f){gameGrid.innerHTML=games.filter(g=>!f||g[0]==f).map((g,i
 function filterAge(a){renderGames(a);show('games')} renderGames();
 function openWorld(i){renderGames();show('games');play(i)}
 function play(i){let g=games[i];gameTitle.textContent=g[2];gameTitle.setAttribute('aria-label',g[1]);score=0;updateScore();let t=g[3];
- if(t=='color'){show('color');return} if(t=='story'){show('tv');return}
+ if(t=='color'){show('color');return} if(t=='story'){show('tv');return}gameTitle.scrollIntoView({behavior:'smooth',block:'center'});
  if(t=='bubbles'){stage.innerHTML='';for(let k=0;k<12;k++){let b=document.createElement('button');b.className='bubble';let s=50+Math.random()*70;b.style.cssText=`left:${Math.random()*85}%;top:${Math.random()*75}%;width:${s}px;height:${s}px`;b.textContent='🫧';b.onclick=()=>{b.remove();score++;updateScore()};stage.appendChild(b)}return}
  if(t.startsWith('choice')){let opts=t.split(':')[1].split(',');stage.innerHTML=`<p>Trouve : ${opts[0]}</p>`+opts.sort(()=>Math.random()-.5).map(o=>`<button class="choice" onclick="answer('${o}','${opts[0]}')">${o}</button>`).join('');return}
  if(t=='memory'){let cards=['🍎','🍎','⭐','⭐','🦄','🦄','🦕','🦕','🚀','🚀'].sort(()=>Math.random()-.5);stage.innerHTML=cards.map(c=>`<button class="choice" onclick="this.textContent='${c}';score++;updateScore()">❓</button>`).join('');return}
