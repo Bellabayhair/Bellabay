@@ -14,3 +14,5 @@ var sec=document.createElement('section');sec.id='bb-switch';sec.setAttribute('a
 sec.innerHTML='<img src="'+src+'" alt="Bella Bay"><div class="k">'+d.k+'</div><h1>'+d.h+'</h1><p>'+d.t+'</p><nav>'+d.b.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('')+'</nav><p class="n">'+d.n+'</p>';
 document.body.insertBefore(sec,document.body.firstChild);
 })();
+(function(){function haut(){var e=document.getElementById('bb-switch');if(e&&document.body.firstElementChild!==e)document.body.insertBefore(e,document.body.firstChild);}setTimeout(haut,400);setTimeout(haut,1200);setTimeout(haut,2500);})();
+
