@@ -2,7 +2,10 @@
    Ajout seulement : aucun contenu existant n'est retire.
    Chiffres reels du site : 884 h = 385 h coiffure + 352 h esthetique
    (dont 36 h maquillage) + 147 h vente-conseil; 32 cours; 21 modules;
-   catalogue de 31 videos (21 principales + 10 courtes). */
+   catalogue de 31 videos (21 principales + 10 courtes).
+   Donnees reelles lues : bb-espace-etudiant {modules:{i:{etat}},resultats[]}
+   et bb-eleve {done[] formations commencees, exams[] textes, presence,
+   questions, log[{t,txt}] plus recent en premier, manuals{}}. */
 (function(){
 'use strict';
 if(window.__bbAcademyPavillons)return;window.__bbAcademyPavillons=1;
@@ -23,17 +26,18 @@ function etatEleve(){
  var modules=[],termines=0,encours=0;
  for(var i=0;i<21;i++){
   var e=(et.modules&&et.modules[i]&&et.modules[i].etat)||'';
-  if(Array.isArray(el.done)&&el.done.indexOf(i)>-1)e='termine';
   if(e==='termine')termines++;else if(e==='en-cours')encours++;
   modules.push({n:i+1,titre:titres[i],etat:e||'a-commencer'});
  }
  var examens=[],cles={};
  function ajouter(r,source){
-  if(!r)return;
+  if(r==null||r==='')return;
+  if(typeof r==='string')r={texte:r};
   var mod=(typeof r.module==='number')?r.module:(typeof r.i==='number'?r.i:null);
-  var cle=[r.date||'',mod,r.bon,r.total,r.pourcent].join('|');
+  var cle=[r.date||'',mod,r.bon,r.total,r.pourcent,r.texte||''].join('|');
   if(cles[cle])return;cles[cle]=1;
-  examens.push({date:r.date||'',module:mod,bon:r.bon,total:r.total,pourcent:r.pourcent,source:source});
+  examens.push({date:r.date||'',module:mod,bon:r.bon,total:r.total,
+   pourcent:r.pourcent,texte:r.texte||'',source:source});
  }
  (Array.isArray(et.resultats)?et.resultats:[]).forEach(function(r){ajouter(r,'Espace étudiant');});
  (Array.isArray(el.exams)?el.exams:[]).forEach(function(r){ajouter(r,'Espace élève');});
@@ -47,7 +51,7 @@ function imagesPage(){
  var imgs=[];
  document.querySelectorAll('img').forEach(function(im){
   var alt=(im.alt||'').toLowerCase();
-  if(im.src&&alt.indexOf('logo')<0&&imgs.indexOf(im.src)<0)imgs.push(im.src);
+  if(im.src&&alt.indexOf('logo')<0&&alt.indexOf('avatar')<0&&imgs.indexOf(im.src)<0)imgs.push(im.src);
  });
  return imgs;
 }
@@ -126,10 +130,10 @@ function suiviDetailleHTML(){
    +'Dès qu’un examen est terminé dans l’espace étudiant ou l’espace élève, '
    +'il apparaît ici avec sa date, son module et son score.</p>';
  }else{
-  h+='<div class="bbap-tableau"><table><thead><tr><th>Date</th><th>Module</th>'
+  h+='<div class="bbap-tableau"><table><thead><tr><th>Date</th><th>Module ou examen</th>'
    +'<th>Score</th><th>Résultat</th><th>Source</th></tr></thead><tbody>';
   e.examens.slice().reverse().forEach(function(r){
-   var titre=(r.module!=null&&e.modules[r.module])?e.modules[r.module].titre:'Examen';
+   var titre=r.texte||((r.module!=null&&e.modules[r.module])?e.modules[r.module].titre:'Examen');
    var score=(r.bon!=null&&r.total!=null)?(r.bon+' / '+r.total):'—';
    var pct=(r.pourcent!=null)?(r.pourcent+' %'):'—';
    h+='<tr><td>'+esc(r.date||'—')+'</td><td>'+esc(titre)+'</td><td>'+esc(score)
@@ -138,11 +142,15 @@ function suiviDetailleHTML(){
   h+='</tbody></table></div>';
  }
  var el=e.eleve||{},extras=[];
+ if(Array.isArray(el.done)&&el.done.length)extras.push('Formations commencées (espace élève) : '+el.done.length);
  if(el.presence!=null)extras.push('Présences notées : '+esc(el.presence));
- if(Array.isArray(el.questions)&&el.questions.length)extras.push('Questions notées : '+el.questions.length);
+ if(el.questions!=null&&el.questions!==0)extras.push('Questions notées : '+esc(el.questions));
+ if(el.manuals&&typeof el.manuals==='object'&&Object.keys(el.manuals).length)extras.push('Manuels suivis : '+Object.keys(el.manuals).length);
  if(Array.isArray(el.log)&&el.log.length){
-  var dernier=el.log[el.log.length-1];
-  extras.push('Dernière activité notée : '+esc(typeof dernier==='string'?dernier:JSON.stringify(dernier)));
+  var dernier=el.log[0];
+  var txt=(dernier&&dernier.txt)?dernier.txt:(typeof dernier==='string'?dernier:'');
+  var quand=(dernier&&dernier.t)?(' ('+dernier.t+')'):'';
+  if(txt)extras.push('Dernière activité notée : '+esc(txt)+esc(quand));
  }
  if(extras.length)h+='<p>'+extras.join(' · ')+'</p>';
  h+='<p class="bbap-note">Suivi mis à jour automatiquement à l’ouverture de la page, '
