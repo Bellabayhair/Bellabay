@@ -48,7 +48,7 @@
     return sdkPromise;
   }
   function render() {
-    var box = document.getElementById('bbPaypalButtons');
+    function zoneAccueil(){var els=document.querySelectorAll('button,a');for(var k=0;k<els.length;k++){if((els[k].textContent||'').indexOf('Envoyer ma commande')>-1&&els[k].parentNode){var b=document.getElementById('bbPaypalAccueilZone');if(!b){b=document.createElement('div');b.id='bbPaypalAccueilZone';b.setAttribute('aria-label','Paiement PayPal du panier');}if(b.parentNode!==els[k].parentNode||b.nextSibling!==els[k]){els[k].parentNode.insertBefore(b,els[k]);}return b;}}return document.getElementById('bbPaypalButtons');} var box = zoneAccueil();
     if (!box) return;
     var items = cart();
     var manuelsSeulement = items.length > 0 && items.every(function (i) { return i && i.type === 'manuel'; });
