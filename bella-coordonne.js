@@ -71,7 +71,7 @@
         if(btn&&!btn.classList.contains("bb-demande")){
           var a=document.createElement("a");
           a.className=(btn.className||"cta")+" bb-demande";
-          a.href="https://wa.me/15145550123?text="+encodeURIComponent("Bonjour Bella Bay, je demande confirmation du prix, de la disponibilite et de la livraison pour : "+title);
+          a.href="https://wa.me/15145822856?text="+encodeURIComponent("Bonjour Bella Bay, je demande confirmation du prix, de la disponibilite et de la livraison pour : "+title);
           a.target="_blank";a.rel="noopener";
           a.textContent="DEMANDER CONFIRMATION — PAS ENCORE ENCAISSABLE";
           a.setAttribute("aria-label","Demander confirmation pour "+title+" (prix non confirme, pas encore encaissable)");
