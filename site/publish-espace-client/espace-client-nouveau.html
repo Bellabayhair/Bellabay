@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace client — Bella Bay</title>
+<style>
+:root{--rose:#f7c8d8;--magenta:#c2187a;--prune:#3d1230;--or:#c9a24b;--fond:#fff7fa;--texte:#2b1220}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--fond);color:var(--texte)}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--prune),#5c1a46);color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh}
+.logo{font-size:28px;letter-spacing:1px}.logo small{display:block;font-size:11px;letter-spacing:3px;color:var(--rose);margin-top:4px}
+nav{margin-top:28px;display:grid;gap:8px}nav a{color:#fff;text-decoration:none;padding:11px 14px;border-radius:999px;border:1px solid #ffffff33}
+nav a.actif,nav a:hover{background:linear-gradient(90deg,var(--rose),#f3b27a);color:var(--prune);font-weight:bold}
+main{padding:28px;max-width:1100px;width:100%;margin:0 auto}
+.hero{background:linear-gradient(120deg,#fff,#ffe3ee);border:1px solid var(--or);border-radius:24px;padding:28px}
+.hero h1{font-size:42px;margin:6px 0;color:var(--prune)} .sur{letter-spacing:3px;font-size:12px;color:var(--magenta);text-transform:uppercase}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.carte{background:#fff;border:1px solid #ecd3de;border-radius:20px;padding:20px;box-shadow:0 8px 24px #c2187a14}
+.carte h2{margin:0 0 8px;color:var(--prune)} .vide{color:#7a5a6b;font-style:italic}
+.btn{display:inline-block;margin-top:12px;background:linear-gradient(90deg,var(--rose),#f3b27a);color:var(--prune);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold}
+.panier{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--rose),#f3b27a);padding:12px 20px;border-radius:999px;font-weight:bold;color:var(--prune)}
+footer{margin:28px 0 70px;color:#7a5a6b;font-size:14px}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
+</style></head><body>
+<div class="app">
+<aside>
+<div class="logo">Bella Bay<small>ESPACE CLIENT · BUREAU PINKY</small></div>
+<nav>
+<a class="actif" href="#tableau">Tableau de bord</a>
+<a href="#profil">Mon profil</a>
+<a href="#commandes">Mes commandes</a>
+<a href="#livraisons">Suivi des livraisons</a>
+<a href="#favoris">Mes favoris</a>
+<a href="#adresses">Mes adresses</a>
+<a href="#formations">Mes formations</a>
+<a href="#eleves">Espace élèves</a>
+<a href="#messages">Messages écrits</a>
+<a href="#pinky">Pinky</a>
+<a href="#campus">Campus</a>
+</nav>
+</aside>
+<main>
+<section class="hero" id="tableau">
+<div class="sur">Bienvenue chez Bella Bay</div>
+<h1>Mon espace client</h1>
+<p>Réception rose et or, Bella à l'accueil et Pinky derrière le comptoir : profil, formations, élèves et messages écrits, tout au même endroit, par écrit, sans appel imposé.</p>
+<p><strong>bellabay.ca</strong> est l'adresse Bella Bay.</p>
+</section>
+<div class="grille">
+<section class="carte" id="profil"><h2>Mon profil</h2><p>Mes informations et mes préférences Bella Bay.</p><p class="vide">Aucune information affichée tant que la cliente n'est pas connectée.</p><a class="btn" href="#profil">Écrire à Bella Bay</a></section>
+<section class="carte" id="formations"><h2>Mes formations</h2><p>Bella Bay Academy : 884 h, 32 cours, 21 modules, classes virtuelles.</p><p>Certification interne Bella Bay Academy — Coiffure, Esthétique et Cosmétologie.</p><a class="btn" href="#formations">Entrer à l'Academy</a></section>
+<section class="carte" id="eleves"><h2>Espace élèves</h2><p>Suivis, progression, manuels, examens et passeport.</p><p class="vide">La progression réelle de l'élève s'affichera ici après connexion.</p><a class="btn" href="#eleves">Ouvrir mon espace élèves</a></section>
+<section class="carte" id="commandes"><h2>Mes commandes</h2><p class="vide">Aucune commande à afficher pour le moment.</p><a class="btn" href="#commandes">Voir mes commandes</a></section>
+<section class="carte" id="livraisons"><h2>Suivi des livraisons</h2><p class="vide">Aucune livraison en cours à afficher pour le moment.</p></section>
+<section class="carte" id="favoris"><h2>Mes favoris</h2><p class="vide">Aucun favori enregistré pour le moment.</p></section>
+<section class="carte" id="adresses"><h2>Mes adresses</h2><p class="vide">Aucune adresse enregistrée. Bella Bay n'affiche pas d'adresse physique : bellabay.ca.</p></section>
+<section class="carte"><h2>Mon panier</h2><p>Ajouter au panier, confirmation personnelle avant paiement.</p><a class="btn" href="#commandes">Voir mon panier</a></section>
+<section class="carte" id="messages"><h2>Messages écrits</h2><p>Une question ? Écrivez-nous, réponse par écrit.</p><a class="btn" href="#messages">Envoyer un message</a></section>
+<section class="carte" id="pinky"><h2>Pinky</h2><p>Accueil Bella Bay et écrans du campus. Conseils de prudence numérique et anti-fraude, par écrit.</p><p class="vide">Pinky n'est pas un service de sécurité certifié ni une alarme.</p><a class="btn" href="#campus">Voir Pinky au campus</a></section>
+<section class="carte" id="campus"><h2>Campus</h2><p>Campus, Academy, Élèves et Client, au même endroit.</p><a class="btn" href="#tableau">Explorer</a></section>
+</div>
+<footer>Bella Bay — bellabay.ca · Espace client, maquette de remplacement prête à intégrer, données réelles seulement après connexion.</footer>
+</main></div>
+<div class="panier">Panier · 0</div>
+</body></html>
