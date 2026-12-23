@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella Bay — Bijoux Premium Classy</title>
+<meta name="description" content="Bijoux premium classy Bella Bay : Perles &amp; Coquillage, Or Classy et Coffrets. Livraison gratuite mondiale 7–15 jours, express 3–5 jours. Paiement PayPal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0b090a;
+  --noir-2:#171114;
+  --rose-poudre:#f7d9e3;
+  --rose-poudre-2:#fbeef2;
+  --or:#c9a24b;
+  --or-clair:#e6c87a;
+  --creme:#fffaf6;
+  --texte:#2a2124;
+  --muted:#6f5f64;
+  --bordure:#ead9de;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Montserrat",sans-serif;color:var(--texte);background:var(--creme);line-height:1.6}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif;line-height:1.08}
+a{color:inherit}
+.top{background:var(--noir);color:var(--rose-poudre-2);border-bottom:1px solid var(--or)}
+.top-inner{max-width:1180px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-size:34px;letter-spacing:.14em;text-transform:uppercase}
+.logo span{color:var(--or-clair)}
+.nav{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.nav a{text-decoration:none}
+.nav a:hover,.nav a:focus{color:var(--or-clair)}
+.hero{background:var(--noir);color:#fff}
+.hero-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.02fr .98fr;min-height:640px}
+.hero-copy{padding:72px 44px 64px 22px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:var(--or-clair);letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:700}
+.hero h1{font-size:clamp(52px,7vw,92px);margin:16px 0 18px;font-weight:600}
+.hero h1 em{color:var(--rose-poudre);font-weight:500}
+.hero p{max-width:560px;color:#f3e7ea;font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--or)}
+.btn-gold{background:var(--or);color:var(--noir)}
+.btn-ghost{color:#fff;background:transparent}
+.hero-notes{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;color:var(--rose-poudre);font-size:13px}
+.hero-media{position:relative;min-height:480px}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noir) 0%,transparent 28%)}
+.section{max-width:1180px;margin:auto;padding:76px 22px}
+.section-head{max-width:760px;margin-bottom:34px}
+.section-head h2{font-size:clamp(40px,5vw,62px);margin:10px 0 12px}
+.section-head p{color:var(--muted)}
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.collection{background:#fff;border:1px solid var(--bordure);border-radius:24px;padding:30px;box-shadow:0 18px 45px rgba(11,9,10,.07)}
+.collection .num{color:var(--or);font-family:"Cormorant Garamond",serif;font-size:42px}
+.collection h3{font-size:34px;margin:8px 0}
+.collection p{color:var(--muted)}
+.collection a{font-weight:700;color:#8a6a1f;text-decoration:none}
+.bella-b{background:var(--noir);color:#fff;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.bella-b-copy{padding:52px}
+.bella-b h2{font-size:clamp(42px,5vw,66px);margin:12px 0}
+.bella-b p{color:#f3e7ea}
+.bella-b img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+.badge{display:inline-block;border:1px solid var(--or);color:var(--or-clair);border-radius:999px;padding:7px 13px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.tools{background:var(--rose-poudre-2);border:1px solid var(--bordure);border-radius:24px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:28px}
+.search label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.search input{width:100%;padding:15px 18px;border-radius:999px;border:1px solid #dec3cc;font:inherit;background:#fff}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filter{border:1px solid var(--or);background:#fff;color:var(--texte);border-radius:999px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--noir);color:var(--rose-poudre);border-color:var(--noir)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--bordure);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card-visual{height:210px;background:radial-gradient(circle at 30% 25%,#fff 0,#f7d9e3 38%,#e6c87a 100%);display:flex;align-items:center;justify-content:center;color:var(--noir);font-family:"Cormorant Garamond",serif;font-size:54px;letter-spacing:.08em}
+.card-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a6a1f;font-weight:700}
+.card h3{font-size:30px;margin:0}
+.card p{color:var(--muted);margin:0;flex:1}
+.price{font-weight:700}
+.add{margin-top:8px;width:100%;padding:14px 18px;border-radius:999px;border:1px solid #cdb9bf;background:#efe6e8;color:#7a6870;font:inherit;font-weight:700;cursor:not-allowed}
+.empty{display:none;text-align:center;padding:38px;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service{background:var(--noir);color:#fff;border-radius:22px;padding:26px;border-top:3px solid var(--or)}
+.service h3{font-size:29px;margin:0 0 10px;color:var(--rose-poudre)}
+.service p{color:#f3e7ea;margin:0}
+.notice{background:#fff;border-left:4px solid var(--or);padding:22px 26px;border-radius:0 18px 18px 0;box-shadow:0 12px 32px rgba(11,9,10,.06)}
+footer{background:var(--noir);color:#f3e7ea;padding:58px 22px;text-align:center}
+footer .serif{font-size:clamp(34px,5vw,54px);color:#fff;margin:0 0 14px}
+footer a{color:var(--or-clair);font-weight:700}
+@media(max-width:900px){
+  .hero-grid,.bella-b{grid-template-columns:1fr}
+  .hero-copy{padding:54px 22px}
+  .hero-media{min-height:420px;order:-1}
+  .hero-media::after{background:linear-gradient(0deg,var(--noir) 0%,transparent 32%)}
+  .collections,.grid{grid-template-columns:1fr 1fr}
+  .services{grid-template-columns:1fr 1fr}
+  .tools{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .collections,.grid,.services{grid-template-columns:1fr}
+  .section{padding:54px 18px}
+  .bella-b-copy{padding:34px 24px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="logo">Bella <span>Bay</span></div>
+    <nav class="nav" aria-label="Navigation bijoux">
+      <a href="#collections">Collections</a>
+      <a href="#produits">Produits préparés</a>
+      <a href="#bella-b">BELLA B</a>
+      <a href="#livraison">Livraison</a>
+      <a href="https://wa.me/15145822856">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Bijoux premium · Classy</div>
+        <h1>L’éclat délicat,<br><em>l’allure classy.</em></h1>
+        <p>Perles lumineuses, reflets dorés et coffrets pensés pour offrir — une sélection Bella Bay raffinée, féminine et intemporelle, préparée avec soin pour vos plus beaux moments.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#collections">Découvrir les collections</a>
+          <a class="btn btn-ghost" href="https://wa.me/15145822856">WhatsApp 514-582-2856</a>
+        </div>
+        <div class="hero-notes" aria-label="Avantages">
+          <span>Livraison gratuite mondiale</span>
+          <span>Paiement PayPal</span>
+          <span>Code BELLA : -10 %*</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="../images-artistiques-univers-2026-12-23/images/hero-univers-complet.webp" alt="Univers premium Bella Bay">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="collections">
+    <div class="section-head">
+      <div class="eyebrow">Nos collections</div>
+      <h2>Trois univers, une même élégance</h2>
+      <p>Chaque pièce préparée rejoindra la boutique dès la confirmation écrite du fournisseur : produit, photo réelle, prix et livraison validés.</p>
+    </div>
+    <div class="collections">
+      <article class="collection">
+        <div class="num">01</div>
+        <h3>Perles &amp; Coquillage</h3>
+        <p>Douceur nacrée, esprit riviera et lumière naturelle. Des bijoux délicats à porter au quotidien comme en soirée.</p>
+        <a href="#produits" data-filter-link="perles">Voir les pièces préparées →</a>
+      </article>
+      <article class="collection">
+        <div class="num">02</div>
+        <h3>Or Classy</h3>
+        <p>Reflets dorés, lignes épurées et finitions soignées. L’essentiel chic qui sublime toutes les tenues.</p>
+        <a href="#produits" data-filter-link="or">Voir les pièces préparées →</a>
+      </article>
+      <article class="collection">
+        <div class="num">03</div>
+        <h3>Coffrets</h3>
+        <p>Des ensembles prêts à offrir pour un anniversaire, une fête ou simplement pour faire plaisir.</p>
+        <a href="#produits" data-filter-link="coffrets">Voir les coffrets préparés →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="produits">
+    <div class="section-head">
+      <div class="eyebrow">Sélection préparée</div>
+      <h2>Produits préparés</h2>
+      <p>Recherchez une pièce ou filtrez par collection. Les boutons restent désactivés tant que la confirmation fournisseur n’est pas reçue : aucun produit n’est présenté comme vendable avant validation.</p>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        <label for="recherche">Rechercher un bijou</label>
+        <input id="recherche" type="search" placeholder="Ex. perles, collier, coffret…" autocomplete="off">
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer par collection">
+        <button class="filter" type="button" data-filter="tous" aria-pressed="true">Tous</button>
+        <button class="filter" type="button" data-filter="perles" aria-pressed="false">Perles &amp; Coquillage</button>
+        <button class="filter" type="button" data-filter="or" aria-pressed="false">Or Classy</button>
+        <button class="filter" type="button" data-filter="coffrets" aria-pressed="false">Coffrets</button>
+      </div>
+    </div>
+
+    <p id="resultat" aria-live="polite"></p>
+
+    <div class="grid" id="grille">
+      <article class="card" data-collection="perles" data-search="collier perles nacre coquillage">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Perles &amp; Coquillage</div>
+          <h3>Collier Perles Riviera</h3>
+          <p>Un rang de perles lumineuses au tombé délicat, pensé pour illuminer le décolleté.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="perles" data-search="boucles oreilles coquillage nacre perles">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Perles &amp; Coquillage</div>
+          <h3>Boucles Coquillage Nacre</h3>
+          <p>Des boucles légères aux reflets nacrés, inspirées des trésors du bord de mer.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="perles" data-search="bracelet perles coquillage">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Perles &amp; Coquillage</div>
+          <h3>Bracelet Perles Douces</h3>
+          <p>Un bracelet fin et lumineux, facile à associer à vos montres et joncs préférés.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="or" data-search="collier or classy pendentif dore">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Or Classy</div>
+          <h3>Collier Or Classy</h3>
+          <p>Une chaîne aux reflets dorés et un pendentif épuré, signature d’une élégance simple.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="or" data-search="boucles oreilles or classy creoles dorees">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Or Classy</div>
+          <h3>Créoles Or Classy</h3>
+          <p>Des créoles intemporelles aux reflets dorés, du bureau à la soirée.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="or" data-search="bague or classy doree">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Or Classy</div>
+          <h3>Bague Or Classy</h3>
+          <p>Une bague fine aux reflets dorés, à porter seule ou en accumulation.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="coffrets" data-search="coffret cadeau perles collier boucles">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Coffrets</div>
+          <h3>Coffret Perles à Offrir</h3>
+          <p>Collier et boucles assortis dans un écrin soigné, prêt pour un beau moment.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="coffrets" data-search="coffret cadeau or classy collier bracelet">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Coffrets</div>
+          <h3>Coffret Or Classy</h3>
+          <p>Un ensemble doré harmonieux, présenté dans un coffret élégant prêt à offrir.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+
+      <article class="card" data-collection="coffrets" data-search="coffret cadeau bijoux duo collier boucles bracelet">
+        <div class="card-visual" aria-hidden="true">BB</div>
+        <div class="card-body">
+          <div class="tag">Coffrets</div>
+          <h3>Coffret Duo Classy</h3>
+          <p>Deux pièces complémentaires pensées ensemble, pour offrir un ensemble complet.</p>
+          <div class="price">Prix à confirmer</div>
+          <button class="add" type="button" disabled aria-disabled="true">Ajouter — bientôt</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="vide">Aucune pièce préparée ne correspond à votre recherche pour le moment.</p>
+  </section>
+
+  <section class="section" id="bella-b">
+    <div class="bella-b">
+      <div class="bella-b-copy">
+        <span class="badge">Univers séparé · Luxe</span>
+        <h2>BELLA B</h2>
+        <p>BELLA B est l’univers luxe séparé de Bella Bay : des pièces d’exception présentées à part, sur demande, pour les clientes qui recherchent une création rare et personnelle.</p>
+        <p>Les pièces BELLA B sont présentées sans prix sur cette page. Écrivez-nous pour découvrir la sélection et recevoir un accompagnement personnalisé.</p>
+        <a class="btn btn-gold" href="https://wa.me/15145822856">Demander la sélection BELLA B</a>
+      </div>
+      <img src="../images-artistiques-univers-2026-12-23/images/maitresse-beaute.webp" alt="Bijoux premium Bella Bay — univers BELLA B">
+    </div>
+  </section>
+
+  <section class="section" id="livraison">
+    <div class="section-head">
+      <div class="eyebrow">Commander en confiance</div>
+      <h2>Livraison, paiement &amp; privilège</h2>
+    </div>
+    <div class="services">
+      <article class="service">
+        <h3>Livraison gratuite mondiale</h3>
+        <p>Livraison gratuite mondiale : normale 7–15 jours, express 3–5 jours.</p>
+      </article>
+      <article class="service">
+        <h3>Paiement PayPal</h3>
+        <p>Paiement sécurisé par PayPal, cartes acceptées via PayPal.</p>
+      </article>
+      <article class="service">
+        <h3>Code BELLA : -10 %</h3>
+        <p>*Code BELLA : -10 % sur les produits physiques admissibles.</p>
+      </article>
+      <article class="service">
+        <h3>Une question ?</h3>
+        <p>WhatsApp <a href="https://wa.me/15145822856" style="color:var(--or-clair);font-weight:700">514-582-2856</a> — nous vous répondons avec plaisir.</p>
+      </article>
+    </div>
+    <div class="notice" style="margin-top:26px">
+      <strong>Transparence Bella Bay :</strong> 0 produit vendable sur cette page sans confirmation fournisseur écrite. Les pièces ci-dessus sont préparées ; leurs boutons « Ajouter — bientôt » sont désactivés jusqu’à validation du produit, de la photo réelle, du prix et de la livraison.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="serif">Merci de nous avoir choisis, à très bientôt</p>
+  <p>Bella Bay — Bijoux Premium Classy · WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a></p>
+</footer>
+
+<script>
+(function(){
+  var input=document.getElementById('recherche');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var filters=Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var empty=document.getElementById('vide');
+  var result=document.getElementById('resultat');
+  var active='tous';
+  function normaliser(s){
+    return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  }
+  function appliquer(){
+    var q=normaliser(input.value.trim());
+    var visibles=0;
+    cards.forEach(function(card){
+      var okCollection=(active==='tous'||card.getAttribute('data-collection')===active);
+      var texte=normaliser(card.textContent+' '+card.getAttribute('data-search'));
+      var okRecherche=(!q||texte.indexOf(q)!==-1);
+      var show=okCollection&&okRecherche;
+      card.style.display=show?'':'none';
+      if(show)visibles++;
+    });
+    empty.style.display=visibles?'none':'block';
+    result.textContent=visibles+' pièce'+(visibles>1?'s':'')+' préparée'+(visibles>1?'s':'')+' affichée'+(visibles>1?'s':'')+'.';
+  }
+  function choisir(valeur){
+    active=valeur;
+    filters.forEach(function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-filter')===valeur?'true':'false');
+    });
+    appliquer();
+  }
+  filters.forEach(function(b){
+    b.addEventListener('click',function(){choisir(b.getAttribute('data-filter'));});
+  });
+  document.querySelectorAll('[data-filter-link]').forEach(function(a){
+    a.addEventListener('click',function(){choisir(a.getAttribute('data-filter-link'));});
+  });
+  input.addEventListener('input',appliquer);
+  appliquer();
+})();
+</script>
+</body>
+</html>
