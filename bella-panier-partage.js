@@ -182,6 +182,12 @@
     try {
       var cibles = document.querySelectorAll('#bbCartCount, [data-bb-cart-count], .bb-cart-count');
       Array.prototype.forEach.call(cibles, function (el) { el.textContent = String(n); });
+      /* Badge quantité de la pastille flottante #bb-panier-reel (bella-final-premium.js) :
+         même quantité que l'en-tête, mise à jour à chaque changement du panier. */
+      var pastille = document.querySelector('#bb-panier-reel .n');
+      if (pastille) pastille.textContent = String(n);
+      var boutonFlottant = document.getElementById('bb-panier-reel');
+      if (boutonFlottant) boutonFlottant.setAttribute('aria-label', libellePanier());
       /* Compteurs « Panier · 0 » écrits en texte dans l'en-tête (Academy…) :
          on ne remplace que le nombre, le reste du libellé est conservé. */
       var zones = document.querySelectorAll('a, button, span');
