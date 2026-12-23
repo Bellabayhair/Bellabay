@@ -1046,3 +1046,21 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   '}';
  (document.head||document.documentElement).appendChild(st);
 })();
+
+/* Bella Bay — panneau Bella IA ouvert : pastille Panier masquée (23 déc. 2026).
+   Cause : panneau ouvert (#bbAiPanel.active, bottom:132px/124px mobile),
+   la pastille #bb-panier-reel (z-index:99999, bottom:76px/68px mobile)
+   recouvrait le bas droit du panneau, sur le champ d'envoi (#bbAiText).
+   Correction : dès que le panneau est ouvert, la pastille disparaît
+   (visibility + pointer-events, donc ni visible ni cliquable ni focusable)
+   et réapparaît à la fermeture. Bella IA (#bbAiFab) reste visible pour
+   fermer le panneau. Aucun contenu retiré, panier inchangé. */
+(function(){
+ if(document.getElementById('bb-panneau-ia-ouvert'))return;
+ var st=document.createElement('style');st.id='bb-panneau-ia-ouvert';
+ st.textContent=
+  '#bb-panier-reel{transition:opacity .18s ease,transform .18s ease,visibility .18s}'+
+  'body:has(#bbAiPanel.active) #bb-panier-reel{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(8px)!important}'+
+  '@media (prefers-reduced-motion:reduce){#bb-panier-reel{transition:none}}';
+ (document.head||document.documentElement).appendChild(st);
+})();
