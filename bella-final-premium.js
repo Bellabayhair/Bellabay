@@ -307,7 +307,7 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   '#bb-panier-modal .box{background:#fff7fb;color:#4d1738;width:min(560px,100%);max-height:88svh;overflow:auto;border-radius:26px 26px 0 0;border:3px solid #c9a45c;padding:20px}'+
   '#bb-panier-modal .ligne{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid #e8b7cd;border-radius:16px;padding:12px;margin:10px 0;background:#fff}'+
   '#bb-panier-modal button{border:2px solid #c9a45c;background:#fff7fb;color:#4d1738;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer}'+
-  'body section,body article{background-color:#fff0f6!important;color:#4d1738!important}body section h1,body section h2,body section h3,body section p,body article h2,body article h3,body article p{color:#4d1738!important}'+'#bb-panier-modal .main{background:linear-gradient(90deg,#ff8fc4,#f4c27d);width:100%;padding:14px;font-size:17px}';
+  'body section,body article{background-color:#fff0f6!important;color:#4d1738!important}body section h1,body section h2,body section h3,body section p,body article h2,body article h3,body article p{color:#4d1738!important}'+'#bb-panier-modal .main{background:linear-gradient(90deg,#ff8fc4,#f4c27d);width:100%;padding:14px;font-size:17px}'+'#bb-panier-modal .pay{display:block;text-align:center;text-decoration:none;color:#2b0a20;border:2px solid #c9a45c;border-radius:999px;font-weight:900;position:sticky;bottom:0;z-index:2}';
   document.head.appendChild(st);
 
   if(isAcademy&&!document.getElementById('bb-academy-futur')){
@@ -331,7 +331,8 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
   var modal=document.createElement('div');modal.id='bb-panier-modal';
   modal.innerHTML='<div class="box" role="dialog" aria-label="Ton panier Bella Bay"></div>';
   document.body.appendChild(btn);document.body.appendChild(modal);
-  btn.onclick=function(){modal.classList.add('open');render();};
+  function ouvrirCaisse(){var tiroir=document.getElementById('bbCartDrawer');if(tiroir&&typeof window.toggleCart==='function'){modal.classList.remove('open');window.toggleCart(true);return true;}return false;}
+  btn.onclick=function(){if(!ouvrirCaisse()){modal.classList.add('open');render();}};
   modal.onclick=function(e){if(e.target===modal)modal.classList.remove('open');};
   function render(){
    var c=cart(),q=c.reduce(function(a,l){return a+(l.qty||1);},0);
@@ -341,8 +342,8 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
     return '<div class="ligne"><div><strong>'+(l.name||l.nom||l.title||l.id||'Article Bella Bay')+'</strong><br>'+(pr==null?'Prix confirmé par écrit avant paiement':money(pr))+'</div><div><button data-a="minus" data-i="'+i+'">−</button> <strong>'+(l.qty||1)+'</strong> <button data-a="plus" data-i="'+i+'">+</button> <button data-a="del" data-i="'+i+'">Retirer</button></div></div>';}).join('');
    modal.querySelector('.box').innerHTML='<h2>Ton panier Bella Bay</h2>'+
     (c.length?rows:'<p>Ton panier est vide pour le moment.</p>')+
-    '<p><strong>Total estimé (prix confirmés seulement) : '+money(total)+'</strong>'+(unknown?'<br>'+unknown+' article(s) : prix et disponibilité confirmés par écrit avant paiement.':'')+'<br>Aucun paiement pris maintenant. Taxes et livraison confirmées par écrit avant paiement.</p>'+
-    '<button class="main" id="bb-commande-ecrite" '+(c.length?'':'disabled')+'>Envoyer ma commande par écrit</button> <button id="bb-fermer-panier">Fermer</button>';
+    '<p><strong>Total estimé (prix confirmés seulement) : '+money(total)+'</strong>'+(unknown?'<br>'+unknown+' article(s) : prix et disponibilité confirmés par écrit avant paiement.':'')+'<br>Taxes 0 $. Paiement PayPal ou carte via PayPal à la caisse.</p>'+
+    (c.length?'<a class="main pay" id="bb-payer-paypal" href="/index.html#panier">Payer avec PayPal ou carte</a>':'')+'<button id="bb-commande-ecrite" '+(c.length?'':'disabled')+'>Envoyer ma commande par écrit</button> <button id="bb-fermer-panier">Fermer</button>';
    modal.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var c2=cart(),i=+b.dataset.i;
      if(b.dataset.a==='plus')c2[i].qty=(c2[i].qty||1)+1;
      if(b.dataset.a==='minus'){c2[i].qty=(c2[i].qty||1)-1;if(c2[i].qty<1)c2.splice(i,1);}
@@ -362,7 +363,7 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
    var c=cart();var id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
    var ex=c.find(function(l){return l.id===id;});
    if(ex)ex.qty=(ex.qty||1)+1;else c.push({id:id,name:name,qty:1,priceCAD:m?parseFloat(m[1].replace(/[ .]/g,'').replace(',','.')):null});
-   save(c);modal.classList.add('open');e.preventDefault();e.stopPropagation();
+   save(c);if(!ouvrirCaisse())modal.classList.add('open');e.preventDefault();e.stopPropagation();
   },true);
   render();
  });
