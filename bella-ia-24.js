@@ -92,7 +92,7 @@
 
   var REPONSES = [
     [/manuel|formation|cours|academy|académie|ecole|école|884|diplome|diplôme|dep|certif/i,
-     "🎓 Bella Bay Academy : programme complet <b>884 h</b>, manuels PDF <b>69 $ · 89 $ · 199 $ CAD</b>, livrés tout de suite après paiement.\nAttestation privée Bella Bay — ce n'est pas un DEP.\n<a href=\"" + BASE + "/academie.html\">Voir l'Academy</a>"],
+     "🎓 Bella Bay Academy : programme complet <b>884 h</b>, manuels PDF <b>39,99 $ · 49,99 $ · 199 $ CAD</b>, livrés tout de suite après paiement.\nAttestation privée Bella Bay — ce n'est pas un DEP.\n<a href=\"" + BASE + "/academie.html\">Voir l'Academy</a>"],
     [/prix|code|promo|rabais|bella -10|10 ?%/i,
      "🏷️ Code <b>BELLA</b> : <b>-10 %</b> sur les produits physiques seulement. Les manuels PDF gardent leur prix.\nOn confirme toujours le total avec toi avant paiement."],
     [/livraison|delai|délai|expedition|expédition|stock|commande/i,

@@ -851,7 +851,7 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
     }
     if(!classes.querySelector('.texte')){
      var t=document.createElement('div');t.className='texte';
-     t.innerHTML='<h2>La beauté a son adresse.</h2><p>Formations 884 h, manuels dès 69 $ CAD, classes virtuelles et attestation privée — depuis le Québec, pour le monde entier.</p>';
+     t.innerHTML='<h2>La beauté a son adresse.</h2><p>Formations 884 h, manuels dès 39,99 $ CAD, classes virtuelles et attestation privée — depuis le Québec, pour le monde entier.</p>';
      var cadre=classes.querySelector('.cadre');
      if(cadre)cadre.insertBefore(t,cadre.firstChild);
     }
