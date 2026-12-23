@@ -5094,8 +5094,8 @@ var BB_AI_KB = [
       "etudes"
     ],
     "a": {
-      "fr": "Bella Bay Academy est la division éducative de Bella Bay, au Québec, Canada : 32 cours en coiffure (13 cours, 385 h), esthétique (11 cours, 352 h) et gestion d'entreprise de beauté (8 cours, 147 h) — 884 heures au total, en 3 modules progressifs par département. Les formations mènent à des certifications internes Bella Bay Academy. Découvre tout sur bellabay.ca/academie.html.",
-      "en": "Bella Bay Academy is Bella Bay's education division, in Quebec, Canada: 32 courses in hairdressing (13 courses, 385 h), aesthetics (11 courses, 352 h) and beauty business management (8 courses, 147 h) — 884 hours in total, in 3 progressive modules per department. Courses lead to internal Bella Bay Academy certifications. See everything at bellabay.ca/academie.html."
+      "fr": "Bella Bay Academy est la division éducative internationale de Bella Bay : 32 cours en coiffure (13 cours, 385 h), esthétique (11 cours, 352 h) et gestion d'entreprise de beauté (8 cours, 147 h) — 884 heures au total, en 3 modules progressifs par département. Les formations mènent à des certifications internes Bella Bay Academy. Découvre tout sur bellabay.ca/academie.html.",
+      "en": "Bella Bay Academy is Bella Bay's international education division: 32 courses in hairdressing (13 courses, 385 h), aesthetics (11 courses, 352 h) and beauty business management (8 courses, 147 h) — 884 hours in total, in 3 progressive modules per department. Courses lead to internal Bella Bay Academy certifications. See everything at bellabay.ca/academie.html."
     },
     "p": []
   },
@@ -5761,5 +5761,141 @@ var BB_AI_KB = [
       "en": "No: Bella Bay does not guarantee a job after training, and no honest school can promise that. Training gives skills and internal certification; Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy. We help graduates present themselves to salons and businesses, with no promise of hiring."
     },
     "p": []
-  }
+  },
+{
+  "k": [
+    "numerique",
+    "telechargement",
+    "pdf",
+    "imprimable",
+    "digital",
+    "fichier"
+  ],
+  "a": {
+    "fr": "Bella Bay a maintenant 27 produits numériques à téléchargement immédiat dans la boutique (catégorie Numérique) : livres et cahiers pour enfants, coloriage 800 pages, planners, journaux, affiches, cartes, invitations et modèles pour entreprises et salons, de 4,99 $ à 39,99 $ CAD. Ajoute le produit au panier, paie par PayPal, et le lien de téléchargement s'affiche après le paiement et t'est envoyé par courriel. Aucun envoi postal. Le code BELLA ne s'applique pas aux produits numériques, comme les manuels PDF : ils se vendent au prix plein.",
+    "en": "Bella Bay now has 27 digital products with immediate download in the shop (Numérique category): children's books and workbooks, an 800-page colouring book, planners, journals, posters, cards, invitations and templates for businesses and salons, from $4.99 to $39.99 CAD. Add the product to your basket, pay with PayPal, and the download link is shown after payment and emailed to you. No postal shipping. The BELLA code does not apply to digital products, like the PDF manuals: they sell at full price."
+  },
+  "p": [
+    "bb206-livre-bebe",
+    "bb207-livre-histoires",
+    "bb208-livre-coloriage",
+    "bb476-livre-coloriage-signature-800-pages"
+  ]
+},
+{
+  "k": [
+    "enfant",
+    "enfants",
+    "bebe",
+    "livre",
+    "histoire",
+    "coloriage",
+    "activites",
+    "alphabet",
+    "comptines",
+    "autocollants",
+    "mathematiques"
+  ],
+  "a": {
+    "fr": "Nos livres et cahiers numériques pour enfants (PDF à imprimer à la maison, téléchargement immédiat après paiement PayPal) : Mon premier livre d'éveil 0-3 ans 9,99 $, Trois histoires pour rêver 3-6 ans 14,99 $, Mon grand livre de coloriage 12,99 $, Mon cahier d'activités 3-6 ans 12,99 $, Mes comptines toutes douces 9,99 $, Mes autocollants à découper — 144 autocollants 7,99 $, Livre d'histoires pour enfants 4-8 ans 14,99 $, Coloriage Jardin et princesses 12,99 $, Découvre les animaux — livre découverte 12,99 $, Mon alphabet A-Z 9,99 $, Cahier de mathématiques 5-8 ans 12,99 $, Cahier d'activités 6-9 ans 12,99 $. Le code BELLA ne s'applique pas aux produits numériques.",
+    "en": "Our digital books and workbooks for children (printable PDFs, immediate download after PayPal payment) are in the Numérique category of the shop, from $7.99 to $14.99 CAD. The BELLA code does not apply to digital products."
+  },
+  "p": [
+    "bb206-livre-bebe",
+    "bb207-livre-histoires",
+    "bb208-livre-coloriage",
+    "bb209-cahier-activites",
+    "bb210-livre-comptines",
+    "bb220-autocollants"
+  ]
+},
+{
+  "k": [
+    "coloriage",
+    "800",
+    "pages",
+    "mandala",
+    "signature",
+    "adulte"
+  ],
+  "a": {
+    "fr": "Le Livre de Coloriage Signature Bella Bay compte 800 pages de coloriage uniques (mandalas, fleurs, motifs géométriques et plus), pour adultes et grands enfants, à 39,99 $ CAD en PDF vectoriel. Téléchargement immédiat après paiement PayPal; imprime les pages à ton rythme. Le code BELLA ne s'applique pas aux produits numériques.",
+    "en": "The Bella Bay Signature Colouring Book has 800 unique colouring pages (mandalas, flowers, geometric patterns and more) for adults and older children, $39.99 CAD as a vector PDF. Immediate download after PayPal payment; print pages at your own pace. The BELLA code does not apply to digital products."
+  },
+  "p": [
+    "bb476-livre-coloriage-signature-800-pages",
+    "bb208-livre-coloriage",
+    "bb352-livre-coloriage-jardin-princesses"
+  ]
+},
+{
+  "k": [
+    "planner",
+    "agenda",
+    "journal",
+    "gratitude",
+    "organisation",
+    "etudiant",
+    "professionnel"
+  ],
+  "a": {
+    "fr": "Nos planners, agenda et journaux numériques (PDF imprimables, téléchargement immédiat après paiement PayPal) : Planner Étudiant 12,99 $, Planner Professionnel 19,99 $, Planner Digital 14,99 $, Agenda Digital 52 semaines 19,99 $, Journal Personnel — 30 jours guidés 12,99 $, Journal de Gratitude — 30 jours 9,99 $. Le code BELLA ne s'applique pas aux produits numériques.",
+    "en": "Our digital planners, agenda and journals (printable PDFs, immediate download after PayPal payment) are in the Numérique category, from $9.99 to $19.99 CAD. The BELLA code does not apply to digital products."
+  },
+  "p": [
+    "bb371-planner-etudiant",
+    "bb372-planner-professionnel",
+    "bb426-planner-digital",
+    "bb427-agenda-digital",
+    "bb428-journal-personnel",
+    "bb429-journal-gratitude"
+  ]
+},
+{
+  "k": [
+    "affiche",
+    "tableau",
+    "decoration",
+    "carte",
+    "anniversaire",
+    "invitation",
+    "mariage",
+    "maison"
+  ],
+  "a": {
+    "fr": "Nos affiches, tableaux et cartes numériques à imprimer (téléchargement immédiat après paiement PayPal) : Tableau Décoratif — set d'art mural imprimable 29,99 $, Affiche Murale — citation originale 14,99 $, Cartes d'anniversaire imprimables — set de 6 4,99 $, Invitation Mariage — 3 designs + RSVP 9,99 $. Le code BELLA ne s'applique pas aux produits numériques.",
+    "en": "Our printable digital posters, wall art and cards (immediate download after PayPal payment) are in the Numérique category, from $4.99 to $29.99 CAD. The BELLA code does not apply to digital products."
+  },
+  "p": [
+    "bb158-tableau-decoratif",
+    "bb159-affiche-murale",
+    "bb382-carte-anniversaire",
+    "bb383-invitation-mariage"
+  ]
+},
+{
+  "k": [
+    "gabarit",
+    "instagram",
+    "reseaux",
+    "sociaux",
+    "cartes",
+    "visite",
+    "rendez-vous",
+    "formulaire",
+    "salon",
+    "entreprise",
+    "modele"
+  ],
+  "a": {
+    "fr": "Nos modèles numériques pour entreprises et salons de beauté (téléchargement immédiat après paiement PayPal) : Modèles Réseaux Sociaux — 30 gabarits Instagram 24,99 $, Cartes de Visite — 4 designs 19,99 $, Cartes Rendez-vous pour salon — 3 designs 9,99 $, Formulaires Clientèle pour salon de beauté 14,99 $. Le code BELLA ne s'applique pas aux produits numériques.",
+    "en": "Our digital templates for businesses and beauty salons (immediate download after PayPal payment) are in the Numérique category, from $9.99 to $24.99 CAD. The BELLA code does not apply to digital products."
+  },
+  "p": [
+    "bb433-modeles-reseaux-sociaux",
+    "bb435-cartes-de-visite",
+    "bb473-cartes-rendez-vous",
+    "bb474-formulaire-clientele"
+  ]
+}
 ];

@@ -207,7 +207,34 @@
     var BB_MANUELS_PDF = {
         'manuel-1-coiffure': { fr: 'https://bellabay.ca/manuels/manuel-1-coiffure-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-1-coiffure-en.pdf', it: 'https://bellabay.ca/manuels/manuel-1-coiffure-it.pdf' },
         'manuel-2-esthetique': { fr: 'https://bellabay.ca/manuels/manuel-2-esthetique-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-2-esthetique-en.pdf', it: 'https://bellabay.ca/manuels/manuel-2-esthetique-it.pdf' },
-        'manuel-3-cosmetologie-vente-gestion': { fr: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-en.pdf', it: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-it.pdf' }
+        'manuel-3-cosmetologie-vente-gestion': { fr: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-fr.pdf', en: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-en.pdf', it: 'https://bellabay.ca/manuels/manuel-3-cosmetologie-vente-gestion-it.pdf' },
+        'bb158-tableau-decoratif': { fr: 'https://bellabay.ca/numerique/bb158-tableau-decoratif-6fc3ef.pdf' },
+        'bb159-affiche-murale': { fr: 'https://bellabay.ca/numerique/bb159-affiche-murale-a26a41.pdf' },
+        'bb206-livre-bebe': { fr: 'https://bellabay.ca/numerique/bb206-livre-bebe-ccf0eb.pdf' },
+        'bb207-livre-histoires': { fr: 'https://bellabay.ca/numerique/bb207-livre-histoires-b6db6c.pdf' },
+        'bb208-livre-coloriage': { fr: 'https://bellabay.ca/numerique/bb208-livre-coloriage-77d49e.pdf' },
+        'bb209-cahier-activites': { fr: 'https://bellabay.ca/numerique/bb209-cahier-activites-7dc5ee.pdf' },
+        'bb210-livre-comptines': { fr: 'https://bellabay.ca/numerique/bb210-livre-comptines-225ddc.pdf' },
+        'bb220-autocollants': { fr: 'https://bellabay.ca/numerique/bb220-autocollants-698f5a.pdf' },
+        'bb351-livre-histoires-enfants': { fr: 'https://bellabay.ca/numerique/bb351-livre-histoires-enfants-052abd.pdf' },
+        'bb352-livre-coloriage-jardin-princesses': { fr: 'https://bellabay.ca/numerique/bb352-livre-coloriage-jardin-princesses-4cc22b.pdf' },
+        'bb355-livre-animaux-decouverte': { fr: 'https://bellabay.ca/numerique/bb355-livre-animaux-decouverte-e6c395.pdf' },
+        'bb357-livre-alphabet': { fr: 'https://bellabay.ca/numerique/bb357-livre-alphabet-62cad0.pdf' },
+        'bb358-livre-mathematiques': { fr: 'https://bellabay.ca/numerique/bb358-livre-mathematiques-ed6964.pdf' },
+        'bb362-cahier-activites-6-9-ans': { fr: 'https://bellabay.ca/numerique/bb362-cahier-activites-6-9-ans-111dc7.pdf' },
+        'bb371-planner-etudiant': { fr: 'https://bellabay.ca/numerique/bb371-planner-etudiant-537d1e.pdf' },
+        'bb372-planner-professionnel': { fr: 'https://bellabay.ca/numerique/bb372-planner-professionnel-f92a3b.pdf' },
+        'bb382-carte-anniversaire': { fr: 'https://bellabay.ca/numerique/bb382-carte-anniversaire-31df17.pdf' },
+        'bb383-invitation-mariage': { fr: 'https://bellabay.ca/numerique/bb383-invitation-mariage-136f4d.pdf' },
+        'bb426-planner-digital': { fr: 'https://bellabay.ca/numerique/bb426-planner-digital-84b22e.pdf' },
+        'bb427-agenda-digital': { fr: 'https://bellabay.ca/numerique/bb427-agenda-digital-73cd13.pdf' },
+        'bb428-journal-personnel': { fr: 'https://bellabay.ca/numerique/bb428-journal-personnel-0903bb.pdf' },
+        'bb429-journal-gratitude': { fr: 'https://bellabay.ca/numerique/bb429-journal-gratitude-59b701.pdf' },
+        'bb433-modeles-reseaux-sociaux': { fr: 'https://bellabay.ca/numerique/bb433-modeles-reseaux-sociaux-828d15.zip' },
+        'bb435-cartes-de-visite': { fr: 'https://bellabay.ca/numerique/bb435-cartes-de-visite-309d40.zip' },
+        'bb473-cartes-rendez-vous': { fr: 'https://bellabay.ca/numerique/bb473-cartes-rendez-vous-60069b.pdf' },
+        'bb474-formulaire-clientele': { fr: 'https://bellabay.ca/numerique/bb474-formulaire-clientele-144132.pdf' },
+        'bb476-livre-coloriage-signature-800-pages': { fr: 'https://bellabay.ca/numerique/bb476-livre-coloriage-signature-800-pages-23934d.pdf' }
     };
     /* bbManuelPdfLinks(id) -> [{langue, titre, url}] : les 3 PDF d'un
        manuel, ou les 9 PDF du lot des 3 manuels. [] sinon. */
@@ -221,7 +248,7 @@
             var files = BB_MANUELS_PDF[mid];
             if (!files) return;
             ['fr', 'en', 'it'].forEach(function (lang) {
-                out.push({ langue: labels[lang], titre: mid, url: files[lang] });
+                if (files[lang]) { out.push({ langue: labels[lang], titre: mid, url: files[lang] }); }
             });
         });
         return out;

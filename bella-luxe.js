@@ -61,6 +61,10 @@
     return a;
   }
   function poser(){
+    /* Accueil fusionné 2026-12-23 : le hero contient déjà ses actions
+       (Boutique / Academy / Digital). Ne pas injecter de boutons
+       supplémentaires quelques secondes après l'affichage. */
+    if(document.querySelector(".hero .bb-ctas")) return true;
     var academy=document.querySelector("[data-bb-academy-accueil]");
     var campus=document.querySelector("[data-bb-campus-accueil]");
     if(academy&&campus) return true;

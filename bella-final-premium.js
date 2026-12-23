@@ -633,8 +633,8 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
      '<img class="logo" src="'+LOGO+'" alt="Logo officiel BB Bella Bay">'+
      '<span class="surtitre">BELLA BAY ACADEMY</span>'+
      '<h1><em>Reine</em> de la beauté,<br>ça commence par ici.</h1>'+
-     '<p>La beauté, apprise avec rigueur, de Québec vers le monde. Coiffure, esthétique, maquillage, cosmétologie, vente, gestion et langues : une formation privée complète, 100 % en ligne, manuels en français, en anglais et en italien, pratique guidée à domicile et évaluations internes.</p>'+
-     '<div class="badges"><span>32 cours</span><span>Catalogue 884 h</span><span>21 modules vidéo</span><span>Canada + international</span></div>'+
+     '<p>La beauté, apprise avec rigueur, pour le monde entier. Coiffure, esthétique, maquillage, cosmétologie, vente, gestion et langues : une formation privée complète, 100 % en ligne, manuels en français, en anglais et en italien, pratique guidée à domicile et évaluations internes.</p>'+
+     '<div class="badges"><span>32 cours</span><span>Catalogue 884 h</span><span>21 modules vidéo</span><span>International</span></div>'+
      '</div>';
     document.body.insertBefore(s,document.body.firstChild);
    }
@@ -851,7 +851,7 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
     }
     if(!classes.querySelector('.texte')){
      var t=document.createElement('div');t.className='texte';
-     t.innerHTML='<h2>La beauté a son adresse.</h2><p>Formations 884 h, manuels dès 39,99 $ CAD, classes virtuelles et attestation privée — depuis le Québec, pour le monde entier.</p>';
+     t.innerHTML='<h2>La beauté a son adresse.</h2><p>Formations 884 h, manuels dès 39,99 $ CAD, classes virtuelles et attestation privée — pour le monde entier.</p>';
      var cadre=classes.querySelector('.cadre');
      if(cadre)cadre.insertBefore(t,cadre.firstChild);
     }
