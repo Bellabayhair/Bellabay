@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Bay — Choisissez votre porte | Beauty Without Borders</title>
+<meta name="description" content="Entrez chez Bella Bay : la boutique beauté, l'Academy internationale, le centre commercial et tous les mondes Bella Bay. La beauté sans frontières.">
+<link rel="alternate" hreflang="fr-CA" href="?lang=fr">
+<link rel="alternate" hreflang="en-CA" href="?lang=en">
+<link rel="alternate" hreflang="x-default" href="?lang=fr">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0b090a; --noir-2:#141013; --ivoire:#fdf8f3; --rose:#f9e4e8;
+  --or:#c9a45c; --or-clair:#e8cf9a; --texte:#fdf8f3; --texte-2:#e9ddd8;
+}
+*{box-sizing:border-box;border-radius:0 !important;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',Arial,sans-serif;font-size:17px;line-height:1.75;
+  color:var(--texte);background:var(--noir);
+  background-image:linear-gradient(rgba(11,9,10,.72),rgba(11,9,10,.88)),url('images/fond-univers.webp');
+  background-size:cover;background-position:center top;background-attachment:fixed;
+}
+a{color:var(--or-clair)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* ── En-tête rectangulaire ── */
+header{
+  background:rgba(11,9,10,.94);border-bottom:1px solid var(--or);
+  padding:18px 24px;display:flex;flex-wrap:wrap;gap:14px;
+  align-items:center;justify-content:space-between;
+}
+.logo{border:1px solid var(--or);outline:1px solid rgba(201,164,92,.45);outline-offset:4px;padding:10px 22px;text-align:center}
+.logo .nom{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:600;letter-spacing:.22em;color:var(--ivoire);line-height:1.1}
+.logo .signature{font-size:11px;letter-spacing:.34em;color:var(--or-clair);text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+nav a{
+  color:var(--ivoire);text-decoration:none;font-size:15px;font-weight:600;
+  border:1px solid rgba(201,164,92,.65);padding:12px 18px;min-height:52px;
+  display:inline-flex;align-items:center;background:rgba(11,9,10,.6);
+}
+nav a:hover,nav a:focus{background:var(--or);color:var(--noir)}
+
+/* ── Sélecteur de langue à l'entrée : rectangulaire, lisible, clair ── */
+.langue{display:flex;align-items:stretch;gap:0;border:1px solid var(--or);background:rgba(11,9,10,.85)}
+.langue .langue-libelle{display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--or-clair);border-right:1px solid rgba(201,164,92,.55)}
+.langue button{
+  font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+  min-height:56px;padding:14px 22px;border:none;background:transparent;color:var(--ivoire);
+}
+.langue button + button{border-left:1px solid rgba(201,164,92,.55)}
+.langue button:hover{background:rgba(201,164,92,.22)}
+.langue button[aria-pressed="true"]{background:var(--or);color:var(--noir)}
+@media(max-width:820px){
+  header{justify-content:center}
+  .langue{width:100%}
+  .langue button{flex:1}
+}
+
+/* ── Entrée ── */
+.entree{max-width:1180px;margin:0 auto;padding:64px 24px 24px;text-align:center}
+.surtitre{font-size:13px;letter-spacing:.36em;text-transform:uppercase;color:var(--or-clair);font-weight:600}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(52px,9vw,104px);font-weight:600;letter-spacing:.08em;color:var(--ivoire);line-height:1.05;margin:14px 0 6px}
+.sous-titre{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(24px,4vw,36px);color:var(--rose)}
+.bienvenue{max-width:68ch;margin:26px auto 0;color:var(--texte-2);font-size:18px}
+.bienvenue strong{color:var(--ivoire)}
+.instruction{
+  display:inline-block;margin-top:30px;border:1px solid var(--or);
+  background:rgba(11,9,10,.78);padding:14px 26px;font-weight:600;color:var(--or-clair);
+  letter-spacing:.06em;
+}
+
+/* ── Portes ── */
+.portes{max-width:1180px;margin:0 auto;padding:36px 24px 12px}
+.porte{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  background:rgba(20,16,19,.92);color:var(--texte);
+  border:1px solid rgba(201,164,92,.55);margin-bottom:18px;padding:0;
+  font-family:inherit;
+}
+.porte:hover{border-color:var(--or)}
+.porte .visuel{display:block;height:300px;overflow:hidden;border-bottom:1px solid rgba(201,164,92,.55)}
+.porte .visuel img{width:100%;height:100%;object-fit:cover;display:block}
+.porte .bandeau{
+  display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;
+  padding:22px 28px;
+}
+.porte .numero{font-size:13px;letter-spacing:.3em;color:var(--or-clair);font-weight:700;text-transform:uppercase}
+.porte h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,5vw,52px);font-weight:600;color:var(--ivoire);line-height:1.1}
+.porte .resume{color:var(--texte-2);max-width:62ch;margin-top:6px}
+.porte .ouvrir{
+  flex:none;border:1px solid var(--or);color:var(--noir);background:var(--or);
+  font-weight:700;font-size:16px;padding:16px 26px;min-height:56px;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.porte[aria-expanded="true"] .ouvrir{background:transparent;color:var(--or-clair)}
+.porte .ouvrir .fleche{transition:transform .35s ease;display:inline-block}
+.porte[aria-expanded="true"] .ouvrir .fleche{transform:rotate(180deg)}
+
+/* Deux premières portes : plus grandes */
+.porte.principale .visuel{height:420px}
+
+/* Grille des autres mondes */
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grille .porte{margin-bottom:0}
+.grille .porte .visuel{height:220px}
+.grille .porte h2{font-size:clamp(28px,3.4vw,38px)}
+@media(max-width:820px){
+  .grille{grid-template-columns:1fr}
+  .porte.principale .visuel{height:300px}
+  body{background-attachment:scroll}
+}
+
+/* ── Monde qui se développe à l'ouverture ── */
+.monde{
+  display:none;background:rgba(11,9,10,.94);
+  border:1px solid var(--or);border-top:none;
+  padding:34px 32px 38px;margin:-18px 0 18px;
+}
+.grille + .monde{margin-top:18px}
+.monde.ouvert{display:block;animation:deployer .45s ease}
+@keyframes deployer{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.monde h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:600;color:var(--ivoire);margin-bottom:10px}
+.monde p{color:var(--texte-2);max-width:68ch;margin-bottom:14px}
+.monde p strong{color:var(--ivoire)}
+.monde .prix{color:var(--or-clair);font-weight:700}
+.rayons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0}
+.rayon{
+  border:1px solid rgba(201,164,92,.55);background:rgba(20,16,19,.9);
+  padding:20px;text-decoration:none;color:var(--texte);display:block;min-height:56px;
+}
+.rayon:hover{border-color:var(--or);background:rgba(201,164,92,.14)}
+.rayon .titre{font-weight:700;color:var(--ivoire);font-size:17px;display:block}
+.rayon .detail{color:var(--texte-2);font-size:15px;display:block;margin-top:4px}
+.rayon .detail .prix{color:var(--or-clair)}
+.bientot{
+  display:inline-block;border:1px solid var(--or);color:var(--or-clair);
+  font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:6px 12px;margin-bottom:14px;
+}
+.confiance{
+  border-top:1px solid rgba(201,164,92,.45);margin-top:24px;padding-top:18px;
+  color:var(--texte-2);font-size:15px;
+}
+.confiance strong{color:var(--ivoire)}
+
+/* ── Pied ── */
+footer{
+  max-width:1180px;margin:36px auto 0;padding:40px 24px 120px;text-align:center;
+}
+footer .merci{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(28px,4vw,40px);color:var(--rose)}
+footer p{color:var(--texte-2);margin-top:12px}
+footer a{font-weight:600}
+
+/* ── Panier / Bella IA séparés, rectangulaires ── */
+.panier-flottant{
+  position:fixed;right:16px;bottom:16px;z-index:60;
+  background:var(--or);color:var(--noir);font-weight:700;text-decoration:none;
+  padding:16px 24px;min-height:56px;display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--or-clair);
+}
+.bella-ia-flottant{
+  position:fixed;right:16px;bottom:84px;z-index:60;
+  background:rgba(11,9,10,.94);color:var(--or-clair);font-weight:700;text-decoration:none;
+  padding:14px 22px;min-height:52px;display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--or);
+}
+@media(max-width:820px){
+  .panier-flottant{bottom:calc(14px + env(safe-area-inset-bottom))}
+  .bella-ia-flottant{bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" aria-label="Bella Bay — Beauty Without Borders">
+    <div class="nom">BELLA BAY</div>
+    <div class="signature">Beauty Without Borders</div>
+  </div>
+  <div class="langue" role="group" aria-label="Langue / Language">
+    <span class="langue-libelle" data-i18n="langue.libelle">Langue</span>
+    <button type="button" id="lang-fr" aria-pressed="true" lang="fr-CA">FRANÇAIS</button>
+    <button type="button" id="lang-en" aria-pressed="false" lang="en-CA">ENGLISH</button>
+  </div>
+  <nav aria-label="Navigation principale" data-i18n-aria="nav.aria">
+    <a href="#porte-boutique" data-i18n="nav.boutique">Boutique</a>
+    <a href="#porte-academy">Academy</a>
+    <a href="#porte-centre" data-i18n="nav.centre">Centre commercial</a>
+    <a href="https://bellabay.ca/onglerie.html" data-i18n="nav.onglerie">Onglerie</a>
+    <a href="https://bellabay.ca/bijoux.html" data-i18n="nav.bijoux">Bijoux</a>
+    <a href="https://wa.me/15145822856">WhatsApp</a>
+  </nav>
+</header>
+
+<main>
+  <section class="entree">
+    <p class="surtitre" data-i18n="hero.surtitre">Bienvenue chez Bella Bay · La beauté sans frontières</p>
+    <h1>BELLA BAY</h1>
+    <p class="sous-titre">Academy · BeautyShop · Beauty Services</p>
+    <p class="bienvenue" data-i18n="hero.bienvenue"><strong>Entrez, vous êtes chez vous.</strong> Une maison de beauté née d'une passion, pensée pour vous faire sentir belle, confiante et accompagnée — où que vous soyez dans le monde. Devant vous, <strong>les portes de tous les mondes Bella Bay</strong> : commencez par la boutique et l'Academy, puis ouvrez chaque porte, une à une, et découvrez tout ce qui s'y déploie.</p>
+    <p class="instruction" data-i18n="hero.instruction">Cliquez sur une porte pour l'ouvrir ↓</p>
+  </section>
+
+  <section class="portes" aria-label="Les portes des mondes Bella Bay" data-i18n-aria="portes.aria">
+
+    <!-- ═══ PORTE 1 · BOUTIQUE ═══ -->
+    <button class="porte principale" id="porte-boutique" aria-expanded="false" aria-controls="monde-boutique" data-monde="monde-boutique">
+      <span class="visuel"><img src="images/porte-boutique.webp" alt="Boutique Bella Bay — beauté, coiffure, extensions, maquillage et soins" data-i18n-alt="p1.alt"></span>
+      <span class="bandeau">
+        <span>
+          <span class="numero" data-i18n="p1.numero">Porte 1 · Commencez ici</span>
+          <h2 data-i18n="p1.titre">La Boutique</h2>
+          <span class="resume" data-i18n="p1.resume">Extensions, soins capillaires, maquillage, cils, coffrets cadeaux et accessoires premium — livrés partout dans le monde.</span>
+        </span>
+        <span class="ouvrir">Ouvrir la porte <span class="fleche">▾</span></span>
+      </span>
+    </button>
+    <div class="monde" id="monde-boutique" role="region" aria-label="Monde Boutique" data-i18n-aria="m1.aria">
+      <h3 data-i18n="m1.h3">Bienvenue dans la boutique Bella Bay</h3>
+      <p data-i18n="m1.p">Nos signatures, choisies avec amour : le <strong>Masque Glow</strong> à <span class="prix">25,00 $</span>, le <strong>mascara Bella Bay</strong> à <span class="prix">17,99 $</span>, nos rouges à lèvres classiques à <span class="prix">19,99 $</span> et crème luxe à <span class="prix">27,99 $</span>. Code <strong>BELLA : −10 %</strong> sur les produits physiques.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca"><span class="titre" data-i18n="m1.r1.titre">Toute la boutique</span><span class="detail" data-i18n="m1.r1.detail">Le catalogue complet, recherche et panier</span></a>
+        <a class="rayon" href="https://bellabay.ca/onglerie.html"><span class="titre" data-i18n="m1.r2.titre">Onglerie classy</span><span class="detail" data-i18n="m1.r2.detail">Long, flash, mais classy — poses signature</span></a>
+        <a class="rayon" href="https://bellabay.ca/bijoux.html"><span class="titre" data-i18n="m1.r3.titre">Bijoux classy</span><span class="detail" data-i18n="m1.r3.detail">Perles, coquillage et or — l'éclat délicat</span></a>
+        <a class="rayon" href="https://bellabay.ca/produits-numeriques.html"><span class="titre" data-i18n="m1.r4.titre">Livres &amp; numérique</span><span class="detail" data-i18n="m1.r4.detail">Coloriage, écriture, psychologie, santé-sécurité</span></a>
+      </div>
+      <p class="confiance" data-i18n="m1.confiance"><strong>Livraison gratuite mondiale</strong> 7–15 jours · express 3–5 jours · <strong>PayPal</strong> (cartes acceptées via PayPal) · Une question ? <a href="https://wa.me/15145822856">WhatsApp 514-582-2856</a></p>
+    </div>
+
+    <!-- ═══ PORTE 2 · ACADEMY ═══ -->
+    <button class="porte principale" id="porte-academy" aria-expanded="false" aria-controls="monde-academy" data-monde="monde-academy">
+      <span class="visuel"><img src="images/porte-academy.webp" alt="Bella Bay Academy — formation internationale en coiffure, esthétique et cosmétologie" data-i18n-alt="p2.alt"></span>
+      <span class="bandeau">
+        <span>
+          <span class="numero" data-i18n="p2.numero">Porte 2 · Apprendre</span>
+          <h2 data-i18n="p2.titre">L'Academy</h2>
+          <span class="resume" data-i18n="p2.resume">Formation internationale premium : coiffure, esthétique, cosmétologie — manuels, vidéos, trousses et espace élève.</span>
+        </span>
+        <span class="ouvrir">Ouvrir la porte <span class="fleche">▾</span></span>
+      </span>
+    </button>
+    <div class="monde" id="monde-academy" role="region" aria-label="Monde Academy" data-i18n-aria="m2.aria">
+      <h3 data-i18n="m2.h3">Bella Bay Academy — formation internationale</h3>
+      <p data-i18n="m2.p">Trois manuels complets, en français, anglais et italien, avec la santé et la sécurité dès les premières pages : <strong>Manuel 1 Coiffure</strong> <span class="prix">49,99 $</span> · <strong>Manuel 2 Esthétique</strong> <span class="prix">49,99 $</span> · <strong>Manuel 3 Cosmétologie</strong> <span class="prix">39,99 $</span> · <strong>Lot des 3 manuels</strong> <span class="prix">119,99 $</span>. Code BELLA non applicable aux manuels et produits numériques.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca/academy-internationale.html"><span class="titre" data-i18n="m2.r1.titre">Découvrir l'Academy</span><span class="detail" data-i18n="m2.r1.detail">Programmes, vision internationale, carrières</span></a>
+        <a class="rayon" href="https://bellabay.ca/espace-etudiant.html"><span class="titre" data-i18n="m2.r2.titre">Espace élève</span><span class="detail" data-i18n="m2.r2.detail">Vos vidéos, vos résumés, vos examens</span></a>
+        <a class="rayon" href="https://bellabay.ca/produits-numeriques.html"><span class="titre" data-i18n="m2.r3.titre">Manuels &amp; livres</span><span class="detail" data-i18n="m2.r3.detail">Santé-sécurité 14,99 $ · psychologie · écriture 5 langues</span></a>
+        <a class="rayon" href="https://bellabay.ca/carrieres.html"><span class="titre" data-i18n="m2.r4.titre">Carrières &amp; emploi</span><span class="detail" data-i18n="m2.r4.detail">Apprendre un métier, trouver sa place</span></a>
+      </div>
+      <p class="confiance" data-i18n="m2.confiance">Techniques d'inspiration européenne, expérience de Milan, extensions en produit phare — <strong>une formation qui vous accompagne, du premier module à votre carrière</strong>.</p>
+    </div>
+
+    <!-- ═══ AUTRES MONDES ═══ -->
+    <div class="grille">
+
+      <button class="porte" id="porte-centre" aria-expanded="false" aria-controls="monde-centre" data-monde="monde-centre">
+        <span class="visuel"><img src="images/porte-centre-commercial.webp" alt="Centre commercial Bella Bay — grandes maisons et affiliations" data-i18n-alt="p3.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p3.numero">Porte 3</span>
+          <h2 data-i18n="p3.titre">Centre commercial</h2>
+          <span class="resume" data-i18n="p3.resume">Les grandes maisons que vous aimez, réunies sous un même toit.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-onglerie" data-monde="monde-onglerie">
+        <span class="visuel"><img src="images/porte-onglerie.webp" alt="Onglerie Bella Bay — poses longues classy et audacieuses" data-i18n-alt="p4.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p4.numero">Porte 4</span>
+          <h2 data-i18n="p4.titre">Onglerie</h2>
+          <span class="resume" data-i18n="p4.resume">Long, flash, mais classy — audacieux et élégant.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-bijoux" data-monde="monde-bijoux">
+        <span class="visuel"><img src="images/porte-bijoux.webp" alt="Bijoux Bella Bay — perles, coquillage et or classy" data-i18n-alt="p5.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p5.numero">Porte 5</span>
+          <h2 data-i18n="p5.titre">Bijoux</h2>
+          <span class="resume" data-i18n="p5.resume">Perles &amp; coquillage, or classy, coffrets cadeaux.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-kids" data-monde="monde-kids">
+        <span class="visuel"><img src="images/porte-bb-kids.webp" alt="BB Kids — livres de coloriage, histoires et apprentissages pour enfants" data-i18n-alt="p6.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p6.numero">Porte 6</span>
+          <h2 data-i18n="p6.titre">BB Kids &amp; Livres</h2>
+          <span class="resume" data-i18n="p6.resume">Coloriage, écriture en 5 langues, histoires et jeux.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-services" data-monde="monde-services">
+        <span class="visuel"><img src="images/porte-services.webp" alt="Services Bella Bay — coiffure, esthétique et maquillage professionnel" data-i18n-alt="p7.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p7.numero">Porte 7</span>
+          <h2 data-i18n="p7.titre">Services</h2>
+          <span class="resume" data-i18n="p7.resume">Coiffure, esthétique, maquillage — à domicile et en salon.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-ia" data-monde="monde-ia">
+        <span class="visuel"><img src="images/porte-bella-ia.webp" alt="Bella IA — assistante beauté, carrières et entreprises" data-i18n-alt="p8.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p8.numero">Porte 8</span>
+          <h2 data-i18n="p8.titre">Bella IA &amp; Carrières</h2>
+          <span class="resume" data-i18n="p8.resume">Votre assistante beauté, emploi et entreprises.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-everyday" data-monde="monde-everyday">
+        <span class="visuel"><img src="images/porte-bb-everyday.webp" alt="BB Everyday — essentiels du quotidien pour la maison et la famille" data-i18n-alt="p9.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p9.numero">Porte 9</span>
+          <h2 data-i18n="p9.titre">BB Everyday</h2>
+          <span class="resume" data-i18n="p9.resume">Les essentiels du quotidien, premium et utiles.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+      <button class="porte" aria-expanded="false" aria-controls="monde-hotel" data-monde="monde-hotel">
+        <span class="visuel"><img src="images/porte-hotel-spa.webp" alt="Hôtel &amp; Spa Bella Bay — gamme d'accueil et bien-être" data-i18n-alt="p10.alt"></span>
+        <span class="bandeau"><span>
+          <span class="numero" data-i18n="p10.numero">Porte 10</span>
+          <h2 data-i18n="p10.titre">Hôtel &amp; Spa</h2>
+          <span class="resume" data-i18n="p10.resume">Gamme d'accueil hôtels et spas, voyage et bien-être.</span>
+        </span><span class="ouvrir">Ouvrir <span class="fleche">▾</span></span></span>
+      </button>
+
+    </div>
+
+    <!-- Mondes déployés des portes 3 à 10 -->
+    <div class="monde" id="monde-centre" role="region" aria-label="Monde Centre commercial" data-i18n-aria="m3.aria">
+      <h3 data-i18n="m3.h3">Le centre commercial Bella Bay</h3>
+      <p data-i18n="m3.p">Les maisons que nos clientes adorent — <strong>Dior J'adore, le favori de nos clientes</strong> — réunies ici dès que chaque porte s'ouvre officiellement. Vous achetez directement auprès de la maison, en toute confiance.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca/affiliations.html"><span class="titre" data-i18n="m3.r1.titre">Toutes les affiliations</span><span class="detail" data-i18n="m3.r1.detail">Grandes maisons et partenaires officiels</span></a>
+        <a class="rayon" href="https://bellabay.ca"><span class="titre" data-i18n="m3.r2.titre">Retour à la boutique</span><span class="detail" data-i18n="m3.r2.detail">Nos propres signatures Bella Bay</span></a>
+      </div>
+      <p class="confiance" data-i18n="m3.confiance">Liens partenaires clairement indiqués · prix et livraison selon la maison choisie.</p>
+    </div>
+
+    <div class="monde" id="monde-onglerie" role="region" aria-label="Monde Onglerie" data-i18n-aria="m4.aria">
+      <span class="bientot" data-i18n="badge.bientot">Bientôt en vente</span>
+      <h3 data-i18n="m4.h3">Onglerie Bella Bay — long, flash, mais classy</h3>
+      <p data-i18n="m4.p">Poses signature audacieuses et élégantes : stiletto cerise &amp; or, amande émeraude, coffin saphir, carré fuchsia. Catalogue complet de <strong>124 produits en 17 familles</strong> — press-on, gels, lampes, kits débutante à école.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca/onglerie.html"><span class="titre" data-i18n="m4.r1.titre">Voir la galerie classy</span><span class="detail" data-i18n="m4.r1.detail">Les 4 poses signature approuvées</span></a>
+      </div>
+      <p class="confiance" data-i18n="m4.confiance">Vente dès confirmation écrite des fournisseurs · code <strong>BELLA −10 %</strong> sur les produits physiques.</p>
+    </div>
+
+    <div class="monde" id="monde-bijoux" role="region" aria-label="Monde Bijoux" data-i18n-aria="m5.aria">
+      <span class="bientot" data-i18n="badge.bientot">Bientôt en vente</span>
+      <h3 data-i18n="m5.h3">Bijoux Bella Bay — l'éclat délicat, l'allure classy</h3>
+      <p data-i18n="m5.p">Perles &amp; coquillage, or classy et coffrets cadeaux, dans l'esprit de notre image signature. <strong>60 références</strong> préparées, de <span class="prix">32,99 $</span> à <span class="prix">169,99 $</span>.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca/bijoux.html"><span class="titre" data-i18n="m5.r1.titre">Voir la page bijoux</span><span class="detail" data-i18n="m5.r1.detail">Perles, coquillage et coffrets</span></a>
+      </div>
+      <p class="confiance" data-i18n="m5.confiance">Vente dès confirmation écrite des fournisseurs · BELLA B, notre ligne luxe, reste séparée.</p>
+    </div>
+
+    <div class="monde" id="monde-kids" role="region" aria-label="Monde BB Kids et Livres" data-i18n-aria="m6.aria">
+      <h3 data-i18n="m6.h3">BB Kids &amp; Livres — apprendre en s'amusant</h3>
+      <p data-i18n="m6.p">Le <strong>Coloriage Signature 800 pages</strong> à <span class="prix">39,99 $</span>, les livres d'écriture en <strong>français, anglais, arabe, italien et espagnol</strong> (3 niveaux, examen final et certificat privé Bella Bay), la psychologie douce et la santé-sécurité en beauté à <span class="prix">14,99 $</span>. Téléchargement immédiat après paiement.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca/produits-numeriques.html"><span class="titre" data-i18n="m6.r1.titre">Tous les livres numériques</span><span class="detail" data-i18n="m6.r1.detail">Coloriage · écriture · psychologie · santé</span></a>
+      </div>
+      <p class="confiance" data-i18n="m6.confiance">Produits numériques : code BELLA non applicable · <strong>PayPal</strong> accepté.</p>
+    </div>
+
+    <div class="monde" id="monde-services" role="region" aria-label="Monde Services" data-i18n-aria="m7.aria">
+      <h3 data-i18n="m7.h3">Services Bella Bay — la beauté qui vient à vous</h3>
+      <p data-i18n="m7.p">Coiffure femme, homme et enfant, coloration, balayage, extensions, mariage et événementiel, esthétique et maquillage professionnel — <strong>à domicile depuis 2014</strong>, avec le même soin premium que notre boutique.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://wa.me/15145822856"><span class="titre" data-i18n="m7.r1.titre">Réserver sur WhatsApp</span><span class="detail" data-i18n="m7.r1.detail">514-582-2856 — réponse personnelle</span></a>
+        <a class="rayon" href="https://bellabay.ca"><span class="titre" data-i18n="m7.r2.titre">Voir les services</span><span class="detail" data-i18n="m7.r2.detail">Catalogue complet sur bellabay.ca</span></a>
+      </div>
+      <p class="confiance" data-i18n="m7.confiance">Zone desservie et disponibilités confirmées avec vous, en toute transparence.</p>
+    </div>
+
+    <div class="monde" id="monde-ia" role="region" aria-label="Monde Bella IA et Carrières" data-i18n-aria="m8.aria">
+      <h3 data-i18n="m8.h3">Bella IA &amp; Carrières — votre alliée au quotidien</h3>
+      <p data-i18n="m8.p"><strong>Bella IA</strong> répond à vos questions beauté et boutique, vous guide vers le bon produit et la bonne formation. Côté carrières : emploi, marché des services professionnels, CV et création d'entreprise, avec l'Academy pour apprendre le métier.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca/carrieres.html"><span class="titre" data-i18n="m8.r1.titre">Carrières &amp; emploi</span><span class="detail" data-i18n="m8.r1.detail">Trouver, recruter, entreprendre</span></a>
+        <a class="rayon" href="https://bellabay.ca/academy-internationale.html"><span class="titre" data-i18n="m8.r2.titre">Se former d'abord</span><span class="detail" data-i18n="m8.r2.detail">L'Academy internationale Bella Bay</span></a>
+      </div>
+      <p class="confiance" data-i18n="m8.confiance">Bella IA gratuite pour nos clientes · formules entreprises sur demande.</p>
+    </div>
+
+    <div class="monde" id="monde-everyday" role="region" aria-label="Monde BB Everyday" data-i18n-aria="m9.aria">
+      <span class="bientot" data-i18n="badge.progressif">Ouverture progressive</span>
+      <h3 data-i18n="m9.h3">BB Everyday — premium et utile, chaque jour</h3>
+      <p data-i18n="m9.p">Rangement, maison &amp; déco, cuisine, animaux, sport et bureau : <strong>plus de 1 000 essentiels du quotidien</strong> sélectionnés, ouverts rayon par rayon dès confirmation des fournisseurs.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://bellabay.ca"><span class="titre" data-i18n="m9.r1.titre">La boutique en attendant</span><span class="detail" data-i18n="m9.r1.detail">Nos signatures déjà en ligne</span></a>
+      </div>
+      <p class="confiance" data-i18n="m9.confiance">Aucun article affiché en vente sans confirmation écrite du fournisseur.</p>
+    </div>
+
+    <div class="monde" id="monde-hotel" role="region" aria-label="Monde Hôtel et Spa" data-i18n-aria="m10.aria">
+      <span class="bientot" data-i18n="badge.progressif">Ouverture progressive</span>
+      <h3 data-i18n="m10.h3">Hôtel &amp; Spa — l'accueil Bella Bay</h3>
+      <p data-i18n="m10.p">Gamme d'accueil pour hôtels et spas, voyage et bien-être : le raffinement Bella Bay, de la chambre au rituel de soin. Partenaires spas et cliniques présentés avec leurs offres officielles.</p>
+      <div class="rayons">
+        <a class="rayon" href="https://wa.me/15145822856"><span class="titre" data-i18n="m10.r1.titre">Partenariat hôtel / spa</span><span class="detail" data-i18n="m10.r1.detail">Écrivez-nous sur WhatsApp</span></a>
+      </div>
+      <p class="confiance" data-i18n="m10.confiance">Offres partenaires exactes, conditions et dates affichées en toute clarté.</p>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <p class="merci" data-i18n="footer.merci">Merci de nous avoir choisis, à très bientôt.</p>
+  <p data-i18n="footer.p">Bella Bay · <a href="https://bellabay.ca">bellabay.ca</a> · <a href="https://wa.me/15145822856">WhatsApp 514-582-2856</a> · Livraison gratuite mondiale 7–15 jours, express 3–5 jours · PayPal</p>
+</footer>
+
+<a class="bella-ia-flottant" href="https://bellabay.ca" aria-label="Bella IA, service client" data-i18n="flottant.ia" data-i18n-aria="flottant.ia.aria">Bella IA · Service client</a>
+<a class="panier-flottant" href="https://bellabay.ca" aria-label="Panier" data-i18n="flottant.panier" data-i18n-aria="flottant.panier.aria">Panier · 0</a>
+
+<script>
+(function(){
+  var I18N = {"fr": {"langue.libelle": "Langue", "nav.boutique": "Boutique", "nav.centre": "Centre commercial", "nav.onglerie": "Onglerie", "nav.bijoux": "Bijoux", "hero.surtitre": "Bienvenue chez Bella Bay · La beauté sans frontières", "hero.bienvenue": "<strong>Entrez, vous êtes chez vous.</strong> Une maison de beauté née d'une passion, pensée pour vous faire sentir belle, confiante et accompagnée — où que vous soyez dans le monde. Devant vous, <strong>les portes de tous les mondes Bella Bay</strong> : commencez par la boutique et l'Academy, puis ouvrez chaque porte, une à une, et découvrez tout ce qui s'y déploie.", "hero.instruction": "Cliquez sur une porte pour l'ouvrir ↓", "p1.numero": "Porte 1 · Commencez ici", "p1.titre": "La Boutique", "p1.resume": "Extensions, soins capillaires, maquillage, cils, coffrets cadeaux et accessoires premium — livrés partout dans le monde.", "m1.h3": "Bienvenue dans la boutique Bella Bay", "m1.p": "Nos signatures, choisies avec amour : le <strong>Masque Glow</strong> à <span class=\"prix\">25,00 $</span>, le <strong>mascara Bella Bay</strong> à <span class=\"prix\">17,99 $</span>, nos rouges à lèvres classiques à <span class=\"prix\">19,99 $</span> et crème luxe à <span class=\"prix\">27,99 $</span>. Code <strong>BELLA : −10 %</strong> sur les produits physiques.", "m1.r1.titre": "Toute la boutique", "m1.r1.detail": "Le catalogue complet, recherche et panier", "m1.r2.titre": "Onglerie classy", "m1.r2.detail": "Long, flash, mais classy — poses signature", "m1.r3.titre": "Bijoux classy", "m1.r3.detail": "Perles, coquillage et or — l'éclat délicat", "m1.r4.titre": "Livres &amp; numérique", "m1.r4.detail": "Coloriage, écriture, psychologie, santé-sécurité", "m1.confiance": "<strong>Livraison gratuite mondiale</strong> 7–15 jours · express 3–5 jours · <strong>PayPal</strong> (cartes acceptées via PayPal) · Une question ? <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a>", "p2.numero": "Porte 2 · Apprendre", "p2.titre": "L'Academy", "p2.resume": "Formation internationale premium : coiffure, esthétique, cosmétologie — manuels, vidéos, trousses et espace élève.", "m2.h3": "Bella Bay Academy — formation internationale", "m2.p": "Trois manuels complets, en français, anglais et italien, avec la santé et la sécurité dès les premières pages : <strong>Manuel 1 Coiffure</strong> <span class=\"prix\">49,99 $</span> · <strong>Manuel 2 Esthétique</strong> <span class=\"prix\">49,99 $</span> · <strong>Manuel 3 Cosmétologie</strong> <span class=\"prix\">39,99 $</span> · <strong>Lot des 3 manuels</strong> <span class=\"prix\">119,99 $</span>. Code BELLA non applicable aux manuels et produits numériques.", "m2.r1.titre": "Découvrir l'Academy", "m2.r1.detail": "Programmes, vision internationale, carrières", "m2.r2.titre": "Espace élève", "m2.r2.detail": "Vos vidéos, vos résumés, vos examens", "m2.r3.titre": "Manuels &amp; livres", "m2.r3.detail": "Santé-sécurité 14,99 $ · psychologie · écriture 5 langues", "m2.r4.titre": "Carrières &amp; emploi", "m2.r4.detail": "Apprendre un métier, trouver sa place", "m2.confiance": "Techniques d'inspiration européenne, expérience de Milan, extensions en produit phare — <strong>une formation qui vous accompagne, du premier module à votre carrière</strong>.", "p3.numero": "Porte 3", "p3.titre": "Centre commercial", "p3.resume": "Les grandes maisons que vous aimez, réunies sous un même toit.", "p4.numero": "Porte 4", "p4.titre": "Onglerie", "p4.resume": "Long, flash, mais classy — audacieux et élégant.", "p5.numero": "Porte 5", "p5.titre": "Bijoux", "p5.resume": "Perles &amp; coquillage, or classy, coffrets cadeaux.", "p6.numero": "Porte 6", "p6.titre": "BB Kids &amp; Livres", "p6.resume": "Coloriage, écriture en 5 langues, histoires et jeux.", "p7.numero": "Porte 7", "p7.titre": "Services", "p7.resume": "Coiffure, esthétique, maquillage — à domicile et en salon.", "p8.numero": "Porte 8", "p8.titre": "Bella IA &amp; Carrières", "p8.resume": "Votre assistante beauté, emploi et entreprises.", "p9.numero": "Porte 9", "p9.titre": "BB Everyday", "p9.resume": "Les essentiels du quotidien, premium et utiles.", "p10.numero": "Porte 10", "p10.titre": "Hôtel &amp; Spa", "p10.resume": "Gamme d'accueil hôtels et spas, voyage et bien-être.", "m3.h3": "Le centre commercial Bella Bay", "m3.p": "Les maisons que nos clientes adorent — <strong>Dior J'adore, le favori de nos clientes</strong> — réunies ici dès que chaque porte s'ouvre officiellement. Vous achetez directement auprès de la maison, en toute confiance.", "m3.r1.titre": "Toutes les affiliations", "m3.r1.detail": "Grandes maisons et partenaires officiels", "m3.r2.titre": "Retour à la boutique", "m3.r2.detail": "Nos propres signatures Bella Bay", "m3.confiance": "Liens partenaires clairement indiqués · prix et livraison selon la maison choisie.", "badge.bientot": "Bientôt en vente", "m4.h3": "Onglerie Bella Bay — long, flash, mais classy", "m4.p": "Poses signature audacieuses et élégantes : stiletto cerise &amp; or, amande émeraude, coffin saphir, carré fuchsia. Catalogue complet de <strong>124 produits en 17 familles</strong> — press-on, gels, lampes, kits débutante à école.", "m4.r1.titre": "Voir la galerie classy", "m4.r1.detail": "Les 4 poses signature approuvées", "m4.confiance": "Vente dès confirmation écrite des fournisseurs · code <strong>BELLA −10 %</strong> sur les produits physiques.", "m5.h3": "Bijoux Bella Bay — l'éclat délicat, l'allure classy", "m5.p": "Perles &amp; coquillage, or classy et coffrets cadeaux, dans l'esprit de notre image signature. <strong>60 références</strong> préparées, de <span class=\"prix\">32,99 $</span> à <span class=\"prix\">169,99 $</span>.", "m5.r1.titre": "Voir la page bijoux", "m5.r1.detail": "Perles, coquillage et coffrets", "m5.confiance": "Vente dès confirmation écrite des fournisseurs · BELLA B, notre ligne luxe, reste séparée.", "m6.h3": "BB Kids &amp; Livres — apprendre en s'amusant", "m6.p": "Le <strong>Coloriage Signature 800 pages</strong> à <span class=\"prix\">39,99 $</span>, les livres d'écriture en <strong>français, anglais, arabe, italien et espagnol</strong> (3 niveaux, examen final et certificat privé Bella Bay), la psychologie douce et la santé-sécurité en beauté à <span class=\"prix\">14,99 $</span>. Téléchargement immédiat après paiement.", "m6.r1.titre": "Tous les livres numériques", "m6.r1.detail": "Coloriage · écriture · psychologie · santé", "m6.confiance": "Produits numériques : code BELLA non applicable · <strong>PayPal</strong> accepté.", "m7.h3": "Services Bella Bay — la beauté qui vient à vous", "m7.p": "Coiffure femme, homme et enfant, coloration, balayage, extensions, mariage et événementiel, esthétique et maquillage professionnel — <strong>à domicile depuis 2014</strong>, avec le même soin premium que notre boutique.", "m7.r1.titre": "Réserver sur WhatsApp", "m7.r1.detail": "514-582-2856 — réponse personnelle", "m7.r2.titre": "Voir les services", "m7.r2.detail": "Catalogue complet sur bellabay.ca", "m7.confiance": "Zone desservie et disponibilités confirmées avec vous, en toute transparence.", "m8.h3": "Bella IA &amp; Carrières — votre alliée au quotidien", "m8.p": "<strong>Bella IA</strong> répond à vos questions beauté et boutique, vous guide vers le bon produit et la bonne formation. Côté carrières : emploi, marché des services professionnels, CV et création d'entreprise, avec l'Academy pour apprendre le métier.", "m8.r1.titre": "Carrières &amp; emploi", "m8.r1.detail": "Trouver, recruter, entreprendre", "m8.r2.titre": "Se former d'abord", "m8.r2.detail": "L'Academy internationale Bella Bay", "m8.confiance": "Bella IA gratuite pour nos clientes · formules entreprises sur demande.", "badge.progressif": "Ouverture progressive", "m9.h3": "BB Everyday — premium et utile, chaque jour", "m9.p": "Rangement, maison &amp; déco, cuisine, animaux, sport et bureau : <strong>plus de 1 000 essentiels du quotidien</strong> sélectionnés, ouverts rayon par rayon dès confirmation des fournisseurs.", "m9.r1.titre": "La boutique en attendant", "m9.r1.detail": "Nos signatures déjà en ligne", "m9.confiance": "Aucun article affiché en vente sans confirmation écrite du fournisseur.", "m10.h3": "Hôtel &amp; Spa — l'accueil Bella Bay", "m10.p": "Gamme d'accueil pour hôtels et spas, voyage et bien-être : le raffinement Bella Bay, de la chambre au rituel de soin. Partenaires spas et cliniques présentés avec leurs offres officielles.", "m10.r1.titre": "Partenariat hôtel / spa", "m10.r1.detail": "Écrivez-nous sur WhatsApp", "m10.confiance": "Offres partenaires exactes, conditions et dates affichées en toute clarté.", "footer.merci": "Merci de nous avoir choisis, à très bientôt.", "footer.p": "Bella Bay · <a href=\"https://bellabay.ca\">bellabay.ca</a> · <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a> · Livraison gratuite mondiale 7–15 jours, express 3–5 jours · PayPal", "flottant.ia": "Bella IA · Service client", "flottant.panier": "Panier · 0", "nav.aria": "Navigation principale", "portes.aria": "Les portes des mondes Bella Bay", "m1.aria": "Monde Boutique", "m2.aria": "Monde Academy", "m3.aria": "Monde Centre commercial", "m4.aria": "Monde Onglerie", "m5.aria": "Monde Bijoux", "m6.aria": "Monde BB Kids et Livres", "m7.aria": "Monde Services", "m8.aria": "Monde Bella IA et Carrières", "m9.aria": "Monde BB Everyday", "m10.aria": "Monde Hôtel et Spa", "flottant.ia.aria": "Bella IA, service client", "flottant.panier.aria": "Panier", "p1.alt": "Boutique Bella Bay — beauté, coiffure, extensions, maquillage et soins", "p2.alt": "Bella Bay Academy — formation internationale en coiffure, esthétique et cosmétologie", "p3.alt": "Centre commercial Bella Bay — grandes maisons et affiliations", "p4.alt": "Onglerie Bella Bay — poses longues classy et audacieuses", "p5.alt": "Bijoux Bella Bay — perles, coquillage et or classy", "p6.alt": "BB Kids — livres de coloriage, histoires et apprentissages pour enfants", "p7.alt": "Services Bella Bay — coiffure, esthétique et maquillage professionnel", "p8.alt": "Bella IA — assistante beauté, carrières et entreprises", "p9.alt": "BB Everyday — essentiels du quotidien pour la maison et la famille", "p10.alt": "Hôtel &amp; Spa Bella Bay — gamme d'accueil et bien-être", "_title": "Bella Bay — Choisissez votre porte | Beauty Without Borders", "_description": "Entrez chez Bella Bay : la boutique beauté, l'Academy internationale, le centre commercial et tous les mondes Bella Bay. La beauté sans frontières."}, "en": {"_title": "Bella Bay — Choose your door | Beauty Without Borders", "_description": "Step into Bella Bay: the beauty boutique, the international Academy, the shopping mall and every Bella Bay world. Beauty without borders.", "langue.libelle": "Language", "nav.aria": "Main navigation", "nav.boutique": "Boutique", "nav.centre": "Shopping Mall", "nav.onglerie": "Nails", "nav.bijoux": "Jewellery", "hero.surtitre": "Welcome to Bella Bay · Beauty Without Borders", "hero.bienvenue": "<strong>Come in, you are home.</strong> A house of beauty born of passion, created to help you feel beautiful, confident and cared for — wherever you are in the world. Before you, <strong>the doors to every Bella Bay world</strong>: begin with the Boutique and the Academy, then open each door, one by one, and discover everything inside.", "hero.instruction": "Click a door to open it ↓", "portes.aria": "The doors to the Bella Bay worlds", "p1.numero": "Door 1 · Start here", "p1.titre": "The Boutique", "p1.resume": "Extensions, hair care, makeup, lashes, gift sets and premium accessories — delivered worldwide.", "p1.alt": "Bella Bay Boutique — beauty, hair, extensions, makeup and care", "p2.numero": "Door 2 · Learn", "p2.titre": "The Academy", "p2.resume": "Premium international training: hairdressing, aesthetics, cosmetology — manuals, videos, kits and student space.", "p2.alt": "Bella Bay Academy — international training in hairdressing, aesthetics and cosmetology", "p3.numero": "Door 3", "p3.titre": "Shopping Mall", "p3.resume": "The great houses you love, gathered under one roof.", "p3.alt": "Bella Bay Shopping Mall — great houses and affiliations", "p4.numero": "Door 4", "p4.titre": "Nails", "p4.resume": "Long, flashy, yet classy — bold and elegant.", "p4.alt": "Bella Bay Nails — long, classy, bold nail designs", "p5.numero": "Door 5", "p5.titre": "Jewellery", "p5.resume": "Pearls &amp; seashell, classy gold, gift sets.", "p5.alt": "Bella Bay Jewellery — pearls, seashell and classy gold", "p6.numero": "Door 6", "p6.titre": "BB Kids &amp; Books", "p6.resume": "Colouring, writing in 5 languages, stories and games.", "p6.alt": "BB Kids — colouring books, stories and learning for children", "p7.numero": "Door 7", "p7.titre": "Services", "p7.resume": "Hair, aesthetics, makeup — at home and in salon.", "p7.alt": "Bella Bay Services — hair, aesthetics and professional makeup", "p8.numero": "Door 8", "p8.titre": "Bella AI &amp; Careers", "p8.resume": "Your beauty assistant, jobs and business.", "p8.alt": "Bella AI — beauty assistant, careers and business", "p9.numero": "Door 9", "p9.titre": "BB Everyday", "p9.resume": "Everyday essentials, premium and useful.", "p9.alt": "BB Everyday — everyday essentials for home and family", "p10.numero": "Door 10", "p10.titre": "Hotel &amp; Spa", "p10.resume": "Hotel and spa welcome range, travel and wellness.", "p10.alt": "Bella Bay Hotel &amp; Spa — welcome range and wellness", "badge.bientot": "Coming soon", "badge.progressif": "Opening gradually", "m1.aria": "Boutique world", "m1.h3": "Welcome to the Bella Bay Boutique", "m1.p": "Our signatures, chosen with love: the <strong>Glow Mask</strong> at <span class=\"prix\">$25.00</span>, the <strong>Bella Bay mascara</strong> at <span class=\"prix\">$17.99</span>, our classic lipsticks at <span class=\"prix\">$19.99</span> and luxury cream lipsticks at <span class=\"prix\">$27.99</span>. Code <strong>BELLA: −10%</strong> on physical products.", "m1.r1.titre": "The whole boutique", "m1.r1.detail": "The complete catalogue, search and cart", "m1.r2.titre": "Classy nails", "m1.r2.detail": "Long, flashy, yet classy — signature designs", "m1.r3.titre": "Classy jewellery", "m1.r3.detail": "Pearls, seashell and gold — delicate radiance", "m1.r4.titre": "Books &amp; digital", "m1.r4.detail": "Colouring, writing, psychology, health &amp; safety", "m1.confiance": "<strong>Free worldwide delivery</strong> 7–15 days · express 3–5 days · <strong>PayPal</strong> (cards accepted through PayPal) · A question? <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a>", "m2.aria": "Academy world", "m2.h3": "Bella Bay Academy — international training", "m2.p": "Three complete manuals, in French, English and Italian, with health and safety from the very first pages: <strong>Manual 1 Hairdressing</strong> <span class=\"prix\">$49.99</span> · <strong>Manual 2 Aesthetics</strong> <span class=\"prix\">$49.99</span> · <strong>Manual 3 Cosmetology</strong> <span class=\"prix\">$39.99</span> · <strong>Set of 3 manuals</strong> <span class=\"prix\">$119.99</span>. Code BELLA does not apply to manuals and digital products.", "m2.r1.titre": "Discover the Academy", "m2.r1.detail": "Programs, international vision, careers", "m2.r2.titre": "Student space", "m2.r2.detail": "Your videos, your summaries, your exams", "m2.r3.titre": "Manuals &amp; books", "m2.r3.detail": "Health &amp; safety $14.99 · psychology · writing in 5 languages", "m2.r4.titre": "Careers &amp; jobs", "m2.r4.detail": "Learn a trade, find your place", "m2.confiance": "European-inspired techniques, Milan experience, extensions as our flagship — <strong>training that supports you, from your first module to your career</strong>.", "m3.aria": "Shopping Mall world", "m3.h3": "The Bella Bay Shopping Mall", "m3.p": "The houses our clients adore — <strong>Dior J'adore, our clients' favourite</strong> — gathered here as each door officially opens. You buy directly from the house, with complete confidence.", "m3.r1.titre": "All affiliations", "m3.r1.detail": "Great houses and official partners", "m3.r2.titre": "Back to the boutique", "m3.r2.detail": "Our own Bella Bay signatures", "m3.confiance": "Partner links clearly identified · prices and delivery according to the house you choose.", "m4.aria": "Nails world", "m4.h3": "Bella Bay Nails — long, flashy, yet classy", "m4.p": "Bold, elegant signature designs: cherry &amp; gold stiletto, emerald almond, sapphire coffin, fuchsia square. A complete catalogue of <strong>124 products in 17 families</strong> — press-on nails, gels, lamps, kits from beginner to school.", "m4.r1.titre": "See the classy gallery", "m4.r1.detail": "The 4 approved signature designs", "m4.confiance": "On sale as soon as suppliers confirm in writing · code <strong>BELLA −10%</strong> on physical products.", "m5.aria": "Jewellery world", "m5.h3": "Bella Bay Jewellery — delicate radiance, classy allure", "m5.p": "Pearls &amp; seashell, classy gold and gift sets, in the spirit of our signature image. <strong>60 pieces</strong> prepared, from <span class=\"prix\">$32.99</span> to <span class=\"prix\">$169.99</span>.", "m5.r1.titre": "See the jewellery page", "m5.r1.detail": "Pearls, seashell and gift sets", "m5.confiance": "On sale as soon as suppliers confirm in writing · BELLA B, our luxury line, remains separate.", "m6.aria": "BB Kids and Books world", "m6.h3": "BB Kids &amp; Books — learning through play", "m6.p": "The <strong>Signature Colouring Book, 800 pages</strong> at <span class=\"prix\">$39.99</span>, writing books in <strong>French, English, Arabic, Italian and Spanish</strong> (3 levels, final exam and private Bella Bay certificate), gentle psychology and beauty health &amp; safety at <span class=\"prix\">$14.99</span>. Instant download after payment.", "m6.r1.titre": "All digital books", "m6.r1.detail": "Colouring · writing · psychology · health", "m6.confiance": "Digital products: code BELLA does not apply · <strong>PayPal</strong> accepted.", "m7.aria": "Services world", "m7.h3": "Bella Bay Services — beauty that comes to you", "m7.p": "Hair for women, men and children, colour, balayage, extensions, weddings and events, aesthetics and professional makeup — <strong>at home since 2014</strong>, with the same premium care as our boutique.", "m7.r1.titre": "Book on WhatsApp", "m7.r1.detail": "514-582-2856 — a personal reply", "m7.r2.titre": "See the services", "m7.r2.detail": "Complete catalogue on bellabay.ca", "m7.confiance": "Service area and availability confirmed with you, in complete transparency.", "m8.aria": "Bella AI and Careers world", "m8.h3": "Bella AI &amp; Careers — your everyday ally", "m8.p": "<strong>Bella AI</strong> answers your beauty and boutique questions and guides you to the right product and the right training. On the careers side: jobs, a professional services marketplace, résumés and starting a business, with the Academy to learn the trade.", "m8.r1.titre": "Careers &amp; jobs", "m8.r1.detail": "Find work, recruit, start a business", "m8.r2.titre": "Train first", "m8.r2.detail": "The Bella Bay international Academy", "m8.confiance": "Bella AI free for our clients · business plans on request.", "m9.aria": "BB Everyday world", "m9.h3": "BB Everyday — premium and useful, every day", "m9.p": "Storage, home &amp; décor, kitchen, pets, sport and office: <strong>more than 1,000 everyday essentials</strong> selected, opening department by department as suppliers confirm.", "m9.r1.titre": "The boutique meanwhile", "m9.r1.detail": "Our signatures already online", "m9.confiance": "No item shown for sale without written supplier confirmation.", "m10.aria": "Hotel and Spa world", "m10.h3": "Hotel &amp; Spa — the Bella Bay welcome", "m10.p": "A welcome range for hotels and spas, travel and wellness: Bella Bay refinement, from the room to the care ritual. Spa and clinic partners presented with their official offers.", "m10.r1.titre": "Hotel / spa partnership", "m10.r1.detail": "Write to us on WhatsApp", "m10.confiance": "Exact partner offers, conditions and dates shown clearly.", "footer.merci": "Thank you for choosing us, see you very soon.", "footer.p": "Bella Bay · <a href=\"https://bellabay.ca\">bellabay.ca</a> · <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a> · Free worldwide delivery 7–15 days, express 3–5 days · PayPal", "flottant.ia": "Bella AI · Customer care", "flottant.ia.aria": "Bella AI, customer care", "flottant.panier": "Cart · 0", "flottant.panier.aria": "Cart"}};
+  var LABELS = {
+    fr:{ouvrirPorte:'Ouvrir la porte ', ouvrir:'Ouvrir ', fermer:'Fermer '},
+    en:{ouvrirPorte:'Open the door ', ouvrir:'Open ', fermer:'Close '}
+  };
+  var lang = 'fr';
+  function labelPorte(porte){
+    var ouvert = porte.getAttribute('aria-expanded') === 'true';
+    var texte = ouvert ? LABELS[lang].fermer
+      : (porte.classList.contains('principale') ? LABELS[lang].ouvrirPorte : LABELS[lang].ouvrir);
+    var lib = porte.querySelector('.ouvrir');
+    if(lib && lib.childNodes[0]){ lib.childNodes[0].nodeValue = texte; }
+  }
+  function appliquer(nouvelle, memoriser){
+    lang = (nouvelle === 'en') ? 'en' : 'fr';
+    var dict = I18N[lang];
+    document.documentElement.lang = (lang === 'en') ? 'en-CA' : 'fr-CA';
+    document.title = dict._title;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta){ meta.setAttribute('content', dict._description); }
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n')];
+      if(v !== undefined){ el.innerHTML = v; }
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-aria')];
+      if(v !== undefined){ el.setAttribute('aria-label', v); }
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-alt')];
+      if(v !== undefined){ el.setAttribute('alt', v.replace(/&amp;/g,'&')); }
+    });
+    document.getElementById('lang-fr').setAttribute('aria-pressed', lang==='fr' ? 'true' : 'false');
+    document.getElementById('lang-en').setAttribute('aria-pressed', lang==='en' ? 'true' : 'false');
+    document.querySelectorAll('.porte[data-monde]').forEach(labelPorte);
+    if(memoriser){
+      try{ localStorage.setItem('bb-lang', lang); }catch(e){}
+      try{
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url);
+      }catch(e){}
+    }
+  }
+  document.getElementById('lang-fr').addEventListener('click', function(){ appliquer('fr', true); });
+  document.getElementById('lang-en').addEventListener('click', function(){ appliquer('en', true); });
+  var initiale = 'fr';
+  try{
+    var param = new URLSearchParams(window.location.search).get('lang');
+    if(param === 'en' || param === 'fr'){ initiale = param; }
+    else {
+      var sauvegardee = localStorage.getItem('bb-lang');
+      if(sauvegardee === 'en' || sauvegardee === 'fr'){ initiale = sauvegardee; }
+    }
+  }catch(e){}
+  appliquer(initiale, false);
+
+  var portes = document.querySelectorAll('.porte[data-monde]');
+  function fermerTout(sauf){
+    portes.forEach(function(p){
+      if(p !== sauf){
+        p.setAttribute('aria-expanded','false');
+        var m = document.getElementById(p.getAttribute('data-monde'));
+        if(m){ m.classList.remove('ouvert'); }
+        labelPorte(p);
+      }
+    });
+  }
+  portes.forEach(function(porte){
+    porte.addEventListener('click', function(){
+      var monde = document.getElementById(porte.getAttribute('data-monde'));
+      var dejaOuvert = porte.getAttribute('aria-expanded') === 'true';
+      fermerTout(porte);
+      if(dejaOuvert){
+        porte.setAttribute('aria-expanded','false');
+        monde.classList.remove('ouvert');
+      } else {
+        porte.setAttribute('aria-expanded','true');
+        monde.classList.add('ouvert');
+        setTimeout(function(){
+          monde.scrollIntoView({behavior:'smooth', block:'nearest'});
+        }, 60);
+      }
+      labelPorte(porte);
+    });
+  });
+})();
+</script>
+</body>
+</html>
