@@ -228,7 +228,7 @@
         #bbAiFab{position:fixed;right:18px;bottom:18px;z-index:4500;display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:30px;border:1px solid #c9a45c;background:linear-gradient(135deg,#f9e8ed,#e8cf98);color:#241a1f;font:700 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(33,23,25,.28);animation:bbAiPulse 2.6s infinite}
         @keyframes bbAiPulse{0%,100%{box-shadow:0 10px 26px rgba(33,23,25,.28)}50%{box-shadow:0 10px 36px rgba(201,164,92,.7)}}
         body.modal-open #bbAiFab{display:none}
-        #bbAiPanel{position:fixed;right:18px;bottom:84px;z-index:4500;width:min(390px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 110px));background:#fffafa;border:1px solid #c9a45c;border-radius:14px;box-shadow:0 20px 50px rgba(33,23,25,.3);display:none;flex-direction:column;overflow:hidden;font-family:Montserrat,sans-serif}
+        #bbAiPanel{position:fixed;right:18px;bottom:132px;z-index:4500;width:min(390px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 110px));background:#fffafa;border:1px solid #c9a45c;border-radius:14px;box-shadow:0 20px 50px rgba(33,23,25,.3);display:none;flex-direction:column;overflow:hidden;font-family:Montserrat,sans-serif}
         #bbAiPanel.active{display:flex}
         .bb-ai-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#241a1f,#5b2333);color:#f9e8ed}
         .bb-ai-head strong{font-size:14px;display:block}
@@ -254,7 +254,7 @@
         #bbTopBtn{position:fixed;left:18px;bottom:18px;z-index:4400;width:46px;height:46px;border-radius:50%;border:1px solid #c9a45c;background:#241a1f;color:#f5d98b;font-size:18px;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(33,23,25,.3)}
         #bbTopBtn.show{display:block}
         body.modal-open #bbTopBtn{display:none}
-        @media(max-width:700px){#bbAiPanel{right:8px;left:8px;width:auto;bottom:76px}#bbAiFab{right:12px;bottom:12px;padding:11px 14px}#bbTopBtn{left:12px;bottom:12px}}
+        @media(max-width:700px){#bbAiPanel{right:8px;left:8px;width:auto;bottom:124px}#bbCartToast{bottom:124px}#bbAiFab{right:12px;bottom:12px;padding:11px 14px}#bbTopBtn{left:12px;bottom:12px}}
         @media (prefers-reduced-motion:reduce){#bbAiFab{animation:none}.bb-marketplace .bb-product,.bb-fav-card{transition:none}}
         .bb-fav-card{flex:0 0 168px;scroll-snap-align:start;background:#fff;border:1px solid #e8cf98;border-radius:10px;padding:10px;text-align:left}
         .bb-fav-card img{width:100%;height:130px;object-fit:cover;border-radius:6px;display:block}
@@ -10767,7 +10767,7 @@ function bbV5Collection(slug){
 </script>
 <!-- BB-V5-FRAG-JS-END -->
 <script src="bella-amazon.js"></script>
-<script src="bella-luxe.js"></script>
+<script src="bella-luxe.js?v=20261223-panier-ia"></script>
 <script src="bella-ia-suite.js"></script>
     <script src="bella-ia-kb.js"></script>
 <script src="bella-budget.js"></script>
@@ -10821,7 +10821,7 @@ function bbV5Collection(slug){
 <script src="/bella-paiements.js?v=20261221" defer></script>
 <script src="/bella-paypal-accueil.js?v=20261221e" defer></script>
 <!-- Bella Bay : clarte mobile + categories (21 dec. 2026) -->
-<script src="/bella-clarte-20261221.js?v=20261221d" defer></script>
+<script src="/bella-clarte-20261221.js?v=20261223-panier-ia" defer></script>
 </body>
 
 <!-- BOUTON WHATSAPP FLOTTANT RETIRÉ le 2026-11-24 à la demande de Miraa : WhatsApp reste dans le menu déroulant « Nous contacter ». -->

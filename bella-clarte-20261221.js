@@ -62,19 +62,30 @@
   }
 
   function flottants() {
-    var els = document.querySelectorAll('a,button,div');
+    /* Séparation panier / Bella IA (23 déc. 2026) : #bbAiFab et
+       #bb-panier-reel sont positionnés par bella-final-premium.js
+       (Bella IA en bas, Panier juste au-dessus) — ne pas les déplacer ici.
+       Les autres pastilles fixes Panier/Bella IA (avec ou sans émoji)
+       sont empilées dans un ordre fixe : Bella IA en bas, Panier au-dessus,
+       selon leur hauteur réelle mesurée. */
+    var ia = null, panier = null;
+    document.querySelectorAll('a,button').forEach(function (el) {
+      if (el.id === 'bbAiFab' || el.id === 'bb-panier-reel') return;
+      var t = (el.textContent || '').trim().replace(/^[^A-Za-zÀ-ÿ]+/, '');
+      if (t.length > 40) return;
+      if (getComputedStyle(el).position !== 'fixed') return;
+      if (/^Bella IA/.test(t) && !ia) ia = el;
+      else if (/^Panier/.test(t) && !panier) panier = el;
+    });
     var bas = 12;
-    els.forEach(function (el) {
-      var t = (el.textContent || '').trim();
-      if (!/^(Panier|Bella IA)/.test(t) || t.length > 40) return;
-      var cs = getComputedStyle(el);
-      if (cs.position !== 'fixed') return;
+    [ia, panier].forEach(function (el) {
+      if (!el) return;
       el.style.setProperty('right', '12px', 'important');
       el.style.setProperty('left', 'auto', 'important');
       el.style.setProperty('bottom', 'calc(env(safe-area-inset-bottom, 0px) + ' + bas + 'px)', 'important');
       el.style.setProperty('max-width', '46vw', 'important');
       el.style.setProperty('z-index', '9990', 'important');
-      bas += 64;
+      bas += (el.offsetHeight || 48) + 12;
     });
   }
 

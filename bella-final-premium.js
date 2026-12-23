@@ -1023,3 +1023,26 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
  });
 })();
 
+
+/* Bella Bay — séparation panier flottant / Bella IA (23 déc. 2026).
+   Cause : #bb-panier-reel (right:12px;bottom:12px) recouvrait #bbAiFab
+   (right:18px;bottom:18px), même coin bas-droite.
+   Correction : Bella IA reste en bas à droite; la pastille Panier passe
+   juste au-dessus, seulement sur les pages où Bella IA est présente
+   (body:has). Panneau Bella IA et toast panier décalés au-dessus des deux.
+   Aucun contenu retiré. */
+(function(){
+ if(document.getElementById('bb-panier-ia-separation'))return;
+ var st=document.createElement('style');st.id='bb-panier-ia-separation';
+ st.textContent=
+  'body:has(#bbAiFab) #bb-panier-reel{right:18px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}'+
+  '#bbAiFab{right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}'+
+  '#bbAiPanel{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;max-height:min(640px,calc(100vh - 160px))!important}'+
+  '@media(max-width:700px){'+
+   'body:has(#bbAiFab) #bb-panier-reel{right:12px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}'+
+   '#bbAiFab{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}'+
+   '#bbAiPanel{bottom:calc(124px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100vh - 150px)!important}'+
+   '#bbCartToast{bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}'+
+  '}';
+ (document.head||document.documentElement).appendChild(st);
+})();

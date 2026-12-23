@@ -116,7 +116,7 @@
 })();
 
 
-/*BB-FINAL-PREMIUM-LOADER*/(function(){if(document.querySelector('script[src*="bella-final-premium"]'))return;var s=document.createElement('script');s.src='bella-final-premium.js?v=panier-rose-or-2120';s.defer=true;document.body.appendChild(s);})();
+/*BB-FINAL-PREMIUM-LOADER*/(function(){if(document.querySelector('script[src*="bella-final-premium"]'))return;var s=document.createElement('script');s.src='bella-final-premium.js?v=20261223-panier-ia';s.defer=true;document.body.appendChild(s);})();
 
 
 
