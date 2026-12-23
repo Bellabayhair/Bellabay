@@ -1,0 +1,161 @@
+/* Bella Bay — Premium uniforme (additif, scopé)
+   À appliquer APRÈS approbation : lier ce fichier en dernier dans <head>
+   ou coller son contenu dans un nouveau <style> en fin de <head>.
+   Aucun sélecteur global : tout est préfixé .bbp- pour ne rien écraser.
+   Identité : rose poudré #f3d3dc, rose gold #b76e79, noir #080607, crème. */
+
+.bbp {
+  --bbp-rose-poudre: #f3d3dc;
+  --bbp-rose-gold: #b76e79;
+  --bbp-noir: #080607;
+  --bbp-creme: #fdf8f4;
+  --bbp-blanc: #ffffff;
+  box-sizing: border-box;
+  font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--bbp-noir);
+  line-height: 1.55;
+}
+.bbp *, .bbp *::before, .bbp *::after { box-sizing: border-box; }
+
+.bbp-titre {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+.bbp-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--bbp-rose-gold);
+  margin: 0 0 0.5em;
+}
+.bbp-note { font-size: 0.86rem; }
+.bbp-petit { font-size: 0.8rem; }
+
+/* Bandeau campagne (Nouveau visage / concours) */
+.bbp-bandeau {
+  background: linear-gradient(135deg, var(--bbp-creme), var(--bbp-rose-poudre));
+  border: 1px solid var(--bbp-rose-gold);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 34px);
+  margin: 18px auto;
+  max-width: 1080px;
+  box-shadow: 0 10px 30px rgba(8, 6, 7, 0.08);
+}
+.bbp-bandeau .bbp-titre { font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+.bbp-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.bbp-carte {
+  background: var(--bbp-blanc);
+  border: 1px solid var(--bbp-rose-poudre);
+  border-radius: 14px;
+  padding: 18px;
+}
+.bbp-carte .bbp-titre { font-size: 1.45rem; }
+.bbp-carte ul { margin: 0.4em 0 0; padding-left: 1.15em; }
+.bbp-carte li { margin: 0.25em 0; }
+
+/* Boutons : noir premium, rose gold au survol/focus */
+.bbp-btn {
+  display: inline-block;
+  background: var(--bbp-noir);
+  color: var(--bbp-creme);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--bbp-noir);
+  margin-top: 14px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.bbp-btn:hover, .bbp-btn:focus-visible {
+  background: var(--bbp-rose-gold);
+  border-color: var(--bbp-rose-gold);
+  color: var(--bbp-blanc);
+}
+.bbp-btn:focus-visible, .bbp a:focus-visible {
+  outline: 3px solid var(--bbp-rose-gold);
+  outline-offset: 2px;
+}
+
+/* Étoiles 5,0/5 — toujours en texte, jamais seulement en image */
+.bbp-etoiles { font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
+.bbp-etoiles .bbp-or { color: var(--bbp-rose-gold); }
+
+/* Bloc confiance Pinky (panier / paiement) */
+.bbp-pinky {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--bbp-creme);
+  border: 1px solid var(--bbp-rose-poudre);
+  border-left: 4px solid var(--bbp-rose-gold);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 16px auto;
+  max-width: 1080px;
+}
+.bbp-pinky img { width: 72px; height: auto; border-radius: 10px; flex: 0 0 auto; }
+.bbp-pinky .bbp-titre { font-size: 1.3rem; }
+.bbp-paiements { font-weight: 600; letter-spacing: 0.05em; }
+
+/* Ligne d'actualité (Noël à jour) */
+.bbp-actualite {
+  background: var(--bbp-noir);
+  color: var(--bbp-creme);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 16px auto;
+  max-width: 1080px;
+}
+.bbp-actualite .bbp-titre { color: var(--bbp-rose-poudre); font-size: 1.4rem; }
+.bbp-actualite a { color: var(--bbp-rose-poudre); }
+
+/* Navigation univers uniforme */
+.bbp-nav {
+  background: var(--bbp-creme);
+  border-bottom: 1px solid var(--bbp-rose-poudre);
+  padding: 10px 14px;
+}
+.bbp-nav-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 1180px;
+  margin-inline: auto;
+}
+.bbp-nav a {
+  color: var(--bbp-noir);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+.bbp-nav a:hover, .bbp-nav a:focus-visible, .bbp-nav a[aria-current="page"] {
+  border-bottom-color: var(--bbp-rose-gold);
+}
+
+@media (max-width: 560px) {
+  .bbp-pinky { flex-direction: column; }
+  .bbp-pinky img { width: 56px; }
+  .bbp-btn { display: block; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bbp-btn { transition: none; }
+}
