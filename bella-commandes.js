@@ -234,7 +234,8 @@
         'bb435-cartes-de-visite': { fr: 'https://bellabay.ca/numerique/bb435-cartes-de-visite-309d40.zip' },
         'bb473-cartes-rendez-vous': { fr: 'https://bellabay.ca/numerique/bb473-cartes-rendez-vous-60069b.pdf' },
         'bb474-formulaire-clientele': { fr: 'https://bellabay.ca/numerique/bb474-formulaire-clientele-144132.pdf' },
-        'bb476-livre-coloriage-signature-800-pages': { fr: 'https://bellabay.ca/numerique/bb476-livre-coloriage-signature-800-pages-23934d.pdf' }
+        'bb476-livre-coloriage-signature-800-pages': { fr: 'https://bellabay.ca/numerique/bb476-livre-coloriage-signature-800-pages-23934d.pdf' },
+        'BB-NAILS-100': { fr: 'https://bellabay.ca/numerique/bb-nails-100-designs-e847e3.pdf' }
     };
     /* bbManuelPdfLinks(id) -> [{langue, titre, url}] : les 3 PDF d'un
        manuel, ou les 9 PDF du lot des 3 manuels. [] sinon. */
