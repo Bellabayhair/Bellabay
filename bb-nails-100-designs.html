@@ -87,6 +87,7 @@ footer .brand{margin-bottom:10px}
     <a href="onglerie.html">Onglerie</a>
     <a href="livres.html">Livres</a>
     <a href="https://wa.me/15145822856">WhatsApp</a>
+    <a href="index.html#panier">Panier · <span data-bb-cart-count>0</span></a>
   </nav>
 </header>
 
@@ -120,8 +121,9 @@ footer .brand{margin-bottom:10px}
         <li>PDF premium de 53 pages, à consulter sur téléphone, tablette ou ordinateur</li>
         <li>Débutantes, professionnelles, luxe noir &amp; or, mariage, moderne et saisons</li>
       </ul>
-      <button class="btn" type="button" data-sku="BB-NAILS-100" data-price="14.99" data-digital="true">Ajouter au panier — 14,99 $ CAD</button>
-      <p class="fine">Paiement PayPal — cartes de crédit et de débit acceptées via PayPal. Produit numérique : le code BELLA ne s'applique pas. Une question avant d'acheter ? Écrivez-nous sur WhatsApp au <a href="https://wa.me/15145822856" style="color:#8a6d2f;font-weight:700">514-582-2856</a>.</p>
+      <button class="btn bb-add-cart" type="button" data-bb-add data-bb-id="BB-NAILS-100" data-bb-title="B.B Nails – 100 Nail Art Designs (PDF)" data-bb-price="14.99" data-bb-digital="1" data-bb-img="couverture.png" data-sku="BB-NAILS-100" data-price="14.99" data-digital="true">Ajouter au panier — 14,99 $ CAD</button>
+      <p class="fine" id="bb-nails-100-confirmation" role="status" aria-live="polite" style="display:none;font-weight:700;color:#8a6d2f"></p>
+      <p class="fine">Paiement PayPal — cartes de crédit et de débit acceptées via PayPal, taxes 0 $. Produit numérique : le code BELLA ne s'applique pas. Après confirmation de votre paiement PayPal, Bella Bay vous transmet le PDF de 53 pages (lien de téléchargement / courriel) — conservez votre reçu PayPal. Une question avant d'acheter ? Écrivez-nous sur WhatsApp au <a href="https://wa.me/15145822856" style="color:#8a6d2f;font-weight:700">514-582-2856</a>.</p>
     </div>
   </div>
 </section>
@@ -177,6 +179,7 @@ footer .brand{margin-bottom:10px}
     <div class="eyebrow">Questions fréquentes</div>
     <h2>Tout est clair, avant l'achat</h2>
     <details><summary>Qu'est-ce que je reçois exactement ?</summary><p>Un catalogue numérique PDF de 53 pages : 100 modèles originaux en 10 collections, chacun avec sa forme, sa palette de couleurs codée, sa finition, son niveau et 4 étapes pour le recréer. Aucun produit physique n'est expédié.</p></details>
+    <details><summary>Comment je reçois mon PDF ?</summary><p>Après confirmation de votre paiement PayPal, Bella Bay vous transmet le catalogue PDF de 53 pages (lien de téléchargement / courriel). Conservez votre reçu PayPal ; si vous ne recevez rien, écrivez-nous sur WhatsApp au 514-582-2856 avec votre numéro de commande PayPal et on vous le renvoie avec plaisir.</p></details>
     <details><summary>Comment je paie ?</summary><p>Par PayPal, en dollars canadiens. Les cartes de crédit et de débit sont acceptées via PayPal, avec ou sans compte PayPal selon les options affichées à la caisse.</p></details>
     <details><summary>Le code BELLA s'applique-t-il ?</summary><p>Le code BELLA −10 % s'applique aux produits physiques de la boutique. Les produits numériques, comme cette collection, sont offerts au prix affiché de 14,99 $ CAD.</p></details>
     <details><summary>Je débute, est-ce pour moi ?</summary><p>Oui. La première collection est pensée pour les débutantes, et chaque modèle indique son niveau. Vous progressez collection après collection, jusqu'aux poses professionnelles.</p></details>
@@ -189,7 +192,7 @@ footer .brand{margin-bottom:10px}
     <div class="eyebrow">B.B Nails &amp; Co · Bella Bay</div>
     <h2>Votre prochaine pose signature commence ici</h2>
     <p>100 modèles, 10 collections, une seule signature : long, flash, mais classy. Merci de nous avoir choisis — à très bientôt.</p>
-    <a class="btn" href="#acheter">Ajouter au panier — 14,99 $ CAD</a>
+    <button class="btn bb-add-cart" type="button" data-bb-add data-bb-id="BB-NAILS-100" data-bb-title="B.B Nails – 100 Nail Art Designs (PDF)" data-bb-price="14.99" data-bb-digital="1" data-bb-img="couverture.png">Ajouter au panier — 14,99 $ CAD</button>
   </div>
 </section>
 </main>
@@ -198,5 +201,94 @@ footer .brand{margin-bottom:10px}
   <div class="brand">BELLA BAY</div>
   <div>bellabay.ca · La beauté sans frontières · WhatsApp 514-582-2856</div>
 </footer>
+
+<!-- Panier Bella Bay : meme systeme que bellabay.ca (bbCart + bbCustomProductsV1).
+     bella-panier-partage.js met a jour le compteur et branche les boutons data-bb-add.
+     Le repli ci-dessous ecrit exactement le meme format si le script partage
+     est absent ou bloque, pour que le bouton reponde toujours. -->
+<script src="bella-panier-partage.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var PRODUIT = {
+    id: 'BB-NAILS-100',
+    title: 'B.B Nails – 100 Nail Art Designs (PDF)',
+    priceCAD: 14.99,
+    brand: 'B.B Nails & Co',
+    img: 'couverture.png',
+    digital: true,
+    desc: 'Catalogue numérique PDF de 53 pages : 100 modèles originaux de nail art en 10 collections. Livraison du PDF après confirmation du paiement PayPal. Le code BELLA ne s\u2019applique pas aux produits numériques.'
+  };
+  function lireJSON(cle, defaut){
+    try { var v = JSON.parse(localStorage.getItem(cle) || 'null'); return v == null ? defaut : v; }
+    catch(e){ return defaut; }
+  }
+  function ecrireJSON(cle, v){
+    try { localStorage.setItem(cle, JSON.stringify(v)); return true; } catch(e){ return false; }
+  }
+  function quantitePanier(panier){
+    return panier.reduce(function(s,l){ var q = parseInt(l && l.qty, 10); return s + ((isFinite(q) && q > 0) ? q : 1); }, 0);
+  }
+  function ajouterAuPanier(){
+    /* Registre produits personnalises : index.html (bbFindProduct) y resout
+       BB-NAILS-100, prix 14,99 $, digital:true donc exclu du code BELLA. */
+    var registre = lireJSON('bbCustomProductsV1', {});
+    if (!registre || typeof registre !== 'object' || Array.isArray(registre)) registre = {};
+    registre[PRODUIT.id] = PRODUIT;
+    ecrireJSON('bbCustomProductsV1', registre);
+    var panier = lireJSON('bbCart', []);
+    if (!Array.isArray(panier)) panier = [];
+    var ligne = null;
+    panier.forEach(function(l){ if (l && l.id === PRODUIT.id) ligne = l; });
+    if (ligne) { var q = parseInt(ligne.qty, 10); ligne.qty = ((isFinite(q) && q > 0) ? q : 1) + 1; }
+    else panier.push({ id: PRODUIT.id, qty: 1 });
+    ecrireJSON('bbCart', panier);
+    return panier;
+  }
+  function montrerConfirmation(panier){
+    var n = quantitePanier(panier);
+    document.querySelectorAll('[data-bb-cart-count]').forEach(function(el){ el.textContent = String(n); });
+    var msg = document.getElementById('bb-nails-100-confirmation');
+    if (msg) {
+      msg.style.display = 'block';
+      msg.textContent = '✓ Ajouté à votre panier — 14,99 $ CAD, taxes 0 $. Finalisez votre commande dans le panier Bella Bay (PayPal, cartes acceptées via PayPal).';
+    }
+    var ancien = document.getElementById('bb-nails-100-ajout');
+    if (ancien) ancien.remove();
+    var boite = document.createElement('div');
+    boite.id = 'bb-nails-100-ajout';
+    boite.setAttribute('role', 'status');
+    boite.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:100000;background:#171114;color:#f9e4e8;border:1px solid #c9a45c;border-radius:0;padding:16px 18px;font:600 15px Montserrat,Arial,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.45);max-width:min(94vw,560px);text-align:center';
+    var texte = document.createElement('div');
+    texte.textContent = 'B.B Nails – 100 Nail Art Designs ajouté au panier — 14,99 $ CAD. Vous pouvez continuer vos achats.';
+    var actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px';
+    var continuer = document.createElement('button');
+    continuer.type = 'button';
+    continuer.textContent = 'Continuer mes achats';
+    continuer.style.cssText = 'border:1px solid #c9a45c;background:transparent;color:#f9e4e8;border-radius:0;padding:11px 16px;font:700 14px Montserrat,Arial,sans-serif;cursor:pointer;min-height:48px';
+    continuer.onclick = function(){ boite.remove(); };
+    var voir = document.createElement('a');
+    voir.textContent = 'Voir mon panier et payer';
+    voir.href = 'index.html#panier';
+    voir.style.cssText = 'background:#c9a45c;color:#0b090a;border-radius:0;padding:11px 16px;font:800 14px Montserrat,Arial,sans-serif;text-decoration:none;display:inline-flex;align-items:center;min-height:48px';
+    actions.appendChild(continuer);
+    actions.appendChild(voir);
+    boite.appendChild(texte);
+    boite.appendChild(actions);
+    document.body.appendChild(boite);
+  }
+  /* Capture, enregistre avant bella-panier-partage.js (defer) : un seul ajout,
+     jamais en double. Le format ecrit est celui du panier existant. */
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-bb-add]') : null;
+    if (!el || el.getAttribute('data-bb-id') !== PRODUIT.id) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    montrerConfirmation(ajouterAuPanier());
+  }, true);
+})();
+</script>
 </body>
 </html>
