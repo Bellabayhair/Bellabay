@@ -1060,9 +1060,60 @@ window.__bbAcademyImg=window.__bbAcademyImg||{};window.__bbAcademyImg.labo='data
  var st=document.createElement('style');st.id='bb-panneau-ia-ouvert';
  st.textContent=
   '#bb-panier-reel{transition:opacity .18s ease,transform .18s ease,visibility .18s}'+
-  'body:has(#bbAiPanel.active) #bb-panier-reel{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(8px)!important}'+
+  'body:has(#bbAiPanel.active) #bb-panier-reel,body:has(#bb-ia24-panel.ouvert) #bb-panier-reel,body.bb-ai-open #bb-panier-reel{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(8px)!important}'+
   '@media (prefers-reduced-motion:reduce){#bb-panier-reel{transition:none}}';
  (document.head||document.documentElement).appendChild(st);
 })();
 
-/*BB-LIVE2-PANNEAU-IA-OBSERVER*/(function(){if(window.__bbLive2Observer)return;window.__bbLive2Observer=1;function sync(){var panel=document.getElementById('bbAiPanel');var open=!!(panel&&panel.classList.contains('active'));document.body.classList.toggle('bb-ai-open',open);var cart=document.getElementById('bb-panier-reel');if(cart){if(open){cart.style.setProperty('display','none','important');cart.style.setProperty('visibility','hidden','important');cart.style.setProperty('pointer-events','none','important');cart.setAttribute('aria-hidden','true');cart.tabIndex=-1;}else{cart.style.removeProperty('display');cart.style.removeProperty('visibility');cart.style.removeProperty('pointer-events');cart.removeAttribute('aria-hidden');cart.tabIndex=0;}}}function start(){sync();var panel=document.getElementById('bbAiPanel');if(panel)new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['class']});new MutationObserver(sync).observe(document.body,{childList:true});setInterval(sync,800);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+/*BB-LIVE3-PANNEAU-IA-OBSERVER — deux panneaux Bella IA existent :
+   #bbAiPanel.active (index) ET #bb-ia24-panel.ouvert (bella-ia-24.js,
+   charge par bella-luxe.js ; son bouton masque l'ancien #bbAiFab, donc
+   c'est lui qu'on ouvre en direct). L'observer v2 ne surveillait que
+   #bbAiPanel : pastille Panier visible sur le panneau ia24 ouvert.
+   Ici : les deux panneaux, creation tardive, remplacement d'element,
+   filet intervalle. Panneau ouvert -> pastille masquee ; tous fermes
+   -> pastille restauree. */
+(function(){
+ if(window.__bbLive3Observer)return;window.__bbLive3Observer=1;
+ var observed=[];
+ function panelOpen(){
+  var a=document.getElementById('bbAiPanel');
+  var b=document.getElementById('bb-ia24-panel');
+  return !!((a&&a.classList.contains('active'))||(b&&b.classList.contains('ouvert')));
+ }
+ function sync(){
+  var open=panelOpen();
+  if(document.body)document.body.classList.toggle('bb-ai-open',open);
+  var cart=document.getElementById('bb-panier-reel');
+  if(cart){
+   if(open){
+    cart.style.setProperty('display','none','important');
+    cart.style.setProperty('visibility','hidden','important');
+    cart.style.setProperty('pointer-events','none','important');
+    cart.setAttribute('aria-hidden','true');cart.tabIndex=-1;
+   }else{
+    cart.style.removeProperty('display');
+    cart.style.removeProperty('visibility');
+    cart.style.removeProperty('pointer-events');
+    cart.removeAttribute('aria-hidden');cart.tabIndex=0;
+   }
+  }
+  watch();
+ }
+ function watch(){
+  ['bbAiPanel','bb-ia24-panel'].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el&&observed.indexOf(el)===-1){
+    observed.push(el);
+    new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['class']});
+   }
+  });
+ }
+ function start(){
+  sync();
+  new MutationObserver(sync).observe(document.body,{childList:true});
+  setInterval(sync,500);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+})();

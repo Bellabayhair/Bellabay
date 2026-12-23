@@ -230,7 +230,7 @@
         body.modal-open #bbAiFab{display:none}
         #bbAiPanel{position:fixed;right:18px;bottom:132px;z-index:4500;width:min(390px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 110px));background:#fffafa;border:1px solid #c9a45c;border-radius:14px;box-shadow:0 20px 50px rgba(33,23,25,.3);display:none;flex-direction:column;overflow:hidden;font-family:Montserrat,sans-serif}
         #bbAiPanel.active{display:flex}
-        body:has(#bbAiPanel.active) #bb-panier-reel,body.bb-ai-open #bb-panier-reel{opacity:0!important;visibility:hidden!important;pointer-events:none!important;display:none!important}
+        body:has(#bbAiPanel.active) #bb-panier-reel,body:has(#bb-ia24-panel.ouvert) #bb-panier-reel,body.bb-ai-open #bb-panier-reel{opacity:0!important;visibility:hidden!important;pointer-events:none!important;display:none!important}
         .bb-ai-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#241a1f,#5b2333);color:#f9e8ed}
         .bb-ai-head strong{font-size:14px;display:block}
         .bb-ai-head small{font-size:11px;opacity:.85}
@@ -10768,7 +10768,7 @@ function bbV5Collection(slug){
 </script>
 <!-- BB-V5-FRAG-JS-END -->
 <script src="bella-amazon.js"></script>
-<script src="bella-luxe.js?v=20261223-live2"></script>
+<script src="bella-luxe.js?v=20261223-live3"></script>
 <script src="bella-ia-suite.js"></script>
     <script src="bella-ia-kb.js"></script>
 <script src="bella-budget.js"></script>
