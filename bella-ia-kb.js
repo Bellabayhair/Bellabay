@@ -3772,8 +3772,8 @@ var BB_AI_KB = [
       "panier"
     ],
     "a": {
-      "fr": "Pour commander, choisis tes produits sur bellabay.ca, ajoute-les à ton panier, puis paie par PayPal — avec ta carte, sans compte PayPal si tu le souhaites. N'oublie pas le code BELLA pour -10 % sur tout ton panier.",
-      "en": "To order, choose your products on bellabay.ca, add them to your cart, then pay by PayPal — with your card, without a PayPal account if you wish. Don't forget the BELLA code for 10% off your whole cart."
+      "fr": "Pour commander, choisis tes produits sur bellabay.ca, ajoute-les à ton panier, puis paie par PayPal — avec ta carte, sans compte PayPal si tu le souhaites. N'oublie pas le code BELLA pour -10 % sur les produits physiques (manuels, lot des 3 manuels, produits numériques et trousses exclus).",
+      "en": "To order, choose your products on bellabay.ca, add them to your cart, then pay by PayPal — with your card, without a PayPal account if you wish. Don't forget the BELLA code for 10% off physical products (manuals, 3-manual bundle, digital products and kits excluded)."
     },
     "p": []
   },
