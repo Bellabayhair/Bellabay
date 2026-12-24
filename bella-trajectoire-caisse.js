@@ -184,7 +184,7 @@
       t=t.replace(/119,99\s*\$/g,'199 $');
       t=t.replace(/Certification interne Bella Bay Academy/gi,'Attestation privée Bella Bay');
       t=t.replace(/certification interne/gi,'attestation privée Bella Bay');
-      t=t.replace(/\bPremium\b/g,'Haut de gamme').replace(/\bpremium\b/g,'haut de gamme');
+      /* premium visible : le mot premium reste tel quel en français */
       if(t!==avant)noeud.nodeValue=t;
     });
     document.querySelectorAll('a[href*="119"],a').forEach(function(a){
