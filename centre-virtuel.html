@@ -31,6 +31,8 @@ input,select{min-height:52px;padding:12px 14px;border:1px solid #c9a45c;backgrou
 footer{color:#f9e4e8;text-align:center;padding:28px}
 :focus-visible{outline:3px solid #f9e4e8;outline-offset:2px}
 </style>
+<link rel="stylesheet" href="/bella-presentation-premium.css?v=20261224-reveillon">
+<link rel="stylesheet" href="/bella-trajectoire-caisse.css?v=20261224-reveillon">
 </head>
 <body>
 <main class="wrap">
@@ -131,5 +133,6 @@ const q=document.getElementById('q'),f=document.getElementById('f'),cards=[...do
 function run(){let n=0;cards.forEach(c=>{const ok=(!f.value||c.dataset.status===f.value)&&(!q.value||(c.dataset.name+' '+c.textContent).toLowerCase().includes(q.value.toLowerCase()));c.style.display=ok?'':'none';if(ok)n++});count.textContent=n+' magasin(s) affiché(s) sur '+cards.length}
 q.addEventListener('input',run);f.addEventListener('change',run);run();
 </script>
+<script src="/bella-trajectoire-caisse.js?v=20261224-reveillon" defer></script>
 </body>
 </html>

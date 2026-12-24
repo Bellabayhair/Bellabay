@@ -1,0 +1,30 @@
+/* Bella Bay — Présentation premium (préparée 2026-12-23, rien publié)
+   Identité Catalina : noir, rose poudré bébé, or. Même logo, aucun nouveau logo.
+   Sections rectangulaires coins droits, texte lisible et clair.
+   Couche réversible : charger APRÈS les CSS existants, retirer = retour exact. */
+:root{
+  --bb-noir:#0b090a; --bb-carte:#171114; --bb-rose-poudre:#f9e4e8;
+  --bb-rose-voile:#fdf2f5; --bb-or:#c9a45c; --bb-ivoire:#fdf7f8;
+}
+/* Rectangulaire partout (sauf pastilles rondes fonctionnelles panier/IA) */
+section, article, .card, [class*="carte"], [class*="card"], [class*="bloc"],
+button, .btn, [class*="bouton"], input, select, textarea, img{
+  border-radius:0 !important;
+}
+/* Lisibilité : corps ≥ 15px, interligne aéré */
+body{font-size:16px; line-height:1.65;}
+p, li{font-size:16px; line-height:1.65;}
+small, .petit{font-size:13.5px;}
+/* Boutons tactiles premium */
+button, .btn, [class*="bouton"]{min-height:52px; padding:14px 26px; letter-spacing:.04em;}
+/* Titres Cormorant, texte Montserrat */
+h1,h2,h3{font-family:"Cormorant Garamond",serif; letter-spacing:.01em;}
+body,p,li,button,input{font-family:"Montserrat",sans-serif;}
+/* Filet or signature sous les titres de section */
+section > h2{border-bottom:1px solid var(--bb-or); padding-bottom:12px;}
+/* Focus visible accessibilité */
+:focus-visible{outline:2px solid var(--bb-or); outline-offset:3px;}
+@media (max-width:640px){
+  body,p,li{font-size:16px;}
+  h1{font-size:34px;} h2{font-size:27px;}
+}

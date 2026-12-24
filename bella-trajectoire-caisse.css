@@ -1,0 +1,43 @@
+/* Bella Bay — Trajectoire unique guidée vers la caisse (2026-12-23)
+   Noir / rose poudré bébé / or, rectangulaire coins droits, lisible.
+   Couche réversible : retirer les 2 lignes d'inclusion des pages suffit. */
+#bbTrajBar{position:sticky;top:0;z-index:4400;background:#0b090a;color:#fdf7f8;
+  border-bottom:2px solid #c9a45c;font-family:Montserrat,Arial,sans-serif}
+#bbTrajBar .bb-traj-inner{max-width:1180px;margin:0 auto;padding:8px 14px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#bbTrajBar .bb-traj-title{font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:19px;letter-spacing:.04em;color:#f9e4e8;white-space:nowrap}
+#bbTrajSteps{display:flex;gap:0;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+#bbTrajSteps li{display:flex;align-items:center;gap:6px;padding:6px 10px;
+  font-size:13px;font-weight:600;color:#cbb9bd;border:1px solid #3a2c30;
+  border-left:0;background:#171114}
+#bbTrajSteps li:first-child{border-left:1px solid #3a2c30}
+#bbTrajSteps li .n{display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border:1px solid #c9a45c;color:#c9a45c;font-size:12px}
+#bbTrajSteps li.done{color:#f9e4e8}
+#bbTrajSteps li.done .n{background:#c9a45c;color:#0b090a}
+#bbTrajSteps li.now{background:#f9e4e8;color:#0b090a;border-color:#c9a45c}
+#bbTrajSteps li.now .n{background:#0b090a;color:#f9e4e8;border-color:#0b090a}
+#bbTrajGuide{position:fixed;left:14px;bottom:14px;z-index:4390;max-width:330px;
+  background:#0b090a;color:#fdf7f8;border:1px solid #c9a45c;
+  box-shadow:0 10px 34px rgba(0,0,0,.45);font-family:Montserrat,Arial,sans-serif;
+  padding:14px 16px}
+#bbTrajGuide .who{font-size:12px;letter-spacing:.14em;color:#c9a45c;
+  text-transform:uppercase;font-weight:700}
+#bbTrajGuide .msg{font-size:15px;line-height:1.45;margin:6px 0 10px}
+#bbTrajGuide .cta{display:inline-block;background:#c9a45c;color:#0b090a;
+  font-weight:700;font-size:15px;padding:12px 18px;min-height:48px;
+  text-decoration:none;border:0;cursor:pointer}
+#bbTrajGuide .cta:focus-visible,#bbTrajBar a:focus-visible{outline:3px solid #f9e4e8;outline-offset:2px}
+#bbTrajGuide .close{position:absolute;top:4px;right:8px;background:none;border:0;
+  color:#f9e4e8;font-size:20px;cursor:pointer;line-height:1;padding:6px}
+#bbTrajGuide .sub{font-size:12.5px;color:#e8d3d8;margin-top:8px;line-height:1.4}
+@media (max-width:640px){
+  #bbTrajBar .bb-traj-title{display:none}
+  #bbTrajSteps li{padding:5px 7px;font-size:12px}
+  #bbTrajSteps li .lbl{display:none}
+  #bbTrajSteps li.now .lbl{display:inline}
+  #bbTrajGuide{left:10px;right:86px;bottom:10px;max-width:none;padding:11px 13px}
+  #bbTrajGuide .msg{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){#bbTrajGuide,#bbTrajBar{transition:none}}

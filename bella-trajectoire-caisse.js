@@ -1,0 +1,165 @@
+/* Bella Bay — Trajectoire unique guidée vers la caisse (2026-12-23)
+   Une seule trajectoire : Entrée → Magasin → Produit → Panier → Caisse → Merci.
+   Bella IA guide chaque étape, étapes toujours visibles. Aucun paiement
+   déclenché par ce script : il guide vers le panier et le bouton PayPal
+   existant (un seul jeu PayPal + carte). Réversible. */
+(function () {
+  'use strict';
+  var STEPS = [
+    { id: 'entree',  fr: 'Entrée',  en: 'Entry' },
+    { id: 'magasin', fr: 'Magasin', en: 'Shop' },
+    { id: 'produit', fr: 'Produit', en: 'Product' },
+    { id: 'panier',  fr: 'Panier',  en: 'Cart' },
+    { id: 'caisse',  fr: 'Caisse',  en: 'Checkout' },
+    { id: 'merci',   fr: 'Merci',   en: 'Thank you' }
+  ];
+  function lang() {
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'fr') return q;
+      return (document.documentElement.lang || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
+    } catch (e) { return 'fr'; }
+  }
+  /* Étape selon la page seule (testable sans DOM). 1..6 */
+  function stepForPath(path) {
+    var p = (path || '/').toLowerCase();
+    if (/merci|thank/.test(p)) return 6;
+    if (/bb-nails-100-designs|\/produit\/|produit-/.test(p)) return 3;
+    if (/centre-virtuel|onglerie|bijoux|vitrine-500|bb-nails\.html|academie|academy|livres|services/.test(p)) return 2;
+    return 1; /* accueil, portes FR/EN, tout le reste = entrée */
+  }
+  function cartCount() {
+    try {
+      var raw = localStorage.getItem('bbCart');
+      if (!raw) return 0;
+      var items = JSON.parse(raw);
+      if (!Array.isArray(items)) return 0;
+      return items.reduce(function (n, it) { return n + (Number(it && it.qty) || 1); }, 0);
+    } catch (e) { return 0; }
+  }
+  function visible(el) {
+    if (!el) return false;
+    var s = getComputedStyle(el);
+    return s.display !== 'none' && s.visibility !== 'hidden' && el.offsetParent !== null || el.classList.contains('open') || el.classList.contains('active');
+  }
+  function currentStep() {
+    var success = document.getElementById('bbCartSuccess');
+    if (success && visible(success) && success.textContent.trim().length > 3) return 6;
+    var drawer = document.getElementById('bbCartDrawer');
+    if (drawer && (drawer.classList.contains('open') || drawer.classList.contains('active') ||
+        (visible(drawer) && /panier|cart/i.test(drawer.textContent.slice(0, 200))))) {
+      var pay = document.getElementById('bbPaypalButtons');
+      return (pay && pay.children.length > 0 && cartCount() > 0) ? 5 : 4;
+    }
+    if (location.hash === '#panier' || location.hash === '#cart') return cartCount() > 0 ? 5 : 4;
+    return stepForPath(location.pathname);
+  }
+  var GUIDE = {
+    fr: [
+      null,
+      { msg: 'Bienvenue chez Bella Bay. Choisissez votre porte : la boutique, l’Academy ou le centre commercial. Je vous guide jusqu’à la caisse.',
+        cta: 'Choisir ma porte', sub: 'Une seule trajectoire, sans vous perdre.' },
+      { msg: 'Vous êtes dans le magasin. Choisissez un produit qui vous plaît, je vous amène ensuite au panier.',
+        cta: 'Voir les produits', sub: 'Prix exacts affichés, taxes 0 $.' },
+      { msg: 'Beau choix. Ajoutez-le au panier, puis je vous guide vers la caisse PayPal.',
+        cta: 'Ajouter au panier', sub: 'PayPal et cartes acceptées à la caisse.' },
+      { msg: 'Votre panier est prêt. Vérifiez vos articles, puis passez à la caisse.',
+        cta: 'Passer à la caisse', sub: 'Livraison gratuite mondiale 7–15 jours, express 3–5 jours.' },
+      { msg: 'Dernière étape : payez en sécurité avec PayPal ou votre carte, juste ci-dessous.',
+        cta: 'Aller au bouton PayPal', sub: 'Un seul paiement, aucun frais caché.' },
+      { msg: 'Merci de nous avoir choisis, à très bientôt. Votre commande est confirmée.',
+        cta: 'Continuer mes achats', sub: 'Besoin d’aide ? WhatsApp 514-582-2856.' }
+    ],
+    en: [
+      null,
+      { msg: 'Welcome to Bella Bay. Choose your door: the boutique, the Academy or the shopping centre. I will guide you to checkout.',
+        cta: 'Choose my door', sub: 'One single path, no getting lost.' },
+      { msg: 'You are in the shop. Pick a product you love, then I will take you to your cart.',
+        cta: 'See the products', sub: 'Exact prices shown, taxes $0.' },
+      { msg: 'Lovely choice. Add it to your cart, then I will guide you to PayPal checkout.',
+        cta: 'Add to cart', sub: 'PayPal and cards accepted at checkout.' },
+      { msg: 'Your cart is ready. Check your items, then go to checkout.',
+        cta: 'Go to checkout', sub: 'Free worldwide delivery 7–15 days, express 3–5 days.' },
+      { msg: 'Last step: pay securely with PayPal or your card, right below.',
+        cta: 'Go to the PayPal button', sub: 'One single payment, no hidden fees.' },
+      { msg: 'Thank you for choosing us, see you very soon. Your order is confirmed.',
+        cta: 'Continue shopping', sub: 'Need help? WhatsApp 514-582-2856.' }
+    ]
+  };
+  function scrollToEl(el) { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function openCart() {
+    var btn = document.querySelector('[data-bb-open-cart],#bbCartBtn,.bb-cart-btn,#bb-panier-reel');
+    if (btn) { btn.click(); return true; }
+    if (typeof window.bbOpenCart === 'function') { window.bbOpenCart(); return true; }
+    location.href = '/index.html#panier'; return false;
+  }
+  function act(step) {
+    if (step === 1) {
+      var doors = document.getElementById('univers') || document.querySelector('a[href*="centre-virtuel"],a[href="#boutique"]');
+      if (doors) { scrollToEl(doors); } else { location.href = '/entree-portes-fr-en.html'; }
+    } else if (step === 2) {
+      var prod = document.getElementById('boutique') || document.querySelector('[data-bb-add],a[href*="bb-nails-100-designs"],a[href*="livres"]');
+      if (prod) { scrollToEl(prod); } else { location.href = '/index.html#boutique'; }
+    } else if (step === 3) {
+      var add = document.querySelector('[data-bb-add],button[id*="add" i],button[class*="add-cart" i]');
+      if (add) { add.click(); setTimeout(openCart, 450); } else { openCart(); }
+    } else if (step === 4 || step === 5) {
+      var pay = document.getElementById('bbPaypalButtons');
+      if (pay) { scrollToEl(pay); } else { openCart(); }
+    } else if (step === 6) {
+      location.href = '/centre-virtuel.html';
+    }
+  }
+  function render() {
+    if (!document.body) return;
+    var L = lang(), step = currentStep();
+    var bar = document.getElementById('bbTrajBar');
+    if (!bar) {
+      bar = document.createElement('nav');
+      bar.id = 'bbTrajBar';
+      bar.setAttribute('aria-label', L === 'en' ? 'Your path to checkout' : 'Votre trajectoire vers la caisse');
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    var lis = STEPS.map(function (s, i) {
+      var n = i + 1, cls = n < step ? 'done' : (n === step ? 'now' : '');
+      return '<li class="' + cls + '"' + (n === step ? ' aria-current="step"' : '') +
+        '><span class="n">' + (n < step ? '✓' : n) + '</span><span class="lbl">' + s[L] + '</span></li>';
+    }).join('');
+    bar.innerHTML = '<div class="bb-traj-inner"><span class="bb-traj-title">Bella Bay</span>' +
+      '<ol id="bbTrajSteps">' + lis + '</ol></div>';
+    if (sessionStorage.getItem('bbTrajGuideOff') === '1') return;
+    var g = GUIDE[L][step];
+    var card = document.getElementById('bbTrajGuide');
+    if (!card) {
+      card = document.createElement('aside');
+      card.id = 'bbTrajGuide';
+      card.setAttribute('aria-live', 'polite');
+      document.body.appendChild(card);
+    }
+    card.innerHTML = '<button type="button" class="close" aria-label="' +
+      (L === 'en' ? 'Close the guide' : 'Fermer le guide') + '">×</button>' +
+      '<div class="who">Bella IA · ' + (L === 'en' ? 'Step ' : 'Étape ') + step + '/6</div>' +
+      '<p class="msg">' + g.msg + '</p>' +
+      '<button type="button" class="cta">' + g.cta + '</button>' +
+      '<div class="sub">' + g.sub + '</div>';
+    card.querySelector('.cta').addEventListener('click', function () { act(step); });
+    card.querySelector('.close').addEventListener('click', function () {
+      sessionStorage.setItem('bbTrajGuideOff', '1'); card.remove();
+    });
+  }
+  var last = 0;
+  function tick() { var s = currentStep(); if (s !== last) { last = s; render(); } }
+  function init() {
+    render(); last = currentStep();
+    setInterval(tick, 900);
+    window.addEventListener('hashchange', tick);
+    document.addEventListener('click', function () { setTimeout(tick, 350); }, true);
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+  var api = { STEPS: STEPS, stepForPath: stepForPath, GUIDE: GUIDE };
+  if (typeof window !== 'undefined') window.BBTraj = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
