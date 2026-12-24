@@ -329,3 +329,43 @@
 
 /* Chargeur coordination audit 2026-12-20 : contourne l'ancien cache ?v=coord-2004. */
 (function(){if(/boutique-client-eleve/.test(location.pathname)&&!window.__bbCoordAudit){window.__bbCoordAudit=1;var s=document.createElement('script');s.src='bella-coordonne.js?v=20261220-1945';document.head.appendChild(s);}})();
+
+/* Correction prix officiels 2026-12-24 : 69/89/199 $ CAD, attestation privée,
+   aucun mot interdit au public. Pages accueil/Academy seulement, base intacte. */
+(function(){
+  var chemins=['/','/index.html','/academie.html','/academy-campus.html','/espace-eleve.html','/application.html'];
+  if(chemins.indexOf(location.pathname)===-1||window.__bbPrixOfficiels)return;
+  window.__bbPrixOfficiels=1;
+  function corriger(){
+    var marcheur=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentElement; if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;}});
+    var noeuds=[],n; while((n=marcheur.nextNode()))noeuds.push(n);
+    noeuds.forEach(function(noeud){
+      var t=noeud.nodeValue,avant=t;
+      t=t.replace(/Lot des 3 manuels\s*[—-]\s*119,99\s*\$/gi,'Manuels 69 $ et 89 $ CAD · Pack toutes langues 199 $ CAD');
+      t=t.replace(/lot des 3 manuels/gi,'pack toutes langues');
+      t=t.replace(/(dès\s*)39,99\s*\$(\s*CAD)?/gi,'$169 $ CAD');
+      t=t.replace(/49,99\s*\$/g,'89 $');
+      t=t.replace(/119,99\s*\$/g,'199 $');
+      t=t.replace(/Certification interne Bella Bay Academy/gi,'Attestation privée Bella Bay');
+      t=t.replace(/certification interne/gi,'attestation privée Bella Bay');
+      t=t.replace(/\bPremium\b/g,'Haut de gamme').replace(/\bpremium\b/g,'haut de gamme');
+      if(t!==avant)noeud.nodeValue=t;
+    });
+    document.querySelectorAll('a[href*="119"],a').forEach(function(a){
+      if(/Lot des 3 manuels/i.test(a.textContent)){a.href='https://payhip.com/b/ulXj3';}
+    });
+    if(!document.getElementById('bb-prix-officiels')){
+      var s=document.createElement('section');s.id='bb-prix-officiels';
+      s.style.cssText='max-width:900px;margin:24px auto;padding:20px;text-align:center;border:2px solid #c9a227;background:#fff;color:#111';
+      s.innerHTML='<strong>Manuels Bella Bay Academy — 884 h · Attestation privée Bella Bay</strong><br>'+
+      '<a href="https://payhip.com/b/ulXj3">Manuel Vente/Gestion FR — 69 $ CAD</a> · '+
+      '<a href="https://payhip.com/b/zj8RO">Manuel Coiffure FR — 89 $ CAD</a> · '+
+      '<a href="https://payhip.com/b/FIieo">Pack toutes langues — 199 $ CAD</a>';
+      var cible=document.querySelector('main')||document.body; cible.insertBefore(s,cible.firstChild);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',corriger);else corriger();
+  setTimeout(corriger,1200);
+})();

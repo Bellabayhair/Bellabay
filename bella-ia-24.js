@@ -1,6 +1,6 @@
 /* Bella IA — Service clientele 24/24, partout sauf Campus et Ecole.
    2026-12-18. Bouton fixe bas-droite + panneau de discussion simple.
-   Reponses honnetes seulement : prix reels, attestation privee (pas un DEP),
+   Reponses honnetes seulement : prix reels, attestation privee Bella Bay,
    confirmation personnelle avant paiement. Aucune donnee envoyee. */
 (function () {
   "use strict";
@@ -92,11 +92,11 @@
 
   var REPONSES = [
     [/mascara/i,
-     "👁️ Mascara Bella Bay : <b>17,99 $ CAD</b> — code BELLA : -10 % sur les produits physiques (manuels, lot des 3 manuels, produits numériques et trousses exclus).\n<a href=\"" + BASE + "/produit/bb-mascara.html\">Voir le mascara</a>"],
+     "👁️ Mascara Bella Bay : <b>17,99 $ CAD</b> — code BELLA : -10 % sur les produits physiques (manuels, pack toutes langues, produits numériques et trousses exclus).\n<a href=\"" + BASE + "/produit/bb-mascara.html\">Voir le mascara</a>"],
     [/manuel|formation|cours|academy|académie|ecole|école|884|diplome|diplôme|dep|certif/i,
-     "🎓 Bella Bay Academy : programme complet <b>884 h</b>, manuels PDF <b>Manuel 1 Coiffure 49,99 $ · Manuel 2 Esthétique 49,99 $ · Manuel 3 Cosmétologie 39,99 $ · lot des 3 manuels 119,99 $ CAD</b> — code BELLA non applicable aux manuels, au lot, aux produits numériques ni aux trousses, livrés tout de suite après paiement.\nAttestation privée Bella Bay — ce n'est pas un DEP.\n<a href=\"" + BASE + "/academie.html\">Voir l'Academy</a>"],
+     "🎓 Bella Bay Academy : programme complet <b>884 h</b>, manuels PDF <b>Manuel Coiffure 89 $ · Manuel Esthétique 89 $ · Manuel Vente/Gestion 69 $ · pack toutes langues 199 $ CAD</b> — code BELLA non applicable aux manuels, au pack, aux produits numériques ni aux trousses, livrés tout de suite après paiement.\nAttestation privée Bella Bay.\n<a href=\"" + BASE + "/academie.html\">Voir l'Academy</a>"],
     [/prix|code|promo|rabais|bella -10|10 ?%/i,
-     "🏷️ Code <b>BELLA</b> : <b>-10 %</b> sur les produits physiques seulement. Manuels, lot des 3 manuels, produits numériques et trousses exclus : ils gardent leur prix.\nOn confirme toujours le total avec toi avant paiement."],
+     "🏷️ Code <b>BELLA</b> : <b>-10 %</b> sur les produits physiques seulement. Manuels, pack toutes langues, produits numériques et trousses exclus : ils gardent leur prix.\nOn confirme toujours le total avec toi avant paiement."],
     [/livraison|delai|délai|expedition|expédition|stock|commande/i,
      "📦 Produits physiques : <b>disponibles sur commande</b>. On confirme personnellement la disponibilité, le délai et le total avant paiement — aucune surprise.\nManuels PDF : immédiats après paiement."],
     [/paiement|payer|paypal|carte/i,
