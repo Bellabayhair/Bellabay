@@ -1,5 +1,5 @@
 /* bella-paiements.js — Grille de paiement Bella Bay (2026-12-14, v2)
-   Moyens RÉELS seulement : PayPal, Visa, Mastercard, Débit — carte via PayPal,
+   Moyens RÉELS seulement : PayPal, Visa, Mastercard — carte via PayPal,
    sans compte PayPal nécessaire. Stripe et Google Pay NON affichés : non actifs
    au paiement (aucun bouton ne doit mener à un paiement impossible).
    La grille sélectionne le moyen ; le paiement se fait par les boutons PayPal
@@ -11,7 +11,7 @@
     '.bb-paygrid{margin:16px 0 6px;font-family:inherit}',
     '.bb-paygrid-title{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5b2333;margin:0 0 10px}',
     '.bb-paygrid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}',
-    '@media(min-width:560px){.bb-paygrid-grid{grid-template-columns:repeat(4,1fr)}}',
+    '@media(min-width:560px){.bb-paygrid-grid{grid-template-columns:repeat(3,1fr)}}',
     '.bb-paytile{appearance:none;-webkit-appearance:none;border:1.5px solid #e7c9d4;border-radius:16px;background:linear-gradient(160deg,#fff 0%,#fff5f8 100%);min-height:88px;padding:14px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;box-shadow:0 2px 8px rgba(91,35,51,.06)}',
     '.bb-paytile:hover{transform:translateY(-2px);border-color:#c9a45c;box-shadow:0 8px 20px rgba(91,35,51,.14)}',
     '.bb-paytile:active{transform:translateY(0) scale(.98)}',
@@ -26,7 +26,7 @@
     '.bb-paymark-mc i{width:26px;height:26px;border-radius:50%;display:inline-block}',
     '.bb-paymark-mc i:first-child{background:#eb001b}',
     '.bb-paymark-mc i:last-child{background:#f79e1b;margin-left:-11px;opacity:.92}',
-    '.bb-paymark-debit{color:#5b2333}',
+    
     '.bb-paygrid-note{text-align:center;font-size:12.5px;color:#5b2333;margin:10px 4px 0;line-height:1.5;min-height:18px}',
     '.bb-paypulse{animation:bbPayPulse 1.1s ease 2;border-radius:14px}',
     '@keyframes bbPayPulse{0%{box-shadow:0 0 0 0 rgba(255,77,166,.55)}100%{box-shadow:0 0 0 14px rgba(255,77,166,0)}}',
@@ -36,10 +36,8 @@
 
   var TILES = [
     {id:'paypal', mark:'<span class="bb-paymark bb-paymark-paypal">Pay<em>Pal</em></span>', sub:'Compte PayPal', note:'PayPal sélectionné : touchez le bouton PayPal doré ci-dessous pour payer.'},
-    {id:'visa', mark:'<span class="bb-paymark bb-paymark-visa">VISA</span>', sub:'Carte de crédit', note:'Visa sélectionnée : touchez « Débit ou carte de crédit » ci-dessous, sans compte PayPal.'},
-    {id:'mastercard', mark:'<span class="bb-paymark bb-paymark-mc" aria-hidden="true"><i></i><i></i></span>', sub:'Mastercard', note:'Mastercard sélectionnée : touchez « Débit ou carte de crédit » ci-dessous, sans compte PayPal.'},
-    {id:'debit', mark:'<span class="bb-paymark bb-paymark-debit">Débit</span>', sub:'Carte de débit', note:'Débit sélectionné : touchez « Débit ou carte de crédit » ci-dessous, sans compte PayPal.'}
-  ];
+    {id:'visa', mark:'<span class="bb-paymark bb-paymark-visa">VISA</span>', sub:'Carte de crédit', note:'Visa sélectionnée : touchez le bouton carte PayPal ci-dessous, sans compte PayPal.'},
+    {id:'mastercard', mark:'<span class="bb-paymark bb-paymark-mc" aria-hidden="true"><i></i><i></i></span>', sub:'Mastercard', note:'Mastercard sélectionnée : touchez le bouton carte PayPal ci-dessous, sans compte PayPal.'}];
 
   function pill(txt,color){return '<span class="bb-paypill" style="color:'+color+'">'+txt+'</span>';}
 
@@ -76,8 +74,8 @@
     var bloc=document.createElement('div');
     bloc.id='bbPaiementsCoordonnes'; bloc.className='bb-payfooter';
     bloc.innerHTML='<strong>Moyens de paiement acceptés :</strong> '
-      +pill('PayPal','#003087')+pill('VISA','#1a1f71')+pill('Mastercard','#eb001b')+pill('Débit','#5b2333')
-      +'<br><span style="font-size:12px;color:#766d70;">Carte Visa, Mastercard ou débit acceptée via PayPal, sans compte PayPal nécessaire.</span>';
+      +pill('PayPal','#003087')+pill('VISA','#1a1f71')+pill('Mastercard','#eb001b')
+      +'<br><span style="font-size:12px;color:#766d70;">Visa, Mastercard ou PayPal acceptés via PayPal, sans compte PayPal nécessaire.</span>';
     var footer=document.querySelector('footer');
     if(footer)footer.appendChild(bloc);else if(document.body)document.body.appendChild(bloc);
   }

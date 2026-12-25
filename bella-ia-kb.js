@@ -3597,8 +3597,8 @@ var BB_AI_KB = [
       "visa"
     ],
     "a": {
-      "fr": "Le paiement se fait par PayPal seulement, en dollars canadiens. Tu peux payer avec ta carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
-      "en": "Payment is by PayPal only, in Canadian dollars. You can pay with your credit or debit card via PayPal, without needing a PayPal account. It is simple and secure."
+      "fr": "Le paiement se fait par PayPal seulement, en dollars canadiens. Tu peux payer avec Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
+      "en": "Payment is by PayPal only, in Canadian dollars. You can pay with your Visa, Mastercard or PayPal, without needing a PayPal account. It is simple and secure."
     },
     "p": []
   },
@@ -5061,8 +5061,8 @@ var BB_AI_KB = [
       "cheque"
     ],
     "a": {
-      "fr": "Nous acceptons PayPal seulement — tu peux payer par carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. Nous n'acceptons pas les virements, Interac, les espèces ni les chèques.",
-      "en": "We accept PayPal only — you can pay by credit or debit card via PayPal, without needing a PayPal account. We do not accept bank transfers, Interac, cash or cheques."
+      "fr": "Nous acceptons PayPal seulement — tu peux payer par Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. Nous n'acceptons pas les virements, Interac, les espèces ni les chèques.",
+      "en": "We accept PayPal only — you can pay by Visa, Mastercard or PayPal, without needing a PayPal account. We do not accept bank transfers, Interac, cash or cheques."
     },
     "p": []
   },
@@ -5398,8 +5398,8 @@ var BB_AI_KB = [
       "method"
     ],
     "a": {
-      "fr": "Le paiement se fait par PayPal, en dollars canadiens : tu peux payer avec ton solde PayPal ou par carte de crédit ou de débit via PayPal, sans avoir besoin d'un compte PayPal. Aucun autre moyen n'est actif pour l'instant; tout nouveau moyen sera annoncé seulement quand il sera vérifié.",
-      "en": "Payment is through PayPal, in Canadian dollars: you can pay with your PayPal balance or by credit or debit card via PayPal, without needing a PayPal account. No other method is active yet; any new method will be announced only once verified."
+      "fr": "Le paiement se fait par PayPal, en dollars canadiens : tu peux payer avec ton solde PayPal ou par Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. Aucun autre moyen n'est actif pour l'instant; tout nouveau moyen sera annoncé seulement quand il sera vérifié.",
+      "en": "Payment is through PayPal, in Canadian dollars: you can pay with your PayPal balance or by Visa, Mastercard or PayPal, without needing a PayPal account. No other method is active yet; any new method will be announced only once verified."
     },
     "p": []
   },
