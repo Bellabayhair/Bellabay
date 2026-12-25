@@ -1198,7 +1198,7 @@ footer a{color:var(--or-pale)}
         </ul>
         <p class="vente-prix">$10,000 <small>CAD</small></p>
         <p class="note">💎 Payment in instalments available: $2,000 at enrolment + 4 instalments of $2,000.</p>
-        <p><a class="mini-btn" href="#inscription">⭐ Enrol in the complete programme</a></p>
+        <p><a class="mini-btn" href="#inscription">⭐ Enrol in the complete programme</a></p><div class="bb-academy-paypal" data-bb-academy-paypal="complete" data-name="Bella Bay Academy Complete Programme" data-amount="10000.00" data-custom-id="ACADEMY-COMPLET-10000" aria-label="Pay for Bella Bay Academy Complete Programme with PayPal, Visa or Mastercard" style="margin-top:14px;min-height:52px"></div><p class="note">Secure PayPal · Visa · Mastercard payment. Activation confirmed by email after confirmed payment.</p>
       </article>
       <article class="cours encadre or">
         <h4>💎 Hairdressing only</h4>
@@ -1210,7 +1210,7 @@ footer a{color:var(--or-pale)}
         </ul>
         <p class="vente-prix">$4,500 <small>CAD</small></p>
         <p class="note">💎 Payment in instalments available: $1,500 at enrolment + 2 instalments of $1,500.</p>
-        <p><a class="mini-btn" href="#inscription">Enrol — Hairdressing</a></p>
+        <p><a class="mini-btn" href="#inscription">Enrol — Hairdressing</a></p><div class="bb-academy-paypal" data-bb-academy-paypal="hairdressing" data-name="Bella Bay Academy Hairdressing Training" data-amount="4500.00" data-custom-id="ACADEMY-COIFFURE-4500" aria-label="Pay for Bella Bay Academy Hairdressing Training with PayPal, Visa or Mastercard" style="margin-top:14px;min-height:52px"></div><p class="note">Secure PayPal · Visa · Mastercard payment. Activation confirmed by email after confirmed payment.</p>
       </article>
       <article class="cours encadre or">
         <h4>💎 Esthetics only</h4>
@@ -1222,7 +1222,7 @@ footer a{color:var(--or-pale)}
         </ul>
         <p class="vente-prix">$3,500 <small>CAD</small></p>
         <p class="note">💎 Payment in instalments available: $1,500 at enrolment + 1 instalment of $2,000.</p>
-        <p><a class="mini-btn" href="#inscription">Enrol — Esthetics</a></p>
+        <p><a class="mini-btn" href="#inscription">Enrol — Esthetics</a></p><div class="bb-academy-paypal" data-bb-academy-paypal="esthetics" data-name="Bella Bay Academy Esthetics Training" data-amount="3500.00" data-custom-id="ACADEMY-ESTHETIQUE-3500" aria-label="Pay for Bella Bay Academy Esthetics Training with PayPal, Visa or Mastercard" style="margin-top:14px;min-height:52px"></div><p class="note">Secure PayPal · Visa · Mastercard payment. Activation confirmed by email after confirmed payment.</p>
       </article>
       <article class="cours encadre or">
         <h4>💎 Makeup only</h4>
@@ -1234,7 +1234,7 @@ footer a{color:var(--or-pale)}
         </ul>
         <p class="vente-prix">$2,500 <small>CAD</small></p>
         <p class="note">💎 Payment in instalments available: $1,000 at enrolment + 1 instalment of $1,500.</p>
-        <p><a class="mini-btn" href="#inscription">Enrol — Makeup</a></p>
+        <p><a class="mini-btn" href="#inscription">Enrol — Makeup</a></p><div class="bb-academy-paypal" data-bb-academy-paypal="makeup" data-name="Bella Bay Academy Professional Makeup Training" data-amount="2500.00" data-custom-id="ACADEMY-MAQUILLAGE-2500" aria-label="Pay for Bella Bay Academy Professional Makeup Training with PayPal, Visa or Mastercard" style="margin-top:14px;min-height:52px"></div><p class="note">Secure PayPal · Visa · Mastercard payment. Activation confirmed by email after confirmed payment.</p>
       </article>
       <article class="cours encadre or">
         <h4>💎 YouTube Video Training — 21 modules</h4>
@@ -1477,7 +1477,7 @@ footer a{color:var(--or-pale)}
   });
 })();
 </script>
-<script src="https://www.paypal.com/sdk/js?client-id=BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q&currency=CAD&intent=capture"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q&currency=CAD&intent=capture&enable-funding=card&locale=en_CA"></script>
 <script>
 // Buying the Bella Bay Academy video training and the manuals bought on their own —
 // direct PayPal, same merchant account as the site cart.
@@ -1762,5 +1762,25 @@ footer a{color:var(--or-pale)}
 <h3>Kit</h3>
 <p>Every program has its practice kit: mannequin head and starter materials, a fuller pro option, left- or right-handed scissors in hairdressing, and rental available on request. The kit is being assembled: its exact contents, price and delivery are confirmed in writing before any kit payment. No kit contents are promised as included before that confirmation.</p>
 </section>
+<script>
+(function(){
+  function message(html){var el=document.getElementById('bb-academy-paypal-message');if(!el){el=document.createElement('div');el.id='bb-academy-paypal-message';el.setAttribute('role','status');el.style.cssText='max-width:900px;margin:24px auto;padding:18px;border:2px solid #c9a45c;background:#fff;color:#3d1230;text-align:center';document.body.appendChild(el);}el.innerHTML=html;el.scrollIntoView({behavior:'smooth',block:'center'});}
+  function render(){
+    if(typeof paypal==='undefined'){window.setTimeout(render,250);return;}
+    document.querySelectorAll('[data-bb-academy-paypal]').forEach(function(box){
+      if(box.dataset.rendered)return;box.dataset.rendered='1';
+      var name=box.dataset.name,amount=box.dataset.amount,custom=box.dataset.customId;
+      paypal.Buttons({
+        style:{shape:'rect',layout:'vertical',color:'gold',label:'paypal'},
+        createOrder:function(data,actions){return actions.order.create({application_context:{shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW'},purchase_units:[{description:name,custom_id:custom,items:[{name:name,sku:custom,quantity:'1',category:'DIGITAL_GOODS',unit_amount:{currency_code:'CAD',value:amount}}],amount:{currency_code:'CAD',value:amount,breakdown:{item_total:{currency_code:'CAD',value:amount}}}}]});},
+        onApprove:function(data,actions){return actions.order.capture().then(function(details){if(details.status!=='COMPLETED')throw new Error('not completed');message('<strong>Thank you! Payment confirmed.</strong><br>'+name+'<br>PayPal order: '+details.id+'<br>Bella Bay will confirm activation by email.');}).catch(function(){message('<strong>Payment is not confirmed.</strong><br>Email bellabay.coiffure@gmail.com before trying again.');});},
+        onCancel:function(){message('Payment cancelled. No amount was confirmed.');},
+        onError:function(){message('<strong>Payment did not go through.</strong><br>Try again or email bellabay.coiffure@gmail.com.');}
+      }).render(box);
+    });
+  }
+  render();
+})();
+</script>
 </body>
 </html>
