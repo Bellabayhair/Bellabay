@@ -160,21 +160,35 @@
 
 /* 2026-12-19 : nouvel accueil éditorial rose poudré, seulement sur l’accueil. */
 (function(){if(window.__bbAccueil2026)return;var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;window.__bbAccueil2026=true;var s=document.createElement('script');s.src='accueil-2026.js?v=20261219d';s.defer=true;document.head.appendChild(s);})();
-/* Concours enfants — visuel premium cliquable, participation WhatsApp. 2026-12-25 */
+/* Concours 250 $ — relance du 25 décembre 2026, fin à 21 h (heure de Toronto).
+   Visuel premium entièrement cliquable, participation WhatsApp. */
 (function(){if(window.__bbConcoursEnfants)return;window.__bbConcoursEnfants=true;
-function add(){if(document.getElementById('bb-concours-enfants'))return;
-var lien='https://wa.me/15145822856?text='+encodeURIComponent('Bonjour Bella Bay, je participe au concours — prix pour enfants.');
+var fin=Date.UTC(2026,11,26,2,0,0); /* 2026-12-25 21:00 EST */
+function add(){if(document.getElementById('bb-concours-enfants')||Date.now()>=fin)return;
+var lien='https://wa.me/15145822856?text='+encodeURIComponent('Bonjour Bella Bay, je participe au concours de 250 $ avant la fin ce soir à 21 h.');
 var wrap=document.createElement('div');wrap.id='bb-concours-enfants';
 wrap.style.cssText='position:relative;display:block;width:100%;margin:0;padding:0;background:#080607;border:0;border-radius:0!important;overflow:hidden;line-height:0';
-var a=document.createElement('a');a.href=lien;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Participer au concours Bella Bay — prix pour enfants');
+var a=document.createElement('a');a.href=lien;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Participer au concours Bella Bay de 250 dollars avant ce soir 21 heures');
 a.style.cssText='display:block;width:100%;margin:0;padding:0;border:0;border-radius:0!important;cursor:pointer';
-var img=document.createElement('img');img.src='/img/concours-enfants-prix-premium.svg';img.alt='Concours Bella Bay — prix pour enfants à gagner';img.loading='eager';
-img.style.cssText='display:block;width:100%;height:min(52vw,520px);object-fit:cover;object-position:center;border-radius:0!important';
+var img=document.createElement('img');img.src='/img/concours-enfants-prix-premium.svg';img.alt='Concours Bella Bay — 250 dollars à gagner, prix pour enfants et famille';img.loading='eager';
+img.style.cssText='display:block;width:100%;height:min(58vw,560px);min-height:360px;object-fit:cover;object-position:center;border-radius:0!important';
 a.appendChild(img);wrap.appendChild(a);
-var cta=document.createElement('a');cta.href=lien;cta.target='_blank';cta.rel='noopener';cta.textContent='Participer au concours →';
-cta.setAttribute('aria-label','Cliquer pour participer au concours Bella Bay — prix pour enfants');
-cta.style.cssText='position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:inline-block;min-height:48px;padding:14px 24px;background:#6d0f38;color:#fffafa;border:2px solid #e8cf98;border-radius:0!important;box-shadow:0 8px 28px rgba(0,0,0,.38);font:700 17px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.02em;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer';
-wrap.appendChild(cta);document.body.insertBefore(wrap,document.body.firstChild);}
+var texte=document.createElement('div');
+texte.style.cssText='position:absolute;left:18px;top:18px;z-index:2;max-width:min(640px,calc(100% - 36px));box-sizing:border-box;padding:18px 20px;background:rgba(8,6,7,.86);color:#fffafa;border:2px solid #e8cf98;border-radius:0!important;box-shadow:0 12px 34px rgba(0,0,0,.42);line-height:1.25;pointer-events:none;font-family:Montserrat,Arial,sans-serif';
+texte.innerHTML='<div style="font-size:14px;font-weight:800;letter-spacing:.14em;color:#e8cf98">DERNIÈRE CHANCE · SE TERMINE CE SOIR À 21 H</div>'
++'<div style="margin-top:6px;font-size:clamp(38px,7vw,72px);font-weight:900;line-height:1;color:#fffafa">250 $ À GAGNER</div>'
++'<div style="margin-top:10px;font-size:clamp(16px,2.4vw,21px);font-weight:700">Un service gratuit au choix et/ou des produits Bella Bay.</div>'
++'<div style="margin-top:6px;font-size:16px;font-weight:600;color:#f3d3dc">Clique l’image pour participer sur WhatsApp. <span id="bb-concours-compte"></span></div>';
+wrap.appendChild(texte);
+var cta=document.createElement('a');cta.href=lien;cta.target='_blank';cta.rel='noopener';cta.textContent='Participer avant 21 h →';
+cta.setAttribute('aria-label','Cliquer pour participer au concours Bella Bay de 250 dollars avant ce soir 21 heures');
+cta.style.cssText='position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:inline-block;min-height:52px;box-sizing:border-box;padding:15px 26px;background:#6d0f38;color:#fffafa;border:2px solid #e8cf98;border-radius:0!important;box-shadow:0 8px 28px rgba(0,0,0,.38);font:800 18px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.02em;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer';
+wrap.appendChild(cta);document.body.insertBefore(wrap,document.body.firstChild);
+function compte(){var reste=fin-Date.now();if(reste<=0){wrap.remove();return;}
+var minutes=Math.ceil(reste/60000),heures=Math.floor(minutes/60),mins=minutes%60;
+var el=document.getElementById('bb-concours-compte');
+if(el)el.textContent='Plus que '+(heures?heures+' h ':'')+mins+' min.';}
+compte();setInterval(compte,30000);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
 
 
