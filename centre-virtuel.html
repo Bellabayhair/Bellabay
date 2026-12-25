@@ -20,17 +20,17 @@ a{color:inherit;text-decoration:none}
 h1{font-size:clamp(2.9rem,9vw,6.4rem);line-height:.95;margin:.1em 0 .28em;font-weight:500;text-shadow:0 14px 48px #000}
 h1 em{color:var(--rose);font-style:italic}
 .portes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(980px,100%)}
-.porte{background:var(--verre);border:1px solid rgba(232,207,152,.65);border-radius:22px;padding:20px 12px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.3s}
+.porte{background:var(--verre);border:1px solid rgba(232,207,152,.65);border-radius:0;padding:20px 12px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.3s}
 .porte:hover{transform:translateY(-4px);background:var(--verre2);border-color:var(--or)}
 .porte b{display:block;font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:500}
 .porte span{color:var(--or);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
 .defiler{margin-top:20px;color:var(--rose);letter-spacing:.3em;font-size:.68rem;text-transform:uppercase;text-shadow:0 2px 12px #000}
 /* Recherche flottante sur l'image */
-.barre{position:sticky;top:12px;z-index:10;width:min(980px,calc(100% - 28px));margin:0 auto;background:var(--verre2);border:1px solid rgba(232,207,152,.55);border-radius:26px;padding:12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.barre input{width:100%;background:rgba(255,248,250,.1);color:#fff;border:1px solid rgba(246,219,227,.45);border-radius:999px;padding:13px 20px;font:inherit;outline:none}
+.barre{position:sticky;top:12px;z-index:10;width:min(980px,calc(100% - 28px));margin:0 auto;background:var(--verre2);border:1px solid rgba(232,207,152,.55);border-radius:0;padding:12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.barre input{width:100%;background:rgba(255,248,250,.1);color:#fff;border:1px solid rgba(246,219,227,.45);border-radius:0;padding:13px 20px;font:inherit;outline:none}
 .barre input::placeholder{color:#ecd3dc}
 .chips{display:flex;gap:8px;overflow:auto;padding-top:10px;scrollbar-width:none}
-.chips button{white-space:nowrap;background:transparent;color:var(--rose);border:1px solid rgba(246,219,227,.5);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.chips button{white-space:nowrap;background:transparent;color:var(--rose);border:1px solid rgba(246,219,227,.5);border-radius:0;padding:8px 16px;font:inherit;cursor:pointer}
 .chips button.actif{background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;border-color:transparent;font-weight:bold}
 /* Promenade : étages en verre sur la même image */
 .wrap{width:min(980px,calc(100% - 28px));margin:auto;padding:34px 0 20px}
@@ -39,20 +39,50 @@ h1 em{color:var(--rose);font-style:italic}
 .num{color:var(--or);letter-spacing:.3em;font-size:.7rem;text-transform:uppercase;white-space:nowrap}
 h2{font-size:clamp(1.9rem,5.4vw,3rem);margin:0;font-weight:500;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:var(--verre);border:1px solid rgba(232,207,152,.45);border-radius:24px;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.3s}
+.card{background:var(--verre);border:1px solid rgba(232,207,152,.45);border-radius:0;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.3s}
 .card:hover{transform:translateY(-4px);background:var(--verre2);border-color:var(--or)}
 .card.grande{grid-column:span 2}
-.badge{display:inline-block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;border-radius:999px;padding:5px 12px;font-weight:bold}
+.badge{display:inline-block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;border-radius:0;padding:5px 12px;font-weight:bold}
 .card h3{font-size:clamp(1.55rem,4.4vw,2.3rem);font-weight:500;margin:.4em 0 .15em}
 .card p{color:#f0dbe2;margin:0 0 .7em;line-height:1.45}
 .entrer{color:var(--or);letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
-.conditions{background:var(--verre2);border:1px solid rgba(232,207,152,.6);border-radius:24px;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);line-height:1.55;color:#f6e6ec}
+.conditions{background:var(--verre2);border:1px solid rgba(232,207,152,.6);border-radius:0;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);line-height:1.55;color:#f6e6ec}
 footer{text-align:center;color:var(--rose);padding:26px 18px 48px;text-shadow:0 2px 14px #000}
+
+/* Coins droits professionnels: aucun arrondi */
+*{border-radius:0!important}
+/* V6 premium wow: profondeur 3D, lumière, parallaxe douce */
+:root{--mx:50%;--my:38%;--px:0px;--py:0px}
+body{overflow-x:hidden}
+.fond{transform:translate3d(var(--px),var(--py),0) scale(1.045);will-change:transform}
+.fond:before{content:"";position:absolute;inset:-8%;z-index:1;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,226,178,.34),rgba(246,190,205,.14) 24%,transparent 48%);mix-blend-mode:screen;pointer-events:none}
+.fond:after{z-index:2}
+.lueur{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,236,205,.16),transparent 62%);mix-blend-mode:screen}
+.etincelles{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,232,190,.9) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(246,219,227,.8) 0 1px,transparent 1.5px);background-size:190px 230px,260px 310px;background-position:20px 40px,120px 90px;animation:derive 18s linear infinite}
+@keyframes derive{to{background-position:20px -190px,120px -220px}}
+.page{z-index:2;perspective:1200px}
+.entree{transform-style:preserve-3d}
+.logo{animation:flotte 5s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-6px)}}
+h1{background:linear-gradient(105deg,#fff 20%,var(--rose) 42%,var(--or) 58%,#fff 78%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 7s ease-in-out infinite}
+h1 em{color:transparent}
+@keyframes reflet{50%{background-position:100% center}}
+.porte,.card,.barre,.conditions{position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);transform-style:preserve-3d;will-change:transform}
+.porte:before,.card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(255,232,190,.24),transparent 58%);opacity:0;transition:opacity .35s;pointer-events:none}
+.porte:hover:before,.card:hover:before{opacity:1}
+.porte:after,.card:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);transform:skewX(-18deg);transition:left .8s;pointer-events:none}
+.porte:hover:after,.card:hover:after{left:125%}
+.porte b,.card h3{transform:translateZ(24px)}
+.porte span,.card .badge,.card p,.entrer{transform:translateZ(14px)}
+.reveal{opacity:0;transform:translateY(26px) scale(.985)}
+.reveal.visible{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:700px){.fond{transform:scale(1.03)}.etincelles{opacity:.32}.porte,.card,.barre,.conditions{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 16px 38px rgba(0,0,0,.34)}h1{text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.fond,.logo,h1,.etincelles{animation:none!important;transform:none}.reveal{opacity:1;transform:none}}
 @media(max-width:700px){.portes{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.card.grande{grid-column:auto}.etage-tete{display:block}.num{display:block;margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){.fond img{animation:none}}
 </style></head><body>
 <div class="fond" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/img/centre-hero-wow-mobile.webp"><img src="/img/centre-hero-wow.webp" fetchpriority="high" alt=""></picture></div>
-<div class="page">
+<div class="lueur" aria-hidden="true"></div><div class="etincelles" aria-hidden="true"></div><div class="page">
 <section class="entree">
 <img class="logo" src="/logo-bb.png" alt="Bella Bay">
 <p class="eyebrow">Beauty Without Borders</p>
@@ -103,4 +133,32 @@ function appliquer(){const q=input.value.toLowerCase().trim();cartes.forEach(c=>
 document.querySelectorAll('.etage').forEach(e=>{e.style.display=[...e.querySelectorAll('.card')].some(c=>c.style.display!=='none')?'':'none'})}
 input.addEventListener('input',appliquer);
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(x=>x.classList.remove('actif'));b.classList.add('actif');filtre=b.dataset.filtre;appliquer()});
+
+/* V6: parallaxe + inclinaison douce, transform seulement */
+const doux=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fin=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!doux&&fin){
+ let raf=0;
+ addEventListener('pointermove',e=>{
+  if(raf)return;
+  raf=requestAnimationFrame(()=>{
+   const x=e.clientX/innerWidth,y=e.clientY/innerHeight;
+   document.documentElement.style.setProperty('--mx',(x*100)+'%');
+   document.documentElement.style.setProperty('--my',(y*100)+'%');
+   document.documentElement.style.setProperty('--px',((x-.5)*-14)+'px');
+   document.documentElement.style.setProperty('--py',((y-.5)*-10)+'px');
+   raf=0;
+  });
+ },{passive:true});
+ document.querySelectorAll('.porte,.card').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty('--cx',(x*100)+'%');el.style.setProperty('--cy',(y*100)+'%');
+   el.style.transform=`translateY(-5px) rotateX(${((.5-y)*5).toFixed(2)}deg) rotateY(${((x-.5)*6).toFixed(2)}deg)`;
+  });
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+ });
+}
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.etage,.conditions').forEach(el=>{el.classList.add('reveal');obs.observe(el)});
 </script></body></html>
