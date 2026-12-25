@@ -160,3 +160,12 @@
 
 /* 2026-12-19 : nouvel accueil éditorial rose poudré, seulement sur l’accueil. */
 (function(){if(window.__bbAccueil2026)return;var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;window.__bbAccueil2026=true;var s=document.createElement('script');s.src='accueil-2026.js?v=20261219d';s.defer=true;document.head.appendChild(s);})();
+/* Concours enfants — visuel premium sans mots, prix enfants. 2026-12-25 */
+(function(){if(window.__bbConcoursEnfants)return;window.__bbConcoursEnfants=true;
+function add(){if(document.getElementById('bb-concours-enfants'))return;
+var a=document.createElement('a');a.id='bb-concours-enfants';a.href='/enfants.html';a.setAttribute('aria-label','Concours — prix pour enfants');
+a.style.cssText='display:block;width:100%;margin:0;padding:0;background:#080607;border:0;border-radius:0!important;overflow:hidden;line-height:0';
+var img=document.createElement('img');img.src='/img/concours-enfants-prix-premium.svg';img.alt='Concours Bella Bay — prix pour enfants à gagner';img.loading='eager';
+img.style.cssText='display:block;width:100%;height:min(52vw,520px);object-fit:cover;object-position:center;border-radius:0!important';
+a.appendChild(img);document.body.insertBefore(a,document.body.firstChild);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
