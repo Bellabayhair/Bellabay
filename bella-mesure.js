@@ -359,7 +359,7 @@
   } catch (e) { /* ne jamais casser la boutique */ }
 })();
 /* bella-paiements.js — Grille de paiement Bella Bay (2026-12-14, v2)
-   Moyens RÉELS seulement : PayPal, Visa, Mastercard — carte via PayPal,
+   Moyens RÉELS seulement : PayPal, Visa/Mastercard · carte de crédit ou de débit via PayPal,
    sans compte PayPal nécessaire. Stripe et Google Pay NON affichés : non actifs
    au paiement (aucun bouton ne doit mener à un paiement impossible).
    La grille sélectionne le moyen ; le paiement se fait par les boutons PayPal
@@ -396,8 +396,8 @@
 
   var TILES = [
     {id:'paypal', mark:'<span class="bb-paymark bb-paymark-paypal">Pay<em>Pal</em></span>', sub:'Compte PayPal', note:'PayPal sélectionné : touchez le bouton PayPal doré ci-dessous pour payer.'},
-    {id:'visa', mark:'<span class="bb-paymark bb-paymark-visa">VISA</span>', sub:'Carte de crédit', note:'Visa sélectionnée : touchez le bouton carte PayPal ci-dessous, sans compte PayPal.'},
-    {id:'mastercard', mark:'<span class="bb-paymark bb-paymark-mc" aria-hidden="true"><i></i><i></i></span>', sub:'Mastercard', note:'Mastercard sélectionnée : touchez le bouton carte PayPal ci-dessous, sans compte PayPal.'}];
+    {id:'visa', mark:'<span class="bb-paymark bb-paymark-visa">VISA</span>', sub:'Carte via PayPal', note:'Visa sélectionnée : touchez le bouton carte de crédit ou de débit PayPal ci-dessous, sans compte PayPal.'},
+    {id:'mastercard', mark:'<span class="bb-paymark bb-paymark-mc" aria-hidden="true"><i></i><i></i></span>', sub:'Carte via PayPal', note:'Mastercard sélectionnée : touchez le bouton carte de crédit ou de débit PayPal ci-dessous, sans compte PayPal.'}];
 
   function pill(txt,color){return '<span class="bb-paypill" style="color:'+color+'">'+txt+'</span>';}
 
@@ -411,7 +411,7 @@
     TILES.forEach(function(t){
       html+='<button type="button" class="bb-paytile" data-pay="'+t.id+'" aria-pressed="false" aria-label="Payer par '+t.sub+'">'+t.mark+'<span class="bb-paysub">'+t.sub+'</span></button>';
     });
-    html+='</div><p class="bb-paygrid-note" id="bbPayGridNote" aria-live="polite">Paiement sécurisé par PayPal — carte acceptée sans compte PayPal.</p>';
+    html+='</div><p class="bb-paygrid-note" id="bbPayGridNote" aria-live="polite">Paiement sécurisé par PayPal — carte de crédit ou de débit acceptée sans compte PayPal.</p>';
     wrap.innerHTML=html;
     box.parentNode.insertBefore(wrap,box);
     var note=wrap.querySelector('#bbPayGridNote');
@@ -435,7 +435,7 @@
     bloc.id='bbPaiementsCoordonnes'; bloc.className='bb-payfooter';
     bloc.innerHTML='<strong>Moyens de paiement acceptés :</strong> '
       +pill('PayPal','#003087')+pill('VISA','#1a1f71')+pill('Mastercard','#eb001b')
-      +'<br><span style="font-size:12px;color:#766d70;">Visa, Mastercard ou PayPal acceptés via PayPal, sans compte PayPal nécessaire.</span>';
+      +'<br><span style="font-size:12px;color:#766d70;">Carte de crédit ou de débit Visa/Mastercard ou PayPal acceptés via PayPal, sans compte PayPal nécessaire.</span>';
     var footer=document.querySelector('footer');
     if(footer)footer.appendChild(bloc);else if(document.body)document.body.appendChild(bloc);
   }
