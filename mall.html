@@ -1,20 +1,236 @@
 <!doctype html>
-<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Centre commercial Bella Bay — Univers premium</title>
-<meta name="description" content="Centre commercial virtuel Bella Bay : boutique, Academy, Pinky Sécurité, Bella IA, BB Everyday et services. Commandes sur bellabay.ca et Payhip officiel.">
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre commercial Bella Bay — Marques et boutiques en ligne</title>
+<meta name="description" content="Centre commercial virtuel Bella Bay : boutiques Bella Bay, marques et vendeurs partenaires en ligne, Academy, Pinky Sécurité, Bella IA, BB Kids et BB Everyday, essentiels quotidiens en livraison rapide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--rose:#f3d3dc;--or:#b76e79;--noir:#080607;--creme:#fff8f5}*{box-sizing:border-box}body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--creme);color:var(--noir)}header{padding:56px 20px;text-align:center;background:linear-gradient(135deg,var(--rose),#fff)}h1{font-family:Georgia,serif;font-size:clamp(2.2rem,7vw,4.5rem);margin:.2em}main{max-width:1120px;margin:auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:#fff;border:1px solid #ead2d8;border-radius:22px;padding:24px;box-shadow:0 12px 35px #b76e7922}.card a{display:inline-block;margin-top:12px;background:var(--noir);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none}.note{font-size:.95rem;line-height:1.55}footer{text-align:center;padding:32px}
-</style></head><body>
-<header><p>BELLA BAY · QUÉBEC, CANADA · 5,0/5</p><h1>Centre commercial Bella Bay</h1><p>Tous les univers Bella Bay, au même endroit. Premium, honnête, sans stock.</p></header>
-<main><section class="grid">
-<article class="card"><h2>🛍️ Boutique</h2><p>Coiffure, esthétique, enfants, animaux, bijoux et coffrets. Panier et PayPal sur bellabay.ca.</p><a href="index.html">Entrer dans la boutique</a></article>
-<article class="card"><h2>🎓 Academy</h2><p>Formation privée, certificat Bella Bay interne seulement — ce n’est pas un DEP. Manuels après achat.</p><a href="academie.html">Visiter Academy</a></article>
-<article class="card"><h2>🛡️ Pinky Sécurité</h2><p>Protection digitale Essentiel 99 $ ou Complet 306 $, paiement unique, sans frais mensuels.</p><a href="pinky-security.html">Voir Pinky</a></article>
-<article class="card"><h2>🤖 Bella IA</h2><p>Assistant local pour salons et entreprises, démo et liste d’attente. Aucune fonction générative promise.</p><a href="bella-ia.html">Découvrir Bella IA</a></article>
-<article class="card"><h2>🤝 BB Everyday</h2><p>Partenaires et marketplace de services : inscription 0 $, commission 30 % seulement sur vente confirmée et encaissée.</p><a href="marketplace.html">Devenir partenaire</a></article>
-<article class="card"><h2>👧 BB Kids</h2><p>Histoires, activités et coloriages digitaux. Coloriage Lionceaux Royaux 6,99 $ CAD sur Payhip officiel.</p><a href="https://payhip.com/b/9eHFu">Acheter le coloriage</a></article>
-<article class="card"><h2>✈️ Voyage</h2><p>En préparation : contenus et affiliations autorisées seulement. Bella Bay ne vend ni ne réserve aucun voyage sans permis ou partenaire licencié.</p><a href="partenaires.html">Voir les partenaires</a></article>
-<article class="card"><h2>💇 Services</h2><p>Services à domicile à Laval, Montréal et Rive-Nord, selon disponibilité confirmée.</p><a href="services.html">Voir les services</a></article>
+:root{
+  --rose:#f3d3dc; --rose-clair:#fbeef2; --or:#b76e79; --or-clair:#d9a7ae;
+  --noir:#080607; --noir-2:#171114; --creme:#fff8f5; --texte:#2b2125; --doux:#7a656d;
+  --ligne:#e8ccd3; --ombre:0 24px 60px rgba(183,110,121,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;background:var(--creme);color:var(--texte);line-height:1.6}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* Barre supérieure */
+.topbar{background:var(--noir);color:var(--rose);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:10px 16px}
+.topbar b{color:#fff;font-weight:600}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% -10%,rgba(243,211,220,.35),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(183,110,121,.35),transparent 60%),linear-gradient(160deg,var(--noir-2),var(--noir) 70%);color:#fff;text-align:center;padding:84px 22px 76px}
+.hero::after{content:"";position:absolute;inset:18px;border:1px solid rgba(217,167,174,.35);border-radius:28px;pointer-events:none}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;color:var(--or-clair);margin:0 0 18px}
+.hero h1{font-size:clamp(2.7rem,7.5vw,5.2rem);font-weight:600}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.filet{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--or-clair),transparent);margin:28px auto}
+.hero p{max-width:720px;margin:0 auto;color:#f2e3e8;font-size:1.05rem}
+.hero .note-5{margin-top:22px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose)}
+.cta{display:inline-block;margin-top:34px;background:linear-gradient(135deg,var(--or),#96555f);color:#fff;text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;padding:16px 34px;border-radius:999px;box-shadow:0 14px 34px rgba(183,110,121,.45)}
+.cta:hover{filter:brightness(1.08)}
+.cta.ghost{background:transparent;border:1px solid rgba(243,211,220,.6);box-shadow:none;margin-left:10px}
+
+/* Navigation des univers */
+.univers{position:sticky;top:0;z-index:5;background:rgba(255,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+.univers nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 16px}
+.univers a{text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;color:var(--doux)}
+.univers a:hover{background:var(--rose-clair);color:var(--or)}
+
+section{padding:72px 0 8px}
+.sec-tete{text-align:center;max-width:760px;margin:0 auto 44px}
+.sec-tete .eyebrow{color:var(--or)}
+.sec-tete h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:600}
+.sec-tete p{color:var(--doux);margin-top:14px}
+
+/* Vitrines */
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
+.vitrine{position:relative;background:#fff;border:1px solid var(--ligne);border-radius:26px;padding:34px 28px 30px;box-shadow:var(--ombre);display:flex;flex-direction:column}
+.vitrine::before{content:"";position:absolute;top:0;left:34px;right:34px;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--rose),var(--or),var(--rose))}
+.vitrine .marque{font-size:.68rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+.vitrine h3{font-size:1.85rem;font-weight:600;margin-bottom:10px}
+.vitrine p{color:var(--doux);font-size:.95rem;margin:0 0 22px;flex:1}
+.vitrine .prix{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--noir);margin-bottom:16px}
+.vitrine a.lien{align-self:flex-start;text-decoration:none;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);border-bottom:1px solid var(--or-clair);padding-bottom:3px}
+.vitrine a.lien:hover{color:var(--noir)}
+.badge{position:absolute;top:22px;right:22px;background:var(--rose-clair);color:var(--or);font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.vitrine.ouverte{background:linear-gradient(165deg,var(--noir-2),var(--noir));color:#fff;border-color:#3a2b31}
+.vitrine.ouverte p{color:#e9d5db}
+.vitrine.ouverte .badge{background:rgba(243,211,220,.16);color:var(--rose)}
+.vitrine.ouverte a.lien{color:var(--rose);border-color:var(--or)}
+
+/* BB Everyday */
+.everyday{margin-top:72px;background:linear-gradient(150deg,var(--rose) 0%,var(--rose-clair) 55%,#fff 100%);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:72px 0}
+.everyday .carte{max-width:900px;margin:0 auto;background:#fff;border:1px solid var(--ligne);border-radius:32px;box-shadow:var(--ombre);padding:48px 44px;text-align:center}
+.everyday h2{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:600}
+.everyday h2 em{font-style:italic;color:var(--or)}
+.everyday p{color:var(--doux);max-width:640px;margin:16px auto 0}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:36px 0 8px;text-align:left}
+.etape{background:var(--rose-clair);border-radius:20px;padding:22px}
+.etape b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin-bottom:6px}
+.etape span{color:var(--doux);font-size:.9rem}
+.etat{display:inline-block;margin-top:26px;background:var(--noir);color:var(--rose);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:10px 20px;border-radius:999px}
+
+/* Vendre dans le centre */
+.vendre{text-align:center;padding-bottom:72px}
+.vendre .chiffres{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin:36px 0}
+.vendre .chiffre b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--or)}
+.vendre .chiffre span{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--doux)}
+
+footer{background:var(--noir);color:#e9d5db;text-align:center;padding:52px 22px 44px;margin-top:0}
+footer .logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#fff}
+footer p{font-size:.86rem;color:#c9aeb6;max-width:680px;margin:14px auto 0}
+footer a{color:var(--rose)}
+@media(max-width:640px){.hero{padding:64px 18px 58px}.cta.ghost{margin-left:0;margin-top:12px}.everyday .carte{padding:38px 24px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Bella Bay · Québec, Canada · <b>Centre commercial virtuel</b></div>
+
+<header class="hero">
+  <p class="eyebrow">Bienvenue au</p>
+  <h1>Centre commercial<br><em>Bella Bay</em></h1>
+  <div class="filet"></div>
+  <p>Un centre commercial en ligne : les boutiques Bella Bay, et les marques et vendeurs partenaires qui y ouvrent leur vitrine. Tout s’achète en ligne, en toute honnêteté.</p>
+  <p class="note-5">Qualité premium · 5,0/5</p>
+  <a class="cta" href="#vitrines">Entrer dans le centre</a>
+  <a class="cta ghost" href="#bb-everyday">BB Everyday · Livraison rapide</a>
+</header>
+
+<div class="univers"><nav aria-label="Univers du centre commercial Bella Bay">
+  <a href="#vitrines">Vitrines</a>
+  <a href="index.html">Boutique</a>
+  <a href="academie.html">Academy</a>
+  <a href="pinky-security.html">Pinky Sécurité</a>
+  <a href="bella-ia.html">Bella IA</a>
+  <a href="#bb-everyday">BB Everyday</a>
+  <a href="#vendre">Vendre ici</a>
+</nav></div>
+
+<main>
+<section id="vitrines" class="wrap">
+  <div class="sec-tete">
+    <p class="eyebrow">Les vitrines du centre</p>
+    <h2>Nos boutiques, et celles de nos partenaires</h2>
+    <p>Chaque vitrine est une boutique en ligne. Les marques partenaires n’apparaissent ici qu’après une entente signée — aucune marque n’est affichée sans autorisation.</p>
+  </div>
+
+  <div class="grille">
+    <article class="vitrine">
+      <span class="badge">Bella Bay</span>
+      <p class="marque">Boutique officielle</p>
+      <h3>Boutique Bella Bay</h3>
+      <p>Coiffure, esthétique, enfants, animaux, bijoux et coffrets. Panier et paiement PayPal sur bellabay.ca.</p>
+      <a class="lien" href="index.html">Entrer dans la boutique</a>
+    </article>
+
+    <article class="vitrine">
+      <span class="badge">Bella Bay</span>
+      <p class="marque">Formation privée</p>
+      <h3>Bella Bay Academy</h3>
+      <p>Formations beauté et manuels payants, livrés après achat. Certificat Bella Bay interne seulement — ce n’est pas un DEP.</p>
+      <a class="lien" href="academie.html">Visiter Academy</a>
+    </article>
+
+    <article class="vitrine">
+      <span class="badge">Bella Bay</span>
+      <p class="marque">Sécurité digitale</p>
+      <h3>Pinky Sécurité</h3>
+      <p>Protection digitale pour toi et ton entreprise, paiement unique, sans frais mensuels.</p>
+      <p class="prix">Essentiel 99 $ · Complet 306 $</p>
+      <a class="lien" href="pinky-security.html">Voir Pinky</a>
+    </article>
+
+    <article class="vitrine">
+      <span class="badge">Bella Bay</span>
+      <p class="marque">Entreprises</p>
+      <h3>Bella IA</h3>
+      <p>Assistant local pour salons et entreprises : démo et liste d’attente. Aucune fonction générative promise.</p>
+      <a class="lien" href="bella-ia.html">Découvrir Bella IA</a>
+    </article>
+
+    <article class="vitrine">
+      <span class="badge">Bella Bay</span>
+      <p class="marque">Enfants</p>
+      <h3>BB Kids</h3>
+      <p>Histoires, activités et coloriages digitaux à télécharger, partout dans le monde.</p>
+      <p class="prix">Coloriage Lionceaux Royaux · 6,99 $ CAD</p>
+      <a class="lien" href="https://payhip.com/b/9eHFu">Acheter le coloriage</a>
+    </article>
+
+    <article class="vitrine">
+      <span class="badge">Bella Bay</span>
+      <p class="marque">À domicile</p>
+      <h3>Services Bella Bay</h3>
+      <p>Coiffure et esthétique à domicile à Laval, Montréal et sur la Rive-Nord, selon disponibilité confirmée.</p>
+      <a class="lien" href="services.html">Voir les services</a>
+    </article>
+
+    <article class="vitrine">
+      <span class="badge">En préparation</span>
+      <p class="marque">Voyage</p>
+      <h3>Voyage Bella Bay</h3>
+      <p>Contenus et affiliations autorisées seulement. Bella Bay ne vend ni ne réserve aucun voyage sans permis ou partenaire licencié.</p>
+      <a class="lien" href="partenaires.html">Voir les partenaires</a>
+    </article>
+
+    <article class="vitrine ouverte">
+      <span class="badge">Emplacements ouverts</span>
+      <p class="marque">Marques et vendeurs partenaires</p>
+      <h3>Votre vitrine ici</h3>
+      <p>Marques, boutiques et travailleuses autonomes : ouvrez votre vitrine dans le centre commercial Bella Bay et vendez en ligne, sans stock chez Bella Bay.</p>
+      <a class="lien" href="#vendre">Ouvrir ma vitrine</a>
+    </article>
+  </div>
 </section>
-<p class="note">Paiement : PayPal · VISA · Mastercard via PayPal. Livraison selon produit et destination, confirmée avant paiement. Aucune livraison gratuite ou express garantie sans confirmation écrite produit par produit.</p>
-</main><footer>Bella Bay — Beauty Without Borders · bellabay.ca</footer></body></html>
+
+<section id="bb-everyday" class="everyday">
+  <div class="wrap">
+    <div class="carte">
+      <p class="eyebrow" style="color:var(--or)">La marque du quotidien</p>
+      <h2>BB <em>Everyday</em></h2>
+      <p>BB Everyday, c’est seulement les essentiels de tous les jours — beauté, hygiène, bébé et maison — livrés rapidement par les applications de livraison, comme Uber. Rien d’autre : le reste vit dans le centre commercial.</p>
+      <div class="etapes">
+        <div class="etape"><b>1 · Tu commandes</b><span>Dans l’application de livraison, comme tu le fais déjà tous les jours.</span></div>
+        <div class="etape"><b>2 · On prépare près de chez toi</b><span>Un partenaire local prépare ta commande avec des produits réellement en main.</span></div>
+        <div class="etape"><b>3 · Livraison rapide</b><span>Le livreur de l’application t’apporte tes essentiels, le jour même.</span></div>
+      </div>
+      <span class="etat">Pilote en préparation · Laval</span>
+      <p style="font-size:.88rem">BB Everyday ouvrira dès qu’un partenaire local avec inventaire réel sera signé. Aucun produit n’est promis avant.</p>
+      <a class="cta" href="bb-everyday.html">Découvrir BB Everyday</a>
+    </div>
+  </div>
+</section>
+
+<section id="vendre" class="wrap vendre">
+  <div class="sec-tete" style="margin-bottom:0">
+    <p class="eyebrow">Vendre dans le centre</p>
+    <h2>Ouvrez votre vitrine Bella Bay</h2>
+    <p>Entreprises et travailleuses autonomes : affichez vos produits et services dans le centre commercial Bella Bay. Bella Bay vous aide à vendre; vous gardez votre inventaire et votre savoir-faire.</p>
+  </div>
+  <div class="chiffres">
+    <div class="chiffre"><b>0 $</b><span>Inscription</span></div>
+    <div class="chiffre"><b>30 %</b><span>Commission Bella Bay</span></div>
+    <div class="chiffre"><b>70 %</b><span>Pour le partenaire</span></div>
+  </div>
+  <p style="color:var(--doux);max-width:640px;margin:0 auto">Commission seulement sur une vente confirmée et encaissée. Aucun abonnement, aucun frais d’affichage, aucune exclusivité, aucune vente garantie.</p>
+  <a class="cta" href="marketplace.html">Devenir partenaire</a>
+</section>
+</main>
+
+<footer>
+  <p class="logo">Bella Bay</p>
+  <p>Centre commercial Bella Bay — Beauty Without Borders · <a href="index.html">bellabay.ca</a></p>
+  <p>Paiement : PayPal · VISA · Mastercard via PayPal. Livraison selon le produit et la destination, confirmée avant paiement. Aucune livraison gratuite ou express garantie sans confirmation écrite, produit par produit.</p>
+</footer>
+
+</body>
+</html>
