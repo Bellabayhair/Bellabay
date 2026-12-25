@@ -14,9 +14,9 @@
 
   function makeButton(selector, label, amount) {
     var el = document.querySelector(selector);
-    if (!el || typeof paypal === 'undefined') return;
+    if (!el) return; if (typeof paypal === 'undefined') { el.textContent = 'Paiement PayPal momentanément indisponible. Écrivez à bellabay.coiffure@gmail.com avant de payer.'; return; }
     paypal.Buttons({
-      style: { layout: 'vertical', shape: 'pill', label: 'pay' },
+      style: { layout: 'vertical', shape: 'rect', label: 'pay' },
       createOrder: function (data, actions) {
         return actions.order.create({
           purchase_units: [{
@@ -32,7 +32,7 @@
             '.<br>Ton accès Pinky Security sera activé par courriel. Garde ton reçu PayPal, Pinky veille sur toi !');
         });
       },
-      onError: function () {
+      onCancel: function () { confirmBox('Paiement annulé : aucun montant confirmé. Vous pouvez recommencer sur bellabay.ca.'); }, onError: function () {
         confirmBox('Le paiement n\'a pas pu se terminer. Réessaie dans quelques instants, ou écris-nous à partir de bellabay.ca et on s\'en occupe avec toi.');
       }
     }).render(selector);

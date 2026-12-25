@@ -190,8 +190,17 @@
         { host: 'youtube.com', path: '/@BB_Kids_story' },
         { host: 'www.paypal.com', path: null },
         { host: 'paypal.com', path: null },
-        { host: 'www.amazon.ca', path: null },
-        { host: 'amazon.ca', path: null },
+        { host: 'www.amazon.ca', path: '/gp/' },
+        { host: 'www.amazon.ca', path: '/s' },
+        { host: 'www.amazon.ca', path: '/dp/' },
+        { host: 'amazon.ca', path: '/gp/' },
+        { host: 'amazon.ca', path: '/s' },
+        { host: 'amazon.ca', path: '/dp/' },
+        { host: 'payhip.com', path: '/b/' },
+        { host: 'go.nordvpn.net', path: '/aff_c' },
+        { host: 'go.nordpass.io', path: '/aff_c' },
+        { host: 'get.surfshark.net', path: '/aff_c' },
+        { host: 'www.wigstorehairandbeautycanada.ca', path: '/' },
         { host: 'cdnjs.cloudflare.com', path: null },
         { host: 'fonts.googleapis.com', path: null },
         { host: 'fonts.gstatic.com', path: null }
@@ -218,7 +227,7 @@
             if (ALLOWED[i].host === host) {
                 if (!ALLOWED[i].path) return { ok: true, reason: '' };
                 if (u.pathname.toLowerCase().indexOf(ALLOWED[i].path.toLowerCase()) === 0) return { ok: true, reason: '' };
-                return { ok: false, reason: 'page non officielle sur un domaine connu' };
+                continue;
             }
         }
         if (host.indexOf('bellabay') !== -1) return { ok: false, reason: 'domaine ressemblant à bellabay.ca — possible imitation' };
