@@ -4,11 +4,20 @@
 <title>Centre commercial Bella Bay — Beauty Without Borders</title>
 <meta name="description" content="Bella Bay, la beauté sans frontières : boutique, Academy, onglerie, bijouterie, parfumerie, grandes marques et BB Everyday. Statut honnête de chaque magasin.">
 <link rel="canonical" href="https://bellabay.ca/centre-virtuel.html">
+<meta property="og:image" content="https://bellabay.ca/img/centre-virtuel-hero.webp">
 <style>
 :root{--noir:#080607;--noir2:#141013;--rose:#f3d3dc;--rose2:#e8a7bc;--or:#e8cf98;--or2:#c9a45c;--txt:#f7eef1;--mut:#cbb6bd}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#2a1820,var(--noir));color:var(--txt);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
 a{color:var(--or)} .wrap{max-width:1120px;margin:auto;padding:28px 20px 64px}
-header{text-align:center;padding:34px 0 10px} header img{width:92px;height:92px;object-fit:contain}
+header{text-align:center;padding:26px 0 10px} header img{width:76px;height:76px;object-fit:contain}
+.hero{position:relative;margin:22px auto 6px;border:1px solid rgba(232,207,152,.65);border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(232,167,188,.18),0 0 60px rgba(201,164,92,.14);background:#141013}
+.hero picture{display:block}
+.hero img{display:block;width:100%;height:min(74svh,760px);min-height:480px;object-fit:cover;object-position:50% 36%;animation:heroSouffle 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:10px;border:1px solid rgba(232,207,152,.38);border-radius:18px;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,6,7,.10) 55%,rgba(8,6,7,.52));pointer-events:none}
+@keyframes heroSouffle{from{transform:scale(1)}to{transform:scale(1.045)}}
+@media(max-width:640px){.wrap{padding:18px 14px 52px}header{padding-top:16px}header img{width:62px;height:62px}.hero{margin-top:16px;border-radius:20px}.hero img{height:64svh;min-height:430px;object-position:52% 34%}.hero::after{inset:7px;border-radius:14px}nav{gap:8px}nav a{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}}
 .eyebrow{letter-spacing:.35em;text-transform:uppercase;color:var(--or);font-size:.78rem}
 h1{font-size:clamp(2rem,6vw,3.6rem);margin:.2em 0;color:var(--rose);font-weight:500}
 .lead{max-width:760px;margin:auto;color:var(--mut)}
@@ -30,6 +39,12 @@ footer{text-align:center;color:var(--mut);margin-top:44px;font-size:.92rem}
 <img src="/logo-bb.png" alt="Logo Bella Bay, BB doré sur coquillage nacré">
 <p class="eyebrow">Bella Bay · Beauty Without Borders</p>
 <h1>Centre commercial Bella Bay</h1>
+<figure class="hero" style="margin-left:0;margin-right:0">
+<picture>
+<source media="(max-width:640px)" srcset="/img/centre-virtuel-hero-mobile.webp">
+<img src="/img/centre-virtuel-hero.webp" width="1080" height="1920" fetchpriority="high" alt="Atrium du Centre commercial Bella Bay : marbre noir, arches dorées, lustres coquillage et lumière rose poudrée">
+</picture>
+</figure>
 <p class="lead">Tous nos magasins réunis : boutique, Academy, <strong>onglerie</strong>, bijouterie, parfumerie, grandes marques et BB Everyday — pour une clientèle internationale, où que vous soyez dans le monde. Chaque magasin affiche son statut honnête : <strong>prêt</strong> quand vous pouvez acheter, <strong>bientôt</strong> dès la confirmation écrite du fournisseur ou de la maison.</p>
 <nav aria-label="Magasins">
 <a href="/">Boutique</a><a href="/onglerie.html">Onglerie</a><a href="/academie.html">Academy</a>
