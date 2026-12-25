@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travailleurs et petites annonces par secteur — Moteur intelligent Bella Bay</title>
+<meta name="description" content="Moteur intelligent Bella Bay : décrivez le secteur recherché — coiffure, esthétique, nettoyage, technologies et plus — pour préparer une annonce de travail, de travailleur ou de service. Envoi par courriel ou WhatsApp seulement.">
+<link rel="canonical" href="https://bellabay.ca/travailleurs-annonces.html">
+<link rel="icon" href="logo-bb.png">
+<meta property="og:title" content="Travailleurs et petites annonces par secteur — Bella Bay">
+<meta property="og:description" content="Décrivez votre besoin, le moteur intelligent reconnaît le secteur et prépare votre annonce.">
+<meta property="og:image" content="https://bellabay.ca/logo-bb.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bellabay.ca/travailleurs-annonces.html">
+<style>
+:root{--pink:#f3d3dc;--pink2:#f9e8ed;--rose:#b76e79;--gold:#c9a45c;--gold2:#e8cf98;--black:#080607;--cream:#fffafa;--ink:#211318;--muted:#6d5960}
+*{box-sizing:border-box;border-radius:0!important}
+body{margin:0;font-family:Montserrat,Arial,sans-serif;background:var(--black);color:var(--cream);line-height:1.6;font-size:17px}
+a{color:var(--gold2);font-weight:700}
+.hero{padding:44px 18px 30px;background:radial-gradient(circle at 50% 0,#6b2440,#080607 64%);text-align:center}
+.k{letter-spacing:.22em;color:var(--gold2);font-weight:800;font-size:.85rem}
+.stars{color:var(--gold2);font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;margin:.25em auto;max-width:980px}
+.hero p{max-width:860px;margin:12px auto;color:#f6e8ec}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.panel{background:var(--cream);color:var(--ink);border:1px solid var(--gold);padding:clamp(20px,4vw,38px);box-shadow:0 24px 70px rgba(0,0,0,.55);margin:20px 0}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.4rem);margin:.1em 0 .5em}
+label{font-weight:800;display:block;margin:16px 0 6px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #cbb7a4;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.chip{border:1px solid var(--gold);background:#fff;color:var(--ink);padding:10px 14px;font-weight:800;cursor:pointer;font:inherit}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--gold2)}
+.btn{display:inline-block;margin:10px 8px 0 0;padding:15px 22px;background:var(--rose);color:#fff;text-decoration:none;font-weight:900;border:1px solid var(--gold2);cursor:pointer;font:inherit}
+.btn.alt{background:var(--black);color:var(--gold2)}
+.btn.gold{background:var(--gold);color:var(--black)}
+.result{border-left:8px solid var(--gold);background:var(--pink2);padding:18px;margin-top:18px}
+.result:empty{display:none}
+.score{font-size:1.15rem;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-top:6px solid var(--gold);padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card h3{font-family:Georgia,serif;margin:.1em 0}
+.small{font-size:.95rem;color:var(--muted)}
+.warn{background:#211318;color:#fffafa;border:1px solid var(--gold);padding:18px}
+.warn strong{color:var(--gold2)}
+footer{text-align:center;padding:34px 18px;color:#ead9c2}
+@media(max-width:640px){.btn{display:block;text-align:center;margin-right:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="k">BELLA BAY · TRAVAILLEURS · PETITES ANNONCES</div>
+<p class="stars">★★★★★ 5,0/5</p>
+<h1>Trouvez le bon secteur, préparez la bonne annonce</h1>
+<p>Décrivez simplement ce que vous cherchez. Le moteur intelligent Bella Bay reconnaît le secteur, le type d’annonce et la prochaine étape — travail, travailleur, service, nettoyage, coiffure, esthétique, technologies et plus.</p>
+<p><a class="btn gold" href="#moteur">Utiliser le moteur intelligent</a><a class="btn alt" href="/carrieres.html">Carrières Bella Bay</a></p>
+</header>
+<main>
+<section class="panel" id="moteur">
+<h2>Moteur intelligent par secteur recherché</h2>
+<p>Écrivez en vos mots, en français ou en anglais. Exemples : « je cherche une coiffeuse à Laval », « ménage maison et bureau », « technicien IA site web », « esthéticienne ongles et cils disponible les fins de semaine ».</p>
+<label for="q">Que cherchez-vous ?</label>
+<input id="q" type="search" autocomplete="off" placeholder="Ex. : je cherche un travail en esthétique, nettoyage, coiffure, technologie…">
+<div class="chips" id="chips" aria-label="Secteurs"></div>
+<div class="grid">
+<div><label for="type">Type d’annonce</label><select id="type">
+<option value="auto">Détecter automatiquement</option>
+<option value="emploi">Je cherche un travail</option>
+<option value="travailleur">Je cherche un travailleur / une travailleuse</option>
+<option value="service">J’offre un service — petite annonce</option>
+<option value="employeur">Employeur / entreprise qui recrute</option>
+</select></div>
+<div><label for="ville">Ville / secteur géographique</label><input id="ville" placeholder="Ex. : Laval, Montréal, Rive-Nord, en ligne"></div>
+<div><label for="dispo">Disponibilité</label><select id="dispo"><option>À préciser</option><option>Immédiatement</option><option>Temps plein</option><option>Temps partiel</option><option>Fins de semaine</option><option>Sur rendez-vous</option><option>En ligne / à distance</option></select></div>
+<div><label for="exp">Expérience</label><select id="exp"><option>À préciser</option><option>Débutant accepté</option><option>1 à 2 ans</option><option>3 ans et plus</option><option>Professionnel qualifié</option><option>Formation Academy en cours ou terminée</option></select></div>
+</div>
+<button class="btn" id="analyser" type="button">Analyser et préparer mon annonce</button>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+<h2>Votre annonce prête à envoyer</h2>
+<p class="small">Le moteur remplit ce texte selon votre recherche. Modifiez-le librement avant l’envoi. Aucune donnée n’est envoyée automatiquement : vous choisissez courriel ou WhatsApp.</p>
+<label for="annonce">Texte de l’annonce</label>
+<textarea id="annonce" placeholder="Votre annonce apparaîtra ici après l’analyse."></textarea>
+<div>
+<a class="btn" id="wa" href="https://wa.me/15145822856" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+<a class="btn alt" id="mail" href="mailto:bellabay.coiffure@gmail.com">Envoyer par courriel</a>
+<button class="btn gold" id="copier" type="button">Copier l’annonce</button>
+</div>
+<p class="small" id="copie" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h2>Secteurs pris en charge</h2>
+<div class="cards" id="sectorCards"></div>
+</section>
+
+<section class="panel warn">
+<h2>Protection Pinky Sécurité</h2>
+<p><strong>Aucun frais ne doit être demandé aux candidates et candidats pour postuler.</strong> Ne payez jamais pour un emploi, ne donnez aucun mot de passe, code de vérification, numéro de carte complet, Interac, carte-cadeau ou accès à distance. Bella Bay communique par <strong>courriel ou WhatsApp seulement</strong>. Toute annonce est relue avant publication et aucun emploi, revenu ou contrat n’est garanti.</p>
+<p>Formation privée : <a href="/academie.html">Bella Bay Academy</a> délivre une attestation interne Bella Bay seulement — ce n’est ni un DEP ni un diplôme reconnu par le ministère.</p>
+</section>
+</main>
+<footer>
+<strong>Bella Bay — Beauty Without Borders</strong><br>
+<a href="/">Accueil</a> · <a href="/carrieres.html">Carrières</a> · <a href="/academie.html">Academy</a> · <a href="/marketplace.html">Marketplace</a> · <a href="/services.html">Services</a> · <a href="/centre-virtuel.html">Centre commercial</a><br>
+Courriel ou WhatsApp seulement : <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · <a href="https://wa.me/15145822856">514-582-2856</a>
+</footer>
+<script>
+const SECTORS=[
+{id:'coiffure',nom:'Coiffure',mots:['coiffure','coiffeur','coiffeuse','cheveux','hair','salon','brushing','coupe','coloration','extensions','perruque'],route:'/academie.html',etape:'Academy et salons partenaires : précisez spécialités, portfolio et disponibilités.'},
+{id:'esthetique',nom:'Esthétique',mots:['esthetique','esthétique','facial','visage','peau','spa','massage','epilation','épilation','soin','beauty'],route:'/academie.html',etape:'Academy et services beauté : précisez soins offerts, formation et lieu de pratique.'},
+{id:'ongles-cils',nom:'Onglerie, cils et maquillage',mots:['ongle','ongles','nails','manucure','pedicure','pédicure','cils','lash','sourcils','maquillage','makeup','mua'],route:'/onglerie.html',etape:'Onglerie Bella Bay : précisez techniques, photos de réalisations et rendez-vous.'},
+{id:'nettoyage',nom:'Nettoyage',mots:['nettoyage','menage','ménage','cleaning','housekeeping','entretien','bureau','maison','residentiel','résidentiel','commercial'],route:'/services.html',etape:'Service de nettoyage : précisez type de lieu, fréquence, produits fournis ou non et zone desservie.'},
+{id:'technologies',nom:'Technologies et IA',mots:['technologie','tech','ia','ai','site web','web','informatique','ordinateur','application','app','reseaux sociaux','réseaux sociaux','marketing digital','seo','video','vidéo','photo'],route:'/bella-ia.html',etape:'Bella IA et services numériques : précisez outils maîtrisés, portfolio et travail à distance.'},
+{id:'vente',nom:'Vente et commerce',mots:['vente','vendeur','vendeuse','boutique','commerce','client','caisse','retail','sales','representant','représentant'],route:'/centre-virtuel.html',etape:'Centre commercial Bella Bay : précisez expérience client, langues et horaire.'},
+{id:'livraison',nom:'Livraison et BB Everyday',mots:['livraison','livreur','delivery','uber','doordash','coursier','transport','chauffeur'],route:'/bb-everyday.html',etape:'BB Everyday : précisez véhicule, zone, horaire et permis applicable. Aucune promesse de commandes sans partenaire confirmé.'},
+{id:'enfants',nom:'Enfants et famille',mots:['enfant','enfants','garde','nounou','famille','bebe','bébé','kids','childcare'],route:'/enfants.html',etape:'Famille et enfants : précisez âge, expérience, références et vérifications applicables.'},
+{id:'animaux',nom:'Animaux',mots:['animal','animaux','chien','chat','pet','toilettage','dog','cat'],route:'/animaux.html',etape:'Animaux : précisez espèces, services, expérience et zone desservie.'},
+{id:'maison',nom:'Maison et réparations',mots:['maison','reparation','réparation','plomberie','electricite','électricité','peinture','renovation','rénovation','jardin','deneigement','déneigement'],route:'/marketplace.html',etape:'Marketplace services : précisez métier, licence ou assurance si applicable, zone et devis.'},
+{id:'restauration',nom:'Restauration et alimentation',mots:['restaurant','cuisine','cuisinier','serveur','serveuse','alimentaire','traiteur','food'],route:'/marketplace.html',etape:'Restauration : précisez poste, horaire, expérience et formation en hygiène si applicable.'},
+{id:'sante',nom:'Santé et bien-être',mots:['sante','santé','bien-etre','bien-être','wellness','yoga','fitness','entrainement','entraînement'],route:'/services.html',etape:'Bien-être : précisez qualifications exactes, sans promesse médicale non autorisée.'},
+{id:'education',nom:'Éducation et formation',mots:['education','éducation','formation','enseignant','enseignante','tuteur','cours','academy','academie','académie'],route:'/academie.html',etape:'Academy : précisez matière, niveau, langue et expérience d’enseignement.'},
+{id:'admin',nom:'Administration et bureau',mots:['admin','administration','bureau','secretaire','secrétaire','comptabilite','comptabilité','service client','reception','réception'],route:'/carrieres.html',etape:'Carrières : précisez logiciels, langues, horaire et expérience.'}
+];
+const $=id=>document.getElementById(id);
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let selected='';
+const chips=$('chips'), cards=$('sectorCards');
+SECTORS.forEach(s=>{
+ const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=s.nom;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{selected=selected===s.id?'':s.id;[...chips.children].forEach(c=>c.setAttribute('aria-pressed','false'));if(selected)b.setAttribute('aria-pressed','true');analyser();};
+ chips.appendChild(b);
+ const c=document.createElement('article');c.className='card';c.innerHTML='<h3></h3><p></p><a>Voir la section →</a>';
+ c.querySelector('h3').textContent=s.nom;c.querySelector('p').textContent=s.etape;const a=c.querySelector('a');a.href=s.route;cards.appendChild(c);
+});
+function detectType(q){
+ const n=norm(q);
+ if(/employeur|entreprise|recrute|recrutement|hiring|company/.test(n))return'employeur';
+ if(/je cherche (un|une|des)? ?(travailleur|travailleuse|employe|employée|personne|aide)|besoin d|cherche quelqu/.test(n))return'travailleur';
+ if(/j offre|j'offre|mes services|service disponible|je fais|disponible pour/.test(n))return'service';
+ return'emploi';
+}
+const TYPES={emploi:'Je cherche un travail',travailleur:'Je cherche un travailleur / une travailleuse',service:'J’offre un service — petite annonce',employeur:'Employeur / entreprise qui recrute'};
+function analyser(){
+ const q=$('q').value.trim(), n=norm(q);
+ let scored=SECTORS.map(s=>({s,score:s.mots.reduce((a,m)=>a+(n.includes(norm(m))?1:0),0)+(selected===s.id?3:0)})).sort((a,b)=>b.score-a.score);
+ let best=scored[0];
+ if(!best||best.score===0){best={s:SECTORS.find(s=>s.id==='admin'),score:0};}
+ const type=$('type').value==='auto'?detectType(q):$('type').value;
+ const ville=$('ville').value.trim()||'À préciser', dispo=$('dispo').value, exp=$('exp').value;
+ const confiance=best.score>=3?'Élevée':best.score===2?'Bonne':best.score===1?'À confirmer':'Secteur à préciser';
+ $('result').innerHTML='<p class="score">Secteur détecté : '+best.s.nom+' · Confiance : '+confiance+'</p><p><strong>Type :</strong> '+TYPES[type]+'</p><p>'+best.s.etape+'</p><p><a href="'+best.s.route+'">Ouvrir la section '+best.s.nom+' →</a></p>';
+ const texte=['Bonjour Bella Bay,','',TYPES[type]+' — secteur : '+best.s.nom+'.',q?('Ma demande : '+q):'Ma demande : à préciser.','Ville / zone : '+ville,'Disponibilité : '+dispo,'Expérience : '+exp,'','Merci de me guider pour publier ou trouver la bonne personne. Communication par courriel ou WhatsApp seulement.'].join('\n');
+ $('annonce').value=texte; majLiens(best.s.nom,type);
+ try{localStorage.setItem('bb-annonce-secteur',JSON.stringify({q,type,ville,dispo,exp,secteur:best.s.id,texte}))}catch(e){}
+}
+function majLiens(secteur,type){
+ const t=$('annonce').value;
+ $('wa').href='https://wa.me/15145822856?text='+encodeURIComponent(t);
+ $('mail').href='mailto:bellabay.coiffure@gmail.com?subject='+encodeURIComponent('Annonce Bella Bay — '+secteur+' — '+TYPES[type])+'&body='+encodeURIComponent(t);
+}
+$('analyser').onclick=analyser;
+['q','ville'].forEach(id=>$(id).addEventListener('input',()=>{if($('q').value.trim().length>2)analyser();}));
+['type','dispo','exp'].forEach(id=>$(id).addEventListener('change',analyser));
+$('annonce').addEventListener('input',()=>majLiens('Secteur à préciser','emploi'));
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('annonce').value);$('copie').textContent='Annonce copiée.';}catch(e){$('annonce').select();document.execCommand('copy');$('copie').textContent='Annonce copiée.';}};
+try{const d=JSON.parse(localStorage.getItem('bb-annonce-secteur')||'null');if(d){$('q').value=d.q||'';$('ville').value=d.ville||'';if(d.q)analyser();}}catch(e){}
+</script>
+<script src="/bella-ia-24.js" defer></script>
+</body>
+</html>
