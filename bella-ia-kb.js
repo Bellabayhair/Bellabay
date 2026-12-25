@@ -4128,7 +4128,7 @@ var BB_AI_KB = [
       "enter"
     ],
     "a": {
-      "fr": "Notre concours : 250 $ à gagner, en service gratuit au choix et/ou en produits, avec tirage le 25 décembre 2026. Il est ouvert à tout le monde, partout dans le monde. Pour participer : suis, aime et commente « Bella » sur Instagram @bella.bay.beauty.",
+      "fr": "Notre concours : 250 $ à gagner, en service gratuit au choix et/ou en produits, avec tirage le 1er janvier 2027 à 21 h. Il est ouvert à tout le monde, partout dans le monde. Pour participer : suis, aime et commente « Bella » sur Instagram @bella.bay.beauty.",
       "en": "Our contest: $250 to win, as a free service of your choice and/or products, with the draw on 25 December 2026. It is open to everyone, everywhere in the world. To enter: follow, like and comment 'Bella' on Instagram @bella.bay.beauty."
     },
     "p": []
@@ -4144,7 +4144,7 @@ var BB_AI_KB = [
       "enter"
     ],
     "a": {
-      "fr": "Pour participer au concours, suis notre Instagram @bella.bay.beauty, aime la publication du concours et commente « Bella ». Le tirage de 250 $ aura lieu le 25 décembre 2026, ouvert à tout le monde, partout dans le monde.",
+      "fr": "Pour participer au concours, suis notre Instagram @bella.bay.beauty, aime la publication du concours et commente « Bella ». Le tirage de 250 $ aura lieu le 1er janvier 2027 à 21 h, ouvert à tout le monde, partout dans le monde.",
       "en": "To enter the contest, follow our Instagram @bella.bay.beauty, like the contest post and comment 'Bella'. The $250 draw will take place on 25 December 2026, open to everyone, everywhere in the world."
     },
     "p": []
