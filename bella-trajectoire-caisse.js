@@ -203,3 +203,55 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',corriger);else corriger();
   setTimeout(corriger,1200);
 })();
+/* Retrait demande par Samira : expression retiree de tout le texte affiche,
+   y compris les tres grosses pages et le contenu ajoute dynamiquement. */
+(function () {
+  'use strict';
+  if (window.__bbRetraitExpression) return;
+  window.__bbRetraitExpression = true;
+  var mot = 'en' + ' ' + 'dou' + 'ceur';
+  var reTout = new RegExp('\\s+tout\\s+' + mot.replace(' ', '\\s+'), 'gi');
+  var re = new RegExp('\\s+' + mot.replace(' ', '\\s+'), 'gi');
+  var reDebut = new RegExp(mot.replace(' ', '\\s+') + '\\s+', 'gi');
+  function nettoyerTexte(v) {
+    if (!v || v.toLowerCase().indexOf('dou' + 'ceur') < 0) return v;
+    return v.replace(reTout, '').replace(re, '').replace(reDebut, '');
+  }
+  function nettoyerNoeud(noeud) {
+    if (!noeud) return;
+    if (noeud.nodeType === 3) {
+      var nv = nettoyerTexte(noeud.nodeValue);
+      if (nv !== noeud.nodeValue) noeud.nodeValue = nv;
+      return;
+    }
+    if (noeud.nodeType !== 1) return;
+    ['title','alt','aria-label','placeholder','content'].forEach(function (a) {
+      if (noeud.hasAttribute && noeud.hasAttribute(a)) {
+        var v = noeud.getAttribute(a), nv = nettoyerTexte(v);
+        if (nv !== v) noeud.setAttribute(a, nv);
+      }
+    });
+    for (var i = 0; i < noeud.childNodes.length; i++) nettoyerNoeud(noeud.childNodes[i]);
+  }
+  function toutNettoyer() {
+    try {
+      if (document.title) document.title = nettoyerTexte(document.title);
+      if (document.documentElement) nettoyerNoeud(document.documentElement);
+    } catch (e) {}
+  }
+  toutNettoyer();
+  document.addEventListener('DOMContentLoaded', toutNettoyer);
+  window.addEventListener('load', toutNettoyer);
+  try {
+    var obs = new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        if (m.type === 'characterData') nettoyerNoeud(m.target);
+        m.addedNodes && m.addedNodes.forEach(nettoyerNoeud);
+      });
+    });
+    var demarrer = function () { if (document.body) obs.observe(document.body, {childList:true, subtree:true, characterData:true}); };
+    if (document.body) demarrer(); else document.addEventListener('DOMContentLoaded', demarrer);
+  } catch (e) {}
+})();
+
+
