@@ -160,12 +160,19 @@
 
 /* 2026-12-19 : nouvel accueil éditorial rose poudré, seulement sur l’accueil. */
 (function(){if(window.__bbAccueil2026)return;var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;window.__bbAccueil2026=true;var s=document.createElement('script');s.src='accueil-2026.js?v=20261219d';s.defer=true;document.head.appendChild(s);})();
-/* Concours enfants — visuel premium sans mots, prix enfants. 2026-12-25 */
+/* Concours enfants — visuel premium cliquable, participation WhatsApp. 2026-12-25 */
 (function(){if(window.__bbConcoursEnfants)return;window.__bbConcoursEnfants=true;
 function add(){if(document.getElementById('bb-concours-enfants'))return;
-var a=document.createElement('a');a.id='bb-concours-enfants';a.href='/enfants.html';a.setAttribute('aria-label','Concours — prix pour enfants');
-a.style.cssText='display:block;width:100%;margin:0;padding:0;background:#080607;border:0;border-radius:0!important;overflow:hidden;line-height:0';
+var lien='https://wa.me/15145822856?text='+encodeURIComponent('Bonjour Bella Bay, je participe au concours — prix pour enfants.');
+var wrap=document.createElement('div');wrap.id='bb-concours-enfants';
+wrap.style.cssText='position:relative;display:block;width:100%;margin:0;padding:0;background:#080607;border:0;border-radius:0!important;overflow:hidden;line-height:0';
+var a=document.createElement('a');a.href=lien;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','Participer au concours Bella Bay — prix pour enfants');
+a.style.cssText='display:block;width:100%;margin:0;padding:0;border:0;border-radius:0!important;cursor:pointer';
 var img=document.createElement('img');img.src='/img/concours-enfants-prix-premium.svg';img.alt='Concours Bella Bay — prix pour enfants à gagner';img.loading='eager';
 img.style.cssText='display:block;width:100%;height:min(52vw,520px);object-fit:cover;object-position:center;border-radius:0!important';
-a.appendChild(img);document.body.insertBefore(a,document.body.firstChild);}
+a.appendChild(img);wrap.appendChild(a);
+var cta=document.createElement('a');cta.href=lien;cta.target='_blank';cta.rel='noopener';cta.textContent='Participer au concours →';
+cta.setAttribute('aria-label','Cliquer pour participer au concours Bella Bay — prix pour enfants');
+cta.style.cssText='position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:inline-block;min-height:48px;padding:14px 24px;background:#6d0f38;color:#fffafa;border:2px solid #e8cf98;border-radius:0!important;box-shadow:0 8px 28px rgba(0,0,0,.38);font:700 17px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.02em;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer';
+wrap.appendChild(cta);document.body.insertBefore(wrap,document.body.firstChild);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
