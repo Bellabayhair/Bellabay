@@ -254,4 +254,129 @@
   } catch (e) {}
 })();
 
+/* Bella Bay — Correctif lisibilité 2026-12-25 (additif, réversible).
+   Mesure le fond réel et corrige le contraste AA seulement là où il
+   échoue. N'exclut jamais un prix ni un bouton d'achat ; ne touche
+   ni #bbCartDrawer ni #bbPaypalButtons. */
+(function () {
+  'use strict';
+  if (window.__bbFixLisibilite20261225) return;
+  window.__bbFixLisibilite20261225 = true;
+  var BORDEAUX = '#6d0f38', CREME = '#fdf3e3', BLANC = '#fffafa';
+  var EXCLUS = '#bbCartDrawer,#bbPaypalButtons,iframe,script,style,svg,[data-bb-no-fix]';
+
+  function parseRgb(s) {
+    var m = /rgba?\(([^)]+)\)/.exec(s || '');
+    if (!m) return null;
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    return { r: p[0], g: p[1], b: p[2], a: (p.length > 3 ? p[3] : 1) };
+  }
+  function lum(c) {
+    function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+  function ratio(c1, c2) {
+    var l1 = lum(c1), l2 = lum(c2);
+    if (l1 < l2) { var t = l1; l1 = l2; l2 = t; }
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+  /* Fond effectif : couleur pleine, dégradé (toutes ses couleurs),
+     image (inmesurable), en remontant les ancêtres. */
+  function fond(el) {
+    var n = el;
+    while (n && n.nodeType === 1) {
+      var s = getComputedStyle(n);
+      var img = s.backgroundImage || 'none';
+      if (img !== 'none') {
+        if (/gradient/.test(img)) {
+          var cols = [], m, re = /rgba?\([^)]+\)/g;
+          while ((m = re.exec(img))) { var c = parseRgb(m[0]); if (c && c.a > 0.5) cols.push(c); }
+          if (cols.length) return { type: 'degrade', cols: cols, hote: n };
+        }
+        return { type: 'image', hote: n };
+      }
+      var c = parseRgb(s.backgroundColor);
+      if (c && c.a >= 0.85) return { type: 'plein', cols: [c], hote: n };
+      n = n.parentElement;
+    }
+    return { type: 'plein', cols: [{ r: 255, g: 255, b: 255, a: 1 }], hote: document.body };
+  }
+  function texteDirect(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue.trim().length > 1) return true;
+    }
+    return false;
+  }
+  function corriger(el) {
+    if (!texteDirect(el) || el.closest(EXCLUS)) return;
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return;
+    var fg = parseRgb(s.color);
+    if (!fg) return;
+    var taille = parseFloat(s.fontSize) || 16;
+    var gras = parseInt(s.fontWeight, 10) >= 700 || s.fontWeight === 'bold';
+    var seuil = (taille >= 24 || (taille >= 18.66 && gras)) ? 3 : 4.5;
+    var f = fond(el);
+    if (f.type === 'image') {
+      /* Texte foncé ou doré pâle sur photo : fond plein noir derrière.
+         Texte déjà blanc/crème : on ne touche à rien. */
+      if (lum(fg) < 0.45) {
+        el.classList.add('bb-fix-sur-image');
+        el.style.setProperty('color', BLANC, 'important');
+      }
+      return;
+    }
+    var pire = Infinity;
+    f.cols.forEach(function (c) { pire = Math.min(pire, ratio(fg, c)); });
+    if (pire >= seuil) return;
+    var fondSombre = lum(f.cols[0]) < 0.18;
+    if (fondSombre && f.hote && /^(SECTION|DIV|FOOTER|HEADER|NAV|ASIDE|ARTICLE)$/.test(f.hote.tagName)) {
+      f.hote.classList.add('bb-fix-dark');
+    }
+    if (f.type === 'degrade' && f.hote === el) {
+      /* Bouton dégradé illisible : fond plein bordeaux, texte crème. */
+      el.style.setProperty('background', BORDEAUX, 'important');
+      el.style.setProperty('color', BLANC, 'important');
+    } else {
+      el.style.setProperty('color', fondSombre ? CREME : BORDEAUX, 'important');
+      if (el.tagName === 'A') el.style.setProperty('text-decoration', 'underline', 'important');
+    }
+  }
+  /* Guide au-dessus des boutons fixes réels (24/24 + panier), jamais dessus. */
+  function placerGuide() {
+    var bas = 24;
+    ['#bb-ia24-btn', '#bbCartBtn', '.bb-cart-btn', '#bb-panier-reel', '[data-bb-open-cart]']
+      .forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+          var s = getComputedStyle(el);
+          if (s.position !== 'fixed' || s.display === 'none') return;
+          var r = el.getBoundingClientRect();
+          if (r.height > 0 && r.bottom > window.innerHeight * 0.5) {
+            bas = Math.max(bas, window.innerHeight - r.top + 12);
+          }
+        });
+      });
+    document.documentElement.style.setProperty(
+      '--bb-guide-bas', 'calc(' + Math.round(bas) + 'px + env(safe-area-inset-bottom))');
+  }
+  var minuteur = null;
+  function passe() {
+    try {
+      var els = document.querySelectorAll(
+        'h1,h2,h3,h4,h5,h6,p,li,a,span,strong,em,small,td,th,label,button,.price,.bbp-eyebrow');
+      for (var i = 0; i < els.length && i < 2500; i++) corriger(els[i]);
+      placerGuide();
+    } catch (e) { /* jamais bloquer la page ni la caisse */ }
+  }
+  function planifier() { clearTimeout(minuteur); minuteur = setTimeout(passe, 300); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passe);
+  else passe();
+  window.addEventListener('load', planifier);
+  window.addEventListener('resize', planifier);
+  try {
+    new MutationObserver(planifier).observe(document.documentElement,
+      { childList: true, subtree: true });
+  } catch (e) {}
+})();
 

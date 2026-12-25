@@ -178,3 +178,244 @@ a:hover,a:focus-visible{color:#4a0e2e}
 .bb-cat3d:hover .bb-img3d,.bb-cat3d:hover .bb-cat-img{transform:translateZ(34px) scale(1.03)}
 .bb-cat-chip-img{display:inline-block;width:34px;height:34px;object-fit:cover;border-radius:0!important;vertical-align:middle;margin-right:8px;box-shadow:0 6px 14px rgba(8,6,7,.30)}
 @media (prefers-reduced-motion:reduce){.bb-cat3d,.bb-img3d{transition:none}.bb-cat3d:hover{transform:none}}
+
+/* ============================================================
+   Bella Bay — Correctif lisibilité / anti-chevauchement
+   2026-12-25 · additif · à coller EN DERNIER (fin de
+   premium-uniforme.css lié en dernier, ou <style> fin de head)
+   Noir #080607 · rose poudré #f3d3dc · or #c9a45c (bordures,
+   grands titres sur noir) · bordeaux #6d0f38 (texte/liens fond clair)
+   Coins droits partout, sauf images logo/avatar rondes.
+   Ne touche ni panier, ni caisse, ni PayPal.
+   ============================================================ */
+:root{
+  --bb-noir:#080607; --bb-creme:#fdf3e3; --bb-blanc:#fffafa;
+  --bb-rose:#f3d3dc; --bb-bordeaux:#6d0f38; --bb-or:#c9a45c;
+  --bb-texte:#241016; --bb-reserve-bas:118px;
+  --bb-guide-bas:calc(96px + env(safe-area-inset-bottom));
+}
+html{overflow-x:clip;scroll-padding-bottom:180px}
+body{
+  font-size:17px!important;line-height:1.6!important;color:var(--bb-texte);
+  overflow-x:clip;padding-bottom:var(--bb-reserve-bas)!important;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important}
+/* Seule exception ronde : logo / avatar Bella IA */
+img[src*="logo"],#bb-ia24-btn img,.bb-ia24-head img{border-radius:50%!important}
+img,video,iframe{max-width:100%}
+figure{margin:0 0 1.25rem}
+h1,h2,h3,h4,h5,h6{color:inherit;font-weight:800;line-height:1.2;overflow-wrap:break-word}
+p,li,td,th,figcaption,label{line-height:1.6;overflow-wrap:break-word}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+
+/* Liens : bordeaux foncé sur fond clair (10,76:1 sur crème),
+   soulignés hors boutons. L'or pâle #e8cf98 est réservé au noir. */
+a{color:var(--bb-bordeaux)!important;font-weight:700;text-underline-offset:3px}
+a:not(.btn):not(.bbp-btn):not(.bb-concours-img-lien){text-decoration:underline}
+a:hover,a:focus-visible{color:#4a0e2e!important}
+:focus-visible{outline:3px solid var(--bb-or)!important;outline-offset:2px}
+
+/* Contexte sombre (classe posée par le JS, ou classes connues) :
+   texte crème, liens rose poudré — jamais de bordeaux sur noir. */
+.bb-fix-dark,.bbp-actualite,#bb-communication-officielle{color:var(--bb-creme)!important}
+.bb-fix-dark h1,.bb-fix-dark h2,.bb-fix-dark h3,.bb-fix-dark h4,
+.bb-fix-dark p,.bb-fix-dark li,.bb-fix-dark span,.bb-fix-dark strong,
+.bb-fix-dark small,.bbp-actualite p,.bbp-actualite li{color:var(--bb-creme)!important}
+.bb-fix-dark a,.bbp-actualite a{color:var(--bb-rose)!important}
+.bb-fix-dark a:hover,.bb-fix-dark a:focus-visible{color:var(--bb-blanc)!important}
+.bb-fix-dark .price{color:var(--bb-rose)!important}
+.bb-fix-dark .bbp-eyebrow,.bb-fix-dark .bbp-or{color:#e8cf98!important}
+/* Texte posé sur image : fond plein noir derrière, lisible partout */
+.bb-fix-sur-image{
+  background:rgba(8,6,7,.88)!important;color:var(--bb-blanc)!important;
+  padding:.15em .45em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+
+/* Petits textes décoratifs : bordeaux sur clair (était #b76e79, 3,61:1) */
+.bbp-eyebrow,.bbp-or{color:var(--bb-bordeaux)!important;font-weight:800}
+.price{color:#8a0f4d!important;font-weight:800} /* 9,31:1 sur blanc, prix toujours visible */
+
+/* Boutons : pleins, jamais de dégradé clair sous texte blanc,
+   jamais inline (cause du chevauchement Academy). */
+a.btn,.bbp-btn,button.cta,[data-bb-add],#bbTrajGuide .cta{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-height:52px;padding:14px 20px;margin:6px 0;
+  white-space:normal!important;text-align:center;line-height:1.3;
+  font-size:1rem;font-weight:800;text-decoration:none!important;
+  border:2px solid var(--bb-or)!important;cursor:pointer;
+}
+a.btn{background:var(--bb-bordeaux)!important;color:var(--bb-blanc)!important}   /* 11,44:1 */
+.bbp-btn{background:var(--bb-noir)!important;color:var(--bb-creme)!important}     /* 18,38:1 */
+a.btn:hover,a.btn:focus-visible{background:var(--bb-noir)!important;color:var(--bb-creme)!important}
+.bbp-btn:hover,.bbp-btn:focus-visible{background:var(--bb-bordeaux)!important;color:var(--bb-blanc)!important}
+/* Deux boutons dans un même paragraphe / nav : colonne, écart garanti */
+p:has(>a.btn),p:has(>.bbp-btn){display:flex;flex-direction:column;gap:12px;align-items:stretch}
+p:has(>a.btn)>a.btn,p:has(>.bbp-btn)>.bbp-btn{margin:0}
+
+/* Grilles et cartes : jamais plus larges que l'écran */
+.grid,.bbp-grille{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+.card,.bbp-carte,.bbp-bandeau,.bbp-pinky,.bbp-actualite{min-width:0;overflow-wrap:break-word}
+.bbp-pinky img{border-radius:0!important}
+table{max-width:100%}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{
+  font-size:16px!important;min-height:48px;max-width:100%;
+}
+
+/* Hero Academy : fond plein garanti derrière le texte superposé */
+.overlay{
+  background:linear-gradient(transparent,rgba(8,6,7,.90) 42%)!important;
+  color:var(--bb-blanc)!important;
+}
+.overlay p,.overlay h1,.overlay h2{color:var(--bb-blanc)!important}
+.hero{display:block;width:100%;height:auto}
+
+/* Concours : CTA jamais en nowrap (débordait sur mobile) */
+#bb-concours-enfants>a:last-child{
+  white-space:normal!important;width:calc(100% - 32px)!important;max-width:430px;
+}
+#bb-concours-enfants>div{max-width:calc(100% - 24px)!important}
+
+/* Barre trajectoire : en flux normal, jamais fixe par-dessus le contenu */
+#bbTrajBar{position:relative!important;z-index:auto!important;background:var(--bb-noir);color:var(--bb-creme)}
+#bbTrajBar ol{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:8px 14px}
+#bbTrajBar .lbl{color:var(--bb-rose)}
+#bbTrajBar li.now .lbl{color:var(--bb-blanc);font-weight:800;text-decoration:underline}
+
+/* Guide Bella IA : compact, plafonné, défilant, au-dessus du bouton
+   24/24 et du panier, sous le panneau. Cède dès que le panier ou
+   le panneau s'ouvre : jamais par-dessus la caisse / PayPal. */
+#bbTrajGuide{
+  position:fixed!important;left:auto;right:16px;
+  bottom:var(--bb-guide-bas)!important;z-index:99980!important;
+  width:min(380px,calc(100vw - 32px))!important;
+  max-height:min(34dvh,320px)!important;overflow-y:auto!important;
+  background:#fffdf8!important;color:var(--bb-texte)!important;
+  border:2px solid var(--bb-or)!important;
+  padding:16px 56px 16px 16px!important;
+  font-size:16px!important;line-height:1.5!important;
+  box-shadow:0 18px 44px rgba(8,6,7,.32);
+}
+#bbTrajGuide .who{color:var(--bb-bordeaux)!important;font-size:13px;font-weight:800;letter-spacing:.08em}
+#bbTrajGuide .msg{color:var(--bb-texte)!important;margin:.4em 0}
+#bbTrajGuide .sub{color:#4a2436!important;font-size:14px}
+#bbTrajGuide .cta{width:100%!important;background:var(--bb-bordeaux)!important;color:var(--bb-blanc)!important}
+#bbTrajGuide .close{
+  position:absolute;top:8px;right:8px;width:44px!important;height:44px!important;
+  min-height:44px;background:var(--bb-noir)!important;color:var(--bb-blanc)!important;
+  border:1px solid var(--bb-or)!important;font-size:20px;cursor:pointer;
+}
+body:has(#bbCartDrawer.open) #bbTrajGuide,
+body:has(#bbCartDrawer.active) #bbTrajGuide,
+body:has(#bb-ia24-panel.ouvert) #bbTrajGuide{display:none!important}
+
+/* Bouton + panneau service 24/24 : coin bas-droit, cibles 44px,
+   petit texte bordeaux sur crème (était or pâle, illisible sur clair) */
+#bb-ia24-btn{
+  right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  max-width:calc(100vw - 24px);min-height:52px;z-index:99990!important;
+  background:#fffdf8!important;color:var(--bb-noir)!important;
+}
+#bb-ia24-btn small{color:var(--bb-bordeaux)!important;font-size:11px!important}
+#bb-ia24-panel{
+  right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  width:min(360px,calc(100vw - 24px))!important;
+  max-height:calc(100dvh - 96px)!important;z-index:99991!important;
+}
+#bb-ia24-close{width:44px!important;height:44px!important;min-height:44px}
+#bb-ia24-chips button{min-height:44px;font-size:13px!important}
+.bb-ia24-msg a{color:var(--bb-bordeaux)!important;text-decoration:underline}
+#bb-ia24-send{background:var(--bb-noir)!important;color:var(--bb-rose)!important;min-height:52px}
+
+/* Panier / caisse / PayPal : on ne touche à rien d'autre que la
+   largeur max. Aucun display/position/taille imposé. */
+#bbCartDrawer,#bbPaypalButtons{max-width:100vw}
+#bbPaypalButtons iframe{max-width:100%!important}
+
+/* Tactile : pas d'effet 3D qui simule un chevauchement */
+@media (hover:none){
+  .bb-cat3d,.bb-img3d,.bb-cat-img{transform:none!important}
+  .bb-cat3d:hover{transform:none!important;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .bb-cat3d,.bb-img3d,.bbp-btn{transition:none!important}
+  .bb-cat3d:hover{transform:none!important}
+}
+
+/* ---------- Mobile d'abord : colonne pleine largeur ---------- */
+@media (max-width:640px){
+  :root{
+    --bb-reserve-bas:196px;
+    /* Guide au-dessus du bouton 24/24 (~64px) et du panier :
+       le JS affine --bb-guide-bas selon les hauteurs réelles. */
+    --bb-guide-bas:calc(158px + env(safe-area-inset-bottom));
+  }
+  body{font-size:17px!important}
+  main{padding-left:16px!important;padding-right:16px!important}
+  /* Boutons manuels / achat : un par ligne, pleine largeur */
+  a.btn,.bbp-btn,button.cta,[data-bb-add]{
+    display:flex!important;width:100%!important;margin:6px 0;
+  }
+  nav:has(>a.btn),nav:has(>.bbp-btn){
+    display:flex!important;flex-direction:column;gap:12px;align-items:stretch;
+  }
+  nav:has(>a.btn)>a.btn,nav:has(>.bbp-btn)>.bbp-btn{margin:0}
+  .grid,.bbp-grille{grid-template-columns:1fr!important}
+  .card,.bbp-carte{padding:20px 16px!important}
+  /* Hero Academy : le texte passe SOUS l'image, plus rien ne se superpose */
+  header{overflow:visible!important;max-width:100%!important}
+  .overlay{
+    position:relative!important;padding:22px 16px 26px!important;
+    background:var(--bb-noir)!important;text-align:center;
+  }
+  .bbp-nav-liste{gap:2px 10px!important}
+  .bbp-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px!important}
+  #bbTrajBar .lbl{display:none}              /* guidage ressenti */
+  #bbTrajBar li.now .lbl{display:inline}     /* seule l'étape courante se nomme */
+  #bbTrajGuide{left:12px;right:12px;width:auto!important;max-height:32dvh!important}
+  #bb-concours-enfants>div{left:12px!important;top:12px!important;padding:14px!important}
+  table{display:block;overflow-x:auto}
+}
+
+/* Academy fusionnée */
+
+/* Bella Bay — Academy fusionnée en bas de page. Coins carrés, contraste fort,
+   aucun chevauchement mobile 360 px, aucun élément fixe. */
+.bb-acf,.bb-acf *{box-sizing:border-box;border-radius:0!important}
+.bb-acf{background:#fff0f6;color:#3d1230;font-family:Georgia,'Times New Roman',serif;
+  border-top:4px solid #c9a45c;padding:28px 16px 112px;margin:0}
+.bb-acf-in{max-width:980px;margin:0 auto}
+.bb-acf-eyebrow{font-family:system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  font-size:.75rem;font-weight:700;color:#8e0e57;margin:0 0 6px}
+.bb-acf h2{font-size:clamp(1.9rem,7vw,3rem);line-height:1.05;margin:0 0 8px;font-weight:500}
+.bb-acf-sub{font-size:1.05rem;line-height:1.5;margin:0 0 20px;max-width:42em}
+/* Option Academy avant tout : grande carte rose cliquable, pleine largeur, en premier.
+   Aucun texte sur l'image : le texte vit dans la barre prune unie sous l'image. */
+.bb-acf-hero{display:block;text-decoration:none;border:2px solid #c9a45c;background:#3d1230}
+.bb-acf-hero img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.bb-acf-hero-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  justify-content:space-between;background:#3d1230;color:#fff;padding:18px}
+.bb-acf-hero-bar b{font-size:clamp(1.4rem,5.5vw,2rem);font-weight:500}
+.bb-acf-hero-bar span{font-family:system-ui,sans-serif;font-weight:700;background:#8e0e57;
+  color:#fff;padding:14px 20px;min-height:52px;display:inline-flex;align-items:center}
+.bb-acf-formations{font-family:system-ui,sans-serif;line-height:1.6;margin:18px 0 4px}
+.bb-acf-attest{font-family:system-ui,sans-serif;font-weight:700;color:#8e0e57;margin:0 0 22px}
+.bb-acf h3{font-size:1.5rem;margin:0 0 12px;font-weight:500}
+/* Manuels : grille, jamais deux boutons côte à côte en mobile */
+.bb-acf-manuels{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 18px}
+.bb-acf-manuel{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:64px;padding:14px 16px;background:#fff;color:#3d1230;text-decoration:none;
+  border:2px solid #8e0e57;font-family:system-ui,sans-serif}
+.bb-acf-manuel b{display:block;font-size:1rem;line-height:1.3}
+.bb-acf-manuel small{display:block;color:#6b3355;font-size:.85rem;margin-top:2px}
+.bb-acf-prix{flex:0 0 auto;background:#8e0e57;color:#fff;font-weight:800;font-size:1.15rem;
+  padding:12px 14px;min-height:52px;display:inline-flex;align-items:center;white-space:nowrap}
+.bb-acf-photo{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;
+  border:2px solid #c9a45c;margin:0 0 18px}
+.bb-acf-note{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.55;color:#3d1230;margin:0}
+.bb-acf a:focus-visible{outline:3px solid #3d1230;outline-offset:2px}
+@media(min-width:641px){
+  .bb-acf{padding:44px 24px 56px}
+  .bb-acf-manuels{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.bb-acf *{transition:none!important;animation:none!important}}
+

@@ -334,3 +334,163 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Coquillage 3D flottant + actions intelligentes. 2026-12-25 */
 (function(){if(window.__bbCoquillageLoader)return;window.__bbCoquillageLoader=true;var s=document.createElement('script');s.src='/bella-coquillage-3d.js?v=20261225a';s.defer=true;document.head.appendChild(s);})();
+
+/* Corrections captures 2026-12-25 : contraste, coins carrés, anti-chevauchement,
+   Academy avant tout + fusion en bas de l'accueil (clic = accueil rose). */
+(function(){
+  if(window.__bbCorrections20261225)return;window.__bbCorrections20261225=true;
+  var css=document.createElement('style');css.id='bb-corrections-20261225';
+  css.textContent="/* ============================================================\n   Bella Bay \u2014 Correctif lisibilit\u00e9 / anti-chevauchement\n   2026-12-25 \u00b7 additif \u00b7 \u00e0 coller EN DERNIER (fin de\n   premium-uniforme.css li\u00e9 en dernier, ou <style> fin de head)\n   Noir #080607 \u00b7 rose poudr\u00e9 #f3d3dc \u00b7 or #c9a45c (bordures,\n   grands titres sur noir) \u00b7 bordeaux #6d0f38 (texte/liens fond clair)\n   Coins droits partout, sauf images logo/avatar rondes.\n   Ne touche ni panier, ni caisse, ni PayPal.\n   ============================================================ */\n:root{\n  --bb-noir:#080607; --bb-creme:#fdf3e3; --bb-blanc:#fffafa;\n  --bb-rose:#f3d3dc; --bb-bordeaux:#6d0f38; --bb-or:#c9a45c;\n  --bb-texte:#241016; --bb-reserve-bas:118px;\n  --bb-guide-bas:calc(96px + env(safe-area-inset-bottom));\n}\nhtml{overflow-x:clip;scroll-padding-bottom:180px}\nbody{\n  font-size:17px!important;line-height:1.6!important;color:var(--bb-texte);\n  overflow-x:clip;padding-bottom:var(--bb-reserve-bas)!important;\n}\n*,*::before,*::after{box-sizing:border-box;border-radius:0!important}\n/* Seule exception ronde : logo / avatar Bella IA */\nimg[src*=\"logo\"],#bb-ia24-btn img,.bb-ia24-head img{border-radius:50%!important}\nimg,video,iframe{max-width:100%}\nfigure{margin:0 0 1.25rem}\nh1,h2,h3,h4,h5,h6{color:inherit;font-weight:800;line-height:1.2;overflow-wrap:break-word}\np,li,td,th,figcaption,label{line-height:1.6;overflow-wrap:break-word}\na[href^=\"mailto:\"]{overflow-wrap:anywhere}\n\n/* Liens : bordeaux fonc\u00e9 sur fond clair (10,76:1 sur cr\u00e8me),\n   soulign\u00e9s hors boutons. L'or p\u00e2le #e8cf98 est r\u00e9serv\u00e9 au noir. */\na{color:var(--bb-bordeaux)!important;font-weight:700;text-underline-offset:3px}\na:not(.btn):not(.bbp-btn):not(.bb-concours-img-lien){text-decoration:underline}\na:hover,a:focus-visible{color:#4a0e2e!important}\n:focus-visible{outline:3px solid var(--bb-or)!important;outline-offset:2px}\n\n/* Contexte sombre (classe pos\u00e9e par le JS, ou classes connues) :\n   texte cr\u00e8me, liens rose poudr\u00e9 \u2014 jamais de bordeaux sur noir. */\n.bb-fix-dark,.bbp-actualite,#bb-communication-officielle{color:var(--bb-creme)!important}\n.bb-fix-dark h1,.bb-fix-dark h2,.bb-fix-dark h3,.bb-fix-dark h4,\n.bb-fix-dark p,.bb-fix-dark li,.bb-fix-dark span,.bb-fix-dark strong,\n.bb-fix-dark small,.bbp-actualite p,.bbp-actualite li{color:var(--bb-creme)!important}\n.bb-fix-dark a,.bbp-actualite a{color:var(--bb-rose)!important}\n.bb-fix-dark a:hover,.bb-fix-dark a:focus-visible{color:var(--bb-blanc)!important}\n.bb-fix-dark .price{color:var(--bb-rose)!important}\n.bb-fix-dark .bbp-eyebrow,.bb-fix-dark .bbp-or{color:#e8cf98!important}\n/* Texte pos\u00e9 sur image : fond plein noir derri\u00e8re, lisible partout */\n.bb-fix-sur-image{\n  background:rgba(8,6,7,.88)!important;color:var(--bb-blanc)!important;\n  padding:.15em .45em;-webkit-box-decoration-break:clone;box-decoration-break:clone;\n}\n\n/* Petits textes d\u00e9coratifs : bordeaux sur clair (\u00e9tait #b76e79, 3,61:1) */\n.bbp-eyebrow,.bbp-or{color:var(--bb-bordeaux)!important;font-weight:800}\n.price{color:#8a0f4d!important;font-weight:800} /* 9,31:1 sur blanc, prix toujours visible */\n\n/* Boutons : pleins, jamais de d\u00e9grad\u00e9 clair sous texte blanc,\n   jamais inline (cause du chevauchement Academy). */\na.btn,.bbp-btn,button.cta,[data-bb-add],#bbTrajGuide .cta{\n  display:inline-flex!important;align-items:center;justify-content:center;\n  min-height:52px;padding:14px 20px;margin:6px 0;\n  white-space:normal!important;text-align:center;line-height:1.3;\n  font-size:1rem;font-weight:800;text-decoration:none!important;\n  border:2px solid var(--bb-or)!important;cursor:pointer;\n}\na.btn{background:var(--bb-bordeaux)!important;color:var(--bb-blanc)!important}   /* 11,44:1 */\n.bbp-btn{background:var(--bb-noir)!important;color:var(--bb-creme)!important}     /* 18,38:1 */\na.btn:hover,a.btn:focus-visible{background:var(--bb-noir)!important;color:var(--bb-creme)!important}\n.bbp-btn:hover,.bbp-btn:focus-visible{background:var(--bb-bordeaux)!important;color:var(--bb-blanc)!important}\n/* Deux boutons dans un m\u00eame paragraphe / nav : colonne, \u00e9cart garanti */\np:has(>a.btn),p:has(>.bbp-btn){display:flex;flex-direction:column;gap:12px;align-items:stretch}\np:has(>a.btn)>a.btn,p:has(>.bbp-btn)>.bbp-btn{margin:0}\n\n/* Grilles et cartes : jamais plus larges que l'\u00e9cran */\n.grid,.bbp-grille{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}\n.card,.bbp-carte,.bbp-bandeau,.bbp-pinky,.bbp-actualite{min-width:0;overflow-wrap:break-word}\n.bbp-pinky img{border-radius:0!important}\ntable{max-width:100%}\ninput:not([type=\"checkbox\"]):not([type=\"radio\"]),select,textarea{\n  font-size:16px!important;min-height:48px;max-width:100%;\n}\n\n/* Hero Academy : fond plein garanti derri\u00e8re le texte superpos\u00e9 */\n.overlay{\n  background:linear-gradient(transparent,rgba(8,6,7,.90) 42%)!important;\n  color:var(--bb-blanc)!important;\n}\n.overlay p,.overlay h1,.overlay h2{color:var(--bb-blanc)!important}\n.hero{display:block;width:100%;height:auto}\n\n/* Concours : CTA jamais en nowrap (d\u00e9bordait sur mobile) */\n#bb-concours-enfants>a:last-child{\n  white-space:normal!important;width:calc(100% - 32px)!important;max-width:430px;\n}\n#bb-concours-enfants>div{max-width:calc(100% - 24px)!important}\n\n/* Barre trajectoire : en flux normal, jamais fixe par-dessus le contenu */\n#bbTrajBar{position:relative!important;z-index:auto!important;background:var(--bb-noir);color:var(--bb-creme)}\n#bbTrajBar ol{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0;padding:8px 14px}\n#bbTrajBar .lbl{color:var(--bb-rose)}\n#bbTrajBar li.now .lbl{color:var(--bb-blanc);font-weight:800;text-decoration:underline}\n\n/* Guide Bella IA : compact, plafonn\u00e9, d\u00e9filant, au-dessus du bouton\n   24/24 et du panier, sous le panneau. C\u00e8de d\u00e8s que le panier ou\n   le panneau s'ouvre : jamais par-dessus la caisse / PayPal. */\n#bbTrajGuide{\n  position:fixed!important;left:auto;right:16px;\n  bottom:var(--bb-guide-bas)!important;z-index:99980!important;\n  width:min(380px,calc(100vw - 32px))!important;\n  max-height:min(34dvh,320px)!important;overflow-y:auto!important;\n  background:#fffdf8!important;color:var(--bb-texte)!important;\n  border:2px solid var(--bb-or)!important;\n  padding:16px 56px 16px 16px!important;\n  font-size:16px!important;line-height:1.5!important;\n  box-shadow:0 18px 44px rgba(8,6,7,.32);\n}\n#bbTrajGuide .who{color:var(--bb-bordeaux)!important;font-size:13px;font-weight:800;letter-spacing:.08em}\n#bbTrajGuide .msg{color:var(--bb-texte)!important;margin:.4em 0}\n#bbTrajGuide .sub{color:#4a2436!important;font-size:14px}\n#bbTrajGuide .cta{width:100%!important;background:var(--bb-bordeaux)!important;color:var(--bb-blanc)!important}\n#bbTrajGuide .close{\n  position:absolute;top:8px;right:8px;width:44px!important;height:44px!important;\n  min-height:44px;background:var(--bb-noir)!important;color:var(--bb-blanc)!important;\n  border:1px solid var(--bb-or)!important;font-size:20px;cursor:pointer;\n}\nbody:has(#bbCartDrawer.open) #bbTrajGuide,\nbody:has(#bbCartDrawer.active) #bbTrajGuide,\nbody:has(#bb-ia24-panel.ouvert) #bbTrajGuide{display:none!important}\n\n/* Bouton + panneau service 24/24 : coin bas-droit, cibles 44px,\n   petit texte bordeaux sur cr\u00e8me (\u00e9tait or p\u00e2le, illisible sur clair) */\n#bb-ia24-btn{\n  right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;\n  max-width:calc(100vw - 24px);min-height:52px;z-index:99990!important;\n  background:#fffdf8!important;color:var(--bb-noir)!important;\n}\n#bb-ia24-btn small{color:var(--bb-bordeaux)!important;font-size:11px!important}\n#bb-ia24-panel{\n  right:12px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;\n  width:min(360px,calc(100vw - 24px))!important;\n  max-height:calc(100dvh - 96px)!important;z-index:99991!important;\n}\n#bb-ia24-close{width:44px!important;height:44px!important;min-height:44px}\n#bb-ia24-chips button{min-height:44px;font-size:13px!important}\n.bb-ia24-msg a{color:var(--bb-bordeaux)!important;text-decoration:underline}\n#bb-ia24-send{background:var(--bb-noir)!important;color:var(--bb-rose)!important;min-height:52px}\n\n/* Panier / caisse / PayPal : on ne touche \u00e0 rien d'autre que la\n   largeur max. Aucun display/position/taille impos\u00e9. */\n#bbCartDrawer,#bbPaypalButtons{max-width:100vw}\n#bbPaypalButtons iframe{max-width:100%!important}\n\n/* Tactile : pas d'effet 3D qui simule un chevauchement */\n@media (hover:none){\n  .bb-cat3d,.bb-img3d,.bb-cat-img{transform:none!important}\n  .bb-cat3d:hover{transform:none!important;box-shadow:none}\n}\n@media (prefers-reduced-motion:reduce){\n  .bb-cat3d,.bb-img3d,.bbp-btn{transition:none!important}\n  .bb-cat3d:hover{transform:none!important}\n}\n\n/* ---------- Mobile d'abord : colonne pleine largeur ---------- */\n@media (max-width:640px){\n  :root{\n    --bb-reserve-bas:196px;\n    /* Guide au-dessus du bouton 24/24 (~64px) et du panier :\n       le JS affine --bb-guide-bas selon les hauteurs r\u00e9elles. */\n    --bb-guide-bas:calc(158px + env(safe-area-inset-bottom));\n  }\n  body{font-size:17px!important}\n  main{padding-left:16px!important;padding-right:16px!important}\n  /* Boutons manuels / achat : un par ligne, pleine largeur */\n  a.btn,.bbp-btn,button.cta,[data-bb-add]{\n    display:flex!important;width:100%!important;margin:6px 0;\n  }\n  nav:has(>a.btn),nav:has(>.bbp-btn){\n    display:flex!important;flex-direction:column;gap:12px;align-items:stretch;\n  }\n  nav:has(>a.btn)>a.btn,nav:has(>.bbp-btn)>.bbp-btn{margin:0}\n  .grid,.bbp-grille{grid-template-columns:1fr!important}\n  .card,.bbp-carte{padding:20px 16px!important}\n  /* Hero Academy : le texte passe SOUS l'image, plus rien ne se superpose */\n  header{overflow:visible!important;max-width:100%!important}\n  .overlay{\n    position:relative!important;padding:22px 16px 26px!important;\n    background:var(--bb-noir)!important;text-align:center;\n  }\n  .bbp-nav-liste{gap:2px 10px!important}\n  .bbp-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px!important}\n  #bbTrajBar .lbl{display:none}              /* guidage ressenti */\n  #bbTrajBar li.now .lbl{display:inline}     /* seule l'\u00e9tape courante se nomme */\n  #bbTrajGuide{left:12px;right:12px;width:auto!important;max-height:32dvh!important}\n  #bb-concours-enfants>div{left:12px!important;top:12px!important;padding:14px!important}\n  table{display:block;overflow-x:auto}\n}\n";
+  document.head.appendChild(css);
+  var fstyle=document.createElement('style');fstyle.textContent="\n/* Bella Bay \u2014 Academy fusionn\u00e9e en bas de page. Coins carr\u00e9s, contraste fort,\n   aucun chevauchement mobile 360 px, aucun \u00e9l\u00e9ment fixe. */\n.bb-acf,.bb-acf *{box-sizing:border-box;border-radius:0!important}\n.bb-acf{background:#fff0f6;color:#3d1230;font-family:Georgia,'Times New Roman',serif;\n  border-top:4px solid #c9a45c;padding:28px 16px 112px;margin:0}\n.bb-acf-in{max-width:980px;margin:0 auto}\n.bb-acf-eyebrow{font-family:system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;\n  font-size:.75rem;font-weight:700;color:#8e0e57;margin:0 0 6px}\n.bb-acf h2{font-size:clamp(1.9rem,7vw,3rem);line-height:1.05;margin:0 0 8px;font-weight:500}\n.bb-acf-sub{font-size:1.05rem;line-height:1.5;margin:0 0 20px;max-width:42em}\n/* Option Academy avant tout : grande carte rose cliquable, pleine largeur, en premier.\n   Aucun texte sur l'image : le texte vit dans la barre prune unie sous l'image. */\n.bb-acf-hero{display:block;text-decoration:none;border:2px solid #c9a45c;background:#3d1230}\n.bb-acf-hero img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}\n.bb-acf-hero-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;\n  justify-content:space-between;background:#3d1230;color:#fff;padding:18px}\n.bb-acf-hero-bar b{font-size:clamp(1.4rem,5.5vw,2rem);font-weight:500}\n.bb-acf-hero-bar span{font-family:system-ui,sans-serif;font-weight:700;background:#8e0e57;\n  color:#fff;padding:14px 20px;min-height:52px;display:inline-flex;align-items:center}\n.bb-acf-formations{font-family:system-ui,sans-serif;line-height:1.6;margin:18px 0 4px}\n.bb-acf-attest{font-family:system-ui,sans-serif;font-weight:700;color:#8e0e57;margin:0 0 22px}\n.bb-acf h3{font-size:1.5rem;margin:0 0 12px;font-weight:500}\n/* Manuels : grille, jamais deux boutons c\u00f4te \u00e0 c\u00f4te en mobile */\n.bb-acf-manuels{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 18px}\n.bb-acf-manuel{display:flex;align-items:center;justify-content:space-between;gap:14px;\n  min-height:64px;padding:14px 16px;background:#fff;color:#3d1230;text-decoration:none;\n  border:2px solid #8e0e57;font-family:system-ui,sans-serif}\n.bb-acf-manuel b{display:block;font-size:1rem;line-height:1.3}\n.bb-acf-manuel small{display:block;color:#6b3355;font-size:.85rem;margin-top:2px}\n.bb-acf-prix{flex:0 0 auto;background:#8e0e57;color:#fff;font-weight:800;font-size:1.15rem;\n  padding:12px 14px;min-height:52px;display:inline-flex;align-items:center;white-space:nowrap}\n.bb-acf-photo{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;\n  border:2px solid #c9a45c;margin:0 0 18px}\n.bb-acf-note{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.55;color:#3d1230;margin:0}\n.bb-acf a:focus-visible{outline:3px solid #3d1230;outline-offset:2px}\n@media(min-width:641px){\n  .bb-acf{padding:44px 24px 56px}\n  .bb-acf-manuels{grid-template-columns:1fr 1fr}\n}\n@media(prefers-reduced-motion:reduce){.bb-acf *{transition:none!important;animation:none!important}}\n";
+  document.head.appendChild(fstyle);
+  function academyAvantTout(){
+    document.querySelectorAll('nav ul,nav ol,.bbp-nav-liste').forEach(function(ul){
+      var li=null;
+      ul.querySelectorAll(':scope > li > a[href*="academie.html"],:scope > li > a[href*="academy"]').forEach(function(a){li=a.parentElement;});
+      if(li&&ul.firstElementChild!==li)ul.insertBefore(li,ul.firstElementChild);
+    });
+  }
+  function fusionBas(){
+    var p=(location.pathname||'').toLowerCase();
+    if(p!=='/'&&p!=='/index.html')return;
+    if(document.getElementById('academy')&&document.querySelector('.bb-acf'))return;
+    if(document.querySelector('.bb-acf'))return;
+    var tpl=document.createElement('template');tpl.innerHTML="<section class=\"bb-acf\" id=\"academy\" aria-label=\"Bella Bay Academy\">\n  <div class=\"bb-acf-in\">\n    <p class=\"bb-acf-eyebrow\">Bella Bay Academy \u00b7 5,0/5</p>\n    <h2>Apprendre le m\u00e9tier, \u00e0 la Bella Bay.</h2>\n    <p class=\"bb-acf-sub\">Coiffure, esth\u00e9tique et cosm\u00e9tologie \u2014 32 cours, 884 heures, 21 modules,\n      en fran\u00e7ais et toutes langues.</p>\n\n    <!-- OPTION ACADEMY AVANT TOUT : clic = accueil rose /academie.html -->\n    <a class=\"bb-acf-hero\" href=\"/academie.html\" aria-label=\"Entrer \u00e0 la Bella Bay Academy\">\n      <img src=\"/academie-accueil.svg?v=20261221d\" alt=\"Bella Bay Academy, salon et acad\u00e9mie de beaut\u00e9 rose poudr\u00e9, magenta et dor\u00e9\" loading=\"lazy\">\n      <span class=\"bb-acf-hero-bar\"><b>Bella Bay Academy</b><span>Entrer \u00e0 l'Academy \u2192</span></span>\n    </a>\n\n    <p class=\"bb-acf-formations\">Coiffure 4 500 $ \u00b7 Esth\u00e9tique 3 500 $ \u00b7 Maquillage professionnel 2 500 $ \u00b7\n      Programme complet 10 000 $ CAD.</p>\n    <p class=\"bb-acf-attest\">Attestation priv\u00e9e Bella Bay \u2014 ce n'est pas un DEP.</p>\n\n    <img class=\"bb-acf-photo\" src=\"/img/academy-photo-professionnelle-HQ-2026-12-19.webp\"\n         alt=\"Bella Bay Academy, formation professionnelle en beaut\u00e9\" loading=\"lazy\">\n\n    <h3>Manuels Academy \u2014 pr\u00eats \u00e0 acheter</h3>\n    <div class=\"bb-acf-manuels\">\n      <a class=\"bb-acf-manuel\" href=\"https://payhip.com/b/ulXj3\">\n        <span><b>Manuel Vente et Gestion</b><small>Fran\u00e7ais \u00b7 PDF apr\u00e8s paiement</small></span>\n        <span class=\"bb-acf-prix\">69 $</span></a>\n      <a class=\"bb-acf-manuel\" href=\"https://payhip.com/b/zj8RO\">\n        <span><b>Manuel Coiffure</b><small>Fran\u00e7ais \u00b7 PDF apr\u00e8s paiement</small></span>\n        <span class=\"bb-acf-prix\">89 $</span></a>\n      <a class=\"bb-acf-manuel\" href=\"https://payhip.com/b/eF9c5\">\n        <span><b>Manuel Esth\u00e9tique</b><small>Fran\u00e7ais \u00b7 PDF apr\u00e8s paiement</small></span>\n        <span class=\"bb-acf-prix\">89 $</span></a>\n      <a class=\"bb-acf-manuel\" href=\"https://payhip.com/b/FIieo\">\n        <span><b>Pack toutes langues \u2014 Vente et Gestion</b><small>Manuel Vente/Gestion, toutes langues</small></span>\n        <span class=\"bb-acf-prix\">199 $</span></a>\n    </div>\n\n    <p class=\"bb-acf-note\">Prix en dollars canadiens. Paiement PayPal \u00b7 Visa \u00b7 Mastercard via PayPal.\n      Le manuel est livr\u00e9 apr\u00e8s paiement. Une question ? WhatsApp 514-582-2856 \u2014 conseil et suivi ;\n      les commandes se font sur bellabay.ca.</p>\n  </div>\n</section>";
+    var sec=tpl.content.firstElementChild;
+    var footers=document.querySelectorAll('footer');
+    var footer=footers.length?footers[footers.length-1]:null;
+    if(footer&&footer.parentElement)footer.parentElement.insertBefore(sec,footer);
+    else document.body.appendChild(sec);
+  }
+  function go(){try{academyAvantTout();fusionBas();}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  window.addEventListener('load',go);
+})();
+
+/* Bella Bay — Correctif lisibilité 2026-12-25 (additif, réversible).
+   Mesure le fond réel et corrige le contraste AA seulement là où il
+   échoue. N'exclut jamais un prix ni un bouton d'achat ; ne touche
+   ni #bbCartDrawer ni #bbPaypalButtons. */
+(function () {
+  'use strict';
+  if (window.__bbFixLisibilite20261225) return;
+  window.__bbFixLisibilite20261225 = true;
+  var BORDEAUX = '#6d0f38', CREME = '#fdf3e3', BLANC = '#fffafa';
+  var EXCLUS = '#bbCartDrawer,#bbPaypalButtons,iframe,script,style,svg,[data-bb-no-fix]';
+
+  function parseRgb(s) {
+    var m = /rgba?\(([^)]+)\)/.exec(s || '');
+    if (!m) return null;
+    var p = m[1].split(',').map(function (x) { return parseFloat(x); });
+    return { r: p[0], g: p[1], b: p[2], a: (p.length > 3 ? p[3] : 1) };
+  }
+  function lum(c) {
+    function f(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+  function ratio(c1, c2) {
+    var l1 = lum(c1), l2 = lum(c2);
+    if (l1 < l2) { var t = l1; l1 = l2; l2 = t; }
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
+  /* Fond effectif : couleur pleine, dégradé (toutes ses couleurs),
+     image (inmesurable), en remontant les ancêtres. */
+  function fond(el) {
+    var n = el;
+    while (n && n.nodeType === 1) {
+      var s = getComputedStyle(n);
+      var img = s.backgroundImage || 'none';
+      if (img !== 'none') {
+        if (/gradient/.test(img)) {
+          var cols = [], m, re = /rgba?\([^)]+\)/g;
+          while ((m = re.exec(img))) { var c = parseRgb(m[0]); if (c && c.a > 0.5) cols.push(c); }
+          if (cols.length) return { type: 'degrade', cols: cols, hote: n };
+        }
+        return { type: 'image', hote: n };
+      }
+      var c = parseRgb(s.backgroundColor);
+      if (c && c.a >= 0.85) return { type: 'plein', cols: [c], hote: n };
+      n = n.parentElement;
+    }
+    return { type: 'plein', cols: [{ r: 255, g: 255, b: 255, a: 1 }], hote: document.body };
+  }
+  function texteDirect(el) {
+    for (var i = 0; i < el.childNodes.length; i++) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue.trim().length > 1) return true;
+    }
+    return false;
+  }
+  function corriger(el) {
+    if (!texteDirect(el) || el.closest(EXCLUS)) return;
+    var s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return;
+    var fg = parseRgb(s.color);
+    if (!fg) return;
+    var taille = parseFloat(s.fontSize) || 16;
+    var gras = parseInt(s.fontWeight, 10) >= 700 || s.fontWeight === 'bold';
+    var seuil = (taille >= 24 || (taille >= 18.66 && gras)) ? 3 : 4.5;
+    var f = fond(el);
+    if (f.type === 'image') {
+      /* Texte foncé ou doré pâle sur photo : fond plein noir derrière.
+         Texte déjà blanc/crème : on ne touche à rien. */
+      if (lum(fg) < 0.45) {
+        el.classList.add('bb-fix-sur-image');
+        el.style.setProperty('color', BLANC, 'important');
+      }
+      return;
+    }
+    var pire = Infinity;
+    f.cols.forEach(function (c) { pire = Math.min(pire, ratio(fg, c)); });
+    if (pire >= seuil) return;
+    var fondSombre = lum(f.cols[0]) < 0.18;
+    if (fondSombre && f.hote && /^(SECTION|DIV|FOOTER|HEADER|NAV|ASIDE|ARTICLE)$/.test(f.hote.tagName)) {
+      f.hote.classList.add('bb-fix-dark');
+    }
+    if (f.type === 'degrade' && f.hote === el) {
+      /* Bouton dégradé illisible : fond plein bordeaux, texte crème. */
+      el.style.setProperty('background', BORDEAUX, 'important');
+      el.style.setProperty('color', BLANC, 'important');
+    } else {
+      el.style.setProperty('color', fondSombre ? CREME : BORDEAUX, 'important');
+      if (el.tagName === 'A') el.style.setProperty('text-decoration', 'underline', 'important');
+    }
+  }
+  /* Guide au-dessus des boutons fixes réels (24/24 + panier), jamais dessus. */
+  function placerGuide() {
+    var bas = 24;
+    ['#bb-ia24-btn', '#bbCartBtn', '.bb-cart-btn', '#bb-panier-reel', '[data-bb-open-cart]']
+      .forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+          var s = getComputedStyle(el);
+          if (s.position !== 'fixed' || s.display === 'none') return;
+          var r = el.getBoundingClientRect();
+          if (r.height > 0 && r.bottom > window.innerHeight * 0.5) {
+            bas = Math.max(bas, window.innerHeight - r.top + 12);
+          }
+        });
+      });
+    document.documentElement.style.setProperty(
+      '--bb-guide-bas', 'calc(' + Math.round(bas) + 'px + env(safe-area-inset-bottom))');
+  }
+  var minuteur = null;
+  function passe() {
+    try {
+      var els = document.querySelectorAll(
+        'h1,h2,h3,h4,h5,h6,p,li,a,span,strong,em,small,td,th,label,button,.price,.bbp-eyebrow');
+      for (var i = 0; i < els.length && i < 2500; i++) corriger(els[i]);
+      placerGuide();
+    } catch (e) { /* jamais bloquer la page ni la caisse */ }
+  }
+  function planifier() { clearTimeout(minuteur); minuteur = setTimeout(passe, 300); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passe);
+  else passe();
+  window.addEventListener('load', planifier);
+  window.addEventListener('resize', planifier);
+  try {
+    new MutationObserver(planifier).observe(document.documentElement,
+      { childList: true, subtree: true });
+  } catch (e) {}
+})();
+
