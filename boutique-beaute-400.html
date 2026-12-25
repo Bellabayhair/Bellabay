@@ -63,7 +63,8 @@ footer{text-align:center;padding:26px 16px 110px;color:#f3d3dc}
 .couv.v1 .voile{background:linear-gradient(200deg,rgba(92,20,52,.55),rgba(8,6,7,0) 42%,rgba(8,6,7,.9) 100%)}
 .couv.v2 .voile{background:linear-gradient(160deg,rgba(8,6,7,.7),rgba(183,110,121,.22) 48%,rgba(26,5,17,.94) 100%)}
 .couv .cadre{position:absolute;inset:10px;border:1px solid rgba(232,207,152,.95);outline:1px solid rgba(232,207,152,.4);outline-offset:4px;z-index:3;pointer-events:none}
-.couv .marque{position:absolute;z-index:4;font-family:Georgia,serif;letter-spacing:4px;font-size:12px;color:#e8cf98;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.couv .marque{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:7px;font-family:Georgia,serif;letter-spacing:4px;font-size:12px;color:#e8cf98;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.couv .marque img{width:26px;height:26px;object-fit:cover;border:1px solid rgba(232,207,152,.9);border-radius:0!important;flex:0 0 auto}@media(max-width:560px){.couv .marque img{width:22px;height:22px}}
 .couv .bloc{position:absolute;z-index:4;left:0;right:0;padding:20px 22px}
 .couv .fmt{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#f3d3dc;margin:0 0 6px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .couv .titre{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(21px,2.1vw,27px);line-height:1.12;margin:0;color:#fffafa;text-shadow:0 2px 14px rgba(0,0,0,.85)}
@@ -71,7 +72,7 @@ footer{text-align:center;padding:26px 16px 110px;color:#f3d3dc}
 .couv .meta span{white-space:nowrap}.couv .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:#f3d3dc;text-transform:uppercase}
 .couv .prixc{background:linear-gradient(90deg,#8c1d4f,#c2185b);border:1px solid #e8cf98;color:#fff;padding:4px 9px;font-size:14px;letter-spacing:.5px;white-space:nowrap}
 /* Gabarit 0 — Classique bas gauche */
-.couv.g0 .marque{top:20px;left:0;right:0;text-align:center}
+.couv.g0 .marque{top:20px;left:0;right:0;justify-content:center;text-align:center}
 .couv.g0 .bloc{bottom:8px}
 /* Gabarit 1 — Bandeau central */
 .couv.g1 .marque{top:20px;left:22px}
@@ -88,7 +89,7 @@ footer{text-align:center;padding:26px 16px 110px;color:#f3d3dc}
 .couv.g3 .marque{top:20px;right:22px}
 .couv.g3 .bloc{bottom:20px;left:18px;right:44px;background:linear-gradient(120deg,rgba(43,10,30,.92),rgba(92,20,52,.86));border:1px solid rgba(232,207,152,.9);padding:16px 18px}
 .couv.g3 .titre{font-size:clamp(19px,1.9vw,24px)}
-@media(max-width:560px){.couv.g1 .marque{display:none}.couv .fmt{letter-spacing:1.6px;font-size:10px}.couv .bloc{padding:14px 16px}.couv .titre{font-size:19px}.couv.g3 .titre{font-size:17px}.couv .marque{font-size:10px;letter-spacing:3px}.couv .meta{font-size:10px}.couv .prixc{font-size:12px;padding:3px 7px}}
+@media(max-width:560px){.couv.g1 .marque{display:inline-flex;top:16px;left:18px}.couv .fmt{letter-spacing:1.6px;font-size:10px}.couv .bloc{padding:14px 16px}.couv .titre{font-size:19px}.couv.g3 .titre{font-size:17px}.couv .marque{font-size:10px;letter-spacing:3px}.couv .meta{font-size:10px}.couv .prixc{font-size:12px;padding:3px 7px}}
 </style>
 </head>
 <body>
@@ -143,7 +144,7 @@ function couverture(p){
   const z=(1+(n%3)*0.1).toFixed(2);
   const sujet=p.t.includes(' — ')?p.t.split(' — ').slice(1).join(' — '):p.t;
   const fond='img/cat-'+(COUV[p.c]||'esthetique')+'-premium-2026-12-25.svg';
-  return `<div class="couv g${g} v${v}" role="img" aria-label="${p.t} — couverture Bella Bay" style="--z:${z}"><img class="fond" loading="lazy" src="${fond}" alt="" aria-hidden="true" style="object-position:${px}% ${py}%;transform:scale(${z})"><div class="voile"></div><div class="cadre"></div><div class="marque">Bella Bay</div><div class="bloc"><p class="fmt">${p.f} · PDF ${p.pg} pages</p><p class="titre">${sujet}</p><div class="filet"></div><div class="meta"><span>${p.s}</span><span class="prixc">${fmt(p.p)} CAD</span></div></div></div>`;
+  return `<div class="couv g${g} v${v}" role="img" aria-label="${p.t} — couverture Bella Bay" style="--z:${z}"><img class="fond" loading="lazy" src="${fond}" alt="" aria-hidden="true" style="object-position:${px}% ${py}%;transform:scale(${z})"><div class="voile"></div><div class="cadre"></div><div class="marque"><img src="/logo-bb.png" alt="" aria-hidden="true" loading="lazy"><span>Création Bella Bay</span></div><div class="bloc"><p class="fmt">${p.f} · PDF ${p.pg} pages</p><p class="titre">${sujet}</p><div class="filet"></div><div class="meta"><span>${p.s}</span><span class="prixc">${fmt(p.p)} CAD</span></div></div></div>`;
 }
 
 function afficher(){
@@ -153,7 +154,7 @@ function afficher(){
   if(tri==='prix-asc')liste.sort((a,b)=>a.p-b.p); if(tri==='prix-desc')liste.sort((a,b)=>b.p-a.p);
   if(tri==='titre')liste.sort((a,b)=>a.t.localeCompare(b.t,'fr'));
   compteur.textContent=liste.length+' produit(s) affiché(s) sur '+PRODUITS.length;
-  grille.innerHTML=liste.slice(0,400).map(p=>`<article class="carte">${couverture(p)}<div class="corps"><span class="badge">${p.c}</span><h2>${p.t}</h2><p>${p.d}</p><p>${p.s} · PDF ${p.pg} pages · livraison courriel</p><p class="prix">${fmt(p.p)} CAD</p><button class="ajouter" data-sku="${p.s}" type="button">Ajouter au panier</button></div></article>`).join('');
+  grille.innerHTML=liste.slice(0,400).map(p=>`<article class="carte" data-bb-etiquette="1">${couverture(p)}<div class="corps"><span class="badge">${p.c}</span><h2>${p.t}</h2><p>${p.d}</p><p>${p.s} · PDF ${p.pg} pages · livraison courriel</p><p class="prix">${fmt(p.p)} CAD</p><button class="ajouter" data-sku="${p.s}" type="button">Ajouter au panier</button></div></article>`).join('');
   grille.querySelectorAll('.ajouter').forEach(b=>b.addEventListener('click',()=>ajouter(b.dataset.sku)));
 }
 document.getElementById('recherche').addEventListener('input',afficher);

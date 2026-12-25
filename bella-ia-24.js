@@ -6,6 +6,12 @@
   "use strict";
   if (window.__bbIa24) return;
   window.__bbIa24 = true;
+  if (!window.__bbEtiquetteProduits && !document.querySelector('script[src*="bella-etiquette-produits.js"]')) {
+    var bbEtiquetteScript = document.createElement("script");
+    bbEtiquetteScript.src = "/bella-etiquette-produits.js?v=20261225-etiquette";
+    bbEtiquetteScript.defer = true;
+    (document.head || document.documentElement).appendChild(bbEtiquetteScript);
+  }
 
   var chemin = (location.pathname || "").toLowerCase();
   var exclus = ["campus", "academie", "academy", "espace-etudiant", "classes", "/manuels/", "bb-kids"];

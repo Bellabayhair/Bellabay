@@ -31,4 +31,4 @@ box.innerHTML=names.map(n=>{let it=cart[n];total+=it.price*it.qty;lines.push(n+'
 document.getElementById('total').textContent='Sous-total estimé : '+total.toFixed(2).replace('.',',')+' $ CAD (taxes confirmées par écrit avant paiement)';
 let body=encodeURIComponent('Bonjour Bella Bay,\nJe souhaite commander :\n'+lines.join('\n')+'\nSous-total estimé : '+total.toFixed(2)+' $ CAD\nMerci de me confirmer taxes, paiement et livraison numérique par écrit.');
 document.getElementById('order').href='mailto:bellabay.coiffure@gmail.com?subject='+encodeURIComponent('Commande produits numériques Bella Bay')+'&body='+body;}
-</script></body></html>
+</script><script src="/bella-etiquette-produits.js?v=20261225-etiquette" defer></script></body></html>
