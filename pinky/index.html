@@ -132,7 +132,7 @@
       <article class="card">
         <p data-i18n="checkerIntro">Collez un lien ou un message suspect. Pinky compare les adresses aux contacts officiels Bella Bay et signale les raccourcisseurs, imitations, adresses IP, liens non HTTPS et demandes dangereuses. Le verdict est prudent, jamais une garantie.</p>
         <label for="checkInput" data-i18n="checkLabel">Lien ou message à vérifier</label>
-        <textarea id="checkInput" rows="6" autocomplete="off" spellcheck="false" placeholder="https://…"></textarea>
+        <textarea id="checkInput" rows="6" maxlength="6000" autocomplete="off" spellcheck="false" placeholder="https://…"></textarea>
         <div class="actions">
           <button id="checkBtn" class="primary" type="button" data-i18n="analyze">Analyser</button>
           <button id="clearCheckBtn" class="secondary" type="button" data-i18n="clear">Effacer</button>

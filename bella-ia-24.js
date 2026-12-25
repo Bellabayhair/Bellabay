@@ -60,7 +60,7 @@
     "<div><b>Bella IA</b><small>SERVICE CLIENTÈLE · 24/24</small></div>" +
     '<button id="bb-ia24-close" type="button" aria-label="Fermer">×</button></div>' +
     '<div id="bb-ia24-msgs"></div><div id="bb-ia24-chips"></div>' +
-    '<form id="bb-ia24-form"><input id="bb-ia24-input" type="text" placeholder="Écris ta question…" autocomplete="off">' +
+    '<form id="bb-ia24-form"><input id="bb-ia24-input" type="text" maxlength="600" placeholder="Écris ta question… sans mot de passe ni code" autocomplete="off">' +
     '<button id="bb-ia24-send" type="submit">Envoyer</button></form>';
 
   function monter() {
@@ -160,97 +160,3 @@
 
 /* 2026-12-19 : nouvel accueil éditorial rose poudré, seulement sur l’accueil. */
 (function(){if(window.__bbAccueil2026)return;var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;window.__bbAccueil2026=true;var s=document.createElement('script');s.src='accueil-2026.js?v=20261219d';s.defer=true;document.head.appendChild(s);})();
-
-/* Lisibilité premium 2026-12-25 : police en évidence, contraste fort,
-   liens pâles corrigés automatiquement, encadrés carrés coins droits,
-   guide Bella IA mobile compact sans recouvrir panier ni service 24/24.
-   Additif et réversible : retirer ce bloc suffit. */
-(function () {
-  "use strict";
-  if (window.__bbLisibilite20261225) return;
-  window.__bbLisibilite20261225 = true;
-  var css = document.createElement("style");
-  css.id = "bb-lisibilite-20261225";
-  css.textContent = [
-    "body{font-size:17px!important;line-height:1.6}",
-    "h1,h2,h3,h4{font-weight:700!important;letter-spacing:.01em}",
-    "p,li{line-height:1.6}",
-    "*:not(img):not(video){border-radius:0!important}",
-    "a{font-weight:700;text-underline-offset:3px}",
-    "#bb-ia24-btn small{color:#6d5216!important;font-size:11px!important}",
-    "#bbTrajGuide{border-radius:0!important;border-width:2px!important}",
-    "#bbTrajGuide .who{color:#f0d48a!important;font-size:13px!important}",
-    "#bbTrajGuide .msg{font-size:16px!important;font-weight:600!important;line-height:1.5!important}",
-    "#bbTrajGuide .cta{border-radius:0!important;font-size:16px!important;width:100%!important;text-align:center!important}",
-    "#bbTrajGuide .sub{color:#f3d3dc!important;font-size:13.5px!important;font-weight:600!important}",
-    "#bbTrajGuide .close{width:44px!important;height:44px!important;font-size:24px!important;top:0!important;right:0!important}",
-    "@media (max-width:640px){",
-    "#bbTrajGuide{left:10px!important;right:10px!important;bottom:calc(158px + env(safe-area-inset-bottom,0px))!important;max-width:none!important;max-height:36vh!important;overflow-y:auto!important;padding:12px 14px!important}",
-    "#bbTrajGuide .msg{font-size:15px!important}",
-    "body{font-size:16.5px!important}",
-    "}"
-  ].join("\n");
-  (document.head || document.documentElement).appendChild(css);
-
-  function parseRgb(s) {
-    var m = /rgba?\(([^)]+)\)/.exec(s || "");
-    if (!m) return null;
-    var p = m[1].split(",").map(function (x) { return parseFloat(x); });
-    if (p.length > 3 && p[3] === 0) return null;
-    return p.slice(0, 3);
-  }
-  function lum(rgb) {
-    var f = rgb.map(function (v) {
-      v /= 255;
-      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
-  }
-  function fond(el) {
-    var n = el;
-    while (n && n !== document.documentElement) {
-      var bg = parseRgb(getComputedStyle(n).backgroundColor);
-      if (bg) return bg;
-      n = n.parentElement;
-    }
-    return [255, 248, 243];
-  }
-  function contraste(a, b) {
-    var l1 = lum(a), l2 = lum(b);
-    if (l1 < l2) { var t = l1; l1 = l2; l2 = t; }
-    return (l1 + 0.05) / (l2 + 0.05);
-  }
-  function corriger() {
-    var els = document.querySelectorAll("a,p,span,li,h1,h2,h3,h4,small,strong,em,div");
-    var n = 0;
-    els.forEach(function (el) {
-      if (n > 900) return;
-      if (el.closest("#bbTrajGuide,#bbTrajBar,#bb-ia24-panel,#bb-ia24-btn")) return;
-      var texte = "";
-      el.childNodes.forEach(function (c) { if (c.nodeType === 3) texte += c.nodeValue; });
-      if (!texte.trim()) return;
-      var st = getComputedStyle(el);
-      if (st.display === "none" || st.visibility === "hidden") return;
-      var fg = parseRgb(st.color);
-      if (!fg) return;
-      var bg = fond(el);
-      var seuil = el.tagName === "A" ? 4.5 : 3.6;
-      if (contraste(fg, bg) >= seuil) return;
-      var sombre = lum(bg) > 0.35;
-      el.style.setProperty("color", sombre ? "#6d0f38" : "#fdf3e3", "important");
-      if (el.tagName === "A") {
-        el.style.setProperty("font-weight", "800", "important");
-        el.style.setProperty("text-decoration", "underline", "important");
-        el.style.setProperty("text-underline-offset", "3px", "important");
-      }
-      n++;
-    });
-  }
-  function init() {
-    corriger();
-    setTimeout(corriger, 900);
-    setTimeout(corriger, 2400);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
-})();

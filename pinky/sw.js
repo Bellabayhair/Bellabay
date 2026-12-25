@@ -1,7 +1,7 @@
 /* Pinky Security V1 — service worker limité au dossier /pinky/.
    Réseau d’abord pour ne jamais présenter une vieille alerte comme actuelle.
    Le cache sert seulement à ouvrir l’interface hors ligne. */
-const CACHE = 'pinky-security-v1-2026-12-15';
+const CACHE = 'pinky-security-v2-2026-12-25';
 const SHELL = [
   './',
   './index.html',

@@ -38,9 +38,9 @@ a{color:#e8cf9a}@media(max-width:760px){.barre{grid-template-columns:1fr}}
 <div class="grille" id="grille"></div>
 <section class="liste" id="liste-attente"><h2 style="font-family:'Cormorant Garamond',serif;font-size:36px;margin:0">Liste d'attente Bella Bay</h2>
 <p>Recevez l'annonce d'ouverture des articles qui vous intéressent. Aucun achat, aucun engagement. Désinscription en tout temps.</p>
-<form id="formAttente"><label for="nom">Nom</label><input id="nom" required autocomplete="name">
-<label for="courriel">Courriel</label><input id="courriel" type="email" required autocomplete="email">
-<label for="interet">Article ou catégorie qui vous intéresse</label><input id="interet" placeholder="Ex. BB001, onglerie, coloriage…">
+<form id="formAttente"><label for="nom">Nom</label><input id="nom" required autocomplete="name" maxlength="120">
+<label for="courriel">Courriel</label><input id="courriel" type="email" required autocomplete="email" maxlength="254">
+<label for="interet">Article ou catégorie qui vous intéresse</label><input id="interet" maxlength="160" placeholder="Ex. BB001, onglerie, coloriage…">
 <label class="consent"><input type="checkbox" id="consent" required><span>J'accepte de recevoir les courriels d'annonce d'ouverture de Bella Bay (consentement CASL). Je peux me désinscrire en tout temps.</span></label>
 <button type="submit">Je m'inscris à la liste d'attente</button><p id="msg" aria-live="polite"></p></form></section>
 <p>Livraison gratuite mondiale 7–15 jours · express 3–5 jours, dès l'ouverture des articles physiques. Code BELLA −10 % sur les produits physiques seulement (exclu : manuels, numérique, trousses). Paiement PayPal. WhatsApp <a href="https://wa.me/15145822856">514-582-2856</a>.</p>
@@ -56,7 +56,7 @@ grille.innerHTML=f.map(d=>`<article class="carte"><span class="ref">${d.ref}</sp
 document.querySelectorAll('.attente').forEach(b=>b.onclick=()=>{document.getElementById('interet').value=b.dataset.ref;document.getElementById('liste-attente').scrollIntoView({behavior:'smooth'});});}
 ['q','cat','type'].forEach(id=>document.getElementById(id).addEventListener('input',rendre));rendre();
 document.getElementById('formAttente').addEventListener('submit',e=>{e.preventDefault();
-const n=document.getElementById('nom').value,c=document.getElementById('courriel').value,i=document.getElementById('interet').value;
+const propre=v=>String(v||'').replace(/[\r\n]+/g,' ').trim().slice(0,300); const n=propre(document.getElementById('nom').value),c=propre(document.getElementById('courriel').value),i=propre(document.getElementById('interet').value);
 const sujet=encodeURIComponent('Liste d\'attente Bella Bay — '+(i||'Vitrine 500'));
 const corps=encodeURIComponent('Nom : '+n+'\nCourriel : '+c+'\nIntérêt : '+i+'\nJe consens à recevoir les annonces d\'ouverture Bella Bay (CASL).');
 document.getElementById('msg').textContent='Merci ! Votre courriel d\'inscription s\'ouvre — envoyez-le pour confirmer votre place.';

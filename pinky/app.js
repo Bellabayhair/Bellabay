@@ -504,7 +504,8 @@
       if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(':')) { score += 35; reasons.push(t('ipAddress')); }
       if (url.protocol !== 'https:') { score += 20; reasons.push(t('notHttps')); }
       if (host.includes('xn--')) { score += 30; reasons.push(t('punycode')); }
-      if (raw.includes('@')) { score += 30; reasons.push(t('atSign')); }
+      if (url.username || url.password) { score += 35; reasons.push(t('atSign')); }
+      if ((host === 'wa.me' || host === 'api.whatsapp.com') && !/(?:^|\/)15145822856(?:$|[/?#])/.test(url.pathname + url.search)) { score += 35; reasons.push(t('unknownDomain') + ' WhatsApp'); }
       const compactHost = host.replace(/[^a-z0-9]/g,'');
       const lookalike = BRAND_WORDS.some(word => compactHost.includes(word.replace(/[^a-z0-9]/g,''))) && !OFFICIAL_HOSTS.has(host);
       if (lookalike) { score += 40; reasons.push(t('lookalike') + ' ' + host); }
@@ -516,7 +517,11 @@
       [/\b(urgent|immédiat|immediat|dans les \d+ heures|dernier avis|final notice|act now|immediately)\b/i, 18, 'urgency'],
       [/(code de vérification|code de verification|verification code|mot de passe|password|code sms|one[- ]time code)/i, 35, 'codeRequest'],
       [/(carte[- ]cadeau|gift card|cryptomonnaie|crypto|bitcoin|virement interac|wire transfer|western union)/i, 35, 'moneyRequest'],
-      [/(compte.*(fermé|ferme|suspendu|bloqué|bloque)|account.*(closed|suspended|blocked|locked))/i, 25, 'accountThreat']
+      [/(compte.*(fermé|ferme|suspendu|bloqué|bloque)|account.*(closed|suspended|blocked|locked))/i, 25, 'accountThreat'],
+      [/(numéro de carte|numero de carte|card number|cvv|nas|numéro d’assurance sociale|social insurance|pièce d’identité|piece d’identite|driver'?s licence|permis de conduire)/i, 35, 'codeRequest'],
+      [/(anydesk|teamviewer|accès à distance|acces a distance|remote access|partage d’écran|partage d'ecran|screen sharing)/i, 35, 'moneyRequest'],
+      [/(remboursement.*(trop|excédent|excedent)|overpayment|trop[- ]payé|trop[- ]paye|renvoyez.*différence|send back.*difference)/i, 30, 'moneyRequest'],
+      [/\.(?:exe|scr|bat|cmd|ps1|vbs|js|jar|apk|dmg|pkg|msi|zip|rar|7z)(?:[?#\s]|$)/i, 25, 'unknownDomain']
     ];
     for (const [re, points, key] of patterns) {
       if (re.test(lower)) { score += points; reasons.push(t(key)); }
@@ -547,7 +552,7 @@
       at:new Date().toISOString(),
       level:result.level,
       score:result.score,
-      target:result.urls[0] || (lang === 'fr' ? 'Message texte' : 'Text message')
+      target:(()=>{try{const u=new URL(/^https?:\/\//i.test(result.urls[0]||'')?result.urls[0]:'https://'+(result.urls[0]||''));return u.origin+u.pathname;}catch{return lang==='fr'?'Message texte':'Text message';}})()
     });
     state.checks = state.checks.slice(0,50);
     saveState();
