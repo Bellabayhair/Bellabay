@@ -162,7 +162,7 @@
     var lignes = ['Avec plaisir ! Voici ton panier Bella Bay :',
       'Sous-total : ' + formater(t.sousTotal) + ' CAD'];
     if (t.rabais > 0) lignes.push('Rabais BELLA −10 % (produits physiques) : −' + formater(t.rabais) + ' CAD 🎁');
-    lignes.push('Total : ' + formater(t.total) + ' CAD — taxes 0 $, livraison 0 $.');
+    lignes.push('Total : ' + formater(t.total) + ' CAD — taxes et livraison confirmées avant paiement.');
     lignes.push('On finalise ensemble ? Ton total ici est exactement celui de ton panier. 💖');
     return lignes.join('\n');
   }
@@ -310,7 +310,7 @@
     gardeCaisse: gardeCaisse,
     codePromo: codePromo,
     lignes: lignesPanier,
-    regleBella: 'Code BELLA : −10 % sur les produits physiques seulement (manuels PDF exclus). Taxes 0 $, livraison 0 $.'
+    regleBella: 'Code BELLA : −10 % sur les produits physiques seulement (manuels PDF exclus). Taxes et livraison confirmées avant paiement.'
   };
 
   if (typeof document !== 'undefined') {
