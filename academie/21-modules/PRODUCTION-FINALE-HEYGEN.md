@@ -43,7 +43,7 @@ Durée totale : 275 minutes. Clips HeyGen de 1 minute : 1 clip par minute de le�
 | V07 | Soins et coloration, test d'allergie et test de mèche \| Bella Bay Academy | 15 min | 15 | P1 Coiffure | À produire |
 | V08 | Balayage, extensions et lissage, en sécurité \| Bella Bay Academy | 14 min | 14 | P1 Coiffure | À produire |
 | V09 | Soin du visage complet, étape par étape \| Bella Bay Academy | 13 min | 13 | P2 Esthétique | À produire |
-| V10 | Nettoyage de peau en profondeur, en douceur \| Bella Bay Academy | 13 min | 13 | P2 Esthétique | À produire |
+| V10 | Nettoyage de peau en profondeur, \| Bella Bay Academy | 13 min | 13 | P2 Esthétique | À produire |
 | V11 | Épilation, sens du poil et hygiène \| Bella Bay Academy | 12 min | 12 | P2 Esthétique | À produire |
 | V12 | Peau à tendance acnéique et soin du corps \| Bella Bay Academy | 13 min | 13 | P2 Esthétique | À produire |
 | V13 | Appareils esthétiques, théorie et sécurité \| Bella Bay Academy | 13 min | 13 | P2 Esthétique | À produire |

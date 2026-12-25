@@ -206,7 +206,7 @@ Ne pas produire la vidéo suivante tant que la précédente n'est pas validée p
 **Module :** V10 — BBA-EST-102 Nettoyage de peau — Tome 2 Esthétique — Débutant à intermédiaire.
 **Playlist principale :** P2 Académie Bella Bay — Esthétique. **Aussi dans :** P5 Techniques pratiques.
 **Statut :** À produire (douzième vidéo, après validation de V08 par Samira).
-**Titre YouTube :** Nettoyage de peau en profondeur, en douceur | Bella Bay Academy
+**Titre YouTube :** Nettoyage de peau en profondeur, | Bella Bay Academy
 **Titre court pour la miniature :** NETTOYAGE DE PEAU
 **Description pédagogique :** Aujourd'hui, le nettoyage de peau. Samira Chamoun vous montre le nettoyage, la serviette chaude, la désincrustation, l'extraction douce seulement, et l'apaisement. Manuel V10, Tome 2 Esthétique. Lésion : on ne touche pas, on note, on réfère.
 **Objectifs d'apprentissage :** à la fin, vous saurez (1) préparer la peau et poser une serviette chaude sans brûler ; (2) désincruster doucement ; (3) extraire seulement ce qui vient facilement, sans jamais forcer ; (4) apaiser après le soin et remplir une fiche de référence.
@@ -307,7 +307,7 @@ Ne pas produire la vidéo suivante tant que la précédente n'est pas validée p
 **Titre YouTube :** Teint adapté à la carnation et correction douce | Bella Bay Academy
 **Titre court pour la miniature :** TEINT — Carnation
 **Description pédagogique :** Aujourd'hui, les fondements du maquillage. Samira Chamoun vous montre la préparation de la peau, le test sur la mâchoire, le teint en couche fine du centre vers l'extérieur, la correction tapotée après le fond de teint, et la trousse hygiénique. Manuel V17, Tome 3 Cosmétologie.
-**Objectifs d'apprentissage :** à la fin, vous saurez (1) préparer une peau avant maquillage (nettoyage, hydratation, base) ; (2) analyser la carnation en testant sur la mâchoire, à la lumière naturelle ; (3) appliquer un teint en couche fine, du centre vers l'extérieur ; (4) corriger en douceur, en tapotant après le fond de teint, et entretenir une trousse hygiénique.
+**Objectifs d'apprentissage :** à la fin, vous saurez (1) préparer une peau avant maquillage (nettoyage, hydratation, base) ; (2) analyser la carnation en testant sur la mâchoire, à la lumière naturelle ; (3) appliquer un teint en couche fine, du centre vers l'extérieur ; (4) corriger, en tapotant après le fond de teint, et entretenir une trousse hygiénique.
 **Chapitres :** 0:00 Objectif — 0:30 Préparation de la peau — 1:30 Carnation, mâchoire — 3:00 Teint — 5:30 Correction — 7:30 Poudre — 9:00 Blush et lèvres — 10:30 Trousse hygiénique — 11:30 Erreurs à éviter — 12:15 Exercice.
 **Miniature décrite :** visage et épaules de Samira en rose, teint lumineux, mains manucurées avec un pinceau propre, gros plan sur le visage, texte : « TEINT — Carnation ». Ne pas montrer la robe.
 **Mots-clés :** teint maquillage, carnation, correction maquillage, fond de teint, cosmétologie, Bella Bay Academy, Samira Chamoun, cours maquillage.

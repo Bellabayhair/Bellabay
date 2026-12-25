@@ -152,7 +152,7 @@
   function libellePanier() {
     var n = quantite();
     if (!n) return '🛍️ Mon panier · 0 — tes coups de cœur t’attendent !';
-    return '🛍️ Mon panier · ' + n + (n > 1 ? ' articles' : ' article') + ' — on finalise en douceur ?';
+    return '🛍️ Mon panier · ' + n + (n > 1 ? ' articles' : ' article') + ' — on finalise ?';
   }
 
   /* Récapitulatif texte aligné sur le panier (Bella IA, WhatsApp…). */

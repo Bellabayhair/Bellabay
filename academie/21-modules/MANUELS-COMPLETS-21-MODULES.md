@@ -1554,9 +1554,9 @@
 
 ## V17 — Maquillage professionnel : fondements, préparation de la peau, teint et correction — BBA-EST-108, partie 1 — 36 h (proposition) — Leçon vidéo 13 min — Débutant → Intermédiaire
 
-**2. Objectifs d'apprentissage :** À la fin, vous savez préparer une peau avant maquillage, analyser la carnation et la morphologie, appliquer un teint adapté, corriger en douceur, et choisir et entretenir une trousse hygiénique.
+**2. Objectifs d'apprentissage :** À la fin, vous savez préparer une peau avant maquillage, analyser la carnation et la morphologie, appliquer un teint adapté, corriger, et choisir et entretenir une trousse hygiénique.
 
-**1. Présentation :** la cosmétologie, chez Bella Bay, est un cours de maquillage professionnel. Ce module en est le fondement : préparer une peau, analyser la carnation et la morphologie, appliquer un teint adapté, corriger en douceur, et tenir une trousse hygiénique. Heures proposées 36 h, à confirmer lors de la validation par Samira.
+**1. Présentation :** la cosmétologie, chez Bella Bay, est un cours de maquillage professionnel. Ce module en est le fondement : préparer une peau, analyser la carnation et la morphologie, appliquer un teint adapté, corriger, et tenir une trousse hygiénique. Heures proposées 36 h, à confirmer lors de la validation par Samira.
 
 **3. Théorie détaillée :**
 - **Préparation de la peau :** nettoyage doux, hydratation adaptée au type de peau, base en couche fine, temps de pose respecté pour que le soin pénètre. Un teint posé sur une peau mal préparée ne tient pas et marque les traits.

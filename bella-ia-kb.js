@@ -28,7 +28,7 @@ var BB_AI_KB = [
       "longueur"
     ],
     "a": {
-      "fr": "Une mèche de 16 pouces tombe environ aux épaules : c'est le choix idéal pour du volume et une longueur naturelle au quotidien. Elle se fond très facilement avec tes cheveux, surtout en Straight ou en Body Wave. Essaie {{p:bb-ext-weft-body-wave-16}} ou {{p:bb-ext-weft-straight-16}} pour commencer en douceur.",
+      "fr": "Une mèche de 16 pouces tombe environ aux épaules : c'est le choix idéal pour du volume et une longueur naturelle au quotidien. Elle se fond très facilement avec tes cheveux, surtout en Straight ou en Body Wave. Essaie {{p:bb-ext-weft-body-wave-16}} ou {{p:bb-ext-weft-straight-16}} pour commencer.",
       "en": "A 16-inch weft falls around shoulder length: the ideal choice for volume and a natural everyday length. It blends very easily with your own hair, especially in Straight or Body Wave. Try {{p:bb-ext-weft-body-wave-16}} or {{p:bb-ext-weft-straight-16}} to start gently."
     },
     "p": [
@@ -783,7 +783,7 @@ var BB_AI_KB = [
       "cheveux"
     ],
     "a": {
-      "fr": "Notre Shampooing Daily Repair nettoie en douceur tout en réparant et en faisant briller. Il convient à un usage régulier et prépare parfaitement les cheveux au soin. Découvre-le ici : {{p:bb-daily-repair-shampoo}}.",
+      "fr": "Notre Shampooing Daily Repair nettoie tout en réparant et en faisant briller. Il convient à un usage régulier et prépare parfaitement les cheveux au soin. Découvre-le ici : {{p:bb-daily-repair-shampoo}}.",
       "en": "Our Daily Repair Shampoo gently cleanses while repairing and adding shine. It suits regular use and perfectly prepares hair for care. Discover it here: {{p:bb-daily-repair-shampoo}}."
     },
     "p": [
@@ -898,7 +898,7 @@ var BB_AI_KB = [
       "reparer"
     ],
     "a": {
-      "fr": "Pour les cheveux abîmés, mise sur la douceur : lavage délicat, conditioner nourrissant à chaque fois, soin sans rinçage sur les pointes, et une pause sur la chaleur quand c'est possible. Notre trio capillaire est pensé pour réparer en douceur : {{p:bb-coffret-trio}}.",
+      "fr": "Pour les cheveux abîmés, mise sur la douceur : lavage délicat, conditioner nourrissant à chaque fois, soin sans rinçage sur les pointes, et une pause sur la chaleur quand c'est possible. Notre trio capillaire est pensé pour réparer : {{p:bb-coffret-trio}}.",
       "en": "For damaged hair, go gentle: delicate washing, nourishing conditioner every time, leave-in care on the ends, and a break from heat when possible. Our hair trio is designed to repair gently: {{p:bb-coffret-trio}}."
     },
     "p": [
@@ -1372,7 +1372,7 @@ var BB_AI_KB = [
       "plumper"
     ],
     "a": {
-      "fr": "Notre Beurre à lèvres Pure Butter nourrit intensément les lèvres, et notre Repulpant à lèvres donne un effet volume tout en douceur. Pour des lèvres douces et pulpeuses, découvre {{p:bb-lip-butter-pure-butter}} et {{p:bb-lip-plumper}}.",
+      "fr": "Notre Beurre à lèvres Pure Butter nourrit intensément les lèvres, et notre Repulpant à lèvres donne un effet volume. Pour des lèvres douces et pulpeuses, découvre {{p:bb-lip-butter-pure-butter}} et {{p:bb-lip-plumper}}.",
       "en": "Our Pure Butter Lip Butter intensely nourishes lips, and our Lip Plumper gives a gentle volume effect. For soft, plump lips, discover {{p:bb-lip-butter-pure-butter}} and {{p:bb-lip-plumper}}."
     },
     "p": [
@@ -1576,7 +1576,7 @@ var BB_AI_KB = [
       "fixer"
     ],
     "a": {
-      "fr": "Notre Poudre de finition fixe le maquillage et matifie le teint en douceur, sans effet plâtre. Applique une fine couche au pinceau, en insistant sur la zone T. Découvre {{p:bb-finishing-powder}}.",
+      "fr": "Notre Poudre de finition fixe le maquillage et matifie le teint, sans effet plâtre. Applique une fine couche au pinceau, en insistant sur la zone T. Découvre {{p:bb-finishing-powder}}.",
       "en": "Our Finishing Powder sets makeup and gently mattifies the complexion, with no cakey effect. Apply a thin layer with a brush, focusing on the T-zone. Discover {{p:bb-finishing-powder}}."
     },
     "p": [
@@ -1690,7 +1690,7 @@ var BB_AI_KB = [
       "doux"
     ],
     "a": {
-      "fr": "Notre Éponge konjac naturelle nettoie le visage en douceur, matin et soir, avec ou sans nettoyant. Rince-la bien après chaque usage et laisse-la sécher à l'air libre. Découvre {{p:bb-konjac}}.",
+      "fr": "Notre Éponge konjac naturelle nettoie le visage, matin et soir, avec ou sans nettoyant. Rince-la bien après chaque usage et laisse-la sécher à l'air libre. Découvre {{p:bb-konjac}}.",
       "en": "Our natural Konjac Sponge gently cleanses the face, morning and evening, with or without cleanser. Rinse it well after each use and let it air-dry. Discover {{p:bb-konjac}}."
     },
     "p": [
@@ -2072,7 +2072,7 @@ var BB_AI_KB = [
       "duree"
     ],
     "a": {
-      "fr": "Pour retirer tes press-on en douceur, fais-les tremper dans de l'eau tiède savonneuse puis décolle-les délicatement par le bord, sans forcer. Avec une pose soignée, ils tiennent généralement plusieurs jours. Découvre {{p:siyou-ocean}} ou {{p:siyou-winter}}.",
+      "fr": "Pour retirer tes press-on, fais-les tremper dans de l'eau tiède savonneuse puis décolle-les délicatement par le bord, sans forcer. Avec une pose soignée, ils tiennent généralement plusieurs jours. Découvre {{p:siyou-ocean}} ou {{p:siyou-winter}}.",
       "en": "To remove your press-ons gently, soak them in warm soapy water, then peel them off delicately from the edge, without forcing. With a careful application, they usually last several days. Discover {{p:siyou-ocean}} or {{p:siyou-winter}}."
     },
     "p": [
@@ -2236,7 +2236,7 @@ var BB_AI_KB = [
       "firm"
     ],
     "a": {
-      "fr": "Pour une routine anti-âge, nos Sérums anti-âge et raffermissant prennent soin de la peau mature en douceur, matin et soir sur peau propre. La régularité est la clé. Découvre {{p:bb-serum-age}} et {{p:bb-firm-serum}}.",
+      "fr": "Pour une routine anti-âge, nos Sérums anti-âge et raffermissant prennent soin de la peau mature, matin et soir sur peau propre. La régularité est la clé. Découvre {{p:bb-serum-age}} et {{p:bb-firm-serum}}.",
       "en": "For an anti-ageing routine, our Anti-Ageing and Firming Serums care for mature skin gently, morning and evening on clean skin. Consistency is key. Discover {{p:bb-serum-age}} and {{p:bb-firm-serum}}."
     },
     "p": [
@@ -2303,7 +2303,7 @@ var BB_AI_KB = [
       "peau"
     ],
     "a": {
-      "fr": "Notre Nettoyant visage au kale nettoie la peau en douceur, matin et soir, sans l'assécher. Masse délicatement sur peau humide, puis rince à l'eau tiède. Découvre {{p:bb-cleanser}}.",
+      "fr": "Notre Nettoyant visage au kale nettoie la peau, matin et soir, sans l'assécher. Masse délicatement sur peau humide, puis rince à l'eau tiède. Découvre {{p:bb-cleanser}}.",
       "en": "Our Kale Face Cleanser gently cleanses skin, morning and evening, without drying it out. Massage gently on damp skin, then rinse with lukewarm water. Discover {{p:bb-cleanser}}."
     },
     "p": [
@@ -2498,7 +2498,7 @@ var BB_AI_KB = [
       "corps"
     ],
     "a": {
-      "fr": "Notre Gel douche tout-en-un nettoie la peau en douceur au quotidien, avec une belle mousse légère. Parfait pour toute la famille, matin ou soir. Découvre {{p:bb-body-wash}}.",
+      "fr": "Notre Gel douche tout-en-un nettoie la peau au quotidien, avec une belle mousse légère. Parfait pour toute la famille, matin ou soir. Découvre {{p:bb-body-wash}}.",
       "en": "Our All-in-One Shower Gel gently cleanses skin daily, with a lovely light lather. Perfect for the whole family, morning or evening. Discover {{p:bb-body-wash}}."
     },
     "p": [
@@ -2516,7 +2516,7 @@ var BB_AI_KB = [
       "rose"
     ],
     "a": {
-      "fr": "Nos savons naturels existent en plusieurs parfums : Sunflower Goddess, Charcoal, Citron et Rose & Honey. Ils nettoient la peau en douceur, pour le corps et les mains. Découvre {{p:bb-soap-rose-honey}} ou {{p:bb-soap-citron}}.",
+      "fr": "Nos savons naturels existent en plusieurs parfums : Sunflower Goddess, Charcoal, Citron et Rose & Honey. Ils nettoient la peau, pour le corps et les mains. Découvre {{p:bb-soap-rose-honey}} ou {{p:bb-soap-citron}}.",
       "en": "Our natural soaps come in several scents: Sunflower Goddess, Charcoal, Citron and Rose & Honey. They gently cleanse skin, for body and hands. Discover {{p:bb-soap-rose-honey}} or {{p:bb-soap-citron}}."
     },
     "p": [
@@ -4520,7 +4520,7 @@ var BB_AI_KB = [
       "poser"
     ],
     "a": {
-      "fr": "Pour appliquer le Mascara Bella Bay, commence à la racine des cils et remonte en zigzag vers la pointe, puis répète pour une deuxième couche si tu veux plus de volume. Laisse sécher entre les couches et démaquille en douceur le soir. Découvre {{p:bb-mascara}}.",
+      "fr": "Pour appliquer le Mascara Bella Bay, commence à la racine des cils et remonte en zigzag vers la pointe, puis répète pour une deuxième couche si tu veux plus de volume. Laisse sécher entre les couches et démaquille le soir. Découvre {{p:bb-mascara}}.",
       "en": "To apply the Bella Bay Mascara, start at the root of your lashes and sweep upward in a zigzag motion toward the tips, then repeat for a second coat if you want more volume. Let it dry between coats and remove gently in the evening. Discover {{p:bb-mascara}}."
     },
     "p": [
