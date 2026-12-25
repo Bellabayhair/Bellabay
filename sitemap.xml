@@ -282,7 +282,9 @@
   <url><loc>https://bellabay.ca/produit/spring-curling.html</loc></url>
   <url><loc>https://bellabay.ca/produit/styleswitch.html</loc></url>
   <url><loc>https://bellabay.ca/bella-ia.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://bellabay.ca/carrieres.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://bellabay.ca/carrieres.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://bellabay.ca/travailleurs-annonces.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bellabay.ca/petites-annonces-travailleurs.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bellabay.ca/bella-baby.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://bellabay.ca/bb-kids-story.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
   <url><loc>https://bellabay.ca/partenaires.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq></url>
