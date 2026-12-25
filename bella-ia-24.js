@@ -113,7 +113,7 @@
      "Bonjour et bienvenue chez Bella Bay 💛 Je suis Bella IA, là pour toi 24/24. Academy, boutique, services ou ta commande — dis-moi ce que tu cherches."],
     [/merci/i, "Avec grand plaisir 💛 Autre chose pour toi ?"]
   ];
-  var DEFAUT = "Je te réponds tout de suite pour l'Academy, la boutique, les services et les commandes 💛\nPour une réponse personnelle de Bella Bay : <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a> ou <a href=\"mailto:bellabay.coiffure@gmail.com\">bellabay.coiffure@gmail.com</a>";
+  var DEFAUT = "Je te réponds tout de suite pour l'Academy, la boutique, les services et les commandes 💛\nCommunication par courriel ou WhatsApp seulement — aucun appel, texto/SMS, Messenger ni message privé sur les réseaux sociaux. Pour une réponse personnelle de Bella Bay : <a href=\"https://wa.me/15145822856\">WhatsApp 514-582-2856</a> ou <a href=\"mailto:bellabay.coiffure@gmail.com\">bellabay.coiffure@gmail.com</a>";
 
   function repondre(q) {
     for (var i = 0; i < REPONSES.length; i++) {
@@ -176,3 +176,23 @@ cta.setAttribute('aria-label','Cliquer pour participer au concours Bella Bay —
 cta.style.cssText='position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:inline-block;min-height:48px;padding:14px 24px;background:#6d0f38;color:#fffafa;border:2px solid #e8cf98;border-radius:0!important;box-shadow:0 8px 28px rgba(0,0,0,.38);font:700 17px/1.2 Montserrat,Arial,sans-serif;letter-spacing:.02em;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer';
 wrap.appendChild(cta);document.body.insertBefore(wrap,document.body.firstChild);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();
+
+
+/* Communication Bella Bay — courriel ou WhatsApp seulement. 2026-12-25 */
+(function(){
+  if(window.__bbCommunicationEmailWhatsapp)return;
+  window.__bbCommunicationEmailWhatsapp=true;
+  function add(){
+    if(document.getElementById('bb-communication-officielle'))return;
+    var box=document.createElement('section');
+    box.id='bb-communication-officielle';
+    box.setAttribute('aria-label','Communication Bella Bay par courriel ou WhatsApp seulement');
+    box.style.cssText='background:#080607;color:#fffafa;border-top:2px solid #c9a45c;padding:22px 18px;text-align:center;font:600 16px/1.55 Montserrat,Arial,sans-serif;border-radius:0!important';
+    box.innerHTML='<strong style="color:#e8cf98">Communication par courriel ou WhatsApp seulement</strong><br>'+
+      '<a href="mailto:bellabay.coiffure@gmail.com" style="color:#fffafa;text-decoration:underline">bellabay.coiffure@gmail.com</a> · '+
+      '<a href="https://wa.me/15145822856" target="_blank" rel="noopener noreferrer" style="color:#fffafa;text-decoration:underline">WhatsApp 514-582-2856</a><br>'+
+      '<span style="font-weight:500">Aucun appel téléphonique, texto/SMS, Messenger ni message privé sur les réseaux sociaux.</span>';
+    document.body.appendChild(box);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();
