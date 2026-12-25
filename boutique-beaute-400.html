@@ -160,7 +160,7 @@ document.getElementById('recherche').addEventListener('input',afficher);
 document.getElementById('tri').addEventListener('change',afficher);
 document.getElementById('chips').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;catActive=e.target.dataset.cat;document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('actif',b===e.target));afficher();});
 let panier=[]; try{panier=JSON.parse(localStorage.getItem('bbBeaute400Cart')||'[]')}catch(e){panier=[]}
-const parSku=s=>PRODUITS.find(p=>p.s===s);
+const parSku=s=>PRODUITS.find(p=>p.s===s);panier=panier.filter(l=>parSku(l.s)).map(l=>({s:l.s,q:1}));
 function sauver(){try{localStorage.setItem('bbBeaute400Cart',JSON.stringify(panier))}catch(e){}}
 function total(){return panier.reduce((t,l)=>t+parSku(l.s).p*l.q,0)}
 function majPanier(){
@@ -169,11 +169,11 @@ function majPanier(){
   document.getElementById('somme').textContent=fmt(total());
   document.getElementById('total').textContent=fmt(total())+' CAD';
   document.getElementById('lignes').innerHTML=panier.length?panier.map(l=>{const p=parSku(l.s);return `<div class="ligne"><div><strong>${p.t}</strong><br>${p.s} · ${fmt(p.p)} CAD<br><button type="button" data-moins="${l.s}">−</button> ${l.q} <button type="button" data-plus="${l.s}">+</button> <button type="button" data-retirer="${l.s}">Retirer</button></div><strong>${fmt(p.p*l.q)}</strong></div>`}).join(''):'<p>Ton panier est vide. Choisis un produit dans la grille.</p>';
-  document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{panier.find(l=>l.s===b.dataset.plus).q++;sauver();majPanier();rendrePayPal();});
+  document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{panier.find(l=>l.s===b.dataset.plus).q=1;sauver();majPanier();rendrePayPal();});
   document.querySelectorAll('[data-moins]').forEach(b=>b.onclick=()=>{const l=panier.find(x=>x.s===b.dataset.moins);l.q--;if(l.q<1)panier=panier.filter(x=>x!==l);sauver();majPanier();rendrePayPal();});
   document.querySelectorAll('[data-retirer]').forEach(b=>b.onclick=()=>{panier=panier.filter(x=>x.s!==b.dataset.retirer);sauver();majPanier();rendrePayPal();});
 }
-function ajouter(sku){const l=panier.find(x=>x.s===sku);if(l)l.q++;else panier.push({s:sku,q:1});sauver();majPanier();document.getElementById('tiroir').classList.add('ouvert');rendrePayPal();}
+function ajouter(sku){const l=panier.find(x=>x.s===sku);if(l)l.q=1;else panier.push({s:sku,q:1});sauver();majPanier();document.getElementById('tiroir').classList.add('ouvert');rendrePayPal();}
 document.getElementById('btn-panier').onclick=()=>{document.getElementById('tiroir').classList.add('ouvert');rendrePayPal();};
 document.getElementById('fermer').onclick=()=>document.getElementById('tiroir').classList.remove('ouvert');
 document.getElementById('tiroir').addEventListener('click',e=>{if(e.target.id==='tiroir')e.target.classList.remove('ouvert')});
@@ -185,17 +185,17 @@ function rendrePayPal(){
     createOrder:(data,actions)=>actions.order.create({purchase_units:[{description:'Bella Bay — produits beauté numériques PDF',
       amount:{currency_code:'CAD',value:total().toFixed(2),breakdown:{item_total:{currency_code:'CAD',value:total().toFixed(2)},tax_total:{currency_code:'CAD',value:'0.00'},shipping:{currency_code:'CAD',value:'0.00'}}},
       items:panier.map(l=>{const p=parSku(l.s);return{name:p.t.slice(0,127),sku:p.s,quantity:String(l.q),unit_amount:{currency_code:'CAD',value:p.p.toFixed(2)},category:'DIGITAL_GOODS'}})}]}),
-    onApprove:(data,actions)=>actions.order.capture().then(details=>{
+    onApprove:(data,actions)=>actions.order.capture().then(details=>{if(details.status!=='COMPLETED'){document.getElementById('message').innerHTML='<p><strong>Paiement en vérification.</strong> Écris à bellabay.coiffure@gmail.com avant de réessayer.</p>';return;}
       const skus=panier.map(l=>l.s+' x'+l.q).join(', ');
       panier=[];sauver();majPanier();zone.innerHTML='';
       document.getElementById('message').innerHTML=`<div class="succes">Merci ! Paiement confirmé. Commande PayPal : ${details.id}<br>Produits : ${skus}<br>Bella Bay t'envoie tes PDF par courriel après confirmation. Une question : <a href="mailto:bellabay.coiffure@gmail.com?subject=Commande%20${details.id}">bellabay.coiffure@gmail.com</a> ou WhatsApp 514-582-2856.</div>`;
     }),
-    onError:()=>{document.getElementById('message').innerHTML='<p><strong>Le paiement n\'a pas abouti.</strong> Réessaie ou écris à bellabay.coiffure@gmail.com.</p>';}
+    onCancel:()=>{document.getElementById('message').innerHTML='<p>Paiement annulé. Aucun montant confirmé.</p>';},onError:()=>{document.getElementById('message').innerHTML='<p><strong>Le paiement n\'a pas abouti.</strong> Réessaie ou écris à bellabay.coiffure@gmail.com.</p>';}
   }).render('#paypal'); paypalRendu=true;
 }
 afficher();majPanier();
 </script>
-<script src="https://www.paypal.com/sdk/js?client-id=BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q&currency=CAD&intent=capture&enable-funding=card" onload="rendrePayPal()"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAA04xc5CjNOEUwin0GjvZ-j1WLYTATg0iL1LLlIMVv1CxGwSo1-IuOzw-Taz-UwZww7LBXSLy8A4nGB9Q&currency=CAD&intent=capture&enable-funding=card&disable-funding=paylater,credit,venmo" onload="rendrePayPal()" onerror="document.getElementById('message').textContent='Paiement temporairement indisponible. Écris à bellabay.coiffure@gmail.com.'"></script>
 <script src="/bella-ia-24.js" defer></script>
 </body>
 </html>
