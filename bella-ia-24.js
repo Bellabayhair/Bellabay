@@ -165,20 +165,20 @@
 (function(){if(window.__bbConcoursEnfants)return;window.__bbConcoursEnfants=true;
 var fin=Date.UTC(2027,0,2,2,0,0); /* 2027-01-01 21:00 EST */
 function visuelCategorie(){var p=(location.pathname||'').toLowerCase();
-if(/enfant|bebe|bb-kids|famille/.test(p))return['/img/concours-enfants-prix-premium.svg','Enfants et famille Bella Bay premium'];
-if(/academie|academy|formation/.test(p))return['/img/academy-photo-professionnelle-HQ-2026-12-19.webp','Bella Bay Academy premium'];
-if(/animaux|animal/.test(p))return['/img/mascotte-coquillage-bb-finale.webp','Animaux Bella Bay premium'];
-if(/cils/.test(p))return['/img/beauty-essentials-box.jpg','Cils Bella Bay premium'];
-if(/coffret/.test(p))return['/img/coffret-01.jpg','Coffrets Bella Bay premium'];
-if(/vetement|mode/.test(p))return['/img/vetements-banniere-ia.jpg','Vêtements Bella Bay premium'];
-if(/everyday/.test(p))return['/img/beauty-essentials-box.jpg','BB Everyday premium'];
-if(/service|carriere|emploi/.test(p))return['/img/academy-interieur-realiste-HQ-2026-12-19.webp','Services Bella Bay premium'];
-if(/beauty|esthetique|spa|maquillage|ongle/.test(p))return['/img/spa-at-home-box.jpg','Esthétique Bella Bay premium'];
-if(/hair|coiffure|extension/.test(p))return['/img/ext-look-body-wave.jpg','Coiffure Bella Bay premium'];
-if(/bijoux|bijouterie/.test(p))return['/img/pink-luxury-box.jpg','Bijouterie Bella Bay premium'];
+if(/enfant|bebe|bb-kids|famille/.test(p))return['/img/cat-enfants-premium-2026-12-25.svg','Enfants et famille Bella Bay premium'];
+if(/academie|academy|formation/.test(p))return['/img/cat-academy-premium-2026-12-25.svg','Bella Bay Academy premium'];
+if(/animaux|animal/.test(p))return['/img/cat-animaux-premium-2026-12-25.svg','Animaux Bella Bay premium'];
+if(/cils/.test(p))return['/img/cat-cils-premium-2026-12-25.svg','Cils Bella Bay premium'];
+if(/coffret/.test(p))return['/img/cat-coffrets-premium-2026-12-25.svg','Coffrets Bella Bay premium'];
+if(/vetement|mode/.test(p))return['/img/cat-vetements-premium-2026-12-25.svg','Vêtements Bella Bay premium'];
+if(/everyday/.test(p))return['/img/cat-bb-everyday-premium-2026-12-25.svg','BB Everyday premium'];
+if(/service|carriere|emploi/.test(p))return['/img/cat-services-premium-2026-12-25.svg','Services Bella Bay premium'];
+if(/beauty|esthetique|spa|maquillage|ongle/.test(p))return['/img/cat-esthetique-premium-2026-12-25.svg','Esthétique Bella Bay premium'];
+if(/hair|coiffure|extension/.test(p))return['/img/cat-coiffure-premium-2026-12-25.svg','Coiffure Bella Bay premium'];
+if(/bijoux|bijouterie/.test(p))return['/img/cat-bijouterie-premium-2026-12-25.svg','Bijouterie Bella Bay premium'];
 if(/pinky|securite/.test(p))return['/img/pinky-protection-securite.png','Pinky Sécurité premium'];
-if(/panier|boutique/.test(p))return['/img/pink-luxury-box.jpg','Boutique Bella Bay premium'];
-return['/img/centre-hero-wow.webp','Centre commercial Bella Bay premium'];}
+if(/panier|boutique/.test(p))return['/img/cat-centre-premium-2026-12-25.svg','Boutique Bella Bay premium'];
+return['/img/cat-centre-premium-2026-12-25.svg','Centre commercial Bella Bay premium'];}
 function embellirConcours(){var choix=visuelCategorie();
 document.querySelectorAll('article,section,div,p,li').forEach(function(el){
 if(el.closest('#bb-concours-enfants')||el.dataset.bbConcoursImg)return;
@@ -244,24 +244,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
   if(window.__bbGrillesCategories3d)return;window.__bbGrillesCategories3d=true;
   var IMAGES=[
-    [/cheveux|coiffure|extension|perruque|balayage|coloration/,'/img/ext-look-body-wave.jpg','Coiffure Bella Bay'],
-    [/maquillage|rouge a levres|fond de teint|mascara/,'/img/panier-maquillage-250.jpg','Maquillage Bella Bay'],
-    [/ongle|onglerie|manucure/,'/img/pink-luxury-box.jpg','Onglerie Bella Bay'],
-    [/cils|sourcils/,'/img/beauty-essentials-box.jpg','Cils Bella Bay'],
-    [/esthetique|beaute|spa|soin|visage|peau/,'/img/spa-at-home-box.jpg','Esthétique Bella Bay'],
-    [/bijoux|bijouterie|or |diamant/,'/img/pink-luxury-box.jpg','Bijouterie Bella Bay'],
-    [/parfum|parfumerie/,'/img/pink-luxury-box.jpg','Parfumerie Bella Bay'],
-    [/coffret|coffrets/,'/img/coffret-01.jpg','Coffrets Bella Bay'],
-    [/enfant|bebe|bb kids|famille|jouet|coloriage/,'/img/concours-enfants-prix-premium.svg','Enfants Bella Bay'],
-    [/animaux|animal|chien|chat/,'/img/mascotte-coquillage-bb-finale.webp','Animaux Bella Bay'],
-    [/noel|fete|sapin/,'/img/centre-hero-wow.webp','Fêtes Bella Bay'],
-    [/academy|academie|formation|manuel|trousse|enseign/,'/img/academy-photo-professionnelle-HQ-2026-12-19.webp','Bella Bay Academy'],
-    [/centre|magasin|boutique|mall/,'/img/centre-hero-wow.webp','Centre commercial Bella Bay'],
-    [/everyday|essentiel|quotidien/,'/img/beauty-essentials-box.jpg','BB Everyday'],
-    [/vetement|mode|robe|chandail|hoodie/,'/img/vetements-banniere-ia.jpg','Vêtements Bella Bay'],
+    [/cheveux|coiffure|extension|perruque|balayage|coloration/,'/img/cat-coiffure-premium-2026-12-25.svg','Coiffure Bella Bay'],
+    [/maquillage|rouge a levres|fond de teint|mascara/,'/img/cat-maquillage-premium-2026-12-25.svg','Maquillage Bella Bay'],
+    [/ongle|onglerie|manucure/,'/img/cat-onglerie-premium-2026-12-25.svg','Onglerie Bella Bay'],
+    [/cils|sourcils/,'/img/cat-cils-premium-2026-12-25.svg','Cils Bella Bay'],
+    [/esthetique|beaute|spa|soin|visage|peau/,'/img/cat-esthetique-premium-2026-12-25.svg','Esthétique Bella Bay'],
+    [/bijoux|bijouterie|or |diamant/,'/img/cat-bijouterie-premium-2026-12-25.svg','Bijouterie Bella Bay'],
+    [/parfum|parfumerie/,'/img/cat-parfumerie-premium-2026-12-25.svg','Parfumerie Bella Bay'],
+    [/coffret|coffrets/,'/img/cat-coffrets-premium-2026-12-25.svg','Coffrets Bella Bay'],
+    [/enfant|bebe|bb kids|famille|jouet|coloriage/,'/img/cat-enfants-premium-2026-12-25.svg','Enfants Bella Bay'],
+    [/animaux|animal|chien|chat/,'/img/cat-animaux-premium-2026-12-25.svg','Animaux Bella Bay'],
+    [/noel|fete|sapin/,'/img/cat-fetes-premium-2026-12-25.svg','Fêtes Bella Bay'],
+    [/academy|academie|formation|manuel|trousse|enseign/,'/img/cat-academy-premium-2026-12-25.svg','Bella Bay Academy'],
+    [/centre|magasin|boutique|mall/,'/img/cat-centre-premium-2026-12-25.svg','Centre commercial Bella Bay'],
+    [/everyday|essentiel|quotidien/,'/img/cat-bb-everyday-premium-2026-12-25.svg','BB Everyday'],
+    [/vetement|mode|robe|chandail|hoodie/,'/img/cat-vetements-premium-2026-12-25.svg','Vêtements Bella Bay'],
     [/pinky|securite/,'/img/pinky-protection-securite.png','Pinky Sécurité'],
-    [/carriere|emploi|service|professionnel/,'/img/academy-interieur-realiste-HQ-2026-12-19.webp','Services Bella Bay'],
-    [/femme|homme|maison|interieur|exterieur|jardin|sport|yoga|decoration|voyage|auto/,'/img/accueil-editorial-rose-poudre-2026-12-19.webp','Bella Bay']
+    [/carriere|emploi|service|professionnel/,'/img/cat-services-premium-2026-12-25.svg','Services Bella Bay'],
+    [/nettoyage|menage/,'/img/cat-nettoyage-premium-2026-12-25.svg','Nettoyage Bella Bay'],
+    [/travailleur|petites annonces|annonces/,'/img/cat-travailleurs-premium-2026-12-25.svg','Travailleurs Bella Bay'],
+    [/bella ia|technologie|intelligence artificielle/,'/img/cat-bella-ia-premium-2026-12-25.svg','Bella IA'],
+    [/homme|barbe|grooming/,'/img/cat-hommes-premium-2026-12-25.svg','Hommes Bella Bay'],
+    [/maison|interieur|exterieur|jardin|decoration/,'/img/cat-maison-premium-2026-12-25.svg','Maison Bella Bay'],
+    [/sport|yoga|fitness/,'/img/cat-sport-premium-2026-12-25.svg','Sport Bella Bay'],
+    [/voyage|valise|hotel/,'/img/cat-voyage-premium-2026-12-25.svg','Voyage Bella Bay'],
+    [/femme|accessoires/,'/img/cat-femmes-premium-2026-12-25.svg','Femmes Bella Bay']
   ];
   function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function imagePour(texte){var t=norm(texte);for(var i=0;i<IMAGES.length;i++){if(IMAGES[i][0].test(t))return IMAGES[i];}return null;}
