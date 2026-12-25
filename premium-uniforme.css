@@ -419,3 +419,23 @@ body:has(#bb-ia24-panel.ouvert) #bbTrajGuide{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.bb-acf *{transition:none!important;animation:none!important}}
 
+
+/* ============================================================
+   Bella Bay — Héros pleine largeur + Academy fusionnée élargie
+   2026-12-25 · additif, en dernier · coins carrés
+   Corrige le héros en colonne étroite (header max-width:620px
+   d'academie.html / academie-accueil.html, et tout héros de
+   même structure sur l'accueil) sans repulser index.html.
+   Ne touche ni prix, ni panier, ni PayPal/Payhip, ni ancres.
+   ============================================================ */
+header:has(>img.hero){max-width:none!important;width:100%!important;margin:0!important;
+  min-height:clamp(540px,80vh,780px);background:#080607;overflow:hidden;border-radius:0!important}
+header:has(>img.hero)>img.hero{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 38%;border-radius:0!important}
+header:has(>img.hero) .overlay{border-radius:0!important}
+/* Academy fusionnée en bas de l'accueil : pleine largeur premium,
+   option Academy avant tout conservée, texte hors image. */
+.bb-acf-in{max-width:1180px!important}
+.bb-acf-hero{border-radius:0!important}
+.bb-acf-hero img{width:100%!important;height:clamp(300px,46vh,480px)!important;
+  max-height:none!important;object-fit:cover;object-position:center 38%;border-radius:0!important}
