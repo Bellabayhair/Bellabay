@@ -112,7 +112,7 @@ footer{text-align:center;padding:26px 16px 110px;color:#f3d3dc}
 <section class="conditions">
 <h2>Comment ça marche</h2>
 <p><strong>Produit numérique officiel Bella Bay</strong> (PDF, 10 pages chacun) — aucun envoi physique, aucun abonnement. Après confirmation du paiement PayPal, Bella Bay t'envoie tes PDF par courriel à l'adresse de ta commande.</p>
-<p><strong>Paiement :</strong> PayPal · Visa · Mastercard via PayPal, en dollars canadiens, taxes applicables incluses dans le prix affiché. Le code BELLA −10 % vise les produits physiques admissibles seulement; il ne s'applique pas à ces PDF.</p>
+<p><strong>Paiement :</strong> PayPal · Visa · Mastercard via PayPal, en dollars canadiens, Aucune TPS/TVQ ajoutée par Bella Bay au paiement à ce jour (petit fournisseur); le total affiché à la caisse est le total à payer à Bella Bay. Le code BELLA −10 % vise les produits physiques admissibles seulement; il ne s'applique pas à ces PDF.</p>
 <p><strong>Communication par courriel ou WhatsApp seulement :</strong> <a href="mailto:bellabay.coiffure@gmail.com">bellabay.coiffure@gmail.com</a> · <a href="https://wa.me/15145822856">WhatsApp 514-582-2856</a> (conseil et suivi; commandes sur bellabay.ca). Paiement sécurisé avec Pinky Sécurité · traité par PayPal.</p>
 </section>
 </main>
@@ -124,7 +124,7 @@ footer{text-align:center;padding:26px 16px 110px;color:#f3d3dc}
 <h2 style="font-family:Georgia,serif">Ton panier Bella Bay</h2>
 <div id="lignes"></div>
 <p class="total">Total : <span id="total">0,00 $ CAD</span></p>
-<p>PDF livrés par courriel après confirmation du paiement. Taxes applicables incluses.</p>
+<p>PDF livrés par courriel après confirmation du paiement. Aucune TPS/TVQ ajoutée par Bella Bay au paiement à ce jour (petit fournisseur); total affiché = total à payer.</p>
 <div id="paypal"></div>
 <div id="message"></div>
 </div>
@@ -152,7 +152,7 @@ function afficher(){
   let liste=PRODUITS.filter(p=>(catActive==='Tous'||p.c===catActive)&&(!q||(p.t+' '+p.c+' '+p.f+' '+p.s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
   if(tri==='prix-asc')liste.sort((a,b)=>a.p-b.p); if(tri==='prix-desc')liste.sort((a,b)=>b.p-a.p);
   if(tri==='titre')liste.sort((a,b)=>a.t.localeCompare(b.t,'fr'));
-  compteur.textContent=liste.length+' produit(s) affiché(s) sur 400';
+  compteur.textContent=liste.length+' produit(s) affiché(s) sur '+PRODUITS.length;
   grille.innerHTML=liste.slice(0,400).map(p=>`<article class="carte">${couverture(p)}<div class="corps"><span class="badge">${p.c}</span><h2>${p.t}</h2><p>${p.d}</p><p>${p.s} · PDF ${p.pg} pages · livraison courriel</p><p class="prix">${fmt(p.p)} CAD</p><button class="ajouter" data-sku="${p.s}" type="button">Ajouter au panier</button></div></article>`).join('');
   grille.querySelectorAll('.ajouter').forEach(b=>b.addEventListener('click',()=>ajouter(b.dataset.sku)));
 }
@@ -168,7 +168,7 @@ function majPanier(){
   document.getElementById('nb').textContent=nb;
   document.getElementById('somme').textContent=fmt(total());
   document.getElementById('total').textContent=fmt(total())+' CAD';
-  document.getElementById('lignes').innerHTML=panier.length?panier.map(l=>{const p=parSku(l.s);return `<div class="ligne"><div><strong>${p.t}</strong><br>${p.s} · ${fmt(p.p)} CAD<br><button data-moins="${l.s}">−</button> ${l.q} <button data-plus="${l.s}">+</button> <button data-retirer="${l.s}">Retirer</button></div><strong>${fmt(p.p*l.q)}</strong></div>`}).join(''):'<p>Ton panier est vide. Choisis un produit dans la grille.</p>';
+  document.getElementById('lignes').innerHTML=panier.length?panier.map(l=>{const p=parSku(l.s);return `<div class="ligne"><div><strong>${p.t}</strong><br>${p.s} · ${fmt(p.p)} CAD<br><button type="button" data-moins="${l.s}">−</button> ${l.q} <button type="button" data-plus="${l.s}">+</button> <button type="button" data-retirer="${l.s}">Retirer</button></div><strong>${fmt(p.p*l.q)}</strong></div>`}).join(''):'<p>Ton panier est vide. Choisis un produit dans la grille.</p>';
   document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{panier.find(l=>l.s===b.dataset.plus).q++;sauver();majPanier();rendrePayPal();});
   document.querySelectorAll('[data-moins]').forEach(b=>b.onclick=()=>{const l=panier.find(x=>x.s===b.dataset.moins);l.q--;if(l.q<1)panier=panier.filter(x=>x!==l);sauver();majPanier();rendrePayPal();});
   document.querySelectorAll('[data-retirer]').forEach(b=>b.onclick=()=>{panier=panier.filter(x=>x.s!==b.dataset.retirer);sauver();majPanier();rendrePayPal();});
@@ -183,7 +183,7 @@ function rendrePayPal(){
   if(!panier.length||typeof paypal==='undefined')return;
   paypal.Buttons({style:{shape:'rect',layout:'vertical'},
     createOrder:(data,actions)=>actions.order.create({purchase_units:[{description:'Bella Bay — produits beauté numériques PDF',
-      amount:{currency_code:'CAD',value:total().toFixed(2),breakdown:{item_total:{currency_code:'CAD',value:total().toFixed(2)}}},
+      amount:{currency_code:'CAD',value:total().toFixed(2),breakdown:{item_total:{currency_code:'CAD',value:total().toFixed(2)},tax_total:{currency_code:'CAD',value:'0.00'},shipping:{currency_code:'CAD',value:'0.00'}}},
       items:panier.map(l=>{const p=parSku(l.s);return{name:p.t.slice(0,127),sku:p.s,quantity:String(l.q),unit_amount:{currency_code:'CAD',value:p.p.toFixed(2)},category:'DIGITAL_GOODS'}})}]}),
     onApprove:(data,actions)=>actions.order.capture().then(details=>{
       const skus=panier.map(l=>l.s+' x'+l.q).join(', ');
