@@ -331,3 +331,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',appliquer);else appliquer();
   new MutationObserver(planifier).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* Coquillage 3D flottant + actions intelligentes. 2026-12-25 */
+(function(){if(window.__bbCoquillageLoader)return;window.__bbCoquillageLoader=true;var s=document.createElement('script');s.src='/bella-coquillage-3d.js?v=20261225a';s.defer=true;document.head.appendChild(s);})();
