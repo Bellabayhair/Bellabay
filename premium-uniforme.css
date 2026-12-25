@@ -169,3 +169,12 @@ a{color:#7a103f;font-weight:700;text-underline-offset:3px}
 a:hover,a:focus-visible{color:#4a0e2e}
 *:not(img):not(video){border-radius:0!important}
 .bbp-bandeau,.bbp-carte{border-radius:0!important}
+
+/* Grilles catégories — images directes 3D premium, coins carrés. 2026-12-25 */
+.bb-cat3d{position:relative;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;border-radius:0!important;overflow:hidden}
+.bb-cat3d:hover,.bb-cat3d:focus-within{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px);box-shadow:0 22px 44px rgba(8,6,7,.28),0 0 0 1px #c9a45c}
+.bb-cat-img{display:block;width:100%;height:190px;object-fit:cover;object-position:center;border-radius:0!important;margin:0 0 14px;box-shadow:0 14px 30px rgba(8,6,7,.30);transform:translateZ(24px)}
+.bb-img3d{border-radius:0!important;box-shadow:0 16px 34px rgba(8,6,7,.28),0 0 0 1px rgba(201,164,92,.65);transform:translateZ(18px);transition:transform .35s ease,box-shadow .35s ease}
+.bb-cat3d:hover .bb-img3d,.bb-cat3d:hover .bb-cat-img{transform:translateZ(34px) scale(1.03)}
+.bb-cat-chip-img{display:inline-block;width:34px;height:34px;object-fit:cover;border-radius:0!important;vertical-align:middle;margin-right:8px;box-shadow:0 6px 14px rgba(8,6,7,.30)}
+@media (prefers-reduced-motion:reduce){.bb-cat3d,.bb-img3d{transition:none}.bb-cat3d:hover{transform:none}}

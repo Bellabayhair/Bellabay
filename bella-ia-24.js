@@ -197,54 +197,94 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
 })();
 
-/* Retrait demande par Samira : expression retiree de tout le texte affiche,
-   y compris les tres grosses pages et le contenu ajoute dynamiquement. */
-(function () {
-  'use strict';
-  if (window.__bbRetraitExpression) return;
-  window.__bbRetraitExpression = true;
-  var mot = 'en' + ' ' + 'dou' + 'ceur';
-  var reTout = new RegExp('\\s+tout\\s+' + mot.replace(' ', '\\s+'), 'gi');
-  var re = new RegExp('\\s+' + mot.replace(' ', '\\s+'), 'gi');
-  var reDebut = new RegExp(mot.replace(' ', '\\s+') + '\\s+', 'gi');
-  function nettoyerTexte(v) {
-    if (!v || v.toLowerCase().indexOf('dou' + 'ceur') < 0) return v;
-    return v.replace(reTout, '').replace(re, '').replace(reDebut, '');
+/* Grilles catégories — images directes 3D premium, coins carrés. 2026-12-25 */
+(function(){
+  if(window.__bbGrillesCategories3d)return;window.__bbGrillesCategories3d=true;
+  var IMAGES=[
+    [/cheveux|coiffure|extension|perruque|balayage|coloration/,'/img/ext-look-body-wave.jpg','Coiffure Bella Bay'],
+    [/maquillage|rouge a levres|fond de teint|mascara/,'/img/panier-maquillage-250.jpg','Maquillage Bella Bay'],
+    [/ongle|onglerie|manucure/,'/img/pink-luxury-box.jpg','Onglerie Bella Bay'],
+    [/cils|sourcils/,'/img/beauty-essentials-box.jpg','Cils Bella Bay'],
+    [/esthetique|beaute|spa|soin|visage|peau/,'/img/spa-at-home-box.jpg','Esthétique Bella Bay'],
+    [/bijoux|bijouterie|or |diamant/,'/img/pink-luxury-box.jpg','Bijouterie Bella Bay'],
+    [/parfum|parfumerie/,'/img/pink-luxury-box.jpg','Parfumerie Bella Bay'],
+    [/coffret|coffrets/,'/img/coffret-01.jpg','Coffrets Bella Bay'],
+    [/enfant|bebe|bb kids|famille|jouet|coloriage/,'/img/concours-enfants-prix-premium.svg','Enfants Bella Bay'],
+    [/animaux|animal|chien|chat/,'/img/mascotte-coquillage-bb-finale.webp','Animaux Bella Bay'],
+    [/noel|fete|sapin/,'/img/centre-hero-wow.webp','Fêtes Bella Bay'],
+    [/academy|academie|formation|manuel|trousse|enseign/,'/img/academy-photo-professionnelle-HQ-2026-12-19.webp','Bella Bay Academy'],
+    [/centre|magasin|boutique|mall/,'/img/centre-hero-wow.webp','Centre commercial Bella Bay'],
+    [/everyday|essentiel|quotidien/,'/img/beauty-essentials-box.jpg','BB Everyday'],
+    [/vetement|mode|robe|chandail|hoodie/,'/img/vetements-banniere-ia.jpg','Vêtements Bella Bay'],
+    [/pinky|securite/,'/img/pinky-protection-securite.png','Pinky Sécurité'],
+    [/carriere|emploi|service|professionnel/,'/img/academy-interieur-realiste-HQ-2026-12-19.webp','Services Bella Bay'],
+    [/femme|homme|maison|interieur|exterieur|jardin|sport|yoga|decoration|voyage|auto/,'/img/accueil-editorial-rose-poudre-2026-12-19.webp','Bella Bay']
+  ];
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function imagePour(texte){var t=norm(texte);for(var i=0;i<IMAGES.length;i++){if(IMAGES[i][0].test(t))return IMAGES[i];}return null;}
+  function css(){
+    if(document.getElementById('bb-grilles-3d-css'))return;
+    var s=document.createElement('style');s.id='bb-grilles-3d-css';
+    s.textContent='.bb-cat3d{position:relative;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;border-radius:0!important;overflow:hidden}'
+    +'.bb-cat3d:hover,.bb-cat3d:focus-within{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px);box-shadow:0 22px 44px rgba(8,6,7,.28),0 0 0 1px #c9a45c}'
+    +'.bb-cat-img{display:block;width:100%;height:190px;object-fit:cover;object-position:center;border-radius:0!important;margin:0 0 14px;box-shadow:0 14px 30px rgba(8,6,7,.30);transform:translateZ(24px)}'
+    +'.bb-img3d{border-radius:0!important;box-shadow:0 16px 34px rgba(8,6,7,.28),0 0 0 1px rgba(201,164,92,.65);transform:translateZ(18px);transition:transform .35s ease,box-shadow .35s ease}'
+    +'.bb-cat3d:hover .bb-img3d,.bb-cat3d:hover .bb-cat-img{transform:translateZ(34px) scale(1.03)}'
+    +'.bb-cat-chip-img{display:inline-block;width:34px;height:34px;object-fit:cover;border-radius:0!important;vertical-align:middle;margin-right:8px;box-shadow:0 6px 14px rgba(8,6,7,.30)}'
+    +'@media (prefers-reduced-motion:reduce){.bb-cat3d,.bb-img3d{transition:none}.bb-cat3d:hover{transform:none}}';
+    document.head.appendChild(s);
   }
-  function nettoyerNoeud(noeud) {
-    if (!noeud) return;
-    if (noeud.nodeType === 3) {
-      var nv = nettoyerTexte(noeud.nodeValue);
-      if (nv !== noeud.nodeValue) noeud.nodeValue = nv;
-      return;
-    }
-    if (noeud.nodeType !== 1) return;
-    ['title','alt','aria-label','placeholder','content'].forEach(function (a) {
-      if (noeud.hasAttribute && noeud.hasAttribute(a)) {
-        var v = noeud.getAttribute(a), nv = nettoyerTexte(v);
-        if (nv !== v) noeud.setAttribute(a, nv);
+  function exclure(el){
+    return !el||el.closest('#bb-ia24-panel,#bb-ia24-btn,#bb-concours-enfants,#bb-communication-officielle,nav,header,footer');
+  }
+  function appliquer(){
+    css();
+    /* Images déjà dans les grilles/cartes : effet 3D premium, coins carrés. */
+    document.querySelectorAll('main img,section img,article img,.bbp img').forEach(function(img){
+      if(exclure(img)||img.classList.contains('bb-cat-img'))return;
+      var r=img.getBoundingClientRect();
+      if(r.width>80&&r.width<window.innerWidth*0.92){
+        img.classList.add('bb-img3d');
+        var carte=img.closest('article,li,a,div');
+        if(carte&&carte.getBoundingClientRect().width>120)carte.classList.add('bb-cat3d');
       }
     });
-    for (var i = 0; i < noeud.childNodes.length; i++) nettoyerNoeud(noeud.childNodes[i]);
-  }
-  function toutNettoyer() {
-    try {
-      if (document.title) document.title = nettoyerTexte(document.title);
-      if (document.documentElement) nettoyerNoeud(document.documentElement);
-    } catch (e) {}
-  }
-  toutNettoyer();
-  document.addEventListener('DOMContentLoaded', toutNettoyer);
-  window.addEventListener('load', toutNettoyer);
-  try {
-    var obs = new MutationObserver(function (muts) {
-      muts.forEach(function (m) {
-        if (m.type === 'characterData') nettoyerNoeud(m.target);
-        m.addedNodes && m.addedNodes.forEach(nettoyerNoeud);
-      });
+    /* Cartes de catégories sans image : image directe en haut de la carte. */
+    document.querySelectorAll('article,li,section>div,main a,section a').forEach(function(el){
+      if(exclure(el)||el.dataset.bbCatImg||el.querySelector('img'))return;
+      var r=el.getBoundingClientRect();
+      if(r.width<150||r.height<70||r.width>window.innerWidth*0.96)return;
+      var titre=el.querySelector('h1,h2,h3,h4,strong');
+      var texte=(titre?titre.textContent:'')+' '+(el.getAttribute('href')||'');
+      if(!titre&&el.tagName!=='A')return;
+      var choix=imagePour(texte);
+      if(!choix)return;
+      var parent=el.parentElement;
+      var grille=parent&&(getComputedStyle(parent).display.indexOf('grid')>-1||getComputedStyle(parent).display.indexOf('flex')>-1);
+      var classe=/carte|card|tile|categorie|category|univers|grille|grid/i.test(el.className||'');
+      if(!grille&&!classe)return;
+      var img=document.createElement('img');
+      img.src=choix[1];img.alt=choix[2];img.loading='lazy';img.className='bb-cat-img';
+      el.insertBefore(img,el.firstChild);
+      el.classList.add('bb-cat3d');el.dataset.bbCatImg='1';
     });
-    var demarrer = function () { if (document.body) obs.observe(document.body, {childList:true, subtree:true, characterData:true}); };
-    if (document.body) demarrer(); else document.addEventListener('DOMContentLoaded', demarrer);
-  } catch (e) {}
+    /* Filtres/boutons de catégories : miniature carrée directe dans le bouton. */
+    document.querySelectorAll('button,a').forEach(function(el){
+      if(exclure(el)||el.dataset.bbCatChip||el.querySelector('img'))return;
+      var texte=(el.textContent||'').trim();
+      if(texte.length<3||texte.length>34)return;
+      var choix=imagePour(texte);
+      if(!choix)return;
+      var r=el.getBoundingClientRect();
+      if(r.width<70||r.height<36||r.height>90)return;
+      var img=document.createElement('img');
+      img.src=choix[1];img.alt='';img.loading='lazy';img.className='bb-cat-chip-img';
+      el.insertBefore(img,el.firstChild);
+      el.dataset.bbCatChip='1';el.style.borderRadius='0';
+    });
+  }
+  var timer=null;
+  function planifier(){clearTimeout(timer);timer=setTimeout(appliquer,250);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',appliquer);else appliquer();
+  new MutationObserver(planifier).observe(document.documentElement,{childList:true,subtree:true});
 })();
-
