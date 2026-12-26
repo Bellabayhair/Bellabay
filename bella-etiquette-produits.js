@@ -100,3 +100,30 @@
     demarrer();
   }
 })();
+
+/* Bella Bay premium 2026-12-26 : une seule fenêtre à la fois, flottants petits,
+   popups automatiques retardées, contraste lisible. Ajout seulement, rien retiré. */
+(function(){"use strict";if(window.__bbPremiumFenetres)return;window.__bbPremiumFenetres=true;
+var css=document.createElement("style");css.id="bb-premium-fenetres";
+css.textContent="#bb-ia24-btn,#bbCartBtn,#bb-panier-fab{max-width:56px!important;max-height:56px!important;overflow:hidden!important}"
++"#bb-ia24-panel,#bb-panier-panneau{max-width:min(92vw,380px)!important;max-height:78vh!important}"
++"@media(max-width:820px){#bb-clarte{display:none!important}"
++"#bb-ia24-btn{transform:scale(.82);transform-origin:bottom right}"
++"#bbCartBtn,#bb-panier-fab{transform:scale(.82);transform-origin:bottom left}"
++"#bb-boutons{transform:scale(.78);transform-origin:bottom center;max-width:94vw!important}"
++"body{padding-bottom:0!important}}";
+(document.head||document.documentElement).appendChild(css);
+var debut=Date.now(),clicUtilisateur=false;
+document.addEventListener("click",function(){clicUtilisateur=true;},true);
+var panneaux=["#bb-ia24-panel","#bb-panier-panneau","#tiroir",".panneau","#panier"];
+function visible(el){if(!el)return false;var s=getComputedStyle(el);return s.display!=="none"&&s.visibility!=="hidden"&&el.getClientRects().length>0;}
+function fermer(el){if(!el)return;el.classList.remove("ouvert","open","actif","visible");if(el.id==="bb-panier-panneau"){var f=document.querySelector("#bb-panier-fond");if(f)f.style.display="none";}}
+function uneSeule(){var ouverts=[];panneaux.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(visible(el))ouverts.push(el);});});
+if(ouverts.length>1){ouverts.slice(0,-1).forEach(fermer);}}
+function retarderPopups(){if(clicUtilisateur||Date.now()-debut>20000)return;
+document.querySelectorAll("[class*='popup'],[id*='popup'],[class*='modal'],[id*='modal']").forEach(function(el){
+if(visible(el)&&!el.dataset.bbRetarde){el.dataset.bbRetarde="1";el.style.display="none";
+setTimeout(function(){if(!document.querySelector("#bb-ia24-panel.ouvert"))el.style.display="";},25000);}});}
+function boucle(){uneSeule();retarderPopups();}
+setInterval(boucle,700);document.addEventListener("DOMContentLoaded",boucle);
+})();
