@@ -147,7 +147,7 @@
         + '<th style="text-align:right">Total</th></tr></thead><tbody>' + rows + '</tbody></table>' : '')
       + '<p class="bbconf-total">Total payé : <strong>' + esc(money(order.total))
       + ' ' + esc(order.devise || 'CAD') + '</strong>'
-      + (numerique ? '' : ' · Livraison gratuite') + '</p>'
+      + (numerique ? '' : ' · Livraison : frais affichés au panier, délai confirmé par article') + '</p>'
       + '<a class="bbconf-btn bbconf-wa" data-bbconf="whatsapp" href="' + esc(l.whatsapp)
       + '" target="_blank" rel="noopener">💬 Envoyer ma commande sur WhatsApp</a>'
       + '<a class="bbconf-btn bbconf-mail" data-bbconf="courriel" href="' + esc(l.courriel)

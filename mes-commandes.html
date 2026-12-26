@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mes commandes — Bella Bay</title>
-<meta name="description" content="Bella Bay — retrouvez vos commandes passées sur bellabay.ca, sur cet appareil. Envoyez votre preuve de paiement sur WhatsApp pour confirmation.">
+<meta name="description" content="Bella Bay — retrouvez vos commandes passées sur bellabay.ca, sur cet appareil. Après le paiement PayPal, envoyez votre preuve à Bella Bay par WhatsApp ou courriel pour la confirmation personnelle de votre commande.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -60,9 +60,7 @@
   <div class="honest">
     <strong>Bon à savoir :</strong> vos commandes sont conservées <strong>uniquement sur cet appareil</strong>
     (dans votre navigateur) — elles ne sont visibles que sur l'appareil utilisé pour l'achat.
-    Bella Bay ne les reçoit pas automatiquement : après chaque paiement, envoyez votre preuve
-    de paiement sur WhatsApp (bouton sous chaque commande) pour que Bella Bay confirme
-    votre commande et prépare votre colis. Si vous changez d'appareil ou effacez les données
+    Le paiement PayPal ne transmet pas automatiquement le détail de votre commande à Bella Bay : après chaque paiement, envoyez votre preuve de paiement par WhatsApp ou courriel (boutons sous chaque commande). Bella Bay confirme alors personnellement votre commande avant de préparer votre colis. Si vous changez d'appareil ou effacez les données
     de votre navigateur, l'historique disparaît — conservez votre reçu PayPal, envoyé par courriel par PayPal.
   </div>
   <div id="bbOrdersList"><p style="text-align:center;color:#766d70;">Chargement de vos commandes…</p></div>
@@ -146,11 +144,11 @@
       ? '<p class="addr">Livraison à : ' + esc(order.adresseLivraison.complete) + '</p>' : '';
     var livraisonLigne = allDigital
       ? '<p>Livraison : Sans objet — manuels PDF envoyés par courriel.</p>'
-      : '<p>Livraison : Gratuite</p>';
+      : '<p>Livraison : frais affichés au panier avant le paiement; délai confirmé par article</p>';
     return '<article class="order">'
       + '<h2>Commande ' + esc(order.orderId) + '</h2>'
       + '<p class="meta">' + esc(fmtDate(order.date)) + ' · Payée par PayPal · ' + esc(order.devise || 'CAD') + '</p>'
-      + '<span class="status">⏳ Confirmation Bella Bay : en attente — envoyez votre preuve de paiement ci-dessous</span>'
+      + '<span class="status">⏳ Paiement PayPal reçu — confirmation Bella Bay en attente de votre preuve ci-dessous</span>'
       + '<table><thead><tr><th>Article</th><th style="text-align:center;">Qté</th><th style="text-align:right;">Total</th></tr></thead><tbody>' + rows + '</tbody></table>'
       + '<div class="totals"><p>Sous-total : ' + esc(money(order.sousTotal)) + '</p>' + rabais
       + livraisonLigne
