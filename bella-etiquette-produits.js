@@ -127,3 +127,21 @@ setTimeout(function(){if(!document.querySelector("#bb-ia24-panel.ouvert"))el.sty
 function boucle(){uneSeule();retarderPopups();}
 setInterval(boucle,700);document.addEventListener("DOMContentLoaded",boucle);
 })();
+
+/* Accueil seulement : porte/bloc Academy masqué, page Academy intacte,
+   lien menu Academy vers academie.html conservé. */
+(function(){"use strict";var p=location.pathname;
+if(!(p==="/"||p==="/index.html"))return;
+function masquerPorteAcademy(){
+document.querySelectorAll("section,div,article,a").forEach(function(el){
+if(el.closest("header,nav"))return;
+var idc=((el.id||"")+" "+(el.className||"")).toLowerCase();
+var txt=(el.textContent||"").trim();
+var porte=/porte[^a-z]*academy|academy[^a-z]*porte/.test(idc+" "+txt.toLowerCase());
+var bloc=/academy|academie/.test(idc)&&el.tagName!=="A";
+if(porte||bloc){el.style.display="none";el.setAttribute("aria-hidden","true");}});
+/* Garantir le lien menu Academy */
+document.querySelectorAll("header a,nav a").forEach(function(a){
+if(/academy|académie/i.test(a.textContent||""))a.href="academie.html";});}
+setInterval(masquerPorteAcademy,900);document.addEventListener("DOMContentLoaded",masquerPorteAcademy);
+})();
