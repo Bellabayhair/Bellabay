@@ -145,3 +145,6 @@ document.querySelectorAll("header a,nav a").forEach(function(a){
 if(/academy|académie/i.test(a.textContent||""))a.href="academie.html";});}
 setInterval(masquerPorteAcademy,900);document.addEventListener("DOMContentLoaded",masquerPorteAcademy);
 })();
+
+/* Accueil discret : option Academy conservée au menu, concours non visible. */
+(function(){var p=(location.pathname||'').toLowerCase();if(!(p==='/'||p==='/index.html'))return;function nettoyer(){document.querySelectorAll('[id*="concours" i],[class*="concours" i]').forEach(function(e){e.style.setProperty('display','none','important')});document.querySelectorAll('a,button').forEach(function(e){var t=(e.textContent||'').toLowerCase(),h=(e.getAttribute('href')||'').toLowerCase();if(t.indexOf('concours')>-1||h.indexOf('concours')>-1){var c=e.closest('header,nav')?e:(e.closest('section,article,li')||e);c.style.setProperty('display','none','important')}})}nettoyer();setInterval(nettoyer,1200)})();
