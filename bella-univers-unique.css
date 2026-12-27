@@ -1,0 +1,18 @@
+/* Bella Bay - un seul gros univers: marbre noir, rose gold, murs Bella Bay. Centre, Academy, beaute, BB Clothing, Everyday maison famille, affiliations. Ajout seulement: aucun contenu retire. */
+:root{--bb-noir:#0b0708;--bb-rose:#b76e79;--bb-rose-clair:#e8b4a0;--bb-rose-pale:#f6d9ce;--bb-creme:#fff7f2}
+body{background-color:var(--bb-noir);background-image:radial-gradient(ellipse 80% 50% at 15% 0%,rgba(183,110,121,.28),transparent 60%),radial-gradient(ellipse 70% 45% at 90% 20%,rgba(232,180,160,.16),transparent 55%),linear-gradient(115deg,transparent 46%,rgba(232,180,160,.13) 47%,transparent 48%),linear-gradient(65deg,transparent 62%,rgba(183,110,121,.12) 63%,transparent 64%),linear-gradient(180deg,#171014,#0b0708 45%,#140d10);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(232,180,160,.055) 118px 119px,transparent 119px 240px),linear-gradient(90deg,rgba(0,0,0,.45),transparent 12%,transparent 88%,rgba(0,0,0,.45))}
+::selection{background:var(--bb-rose);color:#fff}
+:focus-visible{outline:2px solid var(--bb-rose-clair);outline-offset:2px}
+header,footer{background-image:linear-gradient(115deg,transparent 46%,rgba(232,180,160,.14) 47%,transparent 48%),linear-gradient(180deg,#1b1216,#0b0708);border-color:rgba(183,110,121,.45)}
+h1,h2{color:var(--bb-rose-clair)}
+a{color:var(--bb-rose)}
+.bb-univers-bar{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;padding:.5rem .75rem;background:linear-gradient(115deg,transparent 46%,rgba(232,180,160,.16) 47%,transparent 48%),linear-gradient(180deg,#1e1419,#0b0708);border-bottom:1px solid var(--bb-rose);font-family:Georgia,serif}
+.bb-univers-bar .bb-univers-titre{color:var(--bb-rose-pale);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;margin-right:.25rem}
+.bb-univers-bar a{color:var(--bb-creme);text-decoration:none;border:1px solid rgba(232,180,160,.55);border-radius:999px;padding:.28rem .7rem;font-size:.85rem;background:rgba(183,110,121,.14)}
+.bb-univers-bar a:hover,.bb-univers-bar a[aria-current="page"]{background:var(--bb-rose);color:#fff;border-color:var(--bb-rose-clair)}
+.bb-shell-badge{position:fixed;right:14px;bottom:14px;z-index:9998;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#2a1a20,#0b0708 70%);border:1.5px solid var(--bb-rose-clair);box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 0 4px rgba(183,110,121,.25);text-decoration:none;transform:none}
+.bb-shell-badge svg{width:34px;height:22px;display:block}
+.bb-shell-badge .bb-lettres{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;letter-spacing:.18em;color:var(--bb-rose-pale);line-height:1;transform:none}
+.bb-shell-badge .bb-sous{font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bb-rose-clair)}
+@media (max-width:640px){.bb-univers-bar{justify-content:center}.bb-shell-badge{width:62px;height:62px;right:10px;bottom:10px}}

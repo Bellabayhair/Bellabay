@@ -31,7 +31,7 @@ input{width:100%;padding:16px;border:1px solid #c9a45c;background:#120a0e;color:
 .rayon{color:#e8cf98;margin:0 0 6px}.pays{color:#f6dbe3;margin:0}.note{line-height:1.45;color:#fff8fa;opacity:.86}
 .hidden{display:none!important}footer{border-top:1px solid rgba(232,207,152,.35);padding:26px 20px;text-align:center;line-height:1.6}
 a.back{color:#e8cf98}@media(max-width:640px){.stats{grid-template-columns:1fr}.hero{min-height:82svh}.grid{grid-template-columns:1fr}}
-</style></head><body>
+</style><link rel="stylesheet" href="bella-univers-unique.css?v=20261227"></head><body>
 <header class="hero"><img src="/img/centre-hero-wow.webp" alt="Centre commercial Bella Bay premium noir, rose poudré et or"><div class="hero-in">
 <p class="eyebrow">Centre commercial Bella Bay</p><h1>Les 500 magasins<br><em>sont rentrés.</em></h1>
 <p class="lead">Chaque porte marque est nommée et classée dans le centre. Une porte devient achetable seulement après approbation écrite, lien vérifié, vraie photo, prix CAD exact, conformité et conditions de livraison/retours confirmées. Aucune entente ni fiche vendable n’est inventée.</p>
@@ -54,4 +54,4 @@ document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=
 q.addEventListener('input',apply);
 const wanted=new URLSearchParams(location.search).get('rayon');
 if(wanted){const btn=[...document.querySelectorAll('.chip')].find(b=>b.dataset.rayon===wanted);if(btn)btn.click()}
-</script></body></html>
+</script><script src="bella-univers-unique.js?v=20261227" defer></script></body></html>

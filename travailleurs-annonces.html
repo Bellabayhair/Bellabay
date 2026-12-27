@@ -47,7 +47,7 @@ textarea{min-height:110px}
 footer{text-align:center;padding:34px 18px;color:#ead9c2}
 @media(max-width:640px){.btn{display:block;text-align:center;margin-right:0}}
 </style>
-</head>
+<link rel="stylesheet" href="bella-univers-unique.css?v=20261227"></head>
 <body>
 <header class="hero">
 <div class="k">BELLA BAY · TRAVAILLEURS · PETITES ANNONCES</div>
@@ -170,5 +170,5 @@ $('copier').onclick=async()=>{try{await navigator.clipboard.writeText($('annonce
 try{const d=JSON.parse(localStorage.getItem('bb-annonce-secteur')||'null');if(d){$('q').value=d.q||'';$('ville').value=d.ville||'';if(d.q)analyser();}}catch(e){}
 </script>
 <script src="/bella-ia-24.js" defer></script>
-</body>
+<script src="bella-univers-unique.js?v=20261227" defer></script></body>
 </html>

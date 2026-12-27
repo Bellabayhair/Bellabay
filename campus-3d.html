@@ -9,7 +9,7 @@ button{pointer-events:auto;border:1px solid rgba(255,227,174,.9);background:line
 #panel{right:10px;top:82px;width:min(330px,90vw);display:none;max-height:72vh;overflow:auto;padding:14px;font-family:system-ui}#panel h3{font-family:Georgia;color:#ffe3ae}input,select{padding:9px;border-radius:10px;border:1px solid #f6c177;margin:3px;background:#fff8ec}
 #zone{left:12px;top:92px;padding:8px 12px;font-family:system-ui;font-size:12px}.small{font-size:12px;opacity:.92}
 @media(max-width:600px){.brand b{font-size:12px}.stats{font-size:12px}#map{width:92px;height:92px}#joy{width:92px;height:92px}#stick{left:27px;top:27px}#prompt{bottom:150px;font-size:12px}#actions{bottom:104px}button{padding:8px 10px;font-size:12px}}
-</style></head><body><div id="c"></div>
+</style><link rel="stylesheet" href="bella-univers-unique.css?v=20261227"></head><body><div id="c"></div>
 <div class="hud" id="top"><div class="glass brand"><b>BB · BELLA BAY</b><small>CAMPUS 2035 · BEAUTY WITHOUT BORDERS</small></div><div class="glass stats"><span id="money">◆ 254 · ● 1000</span><br><button onclick="togglePanel()">Bella Phone</button></div></div>
 <div id="zone" class="hud glass">Campus · <span id="clock">Coucher de soleil</span></div>
 <canvas id="map" class="hud" width="236" height="236"></canvas>
@@ -112,4 +112,4 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  renderActions();drawMap();renderer.render(scene,camera)}
 requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script></body></html>
+</script><script src="bella-univers-unique.js?v=20261227" defer></script></body></html>
