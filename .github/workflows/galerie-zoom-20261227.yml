@@ -1,0 +1,38 @@
+name: Galerie produit zoom lightbox
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Injecter bb-galerie-zoom.js dans les pages produit
+        run: |
+          python3 - <<'PY'
+          import os
+          TAG='<script src="/bb-galerie-zoom.js" defer></script>'
+          n=0
+          for root,dirs,files in os.walk('.'):
+              dirs[:]=[d for d in dirs if d not in ('.git','.github')]
+              for f in files:
+                  if not f.endswith('.html'): continue
+                  p=os.path.join(root,f)
+                  s=open(p,encoding='utf-8',errors='ignore').read()
+                  if 'bb-galerie-zoom.js' in s: continue
+                  if 'bb-photo' not in s and 'product-card' not in s and f not in ('index.html','produits.html'): continue
+                  if '</body>' in s:
+                      s=s.replace('</body>',TAG+'</body>',1)
+                  else:
+                      s+=TAG
+                  open(p,'w',encoding='utf-8').write(s);n+=1;print(p)
+          print('Pages mises a jour:',n)
+          PY
+      - name: Publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Galerie produit zoom lightbox installee sur les pages produit"
+          git push
