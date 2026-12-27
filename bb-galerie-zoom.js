@@ -26,7 +26,7 @@ function scan(){document.querySelectorAll(SEL).forEach(function(el){if(el.datase
  el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var c=collect(el);open(c.list,c.i);});
  var p=el.closest('.bb-photo');if(p&&!p.querySelector('.bb-zoom-btn')){if(getComputedStyle(p).position==='static')p.style.position='relative';var b=document.createElement('button');b.type='button';b.className='bb-zoom-btn';b.innerHTML='\ud83d\udd0d';b.setAttribute('aria-label','Agrandir la photo du produit');b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var c=collect(el);open(c.list,c.i);});p.appendChild(b);}});}
 scan();
-var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,400);}).observe(document.body,{childList:true,subtree:true});
+var t=null;new MutationObserver(function(muts){var utile=false;muts.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1&&(n.tagName==='IMG'||(n.querySelector&&n.querySelector('img,.bb-photo'))))utile=true;});});if(!utile)return;clearTimeout(t);t=setTimeout(scan,400);}).observe(document.body,{childList:true,subtree:true});/* perf 2026-12-27: rebalayage seulement si une photo arrive, zoom inchange */
 lb.querySelector('#bb-lb-close').addEventListener('click',close);
 lb.querySelector('#bb-lb-prev').addEventListener('click',function(){show(idx-1);});
 lb.querySelector('#bb-lb-next').addEventListener('click',function(){show(idx+1);});
