@@ -24,3 +24,8 @@ a{color:var(--bb-rose)}
    continuent de fonctionner, le navigateur rend la cible a la demande. */
 body{background-attachment:scroll}
 section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* Perf urgent 2026-12-27 : animations infinies (neige, scintillement,
+   halo) respectent prefers-reduced-motion ; aucun visuel retire sinon. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

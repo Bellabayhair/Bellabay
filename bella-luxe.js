@@ -93,12 +93,22 @@
   }
   function lancer(){
     poser(); menu();
+    /* Perf 2026-12-27 : poser() rescannait tous les liens/boutons
+       toutes les 300 ms (40 fois) + à chaque mutation du body pendant
+       20 s. Même fonction, bornée : arrêt dès que poser() réussit,
+       observateur débouncé débranché après 8 s. */
     var essais=0;
-    var iv=setInterval(function(){ essais++; poser(); menu(); if(essais>40) clearInterval(iv); },300);
+    var iv=setInterval(function(){ essais++; if(poser()){ menu(); clearInterval(iv); return; } menu(); if(essais>16) clearInterval(iv); },400);
     if(window.MutationObserver&&document.body){
-      var obs=new MutationObserver(function(){ if(!document.querySelector("[data-bb-academy-accueil]")||!document.querySelector("[data-bb-campus-accueil]")) poser(); });
+      var minuteurObs=null;
+      var obs=new MutationObserver(function(){
+        if(document.querySelector(".hero .bb-ctas")){ obs.disconnect(); return; }
+        if(!document.querySelector("[data-bb-academy-accueil]")||!document.querySelector("[data-bb-campus-accueil]")){
+          clearTimeout(minuteurObs); minuteurObs=setTimeout(poser,500);
+        }
+      });
       obs.observe(document.body,{childList:true,subtree:true});
-      setTimeout(function(){obs.disconnect();},20000);
+      setTimeout(function(){obs.disconnect();},8000);
     }
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",lancer);
@@ -135,7 +145,7 @@
     document.querySelectorAll('.bb-coord,#bbAudioFloat').forEach(function(el){el.remove();});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retirer);else retirer();
-  var essais=0,iv=setInterval(function(){retirer();if(++essais>40)clearInterval(iv);},300);
+  var essais=0,iv=setInterval(function(){retirer();if(++essais>10)clearInterval(iv);},400); /* perf: était 40x300ms */
 })();
 
 /* Logo officiel BB coquillage exact — remplace faux B seul, partout visible accueil */
@@ -144,6 +154,11 @@ var st=document.createElement('style');st.textContent='.logo-circle,.bb-logo-bad
 document.head.appendChild(st);
 function fix(){document.querySelectorAll('.logo-circle,.bb-logo-badge,.bb-price-card-logo,img[src*="bella-bay-logo-badge"],img[src*="logo-bb"]').forEach(function(el){if(el.src!==LOGO)el.src=LOGO;el.alt='Logo officiel Bella Bay — coquillage avec les deux B';});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();
-var n=0,iv=setInterval(function(){fix();if(++n>30)clearInterval(iv);},400);
-new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+var n=0,iv=setInterval(function(){fix();if(++n>10)clearInterval(iv);},500);
+/* Perf 2026-12-27 : observateur logo permanent sur tout le document ->
+   débouncé et débranché après 15 s, même correction du logo. */
+var __bbLogoMinuteur=null;
+var __bbLogoObs=new MutationObserver(function(){clearTimeout(__bbLogoMinuteur);__bbLogoMinuteur=setTimeout(fix,600);});
+__bbLogoObs.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(function(){__bbLogoObs.disconnect();},15000);
 })();
