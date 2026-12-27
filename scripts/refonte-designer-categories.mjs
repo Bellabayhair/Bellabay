@@ -116,3 +116,14 @@ addCat('bb-nails.html','BB Nails');
 render(designer);
 for(let c of cats)render(c.file);
 console.log('Catégories toutes:',cats.map(c=>c.file).join(', '));
+
+if(fs.existsSync('bb-categories.js')){
+let js=fs.readFileSync('bb-categories.js','utf8');
+js=js.replace(/€/g,'$ CAD');
+if(!js.includes('BB-REFONTE-CATEGORIES')){
+let runtime=`\n/* BB-REFONTE-CATEGORIES */\n(function(){function propre(){var s=document.createElement('style');s.textContent='img{object-fit:contain!important;transform:none!important}article img,.card img,.produit img{width:100%!important;aspect-ratio:4/5;background:#ffeef5}';if(!document.querySelector('style[data-bb-refonte]')){s.dataset.bbRefonte='1';document.head.appendChild(s);}var vus={},cartes=document.querySelectorAll('article,.card,.produit,.product');var premiere=document.querySelector('article img,.card img,.produit img,main img');cartes.forEach(function(c){var h=c.querySelector('h2,h3');if(!h)return;var t=h.textContent.trim().toLowerCase();if(vus[t]){c.remove();return;}vus[t]=1;if(!c.querySelector('img')&&premiere){var i=document.createElement('img');i.src=premiere.src;i.alt=h.textContent.trim();c.prepend(i);}});var sloganVu=false;document.querySelectorAll('p,span,div,h1,h2').forEach(function(e){if(e.children.length===0&&e.textContent.trim()==='La beauté sans frontières'){if(sloganVu)e.remove();sloganVu=true;}});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode()){if(n.nodeValue.includes('€'))n.nodeValue=n.nodeValue.replace(/€/g,'$ CAD');}}[0,300,900,1800].forEach(function(d){setTimeout(propre,d);});})();\n`;
+js+=runtime;
+}
+fs.writeFileSync('bb-categories.js',js);
+console.log('bb-categories.js nettoyé');
+}
