@@ -1,7 +1,7 @@
 /* Bella Bay - barre des univers + coquillage BB droit, partout. Ajout seulement. */
 (function(){
   if(document.querySelector('.bb-univers-bar'))return;
-  var univers=[['Accueil','index.html'],['Academy','academie.html'],['Beaut\u00e9','services.html'],['BB Clothing','bb-clothing.html'],['Everyday maison & famille','bb-everyday.html'],['BB Kitchen','index.html#bb-kitchen'],['Affiliations','affiliations.html']];
+  var univers=[['Accueil','index.html'],['Academy','academie.html'],['Beaut\u00e9','services.html'],['BB Clothing','bb-clothing.html'],['Everyday maison & famille','bb-everyday.html'],['BB Kitchen','index.html#bb-kitchen'],['BB Bedroom','index.html#bb-bedroom'],['BB Home & Decorations','index.html#bb-home-decorations'],['Affiliations','affiliations.html']];
   var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
   document.documentElement.classList.add('bb-univers-unique');
   var bar=document.createElement('nav');bar.className='bb-univers-bar';bar.setAttribute('aria-label','Univers Bella Bay');
@@ -209,6 +209,29 @@
   if(academy&&academy.parentNode){academy.parentNode.insertBefore(s,academy.nextSibling);return;}
   var univers=document.getElementById('univers');
   if(univers&&univers.parentNode){univers.parentNode.insertBefore(s,univers.nextSibling);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser);else poser();
+})();
+
+/* BB Bedroom + BB Home & Decorations — sections en préparation, aucun produit
+   en vente, aucun prix, aucun bouton d'achat sans confirmation fournisseur écrite. */
+(function(){
+ var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+ if(page!==''&&page!=='index.html')return;
+ var sections=[
+  ['bb-bedroom','BB Bedroom','Literie, draps, couettes, oreillers, pyjamas, peignoirs, lampes, miroirs, coiffeuse, rangement, tapis, rideaux et déco de chambre Bella Bay en préparation.'],
+  ['bb-home-decorations','BB Home & Decorations','Salon, meubles, miroirs, armoires, tableaux, tables, chaises, lampes, tapis, rideaux, rangement, intérieur et extérieur Bella Bay en préparation.']
+ ];
+ function poser(){
+  var ancre=document.getElementById('bb-kitchen')||document.getElementById('bb-academy-section')||document.getElementById('univers');
+  if(!ancre||!ancre.parentNode)return;
+  sections.forEach(function(cfg){
+   if(document.getElementById(cfg[0]))return;
+   var s=document.createElement('section');s.id=cfg[0];s.setAttribute('aria-labelledby',cfg[0]+'-titre');
+   s.style.cssText='position:relative;z-index:1;max-width:1180px;margin:18px auto;padding:28px 22px;border-radius:30px;background:linear-gradient(135deg,#120a10,#2b1020 55%,#4a1732);border:1px solid #e8b36a;color:#fff7fb;font-family:Arial,Helvetica,sans-serif;scroll-margin-top:90px';
+   s.innerHTML='<div style="letter-spacing:.22em;font-weight:900;color:#e8b36a;font-size:13px">BELLA BAY</div><h2 id="'+cfg[0]+'-titre" style="font-family:Georgia,serif;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0">'+cfg[1]+'</h2><p style="font-size:16px;line-height:1.6;margin:0">'+cfg[2]+' En attente de confirmation fournisseur, aucun prix affiché avant confirmation écrite.</p>';
+   ancre.parentNode.insertBefore(s,ancre.nextSibling);ancre=s;
+  });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser);else poser();
 })();
