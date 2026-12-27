@@ -64,3 +64,38 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',demarrer); else demarrer();
 })();
+
+/* Temps 2 — centre d’achat premier + parcours cliente, 2026-12-27 */
+(function(){
+  var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  if(page!=='' && page!=='index.html') return;
+  function poser(){
+    if(document.getElementById('bb-centre-parcours')) return;
+    var s=document.createElement('section');
+    s.id='bb-centre-parcours';
+    s.setAttribute('aria-label','Centre d’achat BELLA BAY et parcours cliente');
+    s.style.cssText='position:relative;z-index:4;max-width:1180px;margin:18px auto;padding:28px 22px;border-radius:30px;background:linear-gradient(135deg,#120a10,#2b1020 55%,#4a1732);border:1px solid #e8b36a;color:#fff7fb;font-family:Arial,Helvetica,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)';
+    s.innerHTML=''
+      +'<div style="letter-spacing:.22em;font-weight:900;color:#e8b36a;font-size:13px">BELLA BAY</div>'
+      +'<h2 style="font-family:Georgia,serif;font-size:clamp(30px,6vw,54px);line-height:1.05;margin:10px 0">Centre d’achat BELLA BAY</h2>'
+      +'<p style="font-size:17px;line-height:1.6;margin:0 0 18px">Bonjour et bienvenue. Extensions signature, beauté, coffrets, maison, famille et accessoires : choisissez une porte, puis suivez le parcours guidé jusqu’à l’au revoir.</p>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px">'
+      +'<a href="#boutique" style="display:inline-flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:999px;background:linear-gradient(90deg,#ff7fbf,#e8b36a);color:#2b0a20;font-weight:900;text-decoration:none">1 · Boutique et extensions</a>'
+      +'<a href="#univers" style="display:inline-flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid #ffc7e2;color:#fff;font-weight:900;text-decoration:none">2 · Tous les univers</a>'
+      +'<a href="#academy-accueil" style="display:inline-flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid #ffc7e2;color:#fff;font-weight:900;text-decoration:none">3 · Academy, campus à l’extérieur du centre</a>'
+      +'</div>'
+      +'<ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;padding:0;margin:0">'
+      +'<li style="background:rgba(255,255,255,.09);border:1px solid rgba(255,199,226,.55);border-radius:18px;padding:14px"><strong>Bonjour</strong><br>Choisissez votre univers.</li>'
+      +'<li style="background:rgba(255,255,255,.09);border:1px solid rgba(255,199,226,.55);border-radius:18px;padding:14px"><strong>Produit</strong><br>Photo, prix CAD et fiche exacte.</li>'
+      +'<li style="background:rgba(255,255,255,.09);border:1px solid rgba(255,199,226,.55);border-radius:18px;padding:14px"><strong>Panier</strong><br>Code BELLA sur les produits physiques.</li>'
+      +'<li style="background:rgba(255,255,255,.09);border:1px solid rgba(255,199,226,.55);border-radius:18px;padding:14px"><strong>Paiement</strong><br>PayPal ou carte via PayPal.</li>'
+      +'<li style="background:rgba(255,255,255,.09);border:1px solid rgba(255,199,226,.55);border-radius:18px;padding:14px"><strong>Suivi</strong><br>Numéro Bella avec Bella IA.</li>'
+      +'<li style="background:rgba(255,255,255,.09);border:1px solid rgba(255,199,226,.55);border-radius:18px;padding:14px"><strong>Au revoir</strong><br>Retours en crédit sous 14 jours.</li>'
+      +'</ol>'
+      +'<p style="margin:18px 0 0;line-height:1.6">bellabay.ca · WhatsApp 514-582-2856 · bellabay.coiffure@gmail.com</p>';
+    var header=document.querySelector('header');
+    if(header && header.parentNode) header.parentNode.insertBefore(s,header.nextSibling);
+    else if(document.body) document.body.insertBefore(s,document.body.firstChild);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',poser); else poser();
+})();
