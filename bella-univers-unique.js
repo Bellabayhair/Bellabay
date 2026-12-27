@@ -65,8 +65,7 @@
        a +5000 ms, puis arret. Aucune fonction retiree. */
     function passeIdle(){ if(window.requestIdleCallback) requestIdleCallback(passe,{timeout:1200}); else passe(); }
     passeIdle();
-    setTimeout(passeIdle,900);
-    setTimeout(passeIdle,5000);
+    setTimeout(passeIdle,1200); /* perf urgent: filet 5000 retire */
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',demarrer); else demarrer();
 })();
@@ -192,8 +191,7 @@
      DOM à chaque mutation et bloquait la lecture en navigateur frais. */
   /* Lourdeur accueil 2026-12-27 : memes passes bornees, en temps mort. */
   function appliquerIdle(){ if(window.requestIdleCallback) requestIdleCallback(appliquer,{timeout:1200}); else appliquer(); }
-  setTimeout(appliquerIdle, 900);
-  setTimeout(appliquerIdle, 5000);
+  setTimeout(appliquerIdle, 1200); /* perf urgent: filet 5000 retire */
 })();
 
 /* Navigation descente univers complet */

@@ -151,7 +151,7 @@
   function tick() { var s = currentStep(); if (s !== last) { last = s; render(); } }
   function init() {
     render(); last = currentStep();
-    setInterval(tick, 900);
+    setInterval(tick, 2500); /* perf: était 900 ms */
     window.addEventListener('hashchange', tick);
     document.addEventListener('click', function () { setTimeout(tick, 350); }, true);
   }
@@ -239,9 +239,7 @@
       if (document.documentElement) nettoyerNoeud(document.documentElement);
     } catch (e) {}
   }
-  toutNettoyer();
-  document.addEventListener('DOMContentLoaded', toutNettoyer);
-  window.addEventListener('load', toutNettoyer);
+  toutNettoyer(); /* perf 2026-12-27 : un seul scan complet (script defer, DOM prêt), l'observateur ciblé ci-dessous couvre le dynamique. Avant : 3 scans récursifs complets. */
   try {
     var obs = new MutationObserver(function (muts) {
       muts.forEach(function (m) {
@@ -361,7 +359,9 @@
       '--bb-guide-bas', 'calc(' + Math.round(bas) + 'px + env(safe-area-inset-bottom))');
   }
   var minuteur = null;
+  var passes = 0;
   function passe() {
+    passes++;
     try {
       var els = document.querySelectorAll(
         'h1,h2,h3,h4,h5,h6,p,li,a,span,strong,em,small,td,th,label,button,.price,.bbp-eyebrow');
@@ -369,14 +369,35 @@
       placerGuide();
     } catch (e) { /* jamais bloquer la page ni la caisse */ }
   }
-  function planifier() { clearTimeout(minuteur); minuteur = setTimeout(passe, 300); }
+  /* Perf 2026-12-27 : avant, un MutationObserver permanent sur tout le
+     document relançait passe() (jusqu'à 2500 éléments, getComputedStyle
+     + remontée des ancêtres + écritures de style = reflows forcés) à
+     chaque mutation des autres scripts. Le fil principal ne se libérait
+     jamais et la page restait illisible en navigateur frais.
+     Même correction de contraste, bornée : passe au chargement, une
+     passe après load, observateur débranché ensuite. Le redimensionnement
+     relance une passe débouncée (action utilisatrice seulement). */
+  function planifier() {
+    if (passes >= 3) return;
+    clearTimeout(minuteur);
+    minuteur = setTimeout(passe, 600);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passe);
   else passe();
   window.addEventListener('load', planifier);
-  window.addEventListener('resize', planifier);
+  var minuteurResize = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(minuteurResize);
+    minuteurResize = setTimeout(passe, 600);
+  });
   try {
-    new MutationObserver(planifier).observe(document.documentElement,
+    var obsLisibilite = new MutationObserver(function () {
+      if (passes >= 2) { obsLisibilite.disconnect(); return; }
+      planifier();
+    });
+    obsLisibilite.observe(document.documentElement,
       { childList: true, subtree: true });
+    setTimeout(function () { obsLisibilite.disconnect(); }, 12000);
   } catch (e) {}
 })();
 
