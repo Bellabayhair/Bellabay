@@ -127,3 +127,8 @@ js+=runtime;
 fs.writeFileSync('bb-categories.js',js);
 console.log('bb-categories.js nettoyé');
 }
+
+for(let f of fs.readdirSync('.').filter(x=>x.endsWith('.html'))){
+let h=fs.readFileSync(f,'utf8');
+if(h.includes('bb-categories.js')){fs.writeFileSync(f,h.replace(/bb-categories\.js(\?v=[^"']*)?/g,'bb-categories.js?v=202612270655'));console.log('version catégories',f);}
+}
