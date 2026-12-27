@@ -82,3 +82,37 @@ console.log(file,items.length,'produits uniques');
 render(designer);
 for(let c of cats)render(c.file);
 console.log('Catégories:',cats.map(c=>c.file).join(', '));
+
+function itemsByHeading(html){
+let heads=[...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)];
+let seen=new Set(),out=[];
+heads.forEach((m,idx)=>{
+let title=clean(m[1]);
+if(!title||norm(title)===norm(slogan)||seen.has(norm(title)))return;
+let start=m.index,end=idx+1<heads.length?heads[idx+1].index:Math.min(html.length,start+4000);
+let before=html.slice(Math.max(0,start-2500),start);
+let seg=html.slice(start,end);
+let imgs=[...before.matchAll(/<img[^>]+src="([^"]+)"/gi)];
+let img=imgs.length?dec(imgs[imgs.length-1][1]):'';
+let links=[...seg.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].filter(x=>x[1]&&!x[1].startsWith('#'));
+let link=links.length?links[links.length-1]:null;
+let ps=[...seg.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(x=>clean(x[1])).filter(x=>x&&!/\d+[.,]\d{2}/.test(x));
+seen.add(norm(title));
+out.push({title,img,price:priceOf(seg),href:link?dec(link[1]):'',btn:link?clean(link[2]):'',desc:(ps[0]||'').slice(0,200)});
+});
+return out;
+}
+const itemsArticle=itemsOf;
+itemsOf=function(html){let a=itemsArticle(html);return a.length>=3?a:itemsByHeading(html);};
+for(let [f,l] of candidates)addCat(f,l);
+addCat('bb-nails.html','BB Nails');
+for(let c of cats){if(c.file==='bb-nails.html')c.label='BB Nails';}
+render(designer);
+for(let c of cats)render(c.file);
+console.log('Catégories finales:',cats.map(c=>c.file).join(', '));
+addCat=function(file,label){if(!file||file.includes('/')||file===designer||file==='index.html'||!fs.existsSync(file))return;let h=fs.readFileSync(file,'utf8');if(!itemsOf(h).length)return;if(cats.some(c=>c.file===file))return;label=clean(label||'');if(!label||label.length>32||norm(label)===norm(slogan))label=pageTitle(h,file);cats.push({file,label});};
+for(let [f,l] of candidates)addCat(f,l);
+addCat('bb-nails.html','BB Nails');
+render(designer);
+for(let c of cats)render(c.file);
+console.log('Catégories toutes:',cats.map(c=>c.file).join(', '));
