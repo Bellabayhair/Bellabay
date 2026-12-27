@@ -1,0 +1,25 @@
+name: Refonte designer et catégories
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/refonte-designer-categories.mjs'
+      - '.github/workflows/refonte-designer-categories.yml'
+permissions:
+  contents: write
+jobs:
+  refonte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/refonte-designer-categories.mjs
+      - name: Publier les pages refaites
+        run: |
+          git config user.name 'Bella Bay'
+          git config user.email 'actions@github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Refonte propre designer et catégories BB'
+          git push
