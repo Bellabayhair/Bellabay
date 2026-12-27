@@ -60,10 +60,13 @@
        navigateur frais. Quatre passes suffisent : chargement, injection
        Bella IA (+800 ms), puis deux filets de sécurité, puis arrêt. */
     function passe(){ corriger(); nettoyerTexte(document.body); }
-    passe();
-    setTimeout(passe,900);
-    setTimeout(passe,2500);
-    setTimeout(passe,5000);
+    /* Lourdeur accueil 2026-12-27 : passes en temps mort, jamais pendant le
+       rendu initial. Injection Bella IA a +800 ms captee a +900 ms, filet
+       a +5000 ms, puis arret. Aucune fonction retiree. */
+    function passeIdle(){ if(window.requestIdleCallback) requestIdleCallback(passe,{timeout:1200}); else passe(); }
+    passeIdle();
+    setTimeout(passeIdle,900);
+    setTimeout(passeIdle,5000);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',demarrer); else demarrer();
 })();
@@ -187,9 +190,10 @@
      passes bornées à +900/+2500/+5000 ms, puis arrêt. Pas d'observateur
      permanent : sur cette page lourde, il relançait un balayage complet du
      DOM à chaque mutation et bloquait la lecture en navigateur frais. */
-  setTimeout(appliquer, 900);
-  setTimeout(appliquer, 2500);
-  setTimeout(appliquer, 5000);
+  /* Lourdeur accueil 2026-12-27 : memes passes bornees, en temps mort. */
+  function appliquerIdle(){ if(window.requestIdleCallback) requestIdleCallback(appliquer,{timeout:1200}); else appliquer(); }
+  setTimeout(appliquerIdle, 900);
+  setTimeout(appliquerIdle, 5000);
 })();
 
 /* Navigation descente univers complet */
