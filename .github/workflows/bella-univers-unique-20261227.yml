@@ -1,0 +1,85 @@
+name: Bella univers unique 20261227
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bella-univers-unique-20261227.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bella-univers-unique
+  cancel-in-progress: false
+jobs:
+  appliquer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fusionner un seul gros univers visuel partout, aucun retrait
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          root = pathlib.Path('.')
+          css = r'''/* Bella Bay - un seul gros univers: marbre noir, rose gold, murs Bella Bay. Centre, Academy, beaute, BB Clothing, Everyday maison famille, affiliations. Ajout seulement: aucun contenu retire. */
+          :root{--bb-noir:#0b0708;--bb-rose:#b76e79;--bb-rose-clair:#e8b4a0;--bb-rose-pale:#f6d9ce;--bb-creme:#fff7f2}
+          body{background-color:var(--bb-noir);background-image:radial-gradient(ellipse 80% 50% at 15% 0%,rgba(183,110,121,.28),transparent 60%),radial-gradient(ellipse 70% 45% at 90% 20%,rgba(232,180,160,.16),transparent 55%),linear-gradient(115deg,transparent 46%,rgba(232,180,160,.13) 47%,transparent 48%),linear-gradient(65deg,transparent 62%,rgba(183,110,121,.12) 63%,transparent 64%),linear-gradient(180deg,#171014,#0b0708 45%,#140d10);background-attachment:fixed}
+          body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(232,180,160,.055) 118px 119px,transparent 119px 240px),linear-gradient(90deg,rgba(0,0,0,.45),transparent 12%,transparent 88%,rgba(0,0,0,.45))}
+          ::selection{background:var(--bb-rose);color:#fff}
+          :focus-visible{outline:2px solid var(--bb-rose-clair);outline-offset:2px}
+          header,footer{background-image:linear-gradient(115deg,transparent 46%,rgba(232,180,160,.14) 47%,transparent 48%),linear-gradient(180deg,#1b1216,#0b0708);border-color:rgba(183,110,121,.45)}
+          h1,h2{color:var(--bb-rose-clair)}
+          a{color:var(--bb-rose)}
+          .bb-univers-bar{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;padding:.5rem .75rem;background:linear-gradient(115deg,transparent 46%,rgba(232,180,160,.16) 47%,transparent 48%),linear-gradient(180deg,#1e1419,#0b0708);border-bottom:1px solid var(--bb-rose);font-family:Georgia,serif}
+          .bb-univers-bar .bb-univers-titre{color:var(--bb-rose-pale);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;margin-right:.25rem}
+          .bb-univers-bar a{color:var(--bb-creme);text-decoration:none;border:1px solid rgba(232,180,160,.55);border-radius:999px;padding:.28rem .7rem;font-size:.85rem;background:rgba(183,110,121,.14)}
+          .bb-univers-bar a:hover,.bb-univers-bar a[aria-current="page"]{background:var(--bb-rose);color:#fff;border-color:var(--bb-rose-clair)}
+          .bb-shell-badge{position:fixed;right:14px;bottom:14px;z-index:9998;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#2a1a20,#0b0708 70%);border:1.5px solid var(--bb-rose-clair);box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 0 0 4px rgba(183,110,121,.25);text-decoration:none;transform:none}
+          .bb-shell-badge svg{width:34px;height:22px;display:block}
+          .bb-shell-badge .bb-lettres{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;letter-spacing:.18em;color:var(--bb-rose-pale);line-height:1;transform:none}
+          .bb-shell-badge .bb-sous{font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bb-rose-clair)}
+          @media (max-width:640px){.bb-univers-bar{justify-content:center}.bb-shell-badge{width:62px;height:62px;right:10px;bottom:10px}}
+          '''
+          js = r'''/* Bella Bay - barre des univers + coquillage BB droit, partout. Ajout seulement. */
+          (function(){
+            if(document.querySelector('.bb-univers-bar'))return;
+            var univers=[['Accueil','index.html'],['Academy','academy.html'],['Beaut\u00e9','services.html'],['BB Clothing','bb-clothing.html'],['Everyday maison & famille','bb-everyday.html'],['Affiliations','affiliations.html']];
+            var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+            document.documentElement.classList.add('bb-univers-unique');
+            var bar=document.createElement('nav');bar.className='bb-univers-bar';bar.setAttribute('aria-label','Univers Bella Bay');
+            var titre=document.createElement('span');titre.className='bb-univers-titre';titre.textContent='Bella Bay \u00b7 un seul univers';bar.appendChild(titre);
+            univers.forEach(function(u){var a=document.createElement('a');a.href=u[1];a.textContent=u[0];if(page===u[1])a.setAttribute('aria-current','page');bar.appendChild(a);});
+            var badge=document.createElement('a');badge.className='bb-shell-badge';badge.href='index.html';badge.setAttribute('aria-label','Bella Bay - accueil');
+            badge.innerHTML='<svg viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="#e8b4a0" stroke-width="2.4" stroke-linecap="round"><path d="M6 36 A28 28 0 0 1 58 36"/><path d="M32 36 L32 8"/><path d="M32 36 L16 13"/><path d="M32 36 L48 13"/><path d="M32 36 L8 24"/><path d="M32 36 L56 24"/></g></svg><span class="bb-lettres">BB</span><span class="bb-sous">Bella Bay</span>';
+            function poser(){if(!document.body)return;document.body.insertBefore(bar,document.body.firstChild);document.body.appendChild(badge);}
+            if(document.body)poser();else document.addEventListener('DOMContentLoaded',poser);
+          })();
+          '''
+          (root/'bella-univers-unique.css').write_text(css,encoding='utf-8')
+          (root/'bella-univers-unique.js').write_text(js,encoding='utf-8')
+          modifiees=deja=total=0
+          for p in sorted(root.rglob('*.html')):
+              if '.git' in p.parts or '.github' in p.parts: continue
+              total+=1
+              t=p.read_text(encoding='utf-8',errors='ignore')
+              if 'bella-univers-unique.css' in t:
+                  deja+=1; continue
+              prefix='../'*(len(p.parts)-1)
+              lien='<link rel="stylesheet" href="'+prefix+'bella-univers-unique.css?v=20261227">'
+              script='<script src="'+prefix+'bella-univers-unique.js?v=20261227" defer></script>'
+              if re.search(r'</head>',t,re.I): t=re.sub(r'</head>',lien+'</head>',t,count=1,flags=re.I)
+              elif re.search(r'<head[^>]*>',t,re.I): t=re.sub(r'(<head[^>]*>)',r'\1'+lien,t,count=1,flags=re.I)
+              else: t=lien+t
+              if re.search(r'</body>',t,re.I): t=re.sub(r'</body>',script+'</body>',t,count=1,flags=re.I)
+              else: t=t+script
+              p.write_text(t,encoding='utf-8'); modifiees+=1
+          print(f'pages HTML: {total}, univers ajoute: {modifiees}, deja present: {deja}')
+          PY
+      - name: Sauvegarder et publier sur main
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bella-univers-unique.css bella-univers-unique.js '*.html' '**/*.html'
+          if git diff --cached --quiet; then echo 'Aucun changement a publier.'; exit 0; fi
+          git commit -m 'Bella Bay: un seul gros univers marbre noir rose gold partout, coquillage BB droit, aucun retrait'
+          git push
