@@ -4,7 +4,7 @@ const dec=s=>String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&
 const txt=s=>dec(String(s||'').replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const norm=s=>txt(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const clean=s=>txt(s).split(slogan).join('').replace(/€|EUR/gi,'$ CAD').replace(/\s+/g,' ').trim();
+const clean=s=>txt(s).split(slogan).join('').replace(/Plusi\$ CADs/gi,'Plusieurs').replace(/Grand\$ CADs/gi,'Grandeurs').replace(/€|\bEUR\b/gi,'$ CAD').replace(/\s+/g,' ').trim();
 function priceOf(block){
 let m=block.match(/class="[^"]*price[^"]*"[^>]*>([\s\S]*?)<\//i);
 let t=m?clean(m[1]):'';
@@ -40,18 +40,25 @@ let t=m?clean(m[1]).replace(/\s*[—|·-]\s*Bella Bay.*$/i,'').trim():'';
 return t||file.replace(/\.html$/,'').replace(/[-_]/g,' ');
 }
 const designer='designer-clothing-bb.html';
-const dhtml=fs.readFileSync(designer,'utf8');
 let cats=[];
-for(let m of dhtml.matchAll(/<a[^>]+href="([^"]+\.html)"[^>]*>([\s\S]*?)<\/a>/gi)){
+function addCat(file,label){
+if(!file||file.includes('/')||file===designer||file==='index.html'||!fs.existsSync(file))return;
+let h=fs.readFileSync(file,'utf8');
+if(!/<article/i.test(h)||!itemsOf(h).length)return;
+if(cats.some(c=>c.file===file))return;
+label=clean(label||'');
+if(!label||label.length>32||norm(label)===norm(slogan))label=pageTitle(h,file);
+cats.push({file,label});
+}
+const candidates=[['bb-homme.html','Homme'],['bb-femme.html','Femme'],['bb-teens.html','Teens'],['bb-ado.html','Teens'],['bb-baby.html','Baby Clothing'],['bb-baby-clothing.html','Baby Clothing'],['bb-bebe.html','Bébé'],['bb-soiree.html','Soirée'],['bb-exterieur.html','Extérieur'],['bb-maison.html','Maison'],['bb-accessoires.html','Accessoires'],['bb-beaute.html','Beauté'],['bb-beauty.html','Beauté'],['bb-everyday.html','BB Everyday'],['bb-emballage.html','Emballage'],['bb-clothing.html','BB Clothing'],['academy.html','Academy'],['bella-academy.html','Academy']];
+for(let [f,l] of candidates)addCat(f,l);
+for(let src of [designer,'index.html']){
+if(!fs.existsSync(src))continue;
+let h=fs.readFileSync(src,'utf8');
+for(let m of h.matchAll(/<a[^>]+href="([^"]+\.html)"[^>]*>([\s\S]*?)<\/a>/gi)){
 let f=dec(m[1]).replace(/^\.\//,'').split('#')[0].split('?')[0];
-let label=clean(m[2]);
-if(!f||f.includes('/')||f===designer||f==='index.html')continue;
-if(!fs.existsSync(f))continue;
-let h=fs.readFileSync(f,'utf8');
-if(!/<article/i.test(h))continue;
-if(cats.some(c=>c.file===f))continue;
-if(label.length>32)label=pageTitle(h,f);
-cats.push({file:f,label:label||pageTitle(h,f)});
+if(/^(bb-|academy|bella-academy)/.test(f))addCat(f,m[2]);
+}
 }
 const extra=[];
 for(let [f,l] of [['index.html','Accueil'],['academy.html','Academy'],['bella-academy.html','Academy'],['centre-achat.html',"Centre d'achat"],['mall.html',"Centre d'achat"],['boutique.html','Boutique']]){if(fs.existsSync(f)&&!extra.some(e=>e.file===f))extra.push({file:f,label:l});}
