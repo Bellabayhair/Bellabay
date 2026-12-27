@@ -16,3 +16,11 @@ a{color:var(--bb-rose)}
 .bb-shell-badge .bb-lettres{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;letter-spacing:.18em;color:var(--bb-rose-pale);line-height:1;transform:none}
 .bb-shell-badge .bb-sous{font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:var(--bb-rose-clair)}
 @media (max-width:640px){.bb-univers-bar{justify-content:center}.bb-shell-badge{width:62px;height:62px;right:10px;bottom:10px}}
+/* Lourdeur accueil 2026-12-27 : aucun contenu retire.
+   background-attachment:fixed force un repaint complet a chaque defilement
+   (surtout mobile) ; le fond reste identique, il defile avec la page.
+   content-visibility differe le rendu des sections hors ecran jusqu'a leur
+   approche ; les ancres (#bb-kitchen, #bb-bedroom, #bb-home-decorations)
+   continuent de fonctionner, le navigateur rend la cible a la demande. */
+body{background-attachment:scroll}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
