@@ -53,14 +53,17 @@
     });
   }
   function demarrer(){
-    corriger(); nettoyerTexte(document.body);
-    if(window.MutationObserver && document.body){
-      var actif=false;
-      new MutationObserver(function(){
-        if(actif) return; actif=true;
-        setTimeout(function(){ corriger(); nettoyerTexte(document.body); actif=false; },0);
-      }).observe(document.body,{childList:true,subtree:true});
-    }
+    /* Performance 2026-12-27 : passes bornées seulement. Un MutationObserver
+       permanent sur tout le corps relançait un balayage complet du DOM à
+       chaque mutation (Bella IA, carrousels, compteurs) sur une page très
+       lourde, saturait le fil principal et bloquait la lecture/capture en
+       navigateur frais. Quatre passes suffisent : chargement, injection
+       Bella IA (+800 ms), puis deux filets de sécurité, puis arrêt. */
+    function passe(){ corriger(); nettoyerTexte(document.body); }
+    passe();
+    setTimeout(passe,900);
+    setTimeout(passe,2500);
+    setTimeout(passe,5000);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',demarrer); else demarrer();
 })();
@@ -181,15 +184,12 @@
   } else appliquer();
 
   /* bella-ia-24.js injecte son visuel au DOMContentLoaded et ses images à +800 ms :
-     on re-nettoie à chaque injection, sans boucle (rien à retirer = rien ne change). */
-  if (window.MutationObserver && document.body) {
-    var actif = false;
-    new MutationObserver(function () {
-      if (actif) return;
-      actif = true;
-      setTimeout(function () { appliquer(); actif = false; }, 0);
-    }).observe(document.body, { childList: true, subtree: true });
-  }
+     passes bornées à +900/+2500/+5000 ms, puis arrêt. Pas d'observateur
+     permanent : sur cette page lourde, il relançait un balayage complet du
+     DOM à chaque mutation et bloquait la lecture en navigateur frais. */
+  setTimeout(appliquer, 900);
+  setTimeout(appliquer, 2500);
+  setTimeout(appliquer, 5000);
 })();
 
 /* Navigation descente univers complet */
