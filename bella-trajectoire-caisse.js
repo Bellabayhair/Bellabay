@@ -360,14 +360,29 @@
   }
   var minuteur = null;
   var passes = 0;
+  /* Perf 2026-12-27 (suite) : meme passe bornee, mais en tranches de
+     150 elements entre lesquelles le navigateur respire, au lieu d'un
+     seul bloc synchrone de 2500 getComputedStyle. Meme correction. */
+  var passeEnCours = false;
   function passe() {
+    if (passeEnCours) return;
     passes++;
+    passeEnCours = true;
+    var els;
     try {
-      var els = document.querySelectorAll(
+      els = document.querySelectorAll(
         'h1,h2,h3,h4,h5,h6,p,li,a,span,strong,em,small,td,th,label,button,.price,.bbp-eyebrow');
-      for (var i = 0; i < els.length && i < 2500; i++) corriger(els[i]);
-      placerGuide();
-    } catch (e) { /* jamais bloquer la page ni la caisse */ }
+    } catch (e) { passeEnCours = false; return; }
+    var total = Math.min(els.length, 2500), i = 0;
+    (function tranche() {
+      try {
+        var fin = Math.min(i + 150, total);
+        for (; i < fin; i++) corriger(els[i]);
+        if (i < total) { setTimeout(tranche, 0); return; }
+        placerGuide();
+      } catch (e) { /* jamais bloquer la page ni la caisse */ }
+      passeEnCours = false;
+    })();
   }
   /* Perf 2026-12-27 : avant, un MutationObserver permanent sur tout le
      document relançait passe() (jusqu'à 2500 éléments, getComputedStyle
