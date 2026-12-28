@@ -24,6 +24,8 @@
     });
   }, { threshold: 0.12 });
   cibles.forEach(function (el) { obs.observe(el); });
+  /* Filet lisibilite 2026-12-27 : rien ne reste invisible si l'observateur tarde. */
+  setTimeout(function(){cibles.forEach(function(el){el.classList.add("bb-luxe-visible");});},1500);
 })();
 
 /* Bella Bay Academy EN PREMIER, Campus JUSTE A COTE, dans l'encadre

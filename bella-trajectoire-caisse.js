@@ -397,8 +397,10 @@
     clearTimeout(minuteur);
     minuteur = setTimeout(passe, 600);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passe);
-  else passe();
+  /* Lisibilite 2026-12-27 : premiere passe en inactivite (max 2 s), lecture d'abord, meme correction. */
+  function passeIdle(){ if(window.requestIdleCallback) requestIdleCallback(passe,{timeout:2000}); else setTimeout(passe,800); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', passeIdle);
+  else passeIdle();
   window.addEventListener('load', planifier);
   var minuteurResize = null;
   window.addEventListener('resize', function () {
