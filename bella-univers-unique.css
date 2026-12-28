@@ -1,6 +1,6 @@
 /* Bella Bay - un seul gros univers: marbre noir, rose gold, murs Bella Bay. Centre, Academy, beaute, BB Clothing, Everyday maison famille, affiliations. Ajout seulement: aucun contenu retire. */
-:root{--bb-noir:#0b0708;--bb-rose:#b76e79;--bb-rose-clair:#e8b4a0;--bb-rose-pale:#f6d9ce;--bb-creme:#fff7f2}
-body{background-color:var(--bb-noir);background-image:radial-gradient(ellipse 80% 50% at 15% 0%,rgba(183,110,121,.28),transparent 60%),radial-gradient(ellipse 70% 45% at 90% 20%,rgba(232,180,160,.16),transparent 55%),linear-gradient(115deg,transparent 46%,rgba(232,180,160,.13) 47%,transparent 48%),linear-gradient(65deg,transparent 62%,rgba(183,110,121,.12) 63%,transparent 64%),linear-gradient(180deg,#171014,#0b0708 45%,#140d10);background-attachment:fixed}
+:root{--bb-noir:#0b0708;--bb-rose:#c9a45c;--bb-rose-clair:#e8b4a0;--bb-rose-pale:#f6d9ce;--bb-creme:#fff7f2}
+body{background-color:var(--bb-noir);background-image:radial-gradient(ellipse 80% 50% at 15% 0%,rgba(201,164,92,.16),transparent 60%),radial-gradient(ellipse 70% 45% at 90% 20%,rgba(232,180,160,.16),transparent 55%),linear-gradient(115deg,transparent 46%,rgba(232,180,160,.13) 47%,transparent 48%),linear-gradient(65deg,transparent 62%,rgba(183,110,121,.07) 63%,transparent 64%),linear-gradient(180deg,#171014,#0b0708 45%,#140d10);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(232,180,160,.055) 118px 119px,transparent 119px 240px),linear-gradient(90deg,rgba(0,0,0,.45),transparent 12%,transparent 88%,rgba(0,0,0,.45))}
 ::selection{background:var(--bb-rose);color:#fff}
 :focus-visible{outline:2px solid var(--bb-rose-clair);outline-offset:2px}
@@ -29,3 +29,6 @@ body{background-attachment:scroll}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Accueil noir/or 2026-12-27 : rose magenta retire a la demande de Miraa. Noir premium, or, rose gold doux seulement, aucun rouge. */
+#bb-accueil-actif{background:radial-gradient(circle at 50% 0%,rgba(201,164,92,.28),rgba(183,110,121,.10) 42%,transparent 68%),linear-gradient(180deg,#171014,#0b0708 58%,#120d0f)!important}
