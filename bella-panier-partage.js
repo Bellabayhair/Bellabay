@@ -405,15 +405,31 @@
       if (document.documentElement) nettoyerNoeud(document.documentElement);
     } catch (e) {}
   }
+  /* Lisibilite 2026-12-27 : un seul balayage complet (script defer, DOM pret),
+     l'observateur ci-dessous couvre le contenu ajoute ensuite. Avant : 3 balayages
+     recursifs du document entier (immediat + DOMContentLoaded + load). */
   toutNettoyer();
-  document.addEventListener('DOMContentLoaded', toutNettoyer);
-  window.addEventListener('load', toutNettoyer);
   try {
+    /* Lisibilite 2026-12-27 : traitement groupe en inactivite au lieu d'un
+       parcours recursif synchrone a chaque mutation pendant le chargement.
+       Meme retrait, aucun contenu ajoute n.est oublie (file d.attente). */
+    var enAttente = [], minuteurNettoyage = null;
+    function traiterEnAttente() {
+      minuteurNettoyage = null;
+      var lot = enAttente; enAttente = [];
+      lot.forEach(nettoyerNoeud);
+    }
     var obs = new MutationObserver(function (muts) {
       muts.forEach(function (m) {
-        if (m.type === 'characterData') nettoyerNoeud(m.target);
-        m.addedNodes && m.addedNodes.forEach(nettoyerNoeud);
+        if (m.type === 'characterData') enAttente.push(m.target);
+        m.addedNodes && m.addedNodes.forEach(function (n) { enAttente.push(n); });
       });
+      if (enAttente.length && !minuteurNettoyage) {
+        minuteurNettoyage = setTimeout(function () {
+          if (window.requestIdleCallback) requestIdleCallback(traiterEnAttente, {timeout: 1000});
+          else traiterEnAttente();
+        }, 200);
+      }
     });
     var demarrer = function () { if (document.body) obs.observe(document.body, {childList:true, subtree:true, characterData:true}); };
     if (document.body) demarrer(); else document.addEventListener('DOMContentLoaded', demarrer);

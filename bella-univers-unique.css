@@ -23,7 +23,7 @@ a{color:var(--bb-rose)}
    approche ; les ancres (#bb-kitchen, #bb-bedroom, #bb-home-decorations)
    continuent de fonctionner, le navigateur rend la cible a la demande. */
 body{background-attachment:scroll}
-section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* content-visibility retire 2026-12-27 : sections hors ecran rendues blanches en navigateur frais (regression PR29), ancres et lecture d'abord. Fond scroll et reduced-motion conserves. */
 /* Perf urgent 2026-12-27 : animations infinies (neige, scintillement,
    halo) respectent prefers-reduced-motion ; aucun visuel retire sinon. */
 @media (prefers-reduced-motion: reduce){
