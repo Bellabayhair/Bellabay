@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella Bay — Minuteur de pose parents &amp; enfants</title>
+<meta name="description" content="Minuteur de pose ludique et gratuit Bella Bay, pour les parents et les enfants supervisés. Aucune publicité, aucun achat, aucun chat.">
+<style>
+  :root{
+    --rose:#f7d9e3; --rose2:#f3b8cd; --prune:#5b2340; --or:#c9a227;
+    --creme:#fff9f5; --blanc:#ffffff; --texte:#3d1a2c; --doux:#8a5a72;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--texte); min-height:100vh;
+    background:linear-gradient(160deg,var(--creme) 0%,var(--rose) 55%,var(--rose2) 100%);
+    display:flex; align-items:center; justify-content:center; padding:18px;
+    overflow-x:hidden;
+  }
+  .bulles{position:fixed; inset:0; pointer-events:none; overflow:hidden}
+  .bulle{
+    position:absolute; bottom:-70px; border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.18) 60%,rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.65);
+    animation:monte linear infinite;
+  }
+  @keyframes monte{to{transform:translateY(-115vh) translateX(24px)}}
+  main{
+    position:relative; width:100%; max-width:560px; background:rgba(255,255,255,.92);
+    border:2px solid rgba(201,162,39,.55); border-radius:28px;
+    box-shadow:0 18px 50px rgba(91,35,64,.22); padding:28px 24px 22px; text-align:center;
+  }
+  .marque{letter-spacing:.34em; font-weight:700; color:var(--or); font-size:.82rem; margin:0}
+  h1{margin:8px 0 4px; font-size:1.65rem; color:var(--prune); line-height:1.2}
+  .sous{margin:0 0 18px; color:var(--doux); font-size:.98rem}
+  .temps{
+    font-size:4.6rem; font-weight:800; line-height:1; color:var(--prune);
+    font-variant-numeric:tabular-nums; margin:10px 0 6px;
+  }
+  .etat{min-height:1.5em; margin:0 0 14px; font-size:1.05rem; color:var(--doux)}
+  .barre{height:18px; background:#f6e3ec; border-radius:999px; overflow:hidden; border:1px solid #eec9da}
+  .barre>div{
+    height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,var(--rose2),var(--or));
+    transition:width .4s linear;
+  }
+  .etoiles{font-size:1.35rem; letter-spacing:.35em; min-height:1.6em; margin:10px 0 2px; color:var(--or)}
+  .choix{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:16px 0 6px}
+  button{
+    font:inherit; cursor:pointer; border-radius:999px; border:2px solid var(--rose2);
+    background:var(--blanc); color:var(--prune); padding:12px 20px; font-weight:700;
+    min-height:52px; min-width:76px;
+  }
+  button:hover{border-color:var(--or)}
+  button:focus-visible{outline:3px solid var(--or); outline-offset:2px}
+  button[aria-pressed="true"]{background:var(--prune); color:#fff; border-color:var(--prune)}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px}
+  .principal{background:var(--prune); color:#fff; border-color:var(--prune); font-size:1.12rem; padding:14px 30px}
+  .principal:hover{background:#6e2b4e}
+  .activite{
+    margin:20px 0 4px; background:var(--creme); border:1.5px dashed var(--or);
+    border-radius:18px; padding:16px 18px;
+  }
+  .activite h2{margin:0 0 6px; font-size:1.02rem; color:var(--prune)}
+  .activite p{margin:0 0 12px; font-size:1.05rem}
+  .activite button{min-height:46px; padding:9px 18px}
+  .son{margin-top:14px; font-size:.95rem; color:var(--doux)}
+  .son button{min-height:44px; padding:8px 16px; margin-left:6px}
+  footer{margin-top:20px; font-size:.86rem; color:var(--doux); line-height:1.55}
+  footer strong{color:var(--prune)}
+  .fini .temps{color:var(--or)}
+  @media (max-width:480px){ .temps{font-size:3.6rem} h1{font-size:1.4rem} }
+  @media (prefers-reduced-motion:reduce){
+    .bulle{animation:none; display:none}
+    .barre>div{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bulles" id="bulles" aria-hidden="true"></div>
+
+<main id="carte">
+  <p class="marque">BELLA BAY</p>
+  <h1>Minuteur de pose<br>parents &amp; enfants</h1>
+  <p class="sous">Choisissez le temps indiqué sur l'étiquette du produit, puis jouez pendant que le soin agit.</p>
+
+  <div class="temps" id="affichage" role="timer" aria-label="Temps restant">05:00</div>
+  <p class="etat" id="etat">Prêt quand vous l'êtes, avec un adulte à côté.</p>
+  <div class="barre" aria-hidden="true"><div id="progression"></div></div>
+  <div class="etoiles" id="etoiles" aria-hidden="true">☆ ☆ ☆ ☆ ☆</div>
+
+  <div class="choix" role="group" aria-label="Choisir la durée de pose">
+    <button type="button" data-minutes="3" aria-pressed="false">3 min</button>
+    <button type="button" data-minutes="5" aria-pressed="true">5 min</button>
+    <button type="button" data-minutes="10" aria-pressed="false">10 min</button>
+    <button type="button" data-minutes="15" aria-pressed="false">15 min</button>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="principal" id="demarrer">▶ Commencer</button>
+    <button type="button" id="pause" disabled>⏸ Pause</button>
+    <button type="button" id="reinitialiser">↺ Recommencer</button>
+  </div>
+
+  <section class="activite" aria-label="Petite activité pendant l'attente">
+    <h2>🎈 En attendant, on joue ensemble</h2>
+    <p id="idee">Comptez les bulles qui montent dans le fond, à voix haute, sans vous tromper !</p>
+    <button type="button" id="autreIdee">Autre idée</button>
+  </section>
+
+  <p class="son">Petit son à la fin (choisi par l'adulte) :
+    <button type="button" id="son" aria-pressed="false">Son : éteint</button>
+  </p>
+
+  <footer>
+    <strong>Un adulte supervise toujours.</strong> Les consignes de l'étiquette du produit priment sur ce minuteur.<br>
+    Outil gratuit Bella Bay, Québec, Canada — aucun chat, aucune publicité, aucun achat, aucune donnée collectée.<br>
+    Bella Bay vous remercie et à bientôt !
+  </footer>
+  <p id="annonce" aria-live="polite" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></p>
+</main>
+
+<script>
+"use strict";
+var dureeTotale = 5 * 60;      // secondes
+var restant = dureeTotale;
+var minuteur = null;
+var enCours = false;
+var sonActive = false;
+var indexIdee = 0;
+
+var affichage = document.getElementById("affichage");
+var etat = document.getElementById("etat");
+var progression = document.getElementById("progression");
+var etoiles = document.getElementById("etoiles");
+var annonce = document.getElementById("annonce");
+var btnDemarrer = document.getElementById("demarrer");
+var btnPause = document.getElementById("pause");
+var carte = document.getElementById("carte");
+
+var idees = [
+  "Comptez les bulles qui montent dans le fond, à voix haute, sans vous tromper !",
+  "Devinette : je suis douce, je mousse et je sens bon… qui suis-je ? (La mousse du soin !)",
+  "Respiration calme : on inspire en comptant jusqu'à 4, on souffle en comptant jusqu'à 4.",
+  "Nommez 5 choses de couleur rose ou dorée que vous voyez autour de vous.",
+  "Inventez ensemble le début d'une histoire : « Il était une fois une petite goutte d'eau… »",
+  "Chantez doucement le refrain d'une chanson que vous aimez tous les deux.",
+  "Faites semblant d'être des statues de salon de coiffure… sans bouger pendant 10 secondes !",
+  "Dites chacun votre coiffure de rêve, la plus rigolote possible."
+];
+
+function formater(secondes) {
+  var m = Math.floor(secondes / 60);
+  var s = secondes % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function dessiner() {
+  affichage.textContent = formater(restant);
+  var fait = dureeTotale === 0 ? 0 : (dureeTotale - restant) / dureeTotale;
+  progression.style.width = Math.round(fait * 100) + "%";
+  var pleines = Math.round(fait * 5);
+  var ligne = "";
+  for (var i = 0; i < 5; i++) { ligne += (i < pleines ? "★" : "☆") + (i < 4 ? " " : ""); }
+  etoiles.textContent = ligne;
+}
+
+function arreterMinuteur() {
+  if (minuteur !== null) { clearInterval(minuteur); minuteur = null; }
+  enCours = false;
+  btnPause.disabled = true;
+  btnPause.textContent = "⏸ Pause";
+}
+
+function petitSon() {
+  if (!sonActive) { return; }
+  try {
+    var Contexte = window.AudioContext || window.webkitAudioContext;
+    if (!Contexte) { return; }
+    var ctx = new Contexte();
+    [523.25, 659.25, 783.99].forEach(function (freq, i) {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + i * 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.22 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.22 + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.22);
+      osc.stop(ctx.currentTime + i * 0.22 + 0.5);
+    });
+  } catch (e) { /* le son est optionnel : on ignore toute erreur */ }
+}
+
+function terminer() {
+  arreterMinuteur();
+  restant = 0;
+  dessiner();
+  carte.classList.add("fini");
+  etat.textContent = "⭐ Bravo ! Le temps de pose est terminé : on peut rincer en douceur.";
+  annonce.textContent = "Temps de pose terminé. Vous pouvez rincer en douceur.";
+  btnDemarrer.textContent = "▶ Refaire un soin";
+  petitSon();
+  if (navigator.vibrate) { navigator.vibrate(120); }
+}
+
+function tic() {
+  restant -= 1;
+  if (restant <= 0) { terminer(); return; }
+  dessiner();
+  if (restant === 60) { etat.textContent = "Plus qu'une minute : on prépare la serviette douce !"; }
+  if (restant % 45 === 0) { ideeSuivante(); }
+}
+
+function demarrer() {
+  if (enCours) { return; }
+  if (restant <= 0) { restant = dureeTotale; }
+  carte.classList.remove("fini");
+  enCours = true;
+  btnPause.disabled = false;
+  btnDemarrer.textContent = "▶ En cours…";
+  etat.textContent = "Le soin agit… à vous de jouer ensemble !";
+  annonce.textContent = "Minuteur démarré pour " + formater(restant) + ".";
+  minuteur = setInterval(tic, 1000);
+}
+
+function ideeSuivante() {
+  indexIdee = (indexIdee + 1) % idees.length;
+  document.getElementById("idee").textContent = idees[indexIdee];
+}
+
+btnDemarrer.addEventListener("click", demarrer);
+
+btnPause.addEventListener("click", function () {
+  if (enCours) {
+    arreterMinuteur();
+    btnPause.disabled = false;
+    btnPause.textContent = "▶ Reprendre";
+    btnDemarrer.textContent = "▶ Commencer";
+    etat.textContent = "Pause douce… on reprend quand vous voulez.";
+  } else if (restant > 0) {
+    demarrer();
+  }
+});
+
+document.getElementById("reinitialiser").addEventListener("click", function () {
+  arreterMinuteur();
+  restant = dureeTotale;
+  carte.classList.remove("fini");
+  btnDemarrer.textContent = "▶ Commencer";
+  etat.textContent = "Prêt quand vous l'êtes, avec un adulte à côté.";
+  dessiner();
+});
+
+document.querySelectorAll("[data-minutes]").forEach(function (bouton) {
+  bouton.addEventListener("click", function () {
+    document.querySelectorAll("[data-minutes]").forEach(function (b) {
+      b.setAttribute("aria-pressed", "false");
+    });
+    bouton.setAttribute("aria-pressed", "true");
+    arreterMinuteur();
+    dureeTotale = parseInt(bouton.getAttribute("data-minutes"), 10) * 60;
+    restant = dureeTotale;
+    carte.classList.remove("fini");
+    btnDemarrer.textContent = "▶ Commencer";
+    etat.textContent = "Durée choisie : " + bouton.textContent + ". Prêt quand vous l'êtes !";
+    dessiner();
+  });
+});
+
+document.getElementById("autreIdee").addEventListener("click", ideeSuivante);
+
+document.getElementById("son").addEventListener("click", function () {
+  sonActive = !sonActive;
+  this.setAttribute("aria-pressed", sonActive ? "true" : "false");
+  this.textContent = sonActive ? "Son : allumé" : "Son : éteint";
+});
+
+/* Bulles décoratives (aucune ressource externe) */
+(function bulles() {
+  var zone = document.getElementById("bulles");
+  for (var i = 0; i < 18; i++) {
+    var b = document.createElement("span");
+    var taille = 18 + Math.round(Math.random() * 54);
+    b.className = "bulle";
+    b.style.width = taille + "px";
+    b.style.height = taille + "px";
+    b.style.left = Math.round(Math.random() * 96) + "%";
+    b.style.animationDuration = (11 + Math.round(Math.random() * 14)) + "s";
+    b.style.animationDelay = (-Math.round(Math.random() * 16)) + "s";
+    zone.appendChild(b);
+  }
+})();
+
+dessiner();
+</script>
+</body>
+</html>
