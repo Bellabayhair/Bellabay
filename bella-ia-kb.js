@@ -2984,8 +2984,8 @@ var BB_AI_KB = [
       "rapido"
     ],
     "a": {
-      "fr": "Le sèche-cheveux Portofino (BaBylissPRO) est un outil professionnel sur demande — il n'est pas ajoutable au panier comme les autres produits. Son prix affiché est de 120,00 $. Si tu le veux, écris-nous sur WhatsApp au 514-582-2856 en disant « Portofino » : on te confirme la disponibilité et le délai avant tout paiement. Tu peux aussi le voir sur Amazon.ca (achat et livraison par Amazon, pas par Bella Bay). Le Rapido 2.0 suit le même principe : outil professionnel sur demande, 219,99 $ — écris-nous sur WhatsApp au 514-582-2856 pour confirmer la disponibilité et le délai avant tout paiement. Sinon, pour sécher et coiffer au quotidien, je peux te proposer un soin qui protège tes cheveux de la chaleur — dis-moi ce que tu cherches. 💗",
-      "en": "The Portofino hair dryer (BaBylissPRO) is a professional tool available on request — it can't be added to the cart like other products. Its listed price is $120.00. If you want it, write to us on WhatsApp at 514-582-2856 saying “Portofino”: we'll confirm availability and delivery time before any payment. You can also see it on Amazon.ca (purchase and delivery by Amazon, not by Bella Bay). The Rapido 2.0 works the same way: professional tool on request, $219.99 — write to us on WhatsApp at 514-582-2856 to confirm availability and delivery time before any payment. Otherwise, for everyday drying and styling, I can suggest a care product that protects your hair from heat — tell me what you're looking for. 💗"
+      "fr": "Le sèche-cheveux Portofino (BaBylissPRO) est un outil professionnel sur demande — il n'est pas ajoutable au panier comme les autres produits. Son prix affiché est de 120,00 $. Si tu le veux, écris-nous par courriel à bellabay.coiffure@gmail.com en disant « Portofino » : on te confirme la disponibilité et le délai avant tout paiement. Tu peux aussi le voir sur Amazon.ca (achat et livraison par Amazon, pas par Bella Bay). Le Rapido 2.0 suit le même principe : outil professionnel sur demande, 219,99 $ — écris-nous par courriel à bellabay.coiffure@gmail.com pour confirmer la disponibilité et le délai avant tout paiement. Sinon, pour sécher et coiffer au quotidien, je peux te proposer un soin qui protège tes cheveux de la chaleur — dis-moi ce que tu cherches. 💗",
+      "en": "The Portofino hair dryer (BaBylissPRO) is a professional tool available on request — it can't be added to the cart like other products. Its listed price is $120.00. If you want it, write to us by email at bellabay.coiffure@gmail.com saying “Portofino”: we'll confirm availability and delivery time before any payment. You can also see it on Amazon.ca (purchase and delivery by Amazon, not by Bella Bay). The Rapido 2.0 works the same way: professional tool on request, $219.99 — write to us by email at bellabay.coiffure@gmail.com to confirm availability and delivery time before any payment. Otherwise, for everyday drying and styling, I can suggest a care product that protects your hair from heat — tell me what you're looking for. 💗"
     },
     "p": []
   },
@@ -3080,8 +3080,8 @@ var BB_AI_KB = [
       "pro"
     ],
     "a": {
-      "fr": "Nos outils BaBylissPRO sont des outils professionnels : sèche-cheveux, fers à lisser et à boucler, et air styler. Ils complètent parfaitement nos soins et nos extensions. Découvre {{p:prima3000}} et {{p:spring-curling}}. Le sèche-cheveux Portofino, lui, est un outil professionnel sur demande (120,00 $) : écris-nous sur WhatsApp au 514-582-2856 pour confirmer la disponibilité et le délai avant tout paiement.",
-      "en": "Our BaBylissPRO tools are professional tools: hair dryers, straightening and curling irons, and air styler. They perfectly complement our care and extensions. Discover {{p:prima3000}} and {{p:spring-curling}}. The Portofino hair dryer is a professional tool available on request ($120.00): write to us on WhatsApp at 514-582-2856 to confirm availability and delivery time before any payment."
+      "fr": "Nos outils BaBylissPRO sont des outils professionnels : sèche-cheveux, fers à lisser et à boucler, et air styler. Ils complètent parfaitement nos soins et nos extensions. Découvre {{p:prima3000}} et {{p:spring-curling}}. Le sèche-cheveux Portofino, lui, est un outil professionnel sur demande (120,00 $) : écris-nous par courriel à bellabay.coiffure@gmail.com pour confirmer la disponibilité et le délai avant tout paiement.",
+      "en": "Our BaBylissPRO tools are professional tools: hair dryers, straightening and curling irons, and air styler. They perfectly complement our care and extensions. Discover {{p:prima3000}} and {{p:spring-curling}}. The Portofino hair dryer is a professional tool available on request ($120.00): write to us by email at bellabay.coiffure@gmail.com to confirm availability and delivery time before any payment."
     },
     "p": [
       "prima3000",
@@ -3597,8 +3597,8 @@ var BB_AI_KB = [
       "visa"
     ],
     "a": {
-      "fr": "Le paiement se fait par PayPal seulement, en dollars canadiens. Tu peux payer avec Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
-      "en": "Payment is by PayPal only, in Canadian dollars. You can pay with your Visa, Mastercard or PayPal, without needing a PayPal account. It is simple and secure."
+      "fr": "Le paiement se fait par PayPal et cartes Visa/Mastercard via PayPal, en dollars canadiens. Tu peux payer avec Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. C'est simple et sécurisé.",
+      "en": "Payment is by PayPal and Visa/Mastercard cards via PayPal, in Canadian dollars. You can pay with your Visa, Mastercard or PayPal, without needing a PayPal account. It is simple and secure."
     },
     "p": []
   },
@@ -3630,8 +3630,8 @@ var BB_AI_KB = [
       "time"
     ],
     "a": {
-      "fr": "Nos produits sont expédiés directement par le fournisseur, sans stock local : les délais varient selon le produit et aucun délai précis n'est garanti à l'avance. À titre indicatif seulement, les expéditions depuis la Chine prennent généralement 10 à 25 jours. Les frais d'expédition sont inclus dans nos prix en dollars canadiens; les droits de douane et taxes de ton pays, s'il y en a, restent à ta charge. Si une date compte pour toi, écris-nous avant de commander à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. Détails : bellabay.ca/livraison.html",
-      "en": "Our products ship directly from the supplier, with no local stock: delivery times vary by product and no specific delay is guaranteed in advance. As a guide only, shipments from China generally take 10 to 25 days. Shipping costs are included in our Canadian-dollar prices; any customs duties and taxes in your country remain your responsibility. If a date matters to you, write to us before ordering at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. Details: bellabay.ca/livraison.html"
+      "fr": "Nos produits sont expédiés directement par le fournisseur, sans stock local : les délais varient selon le produit et aucun délai précis n'est garanti à l'avance. À titre indicatif seulement, les expéditions depuis la Chine prennent généralement 10 à 25 jours. Les frais d'expédition sont inclus dans nos prix en dollars canadiens; les droits de douane et taxes de ton pays, s'il y en a, restent à ta charge. Si une date compte pour toi, écris-nous avant de commander à bellabay.coiffure@gmail.com. Détails : bellabay.ca/livraison.html",
+      "en": "Our products ship directly from the supplier, with no local stock: delivery times vary by product and no specific delay is guaranteed in advance. As a guide only, shipments from China generally take 10 to 25 days. Shipping costs are included in our Canadian-dollar prices; any customs duties and taxes in your country remain your responsibility. If a date matters to you, write to us before ordering at bellabay.coiffure@gmail.com. Details: bellabay.ca/livraison.html"
     },
     "p": []
   },
@@ -3665,8 +3665,8 @@ var BB_AI_KB = [
       "time"
     ],
     "a": {
-      "fr": "Nous n'offrons pas de livraison express garantie : l'expédition se fait directement par le fournisseur et les délais varient selon le produit. À titre indicatif seulement, les expéditions depuis la Chine prennent généralement 10 à 25 jours, sans délai promis pour un produit en particulier. Si tu es pressée ou qu'une date compte, écris-nous avant de commander à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856, on te dira honnêtement ce qui est possible.",
-      "en": "We do not offer guaranteed express delivery: items ship directly from the supplier and times vary by product. As a guide only, shipments from China generally take 10 to 25 days, with no delay promised for any specific product. If you are in a hurry or a date matters, write to us before ordering at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 and we will honestly tell you what is possible."
+      "fr": "Nous n'offrons pas de livraison express garantie : l'expédition se fait directement par le fournisseur et les délais varient selon le produit. À titre indicatif seulement, les expéditions depuis la Chine prennent généralement 10 à 25 jours, sans délai promis pour un produit en particulier. Si tu es pressée ou qu'une date compte, écris-nous avant de commander à bellabay.coiffure@gmail.com, on te dira honnêtement ce qui est possible.",
+      "en": "We do not offer guaranteed express delivery: items ship directly from the supplier and times vary by product. As a guide only, shipments from China generally take 10 to 25 days, with no delay promised for any specific product. If you are in a hurry or a date matters, write to us before ordering at bellabay.coiffure@gmail.com and we will honestly tell you what is possible."
     },
     "p": []
   },
@@ -3850,8 +3850,8 @@ var BB_AI_KB = [
       "temoignages"
     ],
     "a": {
-      "fr": "Nous ne publions pas de note ni de témoignage que nous ne pouvons pas vérifier. Si tu veux partager ton expérience Bella Bay, écris-nous à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 — avec ton accord, nous pourrons la publier telle quelle.",
-      "en": "We do not publish any rating or testimonial we cannot verify. If you would like to share your Bella Bay experience, write to us at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 — with your permission, we can publish it as written."
+      "fr": "Nous ne publions pas de note ni de témoignage que nous ne pouvons pas vérifier. Si tu veux partager ton expérience Bella Bay, écris-nous à bellabay.coiffure@gmail.com — avec ton accord, nous pourrons la publier telle quelle.",
+      "en": "We do not publish any rating or testimonial we cannot verify. If you would like to share your Bella Bay experience, write to us at bellabay.coiffure@gmail.com — with your permission, we can publish it as written."
     },
     "p": []
   },
@@ -4174,8 +4174,8 @@ var BB_AI_KB = [
       "whatsapp"
     ],
     "a": {
-      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82. Sur WhatsApp : 514-582-2856.",
-      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82. On WhatsApp: 514-582-2856."
+      "fr": "Pour nous joindre, écris à bellabay.coiffure@gmail.com, ou visite bellabay.ca. Tu peux aussi nous suivre sur Instagram @bella.bay.beauty, sur Facebook facebook.com/bellabay.coiffure et sur TikTok @bella.bay82.",
+      "en": "To reach us, write to bellabay.coiffure@gmail.com, or visit bellabay.ca. You can also follow us on Instagram @bella.bay.beauty, on Facebook facebook.com/bellabay.coiffure and on TikTok @bella.bay82."
     },
     "p": []
   },
@@ -4276,8 +4276,8 @@ var BB_AI_KB = [
       "parler"
     ],
     "a": {
-      "fr": "Je suis Bella IA, l'assistante virtuelle automatisée de Bella Bay, disponible en tout temps. Pour parler à une vraie personne, écris-nous à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 : réponse humaine du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), sous 1 jour ouvrable.",
-      "en": "I am Bella IA, Bella Bay's automated virtual assistant, available at all times. To speak to a real person, write to us at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856: human replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), within 1 business day."
+      "fr": "Je suis Bella IA, l'assistante virtuelle automatisée de Bella Bay, disponible en tout temps. Pour parler à une vraie personne, écris-nous à bellabay.coiffure@gmail.com : réponse humaine du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), sous 1 jour ouvrable.",
+      "en": "I am Bella IA, Bella Bay's automated virtual assistant, available at all times. To speak to a real person, write to us at bellabay.coiffure@gmail.com: human replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), within 1 business day."
     },
     "p": []
   },
@@ -4437,8 +4437,8 @@ var BB_AI_KB = [
       "apres"
     ],
     "a": {
-      "fr": "Après chaque usage, laisse refroidir tes outils coiffants avant de les ranger, et nettoie les plaques ou les grilles délicatement. Range-les à l'abri de l'humidité. Découvre nos outils professionnels : {{p:prima3000}}. Le sèche-cheveux Portofino est disponible sur demande (120,00 $) — écris-nous sur WhatsApp au 514-582-2856 pour confirmer la disponibilité avant tout paiement.",
-      "en": "After each use, let your styling tools cool before storing them, and clean the plates or grilles gently. Store them away from humidity. Discover our professional tools: {{p:prima3000}}. The Portofino hair dryer is available on request ($120.00) — write to us on WhatsApp at 514-582-2856 to confirm availability before any payment."
+      "fr": "Après chaque usage, laisse refroidir tes outils coiffants avant de les ranger, et nettoie les plaques ou les grilles délicatement. Range-les à l'abri de l'humidité. Découvre nos outils professionnels : {{p:prima3000}}. Le sèche-cheveux Portofino est disponible sur demande (120,00 $) — écris-nous par courriel à bellabay.coiffure@gmail.com pour confirmer la disponibilité avant tout paiement.",
+      "en": "After each use, let your styling tools cool before storing them, and clean the plates or grilles gently. Store them away from humidity. Discover our professional tools: {{p:prima3000}}. The Portofino hair dryer is available on request ($120.00) — write to us by email at bellabay.coiffure@gmail.com to confirm availability before any payment."
     },
     "p": [
       "prima3000"
@@ -5008,8 +5008,8 @@ var BB_AI_KB = [
       "worldwide"
     ],
     "a": {
-      "fr": "Nous expédions au Canada et, selon le produit et le fournisseur, à l'international, directement depuis le fournisseur, sans stock local. Aucun délai précis n'est garanti : à titre indicatif, les expéditions depuis la Chine prennent généralement 10 à 25 jours. Les prix sont en dollars canadiens, frais d'expédition inclus, convertis par PayPal au paiement. Les droits de douane et taxes éventuels de ton pays sont à ta charge. Vérifie la fiche du produit et écris-nous avant de commander si ta destination ou une date compte : bellabay.coiffure@gmail.com, WhatsApp 514-582-2856.",
-      "en": "We ship within Canada and, depending on the product and supplier, internationally, directly from the supplier, with no local stock. No specific delay is guaranteed: as a guide, shipments from China generally take 10 to 25 days. Prices are in Canadian dollars, shipping costs included, converted by PayPal at payment. Any customs duties and taxes in your country are your responsibility. Check the product page and write to us before ordering if your destination or a date matters: bellabay.coiffure@gmail.com, WhatsApp 514-582-2856."
+      "fr": "Nous expédions au Canada et, selon le produit et le fournisseur, à l'international, directement depuis le fournisseur, sans stock local. Aucun délai précis n'est garanti : à titre indicatif, les expéditions depuis la Chine prennent généralement 10 à 25 jours. Les prix sont en dollars canadiens, frais d'expédition inclus, convertis par PayPal au paiement. Les droits de douane et taxes éventuels de ton pays sont à ta charge. Vérifie la fiche du produit et écris-nous avant de commander si ta destination ou une date compte : bellabay.coiffure@gmail.com, courriel bellabay.coiffure@gmail.com.",
+      "en": "We ship within Canada and, depending on the product and supplier, internationally, directly from the supplier, with no local stock. No specific delay is guaranteed: as a guide, shipments from China generally take 10 to 25 days. Prices are in Canadian dollars, shipping costs included, converted by PayPal at payment. Any customs duties and taxes in your country are your responsibility. Check the product page and write to us before ordering if your destination or a date matters: bellabay.coiffure@gmail.com, courriel bellabay.coiffure@gmail.com."
     },
     "p": []
   },
@@ -5061,8 +5061,8 @@ var BB_AI_KB = [
       "cheque"
     ],
     "a": {
-      "fr": "Nous acceptons PayPal seulement — tu peux payer par Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. Nous n'acceptons pas les virements, Interac, les espèces ni les chèques.",
-      "en": "We accept PayPal only — you can pay by Visa, Mastercard or PayPal, without needing a PayPal account. We do not accept bank transfers, Interac, cash or cheques."
+      "fr": "Nous acceptons PayPal et cartes Visa/Mastercard via PayPal — tu peux payer par Visa, Mastercard ou PayPal, sans avoir besoin d'un compte PayPal. Nous n'acceptons pas les virements, Interac, les espèces ni les chèques.",
+      "en": "We accept PayPal and Visa/Mastercard cards via PayPal — you can pay by Visa, Mastercard or PayPal, without needing a PayPal account. We do not accept bank transfers, Interac, cash or cheques."
     },
     "p": []
   },
@@ -5110,7 +5110,7 @@ var BB_AI_KB = [
       "ministere"
     ],
     "a": {
-      "fr": "Formation privée Bella Bay Academy, attestation interne seulement. Ce n'est pas un DEP, et ce n'est pas une formation reconnue ou accréditée par le ministère ni par un organisme officiel. L'attestation délivrée confirme seulement la formation suivie chez Bella Bay Academy, selon ses critères internes. Toute démarche de reconnaissance des acquis (RAC) ou d'équivalence se fait séparément auprès de l'organisme compétent, selon ses propres règles d'admissibilité; Bella Bay Academy ne la promet ni ne la garantit. Formation complète : 21 modules vidéo, manuels (4 tomes vendus aussi séparément), trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires. Tous les détails sur bellabay.ca/academie.html.",
+      "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Formation complète : 21 modules vidéo, manuels (4 tomes vendus aussi séparément), trousse complète — coiffure, esthétique, maquillage, ongles et extensions capillaires. Tous les détails sur bellabay.ca/academie.html.",
       "en": "Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy. Complete training: 21 video modules, manuals (4 volumes also sold separately), complete kit — hair, esthetics, makeup, nails and hair extensions. Full details at bellabay.ca/academie.html."
     },
     "p": []
@@ -5209,8 +5209,8 @@ var BB_AI_KB = [
       "commence"
     ],
     "a": {
-      "fr": "La grille des tarifs Bella Bay Academy est publiée sur bellabay.ca/academie.html : programme complet (Coiffure + Esthétique + Maquillage, 884 h, 9 mois, trousse complète et 3 manuels inclus) 10 000 $; Coiffure seule 4 500 $; Esthétique seule 3 500 $; Maquillage seul 2 500 $ (trousse de base incluse). Paiement en versements possible : complet 2 000 $ + 4 × 2 000 $; Coiffure 1 500 $ + 2 × 1 500 $; Esthétique 1 500 $ + 2 000 $; Maquillage 1 000 $ + 1 500 $, par PayPal. L'accès reste ouvert tant que les versements sont à jour; un versement manqué bloque l'accès jusqu'au paiement, et l'attestation interne est délivrée une fois le paiement complété. Pour t'inscrire, écris-nous depuis bellabay.ca/academie.html, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 : les modalités sont confirmées par écrit avant tout engagement financier. Petit fournisseur : aucune TPS ni TVQ facturée pour l'instant.",
-      "en": "The Bella Bay Academy fee schedule is published at bellabay.ca/academie.html: complete programme (Hairdressing + Aesthetics + Makeup, 884 h, 9 months, complete kit and 3 manuals included) $10,000; Hairdressing alone $4,500; Aesthetics alone $3,500; Makeup alone $2,500 (base kit included). Instalments are available: complete $2,000 + 4 × $2,000; Hairdressing $1,500 + 2 × $1,500; Aesthetics $1,500 + $2,000; Makeup $1,000 + $1,500, by PayPal. Access stays open while instalments are up to date; a missed instalment blocks access until payment, and the internal attestation is issued once payment is complete. To enrol, write to us from bellabay.ca/academie.html, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856: terms are confirmed in writing before any financial commitment. Small supplier: no GST or QST charged for now."
+      "fr": "La grille des tarifs Bella Bay Academy est publiée sur bellabay.ca/academie.html : programme complet (Coiffure + Esthétique + Maquillage, 884 h, 9 mois, trousse complète et 3 manuels inclus) 10 000 $; Coiffure seule 4 500 $; Esthétique seule 3 500 $; Maquillage seul 2 500 $ (trousse de base incluse). Paiement en versements possible : complet 2 000 $ + 4 × 2 000 $; Coiffure 1 500 $ + 2 × 1 500 $; Esthétique 1 500 $ + 2 000 $; Maquillage 1 000 $ + 1 500 $, par PayPal. L'accès reste ouvert tant que les versements sont à jour; un versement manqué bloque l'accès jusqu'au paiement, et l'attestation interne est délivrée une fois le paiement complété. Pour t'inscrire, écris-nous depuis bellabay.ca/academie.html, par courriel à bellabay.coiffure@gmail.com  : les modalités sont confirmées par écrit avant tout engagement financier. Petit fournisseur : aucune TPS ni TVQ facturée pour l'instant.",
+      "en": "The Bella Bay Academy fee schedule is published at bellabay.ca/academie.html: complete programme (Hairdressing + Aesthetics + Makeup, 884 h, 9 months, complete kit and 3 manuals included) $10,000; Hairdressing alone $4,500; Aesthetics alone $3,500; Makeup alone $2,500 (base kit included). Instalments are available: complete $2,000 + 4 × $2,000; Hairdressing $1,500 + 2 × $1,500; Aesthetics $1,500 + $2,000; Makeup $1,000 + $1,500, by PayPal. Access stays open while instalments are up to date; a missed instalment blocks access until payment, and the internal attestation is issued once payment is complete. To enrol, write to us from bellabay.ca/academie.html, by email at bellabay.coiffure@gmail.com : terms are confirmed in writing before any financial commitment. Small supplier: no GST or QST charged for now."
     },
     "p": []
   },
@@ -5441,8 +5441,8 @@ var BB_AI_KB = [
       "help"
     ],
     "a": {
-      "fr": "Le service client humain Bella Bay répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. En dehors de ces heures, Bella IA, notre assistante virtuelle automatisée, prend tes demandes en tout temps sur bellabay.ca — ce n'est pas un service humain 24 h/24.",
-      "en": "Bella Bay human customer service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. Outside those hours, Bella IA, our automated virtual assistant, takes your requests at all times on bellabay.ca — it is not 24-hour human service."
+      "fr": "Le service client humain Bella Bay répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com. En dehors de ces heures, Bella IA, notre assistante virtuelle automatisée, prend tes demandes en tout temps sur bellabay.ca — ce n'est pas un service humain 24 h/24.",
+      "en": "Bella Bay human customer service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Quebec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com. Outside those hours, Bella IA, our automated virtual assistant, takes your requests at all times on bellabay.ca — it is not 24-hour human service."
     },
     "p": []
   },
@@ -5461,7 +5461,7 @@ var BB_AI_KB = [
       "verrouille"
     ],
     "a": {
-      "fr": "Ton parcours Bella Bay Academy (21 modules) commence dès maintenant avec les manuels complets et l'accompagnement, et les leçons vidéo s'ajoutent module par module : programme complet 997 $ ou module individuel 69 $, paiement par PayPal. On confirme personnellement avec toi, avant tout paiement, ce qui est prêt pour ton parcours, puis tes accès te sont envoyés par courriel. Tu avances à ton rythme, on t'encourage à chaque étape 💎 Le code BELLA ne s'applique pas à ce programme. Formation privée Bella Bay Academy, attestation interne seulement. Ce n'est pas un DEP, et ce n'est pas une formation reconnue ou accréditée par le ministère ni par un organisme officiel. L'attestation délivrée confirme seulement la formation suivie chez Bella Bay Academy, selon ses critères internes. Toute démarche de reconnaissance des acquis (RAC) ou d'équivalence se fait séparément auprès de l'organisme compétent, selon ses propres règles d'admissibilité; Bella Bay Academy ne la promet ni ne la garantit.",
+      "fr": "Ton parcours Bella Bay Academy (21 modules) commence dès maintenant avec les manuels complets et l'accompagnement, et les leçons vidéo s'ajoutent module par module : programme complet 997 $ ou module individuel 69 $, paiement par PayPal. On confirme personnellement avec toi, avant tout paiement, ce qui est prêt pour ton parcours, puis tes accès te sont envoyés par courriel. Tu avances à ton rythme, on t'encourage à chaque étape 💎 Le code BELLA ne s'applique pas à ce programme. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.",
       "en": "Your Bella Bay Academy journey (21 modules) starts right now with the complete manuals and support, and video lessons are added module by module: complete programme $997 or individual module $69, paid by PayPal. We personally confirm with you, before any payment, what is ready for your journey, then your access is emailed to you. You learn at your own pace, we cheer you on at every step 💎 The BELLA code does not apply to this programme. Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy."
     },
     "p": []
@@ -5499,7 +5499,7 @@ var BB_AI_KB = [
       "ministry"
     ],
     "a": {
-      "fr": "Formation privée Bella Bay Academy, attestation interne seulement. Ce n'est pas un DEP, et ce n'est pas une formation reconnue ou accréditée par le ministère ni par un organisme officiel. L'attestation délivrée confirme seulement la formation suivie chez Bella Bay Academy, selon ses critères internes. Toute démarche de reconnaissance des acquis (RAC) ou d'équivalence se fait séparément auprès de l'organisme compétent, selon ses propres règles d'admissibilité; Bella Bay Academy ne la promet ni ne la garantit. Détails : bellabay.ca/academie.html",
+      "fr": "Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Détails : bellabay.ca/academie.html",
       "en": "Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy. Details: bellabay.ca/academie-en.html"
     },
     "p": []
@@ -5524,8 +5524,8 @@ var BB_AI_KB = [
       "prix"
     ],
     "a": {
-      "fr": "Bella Bay Academy prépare des cours de langues expliqués en français ou en anglais : français et anglais dès maintenant, bienvenue dans toutes les langues grâce au menu de traduction, et italien, espagnol et arabe qui arrivent avec amour, pays par pays. Formation privée Bella Bay Academy, attestation interne seulement. Ce n'est pas un DEP, et ce n'est pas une formation reconnue ou accréditée par le ministère ni par un organisme officiel. L'attestation délivrée confirme seulement la formation suivie chez Bella Bay Academy, selon ses critères internes. Toute démarche de reconnaissance des acquis (RAC) ou d'équivalence se fait séparément auprès de l'organisme compétent, selon ses propres règles d'admissibilité; Bella Bay Academy ne la promet ni ne la garantit. Le prix est à confirmer : demande l'information avant tout paiement sur bellabay.ca/academie.html ou WhatsApp 514-582-2856.",
-      "en": "Bella Bay Academy is preparing language courses explained in French or English: French and English right now, every language welcome through the translation menu, and Italian, Spanish and Arabic arriving with love, country by country. Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy. Price to be confirmed: ask for information before any payment at bellabay.ca/academie-en.html or WhatsApp 514-582-2856."
+      "fr": "Bella Bay Academy prépare des cours de langues expliqués en français ou en anglais : français et anglais dès maintenant, bienvenue dans toutes les langues grâce au menu de traduction, et italien, espagnol et arabe qui arrivent avec amour, pays par pays. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Le prix est à confirmer : demande l'information avant tout paiement sur bellabay.ca/academie.html ou courriel bellabay.coiffure@gmail.com.",
+      "en": "Bella Bay Academy is preparing language courses explained in French or English: French and English right now, every language welcome through the translation menu, and Italian, Spanish and Arabic arriving with love, country by country. Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy. Price to be confirmed: ask for information before any payment at bellabay.ca/academie-en.html or courriel bellabay.coiffure@gmail.com."
     },
     "p": []
   },
@@ -5594,8 +5594,8 @@ var BB_AI_KB = [
       "coming soon"
     ],
     "a": {
-      "fr": "Le Vapoderm Digipro 11100 (850 $ CAD, prix à confirmer) et l'Infraderm 11300 (590 $ CAD, prix à confirmer) d'Equipro-Bty sont présentés en avant-première sur bellabay.ca/bientot-disponible.html, en attente de confirmation écrite du fournisseur : aucun paiement n'est demandé ni accepté pour l'instant. Inscris-toi sur la liste d'intérêt WhatsApp au 514-582-2856 pour être avisée en premier dès l'activation de la vente.",
-      "en": "The Equipro-Bty Vapoderm Digipro 11100 ($850 CAD, price to be confirmed) and Infraderm 11300 ($590 CAD, price to be confirmed) are previewed at bellabay.ca/bientot-disponible.html, pending written supplier confirmation: no payment is requested or accepted for now. Join the WhatsApp interest list at 514-582-2856 to be notified first when sales open."
+      "fr": "Le Vapoderm Digipro 11100 (850 $ CAD, prix à confirmer) et l'Infraderm 11300 (590 $ CAD, prix à confirmer) d'Equipro-Bty sont présentés en avant-première sur bellabay.ca/bientot-disponible.html, en attente de confirmation écrite du fournisseur : aucun paiement n'est demandé ni accepté pour l'instant. Inscris-toi sur la liste d'intérêt par courriel à bellabay.coiffure@gmail.com pour être avisée en premier dès l'activation de la vente.",
+      "en": "The Equipro-Bty Vapoderm Digipro 11100 ($850 CAD, price to be confirmed) and Infraderm 11300 ($590 CAD, price to be confirmed) are previewed at bellabay.ca/bientot-disponible.html, pending written supplier confirmation: no payment is requested or accepted for now. Join the email interest list at bellabay.coiffure@gmail.com to be notified first when sales open."
     },
     "p": []
   },
@@ -5635,7 +5635,7 @@ var BB_AI_KB = [
       "much"
     ],
     "a": {
-      "fr": "Prix Bella Bay Academy, 100 % en ligne, en dollars canadiens : programme complet Coiffure + Esthétique + Maquillage 10 000 $ (versements possibles), Coiffure seule 4 500 $, Esthétique seule 3 500 $, Maquillage seul 2 500 $, Vente + Gestion 2 500 $ (1 000 $ + 1 500 $). Programme 21 modules (manuels complets, accompagnement, leçons vidéo ajoutées module par module) : 997 $ le programme complet ou 69 $ par module, confirmé personnellement avec toi avant tout paiement. Manuels : 49,99 $, 49,99 $, 39,99 $, 69 $ selon le tome. Contenu de la trousse confirmé par écrit avant tout paiement. Détails et inscription : bellabay.ca/academie.html — paiement PayPal ou carte via PayPal. Formation privée Bella Bay Academy, attestation interne seulement. Ce n'est pas un DEP, et ce n'est pas une formation reconnue ou accréditée par le ministère ni par un organisme officiel. L'attestation délivrée confirme seulement la formation suivie chez Bella Bay Academy, selon ses critères internes. Toute démarche de reconnaissance des acquis (RAC) ou d'équivalence se fait séparément auprès de l'organisme compétent, selon ses propres règles d'admissibilité; Bella Bay Academy ne la promet ni ne la garantit.",
+      "fr": "Prix Bella Bay Academy, 100 % en ligne, en dollars canadiens : programme complet Coiffure + Esthétique + Maquillage 10 000 $ (versements possibles), Coiffure seule 4 500 $, Esthétique seule 3 500 $, Maquillage seul 2 500 $, Vente + Gestion 2 500 $ (1 000 $ + 1 500 $). Programme 21 modules (manuels complets, accompagnement, leçons vidéo ajoutées module par module) : 997 $ le programme complet ou 69 $ par module, confirmé personnellement avec toi avant tout paiement. Manuels : 49,99 $, 49,99 $, 39,99 $, 69 $ selon le tome. Contenu de la trousse confirmé par écrit avant tout paiement. Détails et inscription : bellabay.ca/academie.html — paiement PayPal ou carte via PayPal. Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé.",
       "en": "Bella Bay Academy prices, 100% online, in Canadian dollars: complete Hairstyling + Esthetics + Makeup program $10,000 (instalments available), Hairstyling alone $4,500, Esthetics alone $3,500, Makeup alone $2,500, Sales + Management $2,500 ($1,000 + $1,500). 21-module program (complete manuals, support, video lessons added module by module): $997 for the complete program or $69 per module, personally confirmed with you before any payment. Manuals: $49.99, $49.99, $39.99, $69 depending on the volume. Kit contents confirmed in writing before any payment. Details and enrolment: bellabay.ca/academie-en.html — payment by PayPal or card via PayPal. Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy."
     },
     "p": []
@@ -5674,8 +5674,8 @@ var BB_AI_KB = [
       "opening hours"
     ],
     "a": {
-      "fr": "Bella IA, notre assistante virtuelle automatisée, répond en tout temps sur bellabay.ca, 24 h/24 et 7 j/7, avec des réponses vérifiées. Le service humain répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856. Ce n'est pas un service humain 24 h/24 : si ta demande dépasse ce que je peux vérifier, je te dirige vers une personne.",
-      "en": "Bella IA, our automated virtual assistant, replies at all times on bellabay.ca, 24/7, with verified answers. Human service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Québec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856. It is not 24-hour human service: if your request goes beyond what I can verify, I will direct you to a person."
+      "fr": "Bella IA, notre assistante virtuelle automatisée, répond en tout temps sur bellabay.ca, 24 h/24 et 7 j/7, avec des réponses vérifiées. Le service humain répond du lundi au vendredi de 10 h à 17 h et le samedi de 10 h à 13 h (heure du Québec), dimanche fermé, sous 1 jour ouvrable, par courriel à bellabay.coiffure@gmail.com. Ce n'est pas un service humain 24 h/24 : si ta demande dépasse ce que je peux vérifier, je te dirige vers une personne.",
+      "en": "Bella IA, our automated virtual assistant, replies at all times on bellabay.ca, 24/7, with verified answers. Human service replies Monday to Friday 10 a.m. to 5 p.m. and Saturday 10 a.m. to 1 p.m. (Québec time), closed Sunday, within 1 business day, by email at bellabay.coiffure@gmail.com. It is not 24-hour human service: if your request goes beyond what I can verify, I will direct you to a person."
     },
     "p": []
   },
@@ -5710,8 +5710,8 @@ var BB_AI_KB = [
       "order received"
     ],
     "a": {
-      "fr": "Après ton achat, garde ton numéro de commande PayPal : le suivi et la confirmation de livraison se font par courriel à bellabay.coiffure@gmail.com ou sur WhatsApp au 514-582-2856 avec ce numéro. Pour l'entretien de tes produits, dis-moi ce que tu as acheté et je te guide. Si un article arrive endommagé, défectueux ou non conforme, écris-nous d'abord avec une photo et ton numéro de commande avant de retourner quoi que ce soit.",
-      "en": "After your purchase, keep your PayPal order number: tracking and delivery confirmation are handled by email at bellabay.coiffure@gmail.com or on WhatsApp at 514-582-2856 with that number. For product care, tell me what you bought and I will guide you. If an item arrives damaged, defective or not as ordered, write to us first with a photo and your order number before returning anything."
+      "fr": "Après ton achat, garde ton numéro de commande PayPal : le suivi et la confirmation de livraison se font par courriel à bellabay.coiffure@gmail.com avec ce numéro. Pour l'entretien de tes produits, dis-moi ce que tu as acheté et je te guide. Si un article arrive endommagé, défectueux ou non conforme, écris-nous d'abord avec une photo et ton numéro de commande avant de retourner quoi que ce soit.",
+      "en": "After your purchase, keep your PayPal order number: tracking and delivery confirmation are handled by email at bellabay.coiffure@gmail.com with that number. For product care, tell me what you bought and I will guide you. If an item arrives damaged, defective or not as ordered, write to us first with a photo and your order number before returning anything."
     },
     "p": []
   },
@@ -5724,8 +5724,8 @@ var BB_AI_KB = [
       "returns"
     ],
     "a": {
-      "fr": "Changement d'idée : tu as 14 jours après la réception pour nous le signaler, article inutilisé, non porté, dans son emballage d'origine; tu reçois un crédit du même montant, valable en boutique, et les frais de retour sont à ta charge. Article endommagé, défectueux ou non conforme : écris-nous d'abord à bellabay.coiffure@gmail.com ou WhatsApp 514-582-2856 avec une photo et ton numéro de commande PayPal, avant tout retour; échange, crédit complet ou remboursement selon ton choix. Boucles d'oreilles et articles personnalisés : vente finale. Détails : bellabay.ca/retours.html",
-      "en": "Change of mind: you have 14 days after delivery to let us know, item unused, unworn, in its original packaging; you receive store credit for the same amount, and return shipping is at your expense. Damaged, defective or not-as-ordered item: write to us first at bellabay.coiffure@gmail.com or WhatsApp 514-582-2856 with a photo and your PayPal order number, before any return; exchange, full credit or refund, your choice. Earrings and personalized items: final sale. Details: bellabay.ca/retours.html"
+      "fr": "Changement d'idée : tu as 14 jours après la réception pour nous le signaler, article inutilisé, non porté, dans son emballage d'origine; tu reçois un crédit du même montant, valable en boutique, et les frais de retour sont à ta charge. Article endommagé, défectueux ou non conforme : écris-nous d'abord à bellabay.coiffure@gmail.com  avec une photo et ton numéro de commande PayPal, avant tout retour; échange, crédit complet ou remboursement selon ton choix. Boucles d'oreilles et articles personnalisés : vente finale. Détails : bellabay.ca/retours.html",
+      "en": "Change of mind: you have 14 days after delivery to let us know, item unused, unworn, in its original packaging; you receive store credit for the same amount, and return shipping is at your expense. Damaged, defective or not-as-ordered item: write to us first at bellabay.coiffure@gmail.com  with a photo and your PayPal order number, before any return; exchange, full credit or refund, your choice. Earrings and personalized items: final sale. Details: bellabay.ca/retours.html"
     },
     "p": []
   },
@@ -5757,7 +5757,7 @@ var BB_AI_KB = [
       "job"
     ],
     "a": {
-      "fr": "Non : Bella Bay ne garantit pas un emploi après une formation, et aucune école honnête ne peut le promettre. La formation donne des compétences et une certification interne; Formation privée Bella Bay Academy, attestation interne seulement. Ce n'est pas un DEP, et ce n'est pas une formation reconnue ou accréditée par le ministère ni par un organisme officiel. L'attestation délivrée confirme seulement la formation suivie chez Bella Bay Academy, selon ses critères internes. Toute démarche de reconnaissance des acquis (RAC) ou d'équivalence se fait séparément auprès de l'organisme compétent, selon ses propres règles d'admissibilité; Bella Bay Academy ne la promet ni ne la garantit. Nous aidons nos diplômées à se présenter aux salons et entreprises, sans promesse d'embauche.",
+      "fr": "Non : Bella Bay ne garantit pas un emploi après une formation, et aucune école honnête ne peut le promettre. La formation donne des compétences et une certification interne; Ce n'est pas un DEP. C'est une formation privée Bella Bay Academy, reconnue comme formation, avec certification interne. Pour prouver les connaissances acquises et obtenir un certificat reconnu au Québec, un examen final de validation au ministère sera exigé. Nous aidons nos diplômées à se présenter aux salons et entreprises, sans promesse d'embauche.",
       "en": "No: Bella Bay does not guarantee a job after training, and no honest school can promise that. Training gives skills and internal certification; Private Bella Bay Academy training, internal attestation only. This is not a DEP and is not recognized or accredited by the Ministère or any official body. The attestation only confirms training completed with Bella Bay Academy under its internal criteria. Any recognition of prior learning (RAC) or equivalency process is separate, subject to the competent body's own eligibility rules, and is neither promised nor guaranteed by Bella Bay Academy. We help graduates present themselves to salons and businesses, with no promise of hiring."
     },
     "p": []
@@ -5897,5 +5897,22 @@ var BB_AI_KB = [
     "bb473-cartes-rendez-vous",
     "bb474-formulaire-clientele"
   ]
-}
+}  ,
+  {
+    "k": ["humain","humaine","personne","agent","representant","representante","parler","quelquun","human","person","representative","someone","escalade","plainte","remboursement","commande","suivi"],
+    "a": {
+      "fr": "Je réponds ici 24 h sur 24. Pour une personne de l'équipe Bella Bay, écris à bellabay.coiffure@gmail.com avec ton numéro de commande si tu en as un : une personne te répondra pendant les heures d'ouverture. En attendant, dis-moi ton besoin et je t'aide tout de suite.",
+      "en": "I answer here 24 hours a day. For a person on the Bella Bay team, write to bellabay.coiffure@gmail.com with your order number if you have one: a person will reply during opening hours. Meanwhile, tell me what you need and I will help right away."
+    },
+    "p": []
+  },
+  {
+    "k": ["bonjour","bonsoir","salut","allo","coucou","hello","hi"],
+    "a": {
+      "fr": "Bonjour et bienvenue chez Bella Bay ! Je suis Bella AI, ta conseillère, disponible 24 h sur 24. Dis-moi ce que tu cherches : produits beauté, Academy, prix, paiement ou livraison, et je te guide.",
+      "en": "Hello and welcome to Bella Bay! I am Bella AI, your advisor, available 24 hours a day. Tell me what you are looking for: beauty products, Academy, prices, payment or delivery, and I will guide you."
+    },
+    "p": []
+  }
+
 ];
