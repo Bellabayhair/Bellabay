@@ -106,10 +106,7 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',poser); else poser();
 })();
-/* Concours Bella Bay — barre du haut seulement, aucun concours au milieu, 2026-12-27.
-   À ajouter à la fin de bella-univers-unique.js (chargé par l'accueil et 363 pages).
-   NE PAS DÉPLOYER avant confirmation de Miraa : le site dit tirage prolongé
-   le 1er janvier 2027 à 21 h, la mémoire dit tirage du 25 décembre 2026 passé. */
+/* Concours 250 $ retiré le 2026-12-29 : dates incohérentes (25 déc. / 1er janv. / 7 janv.) et aucun règlement complet publié. Le nettoyage du milieu reste actif; aucune barre concours n'est posée. */
 (function () {
   if (window.__bbConcoursTopbar) return;
   window.__bbConcoursTopbar = true;
@@ -156,7 +153,7 @@
     });
   }
 
-  function poserBarre() {
+  function poserBarre() { return; /* concours retiré 2026-12-29, voir ci-dessus */
     if (!document.body || Date.now() >= FIN) return;
     if (document.getElementById('bb-concours-topbar')) return;
     var bar = document.createElement('div');

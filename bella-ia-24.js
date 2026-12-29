@@ -166,9 +166,8 @@
 
 /* 2026-12-19 : nouvel accueil éditorial rose poudré, seulement sur l’accueil. */
 (function(){if(window.__bbAccueil2026)return;var p=window.location.pathname;if(p!=='/'&&p!=='/index.html')return;window.__bbAccueil2026=true;var s=document.createElement('script');s.src='accueil-2026.js?v=20261219d';s.defer=true;document.head.appendChild(s);})();
-/* Concours 250 $ — prolongé jusqu'au Nouvel An, tirage le 1er janvier 2027 à 21 h (heure de Toronto).
-   Visuel premium selon la catégorie, entièrement cliquable, participation WhatsApp. */
-(function(){if(window.__bbConcoursEnfants)return;window.__bbConcoursEnfants=true;
+/* Concours 250 $ retiré le 2026-12-29 : dates incohérentes et aucun règlement complet publié; ce bloc ne s'exécute plus. */
+(function(){if(window.__bbConcoursEnfants)return;window.__bbConcoursEnfants=true;return; /* concours retiré 2026-12-29 */
 var fin=Date.UTC(2027,0,2,2,0,0); /* 2027-01-01 21:00 EST */
 function visuelCategorie(){var p=(location.pathname||'').toLowerCase();
 if(/enfant|bebe|bb-kids|famille/.test(p))return['/img/cat-enfants-premium-2026-12-25.svg','Enfants et famille Bella Bay premium'];

@@ -79,7 +79,7 @@
       { msg: 'Lovely choice. Add it to your cart, then I will guide you to PayPal checkout.',
         cta: 'Add to cart', sub: 'PayPal and cards accepted at checkout.' },
       { msg: 'Your cart is ready. Check your items, then go to checkout.',
-        cta: 'Go to checkout', sub: 'Free worldwide delivery 7–15 days, express 3–5 days.' },
+        cta: 'Go to checkout', sub: 'Delivery fees and timing confirmed per item before payment; no free or express promise without written confirmation.' },
       { msg: 'Last step: pay securely with PayPal or your card, right below.',
         cta: 'Go to the PayPal button', sub: 'One single payment, no hidden fees.' },
       { msg: 'Thank you for choosing us, see you very soon. Your order is confirmed.',

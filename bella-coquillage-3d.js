@@ -70,11 +70,7 @@
     return found;
   }
 
-  function contestDays() {
-    var end = Date.UTC(2027, 0, 2, 2, 0, 0); /* 1er janv. 2027, 21 h Toronto */
-    var ms = end - Date.now();
-    return ms > 0 ? Math.ceil(ms / 86400000) : 0;
-  }
+  function contestDays() { return 0; /* concours 250 $ retiré le 2026-12-29 : aucun règlement complet publié */ }
 
   var css = document.createElement("style");
   css.id = "bb-coquillage-3d-css";
@@ -136,7 +132,7 @@
     var days = contestDays();
     var badge = button.querySelector("#bb-shell-badge");
     badge.textContent = cart > 0 ? String(cart) : (days > 0 ? days + " j" : "BB");
-    badge.title = cart > 0 ? cart + " article(s) au panier" : "Concours 250 $ : " + days + " jour(s)";
+    badge.title = cart > 0 ? cart + " article(s) au panier" : "Bella Bay";
 
     var next;
     if (cart > 0) next = "Ton panier contient <b>" + cart + " article(s)</b>. Prochaine étape : vérifier le total, puis encaisser en sécurité.";
@@ -200,7 +196,6 @@
         [/vetement|hoodie|robe|mode/, "/vetements.html"],
         [/pinky|securite|fraude|hameconnage/, "/pinky-security.html"],
         [/panier|payer|caisse|commande/, "/panier.html"],
-        [/concours|250|gagner/, "/#concours"],
         [/service|rendez|coiffure|esthetique|maquillage/, "/services.html"]
       ];
       for (var j = 0; j < routes.length; j++) {

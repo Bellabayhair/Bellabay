@@ -36,7 +36,7 @@
    PayPal porte donc 0 et l'enregistrement détaille TPS et TVQ à 0
    (champs tps / tvq / taxesApplicables). Remettre les taux officiels
    (TPS 5 % + TVQ 9,975 %) seulement quand Bella Bay détiendra des
-   numéros de TPS/TVQ, avec l'autorisation de Bella. Livraison gratuite : 0 $.
+   numéros de TPS/TVQ, avec l'autorisation de Bella. Frais de livraison facturés au panier : 0 $ (frais et délai de l'article à confirmer par écrit avant l'expédition; aucune gratuité mondiale promise).
 
    VÉRIFICATION : chaque enregistrement est comparé aux détails réellement
    capturés par PayPal (montant, devise, statut, identifiants) et porte un
@@ -122,7 +122,7 @@
               exclues du code BELLA, comme sur le site)
               cartTotal()    = sous-total − rabais (aucune taxe facturée —
                                petit fournisseur, 7 déc. 2026 ; les taux
-                               TPS/TVQ sont à 0) ; livraison gratuite (0 $).
+                               TPS/TVQ sont à 0) ; frais de livraison facturés au panier : 0 $ (à confirmer par article avant expédition).
        On calcule en cents pour la ventilation ; en cas d'écart d'arrondi
        d'un cent sur le flottant du site, c'est la ligne « rabais » qui
        absorbe la différence — la ventilation tombe alors TOUJOURS juste.
@@ -155,7 +155,7 @@
            (7 déc. 2026). Taux à 0 ; les remettre aux taux officiels (TPS 5 % sur
            la base après rabais ; TVQ 9,975 % sur le montant incluant la TPS,
            règle Revenu Québec) seulement quand Bella Bay détiendra des numéros
-           de TPS/TVQ. Livraison gratuite : 0 $ (aucun montant à taxer). */
+           de TPS/TVQ. Frais de livraison facturés au panier : 0 $ (aucun montant à taxer; à confirmer par article avant expédition). */
         var tpsCents = Math.round(baseCents * 0);
         var tvqCents = Math.round((baseCents + tpsCents) * 0);
         var taxCents = tpsCents + tvqCents;
@@ -170,7 +170,7 @@
             promo: promo,
             itemTotalCents: itemTotalCents,
             discountCents: discountCents,
-            shippingCents: 0,                               /* livraison gratuite affichée */
+            shippingCents: 0,                               /* frais de livraison facturés au panier : 0 $ — à confirmer par article */
             tpsCents: tpsCents,
             tvqCents: tvqCents,
             taxCents: taxCents,
@@ -547,7 +547,7 @@
         L.push('');
         L.push('Sous-total : ' + fmtFR(toCents(order.sousTotal)) + ' CAD');
         if (order.rabais > 0) { L.push('Rabais' + (order.codePromo ? ' (' + order.codePromo + ' -10 %)' : '') + ' : −' + fmtFR(toCents(order.rabais)) + ' CAD'); }
-        L.push('Livraison : Gratuite');
+        L.push('Livraison facturée au panier : 0 $ (frais et délai de l\'article confirmés par écrit avant l\'expédition)');
         if (order.taxe > 0) {
             if (order.tps != null && order.tvq != null) {
                 L.push('TPS (5 %) : ' + fmtFR(toCents(order.tps)) + ' CAD');
@@ -630,7 +630,7 @@
             + taxesRow
             + (order.numerique
                 ? '<p style="margin:2px 0;font-size:14px;">Livraison : Sans objet — manuels PDF envoyés par courriel.</p>'
-                : '<p style="margin:2px 0;font-size:14px;">Livraison : Gratuite</p>')
+                : '<p style="margin:2px 0;font-size:14px;">Livraison facturée au panier : 0 $ (frais et délai de l’article confirmés par écrit avant l’expédition)</p>')
             + (order.contientNumerique
                 ? '<p style="font-size:13px;line-height:1.6;margin:10px 0 0;">📚 <strong>Vos manuels PDF :</strong> les liens de téléchargement sont affichés sur l’écran de confirmation du panier et vous seront aussi envoyés par courriel après confirmation du paiement. Retrouvez-les aussi dans la page <a href="mes-commandes.html" style="color:#d63384;font-weight:600;">Mes commandes</a>.</p>' : '')
             + '<p style="margin:2px 0;font-size:16px;"><strong>Total payé : ' + escapeHtml(fmtFR(toCents(order.total))) + ' ' + escapeHtml(order.devise) + '</strong></p>'
