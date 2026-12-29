@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BB Kids World — Play • Create • Learn • Imagine</title>
+<title>BB Kids World — Play • Create • Learn • Imagine</title><meta name="description" content="BB Kids World avec BB, Bibi et Lila : jeux doux à ouvrir par un parent ou tuteur. Aucun chat, aucune publicité, aucun achat enfant, aucun formulaire, aucun suivi. Bella Bay, Québec, Canada."><meta name="referrer" content="no-referrer">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(180deg,#d8b4fe 0,#f5d0fe 42%,#fef08a 100%);color:#40224a}
 header{min-height:92vh;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
@@ -117,7 +117,16 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 .path.boy{background:linear-gradient(145deg,#fff,#fef08a)}
 .path.all{background:linear-gradient(135deg,#e9d5ff,#fef08a)}
 @media(max-width:700px){body{background-attachment:scroll!important;background-image:linear-gradient(160deg,#9333ea 0%,#c084fc 28%,#f5d0fe 47%,#fde047 72%,#facc15 100%)!important}header{padding:6px}.hero-panel{background:rgba(255,255,255,.76)!important}}
-</style><link rel="stylesheet" href="../bella-univers-unique.css?v=20261227"></head><body>
+</style><style>
+#nouveaux-jeux{background:linear-gradient(160deg,rgba(253,242,248,.96),rgba(237,233,254,.94),rgba(254,249,195,.92));border:3px solid #fff}
+#nouveaux-jeux h2{color:#7c3aed}#nouveaux-jeux .bb-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
+#nouveaux-jeux .bb-card{background:rgba(255,255,255,.9);border-radius:28px;padding:20px;box-shadow:0 10px 28px #7c3aed22;text-align:center}
+#nouveaux-jeux .bb-card .big{font-size:64px;line-height:1.1}#nouveaux-jeux .bb-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+#nouveaux-jeux .bb-chips a{background:#fff;color:#581c87;border:2px solid #e9d5ff;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+#nouveaux-jeux iframe{width:100%;height:min(920px,88svh);border:4px solid #fff;border-radius:28px;background:#171e4d;box-shadow:0 16px 40px #581c8733}
+#nouveaux-jeux .bb-parent{background:#fff;border-left:8px solid #f9a8d4;border-radius:18px;padding:14px 18px;text-align:left}
+</style>
+<link rel="stylesheet" href="../bella-univers-unique.css?v=20261227"></head><body>
 <header><div class="hero-panel"><img class="logo-bb" src="assets/logo-officiel-bb-coquillage.png" alt="Logo officiel Bella Bay — coquillage BB"><div class="big">🌈🦄🐼🦕</div><h1>BB KIDS WORLD</h1><img class="hero-img" src="assets/media-generation-corriger-bella-la-licorne-exac-0-d541a6f2-d4ce-444d-a6be-ddbde89525cb.webp" alt="BB Kids World futuriste — Bella la licorne à 4 pattes, Pandy le panda, Dino et le livre de coloriage signature">
 <div class="chars"><div class="card"><div class="big">🦄</div><h3>Bella la licorne</h3><p>Imagination et créativité</p></div><div class="card"><div class="big">🐼</div><h3>Pandy le panda</h3><p>Gentillesse et découverte</p></div><div class="card"><div class="big">🦕</div><h3>Dino</h3><p>Curiosité et apprentissage</p></div></div>
 <div class="paths" aria-label="Univers pour les filles, les garçons et tous les enfants">
@@ -129,7 +138,7 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 <p data-i="free">Jeux essentiels gratuits • Aucune publicité • Aucun achat pour les enfants • Aucun chat</p>
 <button onclick="setLang('fr')">Français</button> <button onclick="setLang('en')">English</button> <button onclick="setLang('ar')">العربية</button>
 <p><button class="icon-btn alt" aria-label="Je veux créer quelque chose" title="Je veux créer quelque chose" onclick="createSomething()">✨</button></p></div></header>
-<nav><button class="icon-btn soft" aria-label="Âges" title="Âges" onclick="show('ages')">👶</button><button class="icon-btn soft" aria-label="12 mondes" title="12 mondes" onclick="show('worlds')">🌈</button><button class="icon-btn soft" aria-label="40 jeux" title="40 jeux" onclick="show('games')">🎮</button><button class="icon-btn soft" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn soft" aria-label="BB Kids TV" title="BB Kids TV" onclick="show('tv')">📺</button><button class="icon-btn soft" aria-label="Monde virtuel" title="Monde virtuel" onclick="show('world')">🏝️</button><button class="icon-btn soft" aria-label="5 livres" title="5 livres" onclick="show('books')">📚</button><button class="icon-btn soft" aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button><a class="icon-btn soft" aria-label="Ancien BB Kids conservé" title="Ancien BB Kids conservé" href="existant-preserve.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">🧸</a><button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></nav>
+<nav><button class="icon-btn soft" aria-label="Âges" title="Âges" onclick="show('ages')">👶</button><button class="icon-btn soft" aria-label="12 mondes" title="12 mondes" onclick="show('worlds')">🌈</button><button class="icon-btn soft" aria-label="40 jeux" title="40 jeux" onclick="show('games')">🎮</button><button class="icon-btn soft" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn soft" aria-label="BB Kids TV" title="BB Kids TV" onclick="show('tv')">📺</button><button class="icon-btn soft" aria-label="Monde virtuel" title="Monde virtuel" onclick="show('world')">🏝️</button><button class="icon-btn soft" aria-label="5 livres" title="5 livres" onclick="show('books')">📚</button><button class="icon-btn soft" aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button><a class="icon-btn soft" aria-label="Ancien BB Kids conservé" title="Ancien BB Kids conservé" href="existant-preserve.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">🧸</a><button class="icon-btn soft" aria-label="Nouveaux jeux BB, Bibi et Lila" title="Nouveaux jeux BB, Bibi et Lila" onclick="show('nouveaux-jeux')">🫧</button><button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></nav>
 
 <section id="ages"><h2>Trois univers selon l’âge</h2><div class="grid">
 <div class="card age-card"><div class="big" aria-hidden="true">🌼</div><h3>BB Baby 0–3 ans</h3><p>Très gros boutons, sons doux, bulles, animaux, couleurs, formes.</p><button aria-label="BB Baby 0 à 3 ans" title="BB Baby 0 à 3 ans" onclick="filterAge('baby')">▶️</button></div>
@@ -154,6 +163,23 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 
 <section id="games"><h2>40 jeux gratuits</h2><div id="gameGrid" class="grid"></div><h3 id="gameTitle">Choisis un jeu</h3><div id="stage">⭐</div><p id="score"></p></section>
 
+<section id="nouveaux-jeux" aria-label="Nouveaux jeux doux avec BB, Bibi et Lila">
+<h2>✨ Nouveaux jeux doux avec BB, Bibi et Lila</h2>
+<p class="bb-parent"><strong>Parents / tuteurs seulement pour ouvrir et superviser.</strong> L’enfant joue ensuite sous supervision. Aucun chat, aucune publicité, aucun achat dirigé vers l’enfant, aucun formulaire enfant, aucun suivi. Les 40 jeux, les 12 mondes, BB Kids TV, l’île magique, les livres et l’ancien BB Kids conservé restent tous sur cette page — rien n’est supprimé.</p>
+<div class="bb-trio">
+<div class="bb-card"><div class="big" aria-hidden="true">🐚</div><h3>BB</h3><p>Le coquillage doré Bella Bay, l’étoile qui guide le jeu.</p></div>
+<div class="bb-card"><div class="big" aria-hidden="true">🌸</div><h3>Bibi</h3><p>Douceur pastel, étoiles à gagner et squishies tout doux.</p></div>
+<div class="bb-card"><div class="big" aria-hidden="true">🦄</div><h3>Lila la licorne</h3><p>Licorne pastel, imagination, couleurs et histoires douces.</p></div>
+</div>
+<p><strong>8 activités ajoutées :</strong> Bulles magiques · Flotte ou coule · Jardin magique · Retrouve l’étoile · Couleurs enchantées · Compter avec Titou · Mémoire magique · Dessin et coloriage, avec Pinky la gardienne et les squishies.</p>
+<div class="bb-chips" aria-label="Ouvrir une activité précise, parent ou tuteur">
+<a href="bb-kids-jeux-dessin.html#bulles">🫧 Bulles magiques</a><a href="bb-kids-jeux-dessin.html#flotte">🦆 Flotte ou coule</a><a href="bb-kids-jeux-dessin.html#jardin">🌸 Jardin magique</a><a href="bb-kids-jeux-dessin.html#etoile">⭐ Retrouve l’étoile</a><a href="bb-kids-jeux-dessin.html#couleurs">🌈 Couleurs enchantées</a><a href="bb-kids-jeux-dessin.html#compter">🔢 Compter avec Titou</a><a href="bb-kids-jeux-dessin.html#memoire">🧠 Mémoire magique</a><a href="bb-kids-jeux-dessin.html#dessin">🎨 Dessin et coloriage</a><a href="bb-kids-jeux-dessin.html#pinky">🛡️ Pinky veille</a>
+</div>
+<iframe src="bb-kids-jeux-dessin.html" title="BB Kids — Jeux et dessin avec BB, Bibi et Lila" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads" referrerpolicy="no-referrer"></iframe>
+<p><a href="bb-kids-jeux-dessin.html"><strong>Ouvrir les nouveaux jeux en plein écran — parent / tuteur</strong></a></p>
+<p>Bella Bay — Québec, Canada</p>
+</section>
+
 <section id="color" aria-label="Studio de coloriage"><h2 aria-label="Studio de coloriage">🎨</h2>
 <select id="theme" aria-label="Choisir un dessin à colorier" onchange="drawOutline()"><option value="princess" aria-label="Princesse">👑</option><option value="animal" aria-label="Animal">🦁</option><option value="house" aria-label="Maison">🏠</option><option value="space" aria-label="Espace">🚀</option><option value="fashion" aria-label="Mode">👗</option><option value="dino" aria-label="Dinosaure">🦕</option><option value="makeup" aria-label="Maquillage">💄</option></select>
 <div id="palette"></div>
@@ -174,9 +200,9 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 
 <section id="happy"><h2>🌈 BB Happy Place</h2><div class="card"><div class="big float">🕊️</div><p>Histoires douces, animaux mignons, jeux sans compétition, respiration.</p><button onclick="breathe()">Respirer doucement</button><p id="breath"></p></div></section>
 
-<section id="parents"><h2>🔐 Espace parents</h2><div class="card"><p>Contrôle parental local : limite de temps, aucun achat, aucune publicité, aucun suivi, aucune donnée envoyée.</p>
+<section id="parents"><h2>🔐 Espace parents</h2><div class="card"><p>Contrôle parental local : limite de temps, aucun achat, aucune publicité, aucun suivi, aucune donnée envoyée.</p><p><strong>Parents / tuteurs seulement :</strong> ouvrir les nouveaux jeux BB, Bibi et Lila, activer la limite de temps et sauvegarder ou télécharger un dessin. Aucun compte, aucun formulaire et aucune donnée enfant ne sont demandés; la galerie de coloriage reste sur cet appareil seulement.</p>
 <label>Minutes <input id="mins" type="number" value="30" min="1"></label> <button onclick="parentGate()">Activer la limite</button><p id="timer"></p></div></section>
-<footer>BB Kids World • Sécurité, créativité et bonheur • FR / EN / AR</footer>
+<footer>BB Kids World • Sécurité, créativité et bonheur • FR / EN / AR • Bella Bay — Québec, Canada</footer>
 <script>
 let lang='fr',tool='brush',color='#ff5fa2',score=0,currentStory='';
 const T={fr:{free:'Jeux essentiels gratuits • Aucune publicité • Aucun achat pour les enfants • Aucun chat'},en:{free:'Essential games free • No ads • No child purchases • No chat'},ar:{free:'الألعاب الأساسية مجانية • بدون إعلانات • بدون شراء للأطفال • بدون دردشة'}};
