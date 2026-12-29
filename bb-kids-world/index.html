@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BB Kids World — Play • Create • Learn • Imagine</title><meta name="description" content="BB Kids World avec BB, Bibi et Lila : jeux doux à ouvrir par un parent ou tuteur. Aucun chat, aucune publicité, aucun achat enfant, aucun formulaire, aucun suivi. Bella Bay, Québec, Canada."><meta name="referrer" content="no-referrer">
+<title>BB Kids World — Play • Create • Learn • Imagine</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(180deg,#d8b4fe 0,#f5d0fe 42%,#fef08a 100%);color:#40224a}
 header{min-height:92vh;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
@@ -117,16 +117,7 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 .path.boy{background:linear-gradient(145deg,#fff,#fef08a)}
 .path.all{background:linear-gradient(135deg,#e9d5ff,#fef08a)}
 @media(max-width:700px){body{background-attachment:scroll!important;background-image:linear-gradient(160deg,#9333ea 0%,#c084fc 28%,#f5d0fe 47%,#fde047 72%,#facc15 100%)!important}header{padding:6px}.hero-panel{background:rgba(255,255,255,.76)!important}}
-</style><style>
-#nouveaux-jeux{background:linear-gradient(160deg,rgba(253,242,248,.96),rgba(237,233,254,.94),rgba(254,249,195,.92));border:3px solid #fff}
-#nouveaux-jeux h2{color:#7c3aed}#nouveaux-jeux .bb-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
-#nouveaux-jeux .bb-card{background:rgba(255,255,255,.9);border-radius:28px;padding:20px;box-shadow:0 10px 28px #7c3aed22;text-align:center}
-#nouveaux-jeux .bb-card .big{font-size:64px;line-height:1.1}#nouveaux-jeux .bb-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
-#nouveaux-jeux .bb-chips a{background:#fff;color:#581c87;border:2px solid #e9d5ff;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
-#nouveaux-jeux iframe{width:100%;height:min(920px,88svh);border:4px solid #fff;border-radius:28px;background:#171e4d;box-shadow:0 16px 40px #581c8733}
-#nouveaux-jeux .bb-parent{background:#fff;border-left:8px solid #f9a8d4;border-radius:18px;padding:14px 18px;text-align:left}
-</style>
-<link rel="stylesheet" href="../bella-univers-unique.css?v=20261227"></head><body>
+</style><link rel="stylesheet" href="../bella-univers-unique.css?v=20261227"></head><body>
 <header><div class="hero-panel"><img class="logo-bb" src="assets/logo-officiel-bb-coquillage.png" alt="Logo officiel Bella Bay — coquillage BB"><div class="big">🌈🦄🐼🦕</div><h1>BB KIDS WORLD</h1><img class="hero-img" src="assets/media-generation-corriger-bella-la-licorne-exac-0-d541a6f2-d4ce-444d-a6be-ddbde89525cb.webp" alt="BB Kids World futuriste — Bella la licorne à 4 pattes, Pandy le panda, Dino et le livre de coloriage signature">
 <div class="chars"><div class="card"><div class="big">🦄</div><h3>Bella la licorne</h3><p>Imagination et créativité</p></div><div class="card"><div class="big">🐼</div><h3>Pandy le panda</h3><p>Gentillesse et découverte</p></div><div class="card"><div class="big">🦕</div><h3>Dino</h3><p>Curiosité et apprentissage</p></div></div>
 <div class="paths" aria-label="Univers pour les filles, les garçons et tous les enfants">
@@ -138,47 +129,30 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 <p data-i="free">Jeux essentiels gratuits • Aucune publicité • Aucun achat pour les enfants • Aucun chat</p>
 <button onclick="setLang('fr')">Français</button> <button onclick="setLang('en')">English</button> <button onclick="setLang('ar')">العربية</button>
 <p><button class="icon-btn alt" aria-label="Je veux créer quelque chose" title="Je veux créer quelque chose" onclick="createSomething()">✨</button></p></div></header>
-<nav><button class="icon-btn soft" aria-label="Âges" title="Âges" onclick="show('ages')">👶</button><button class="icon-btn soft" aria-label="12 mondes" title="12 mondes" onclick="show('worlds')">🌈</button><button class="icon-btn soft" aria-label="40 jeux" title="40 jeux" onclick="show('games')">🎮</button><button class="icon-btn soft" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn soft" aria-label="BB Kids TV" title="BB Kids TV" onclick="show('tv')">📺</button><button class="icon-btn soft" aria-label="Monde virtuel" title="Monde virtuel" onclick="show('world')">🏝️</button><button class="icon-btn soft" aria-label="5 livres" title="5 livres" onclick="show('books')">📚</button><button class="icon-btn soft" aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button><a class="icon-btn soft" aria-label="Ancien BB Kids conservé" title="Ancien BB Kids conservé" href="existant-preserve.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">🧸</a><button class="icon-btn soft" aria-label="Nouveaux jeux BB, Bibi et Lila" title="Nouveaux jeux BB, Bibi et Lila" onclick="show('nouveaux-jeux')">🫧</button><button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></nav>
+<nav><button class="icon-btn soft" aria-label="Âges" title="Âges" onclick="show('ages')">👶</button><button class="icon-btn soft" aria-label="12 mondes" title="12 mondes" onclick="show('worlds')">🌈</button><button class="icon-btn soft" aria-label="40 jeux" title="40 jeux" onclick="show('games')">🎮</button><button class="icon-btn soft" aria-label="Coloriage" title="Coloriage" onclick="show('color')">🎨</button><button class="icon-btn soft" aria-label="BB Kids TV" title="BB Kids TV" onclick="show('tv')">📺</button><button class="icon-btn soft" aria-label="Monde virtuel" title="Monde virtuel" onclick="show('world')">🏝️</button><button class="icon-btn soft" aria-label="5 livres" title="5 livres" onclick="show('books')">📚</button><button class="icon-btn soft" aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button><a class="icon-btn soft" aria-label="Ancien BB Kids conservé" title="Ancien BB Kids conservé" href="existant-preserve.html" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">🧸</a><button class="icon-btn soft" aria-label="Parents" title="Parents" onclick="show('parents')">🔐</button></nav>
 
 <section id="ages"><h2>Trois univers selon l’âge</h2><div class="grid">
 <div class="card age-card"><div class="big" aria-hidden="true">🌼</div><h3>BB Baby 0–3 ans</h3><p>Très gros boutons, sons doux, bulles, animaux, couleurs, formes.</p><button aria-label="BB Baby 0 à 3 ans" title="BB Baby 0 à 3 ans" onclick="filterAge('baby')">▶️</button></div>
 <div class="card age-card"><div class="big" aria-hidden="true">🦄</div><h3>BB Kids 4–6 ans</h3><p>Coloriage, princesses, maisons, mémoire, cuisine, musique.</p><button aria-label="BB Kids 4 à 6 ans" title="BB Kids 4 à 6 ans" onclick="filterAge('kids')">▶️</button></div>
-<div class="card age-card"><div class="big" aria-hidden="true">🚀</div><h3>BB Kids Adventure 7–12 ans</h3><p>Logique, maths, espace, mode, langues, création avancée.</p><button aria-label="BB Kids Adventure 7 à 12 ans" title="BB Kids Adventure 7 à 12 ans" onclick="filterAge('adv')">▶️</button></div></div>
+<div class="card age-card"><div class="big" aria-hidden="true">🚀</div><h3>BB Kids Adventure 7–10 ans</h3><p>Logique, maths, espace, mode, langues, création avancée.</p><button aria-label="BB Kids Adventure 7 à 10 ans" title="BB Kids Adventure 7 à 10 ans" onclick="filterAge('adv')">▶️</button></div></div>
 <p><a href="existant-preserve.html">Ouvrir l’ancien BB Kids conservé (26 jeux + Zone Squishy) — rien supprimé</a></p></section>
 
 <section id="worlds"><h2>🌈 Les 12 mondes BB Kids World</h2><p>Chaque monde ouvre une activité gratuite déjà fonctionnelle sur cette page. Aucun chat, aucun achat enfant, aucune publicité.</p><div class="grid">
-<div class="card world-card"><div class="big" aria-hidden="true">🌈</div><h3>Rainbow World</h3><p>Couleurs, exploration et découvertes.</p><span class="age">0–12 ans</span><p><button aria-label="Rainbow World" title="Rainbow World" onclick="openWorld(21)">🌈</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🦄</div><h3>Magic Kingdom</h3><p>Bella la licorne, princesses, châteaux et histoires.</p><span class="age">4–12 ans</span><p><button aria-label="Magic Kingdom" title="Magic Kingdom" onclick="openWorld(11)">🦄</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🐼</div><h3>Animal World</h3><p>Pandy, animaux, sons et nature.</p><span class="age">0–12 ans</span><p><button aria-label="Animal World" title="Animal World" onclick="openWorld(16)">🐼</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🦕</div><h3>Dino Land</h3><p>Dino, aventure, curiosité et découvertes.</p><span class="age">4–12 ans</span><p><button aria-label="Dino Land" title="Dino Land" onclick="openWorld(24)">🦕</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🎨</div><h3>Art Studio</h3><p>Coloriage, dessin, peinture et autocollants numériques.</p><span class="age">0–12 ans</span><p><button aria-label="Art Studio" title="Art Studio" onclick="show('color')">🎨</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🔢</div><h3>Number Kingdom</h3><p>Chiffres, calcul et logique.</p><span class="age">4–12 ans</span><p><button aria-label="Number Kingdom" title="Number Kingdom" onclick="openWorld(32)">🔢</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🔤</div><h3>Language Land</h3><p>Français, anglais, arabe et langues.</p><span class="age">4–12 ans</span><p><button aria-label="Language Land" title="Language Land" onclick="openWorld(39)">🔤</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🧩</div><h3>Puzzle Island</h3><p>Casse-têtes, mémoire et observation.</p><span class="age">0–12 ans</span><p><button aria-label="Puzzle Island" title="Puzzle Island" onclick="openWorld(14)">🧩</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🎵</div><h3>Music World</h3><p>Instruments, rythmes et chansons.</p><span class="age">0–12 ans</span><p><button aria-label="Music World" title="Music World" onclick="openWorld(20)">🎵</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🚀</div><h3>Space Adventure</h3><p>Planètes, étoiles et exploration.</p><span class="age">4–12 ans</span><p><button aria-label="Space Adventure" title="Space Adventure" onclick="openWorld(34)">🚀</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🏡</div><h3>My Little World</h3><p>Construire sa maison, décorer et créer.</p><span class="age">4–12 ans</span><p><button aria-label="My Little World" title="My Little World" onclick="openWorld(13)">🏡</button></p></div>
-<div class="card world-card"><div class="big" aria-hidden="true">🌸</div><h3>Happy Place</h3><p>Histoires douces, détente et activités calmes.</p><span class="age">0–12 ans</span><p><button aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🌈</div><h3>Rainbow World</h3><p>Couleurs, exploration et découvertes.</p><span class="age">0–10 ans</span><p><button aria-label="Rainbow World" title="Rainbow World" onclick="openWorld(21)">🌈</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🦄</div><h3>Magic Kingdom</h3><p>Bella la licorne, princesses, châteaux et histoires.</p><span class="age">4–10 ans</span><p><button aria-label="Magic Kingdom" title="Magic Kingdom" onclick="openWorld(11)">🦄</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🐼</div><h3>Animal World</h3><p>Pandy, animaux, sons et nature.</p><span class="age">0–10 ans</span><p><button aria-label="Animal World" title="Animal World" onclick="openWorld(16)">🐼</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🦕</div><h3>Dino Land</h3><p>Dino, aventure, curiosité et découvertes.</p><span class="age">4–10 ans</span><p><button aria-label="Dino Land" title="Dino Land" onclick="openWorld(24)">🦕</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🎨</div><h3>Art Studio</h3><p>Coloriage, dessin, peinture et autocollants numériques.</p><span class="age">0–10 ans</span><p><button aria-label="Art Studio" title="Art Studio" onclick="show('color')">🎨</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🔢</div><h3>Number Kingdom</h3><p>Chiffres, calcul et logique.</p><span class="age">4–10 ans</span><p><button aria-label="Number Kingdom" title="Number Kingdom" onclick="openWorld(32)">🔢</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🔤</div><h3>Language Land</h3><p>Français, anglais, arabe et langues.</p><span class="age">4–10 ans</span><p><button aria-label="Language Land" title="Language Land" onclick="openWorld(39)">🔤</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🧩</div><h3>Puzzle Island</h3><p>Casse-têtes, mémoire et observation.</p><span class="age">0–10 ans</span><p><button aria-label="Puzzle Island" title="Puzzle Island" onclick="openWorld(14)">🧩</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🎵</div><h3>Music World</h3><p>Instruments, rythmes et chansons.</p><span class="age">0–10 ans</span><p><button aria-label="Music World" title="Music World" onclick="openWorld(20)">🎵</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🚀</div><h3>Space Adventure</h3><p>Planètes, étoiles et exploration.</p><span class="age">4–10 ans</span><p><button aria-label="Space Adventure" title="Space Adventure" onclick="openWorld(34)">🚀</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🏡</div><h3>My Little World</h3><p>Construire sa maison, décorer et créer.</p><span class="age">4–10 ans</span><p><button aria-label="My Little World" title="My Little World" onclick="openWorld(13)">🏡</button></p></div>
+<div class="card world-card"><div class="big" aria-hidden="true">🌸</div><h3>Happy Place</h3><p>Histoires douces, détente et activités calmes.</p><span class="age">0–10 ans</span><p><button aria-label="Happy Place" title="Happy Place" onclick="show('happy')">🌸</button></p></div>
 </div></section>
 
 <section id="games"><h2>40 jeux gratuits</h2><div id="gameGrid" class="grid"></div><h3 id="gameTitle">Choisis un jeu</h3><div id="stage">⭐</div><p id="score"></p></section>
-
-<section id="nouveaux-jeux" aria-label="Nouveaux jeux doux avec BB, Bibi et Lila">
-<h2>✨ Nouveaux jeux doux avec BB, Bibi et Lila</h2>
-<p class="bb-parent"><strong>Parents / tuteurs seulement pour ouvrir et superviser.</strong> L’enfant joue ensuite sous supervision. Aucun chat, aucune publicité, aucun achat dirigé vers l’enfant, aucun formulaire enfant, aucun suivi. Les 40 jeux, les 12 mondes, BB Kids TV, l’île magique, les livres et l’ancien BB Kids conservé restent tous sur cette page — rien n’est supprimé.</p>
-<div class="bb-trio">
-<div class="bb-card"><div class="big" aria-hidden="true">🐚</div><h3>BB</h3><p>Le coquillage doré Bella Bay, l’étoile qui guide le jeu.</p></div>
-<div class="bb-card"><div class="big" aria-hidden="true">🌸</div><h3>Bibi</h3><p>Douceur pastel, étoiles à gagner et squishies tout doux.</p></div>
-<div class="bb-card"><div class="big" aria-hidden="true">🦄</div><h3>Lila la licorne</h3><p>Licorne pastel, imagination, couleurs et histoires douces.</p></div>
-</div>
-<p><strong>8 activités ajoutées :</strong> Bulles magiques · Flotte ou coule · Jardin magique · Retrouve l’étoile · Couleurs enchantées · Compter avec Titou · Mémoire magique · Dessin et coloriage, avec Pinky la gardienne et les squishies.</p>
-<div class="bb-chips" aria-label="Ouvrir une activité précise, parent ou tuteur">
-<a href="bb-kids-jeux-dessin.html#bulles">🫧 Bulles magiques</a><a href="bb-kids-jeux-dessin.html#flotte">🦆 Flotte ou coule</a><a href="bb-kids-jeux-dessin.html#jardin">🌸 Jardin magique</a><a href="bb-kids-jeux-dessin.html#etoile">⭐ Retrouve l’étoile</a><a href="bb-kids-jeux-dessin.html#couleurs">🌈 Couleurs enchantées</a><a href="bb-kids-jeux-dessin.html#compter">🔢 Compter avec Titou</a><a href="bb-kids-jeux-dessin.html#memoire">🧠 Mémoire magique</a><a href="bb-kids-jeux-dessin.html#dessin">🎨 Dessin et coloriage</a><a href="bb-kids-jeux-dessin.html#pinky">🛡️ Pinky veille</a>
-</div>
-<iframe src="bb-kids-jeux-dessin.html" title="BB Kids — Jeux et dessin avec BB, Bibi et Lila" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads" referrerpolicy="no-referrer"></iframe>
-<p><a href="bb-kids-jeux-dessin.html"><strong>Ouvrir les nouveaux jeux en plein écran — parent / tuteur</strong></a></p>
-<p>Bella Bay — Québec, Canada</p>
-</section>
 
 <section id="color" aria-label="Studio de coloriage"><h2 aria-label="Studio de coloriage">🎨</h2>
 <select id="theme" aria-label="Choisir un dessin à colorier" onchange="drawOutline()"><option value="princess" aria-label="Princesse">👑</option><option value="animal" aria-label="Animal">🦁</option><option value="house" aria-label="Maison">🏠</option><option value="space" aria-label="Espace">🚀</option><option value="fashion" aria-label="Mode">👗</option><option value="dino" aria-label="Dinosaure">🦕</option><option value="makeup" aria-label="Maquillage">💄</option></select>
@@ -200,9 +174,9 @@ nav{background:linear-gradient(90deg,rgba(216,180,254,.92),rgba(254,240,138,.92)
 
 <section id="happy"><h2>🌈 BB Happy Place</h2><div class="card"><div class="big float">🕊️</div><p>Histoires douces, animaux mignons, jeux sans compétition, respiration.</p><button onclick="breathe()">Respirer doucement</button><p id="breath"></p></div></section>
 
-<section id="parents"><h2>🔐 Espace parents</h2><div class="card"><p>Contrôle parental local : limite de temps, aucun achat, aucune publicité, aucun suivi, aucune donnée envoyée.</p><p><strong>Parents / tuteurs seulement :</strong> ouvrir les nouveaux jeux BB, Bibi et Lila, activer la limite de temps et sauvegarder ou télécharger un dessin. Aucun compte, aucun formulaire et aucune donnée enfant ne sont demandés; la galerie de coloriage reste sur cet appareil seulement.</p>
+<section id="parents"><h2>🔐 Espace parents</h2><div class="card"><p>Contrôle parental local : limite de temps, aucun achat, aucune publicité, aucun suivi, aucune donnée envoyée.</p>
 <label>Minutes <input id="mins" type="number" value="30" min="1"></label> <button onclick="parentGate()">Activer la limite</button><p id="timer"></p></div></section>
-<footer>BB Kids World • Sécurité, créativité et bonheur • FR / EN / AR • Bella Bay — Québec, Canada</footer>
+<footer>BB Kids World • Sécurité, créativité et bonheur • FR / EN / AR</footer>
 <script>
 let lang='fr',tool='brush',color='#ff5fa2',score=0,currentStory='';
 const T={fr:{free:'Jeux essentiels gratuits • Aucune publicité • Aucun achat pour les enfants • Aucun chat'},en:{free:'Essential games free • No ads • No child purchases • No chat'},ar:{free:'الألعاب الأساسية مجانية • بدون إعلانات • بدون شراء للأطفال • بدون دردشة'}};
@@ -257,4 +231,26 @@ function avatar(a){document.getElementById('avatar').textContent=a}
 function breathe(){breath.textContent='Inspire… 1, 2, 3… Expire doucement… 🌸'}
 function parentGate(){let a=3+Math.floor(Math.random()*6),b=2+Math.floor(Math.random()*6);if(prompt(`Parents seulement : ${a} + ${b} = ?`)!=a+b)return alert('Réponse incorrecte');
  let end=Date.now()+mins.value*60000;timer.textContent='Limite activée : '+mins.value+' minutes';setTimeout(()=>{document.body.innerHTML='<h1 style="text-align:center;padding:80px">🌙 Temps de pause<br>À bientôt !</h1>'},mins.value*60000)}
-</script><script src="/bb-galerie-zoom.js" defer></script><script src="../bella-univers-unique.js?v=20261227" defer></script></body></html>
+</script><script src="/bb-galerie-zoom.js" defer></script><script src="../bella-univers-unique.js?v=20261227" defer></script><section id="bbai-jeux" aria-label="Bella AI Jeux BB Kids 0 à 10 ans" style="max-width:1100px;margin:30px auto;padding:26px 18px;background:linear-gradient(180deg,#fff3f7,#fff9f5);border:2px solid #c9a227;border-radius:28px">
+<h2 style="text-align:center">✨ Bella AI Jeux — nouveau monde BB Kids · 0 à 10 ans</h2>
+<p style="text-align:center"><strong>Parents et tuteurs seulement.</strong> Aucun clavardage. Aucune publicité. Aucun achat par l’enfant. Aucune collecte de données.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0">
+<article style="background:#fff;border-radius:22px;padding:20px;border:1px solid #f0cbd9"><h3>🌈 BB Baby · 0 à 3 ans</h3><p>Couleurs, animaux, très gros boutons, un adulte à côté.</p><button onclick="bbaiStart('baby')" style="min-height:52px;border-radius:999px;padding:14px 22px;font-weight:bold">Jouer 0 à 3 ans</button></article>
+<article style="background:#fff;border-radius:22px;padding:20px;border:1px solid #f0cbd9"><h3>🦄 BB Kids · 4 à 6 ans</h3><p>Compter, lettres, images, Bella AI guide chaque étape.</p><button onclick="bbaiStart('kids')" style="min-height:52px;border-radius:999px;padding:14px 22px;font-weight:bold">Jouer 4 à 6 ans</button></article>
+<article style="background:#fff;border-radius:22px;padding:20px;border:1px solid #f0cbd9"><h3>🚀 BB Adventure · 7 à 10 ans</h3><p>Logique, mots et nombres, phrases courtes adaptées à l’âge.</p><button onclick="bbaiStart('adv')" style="min-height:52px;border-radius:999px;padding:14px 22px;font-weight:bold">Jouer 7 à 10 ans</button></article>
+</div>
+<div aria-live="polite" style="background:linear-gradient(135deg,#2b1d26,#54303f);color:#fff;border-radius:24px;padding:24px">
+<div style="letter-spacing:.2em;font-weight:bold;color:#ffd9e8">✨ BELLA AI, TON GUIDE</div>
+<p id="bbai-prompt" style="font-size:clamp(21px,4vw,32px);min-height:70px">Bonjour ! Choisis ton âge ci-dessus, et je te guiderai dans ton premier jeu.</p>
+<p id="bbai-score" style="font-weight:bold;text-align:center">Étoiles : 0 ⭐</p>
+<div id="bbai-board" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:16px 0"></div>
+<button onclick="bbaiNext()" style="min-height:52px;border-radius:999px;padding:14px 22px;font-weight:bold">Question suivante ➜</button>
+</div></section>
+<script>
+const BBAI_G={baby:[["Touche le soleil ☀️",["☀️","🌙","⭐","☁️"],0],["Touche le chat 🐱",["🐶","🐱","🐰","🐼"],1],["Touche le cœur rose 💗",["💙","💛","💗","💚"],2],["Touche la pomme 🍎",["🍌","🍇","🍓","🍎"],3]],kids:[["Combien de ballons ? 🎈🎈🎈",["2","3","4","5"],1],["Quelle lettre commence « Bella » ?",["A","B","M","S"],1],["Touche l'animal qui nage 🐠",["🦁","🐠","🦋","🐴"],1],["Quel nombre vient après 4 ?",["3","6","5","7"],2]],adv:[["7 + 5 = ?",["10","11","12","13"],2],["Quel mot est un animal ?",["table","renard","rapide","demain"],1],["Suite logique : 2, 4, 6, ?",["7","8","9","10"],1],["Combien de côtés a un triangle ?",["2","3","4","5"],1]]};
+let bbaiAge='kids',bbaiI=0,bbaiStars=0,bbaiSolved=false;
+function bbaiStart(a){bbaiAge=a;bbaiI=0;bbaiRender()}
+function bbaiRender(){bbaiSolved=false;const q=BBAI_G[bbaiAge][bbaiI%BBAI_G[bbaiAge].length];document.getElementById('bbai-prompt').textContent=q[0];const b=document.getElementById('bbai-board');b.innerHTML='';q[1].forEach((o,j)=>{const t=document.createElement('button');t.textContent=o;t.setAttribute('aria-label','Réponse '+o);t.style.cssText='font-size:44px;padding:22px 8px;border-radius:20px;background:#fff;border:3px solid #f7d9e3;min-height:90px;cursor:pointer';t.onclick=()=>{if(bbaiSolved)return;if(j===q[2]){bbaiSolved=true;t.style.borderColor='#3aa655';t.style.background='#eafaf0';bbaiStars++;document.getElementById('bbai-prompt').textContent='Bravo ! ⭐ Tu as trouvé. Touche « Question suivante ».'}else{t.style.borderColor='#d64545';t.style.background='#fff0f0';document.getElementById('bbai-prompt').textContent='Essaie encore, tu es capable ! 💪'}document.getElementById('bbai-score').textContent='Étoiles : '+bbaiStars+' ⭐'};b.appendChild(t)})}
+function bbaiNext(){bbaiI++;bbaiRender()}
+</script>
+</body></html>

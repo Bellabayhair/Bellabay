@@ -3434,7 +3434,7 @@ var BB_AI_KB = [
       "gratuit"
     ],
     "a": {
-      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 26 jeux gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
+      "fr": "L'univers Baby Kids est un espace gratuit et sécurisé pour les enfants : 40 jeux, 12 mondes et 12 défis Bella AI (0 à 10 ans, parents et tuteurs seulement) gratuits et amusants, sans aucun achat, sans publicité et sans aucune information personnelle demandée. Les jeux sont pensés pour les téléphones et les tablettes. Rendez-vous dans l'espace Baby Kids du site.",
       "en": "The Baby Kids world is a free, safe space for children: 9 free, fun games, with no purchase, no advertising and no personal information ever requested. The games are designed for phones and tablets. Head to the Baby Kids area of the site."
     },
     "p": []
@@ -3496,7 +3496,7 @@ var BB_AI_KB = [
       "ans"
     ],
     "a": {
-      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 26 jeux gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
+      "fr": "La section Bella Baby, pour les 0 à 3 ans, est encore en cours de création : elle n'existe pas encore sur le site. L'univers Baby Kids, avec ses 40 jeux, 12 mondes et 12 défis Bella AI (0 à 10 ans, parents et tuteurs seulement) gratuits et sa Zone Squishy, est déjà disponible pour les plus grands.",
       "en": "The Bella Baby section, for ages 0 to 3, is still being created: it does not exist on the site yet. The Baby Kids world, with its 9 free games and Squishy Zone, is already available for older children."
     },
     "p": []
@@ -5020,7 +5020,7 @@ var BB_AI_KB = [
       "mascotte"
     ],
     "a": {
-      "fr": "Le Squishy Coquillage BB, le jouet de notre mascotte Coquille, arrive bientôt — il n'est pas encore en vente. En attendant, les 26 jeux gratuits BB Kids et la Zone Squishy virtuelle avec 266 modèles sont ouverts à tous, sans achat.",
+      "fr": "Le Squishy Coquillage BB, le jouet de notre mascotte Coquille, arrive bientôt — il n'est pas encore en vente. En attendant, les 40 jeux, 12 mondes et 12 défis Bella AI (0 à 10 ans, parents et tuteurs seulement) gratuits BB Kids et la Zone Squishy virtuelle avec 266 modèles sont ouverts à tous, sans achat.",
       "en": "The BB Shell Squishy, the toy of our mascot Coquille, is coming soon — it is not for sale yet. Meanwhile, the 9 free BB Kids games and the virtual Squishy Zone with 266 models are open to everyone, no purchase needed."
     },
     "p": []
@@ -5033,7 +5033,7 @@ var BB_AI_KB = [
       "youtube"
     ],
     "a": {
-      "fr": "« Coquille, la petite cheffe » est notre dessin animé pour les 3 à 5 ans, avec notre mascotte Coquille qui devient petite cheffe. Retrouve nos histoires animées sur notre chaîne YouTube @BB_Kids_story, et joue gratuitement aux 26 jeux BB Kids sur bellabay.ca.",
+      "fr": "« Coquille, la petite cheffe » est notre dessin animé pour les 3 à 5 ans, avec notre mascotte Coquille qui devient petite cheffe. Retrouve nos histoires animées sur notre chaîne YouTube @BB_Kids_story, et joue gratuitement aux 40 jeux, 12 mondes et 12 défis Bella AI (0 à 10 ans, parents et tuteurs seulement) BB Kids sur bellabay.ca.",
       "en": "« Coquille, the Little Chef » is our cartoon for ages 3 to 5, starring our mascot Coquille as a little chef. Find our animated stories on our YouTube channel @BB_Kids_story, and play the 9 free BB Kids games on bellabay.ca."
     },
     "p": []

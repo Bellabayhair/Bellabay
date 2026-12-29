@@ -1,4 +1,6 @@
-/* Bella AI clavardage 24 h — bellabay.ca, Québec, Canada. Réponses vérifiées locales, escalade humaine par courriel. */
+/* Bella AI clavardage 24 h — bellabay.ca, Québec, Canada. Réponses vérifiées locales, escalade humaine par courriel.
+   Correctif 2026-12-29 (déployé 2026-12-29) : les marqueurs
+   {{p:slug}} présents dans 216 réponses KB sont rendus en lien boutique au lieu du code brut. */
 (function () {
   "use strict";
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
@@ -41,7 +43,12 @@
       d.style.cssText = qui === "moi" ? "text-align:right;margin:8px 0" : "margin:8px 0";
       var b = document.createElement("span");
       b.style.cssText = qui === "moi" ? "display:inline-block;background:#7a1f4d;color:#fff;padding:9px 11px;max-width:88%" : "display:inline-block;background:#fff;border:1px solid #e8c9d8;padding:9px 11px;max-width:88%";
-      b.textContent = texte;
+      if (qui === "moi") { b.textContent = texte; }
+      else {
+        var echappe = String(texte).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        b.innerHTML = echappe.replace(/\{\{p:[^}]+\}\}/g,
+          '<a href="/centre-achat.html#boutique" style="color:#7a1f4d;font-weight:bold">voir dans la boutique Bella Bay</a>');
+      }
       d.appendChild(b); msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
     }
     add("bella", "Bonjour et bienvenue chez Bella Bay ! Je réponds 24 h sur 24. Produits, Academy, prix, paiement ou livraison : dis-moi ce que tu cherches.");
