@@ -1,0 +1,8 @@
+action,palier_cad,usage,garde_fou
+110,9.99,guide entree,prix existant
+110,19.99,guide+video seulement quand prises kit validees par Samira,ne pas vendre avant validation
+110,29.99,V18 mariée,prix existant
+110,39.99,duo premium a approuver,marge/frais a calculer reels
+113,4.99,downsell lite a approuver,ne pas cannibaliser premium
+134,code promo,plafond/cumul interdit/suivi,aucun code actif
+135,bonus seuil,bonus digital des 29.99 a approuver,pas livraison gratuite fictive

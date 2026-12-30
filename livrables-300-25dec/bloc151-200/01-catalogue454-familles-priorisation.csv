@@ -1,0 +1,13 @@
+famille,exemples,priorite,risque_conformite,mode_sans_stock,preuve_requise_avant_vert
+A Coiffure pro,"brosses, pinces, bols, tabliers",P1,faible,dropship/POD,photo droits + prix livré QC + retours écrits
+A Coloration,"colorants, oxydants, décolorants",P3,élevé chimique,fournisseur CA seulement,"INCI, SDS, étiquette FR/EN, Santé Canada"
+B Extensions/perruques,"tape-in, clip-in",P1,moyen colle,dropship,"matière, colle/remover conformité, couleurs réelles"
+C Maquillage,"rouges, palettes",P2,élevé cosmétique,marque CA,"INCI, notification cosmétique, étiquette FR/EN"
+Soins peau,"sérum vit C Maurina 60ml 89,95$",P1,élevé,affiliation/dropship,"lien, commission 30%=26,99$, expédition/taxes, retours"
+I Bijoux fantaisie,"boucles, colliers",P2,moyen nickel/plomb,dropship,"tests métaux, avertissement enfants"
+Maison BB Home,"déco, bougies sans flamme?",P2,moyen,POD/dropship,"matériaux, sécurité électrique si applicable"
+Enfants,"coloriage couverture dure, jouets",P1,élevé sécurité,POD/impression,"ASTM/EN71, âge, avertissements FR/EN, pas de petites pièces <3ans"
+Animaux,accessoires,P3,moyen,dropship,matériaux non toxiques
+POD textile,"t-shirts, tote, tablier BB",P1,faible,Printful-type,"échantillon visuel, délais CA, retours défaut"
+Papeterie premium,"carnets, planners",P2,faible,POD,"papier, reliure, épreuve"
+Trousses Academy,kits coiffure/esthétique,P2,moyen,assemblage fournisseur,"liste exacte, prix unitaire livré, gaucher/droitier"

@@ -1,0 +1,2 @@
+date,source,commande,brut_cad,frais_cad,taxes_a_remettre_cad,remboursement_cad,net_attendu_cad,net_recu_cad,ecart_cad,preuve_transaction,statut
+EXEMPLE_FICTIF,exemple,FICTIF-001,100.0,3.2,13.0,0,83.8,83.8,0.0,a_remplacer,exemple_ne_pas_compter

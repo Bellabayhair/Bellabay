@@ -1,0 +1,8 @@
+grille,champ,formule_ou_regle,preuve_requise,statut
+D02 prix gros conditionnel,cout_livre_CAD,prix_fournisseur_ecrit + expedition_ecrite + droits_taxes + frais_plateforme_ecrits,conditions ecrites fournisseur,CONDITIONNEL - aucun prix ferme sans preuve
+D02 prix gros conditionnel,prix_gros_plancher_CAD,cout_livre / (1 - marge_distributeur - commission_bella_bay - reserve_retours),cout livre prouve + approbation Samira,CONDITIONNEL
+D02 prix gros conditionnel,prix_detail_suggere_CAD,arrondi premium apres cout livre prouve; taxes en sus indiquees,cout livre prouve,CONDITIONNEL
+D05 depot-vente,commission,pourcentage sur montant paye non rembourse seulement,texte exact approuve Samira,BROUILLON - pas un contrat
+D12 pilote,indicateurs,"impressions; clics; commandes payees; retours; marge nette apres frais/taxes; reconciliation ecart 0,00 $",produit vert + canal autorise,EN ATTENTE - 0 produit vert
+D12 pilote,critere_termine,"commande livree + paiement net >= 1,00 $ CAD prouve",preuve datee,NON ATTEINT - 0 vente 0 $
+D15 suivi,registre,"date; canal; contact officiel; envoi autorise oui/non; reponse exacte; prochaine etape",reponse ecrite,Rien envoye par ce bloc

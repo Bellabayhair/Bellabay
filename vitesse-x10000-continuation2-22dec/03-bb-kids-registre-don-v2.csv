@@ -1,0 +1,2 @@
+date_vente,commande,sku_enfant,type_unite_produit_ou_coffret,prix_paye_cad,remboursee_oui_non,eligible_don_oui_non,don_du_cad,beneficiaire_exact,versement_date,recu_no,don_verse_prouve_cad,ecart_cad,note
+,,,,,,non,0.00,A_FERMER_PAR_SAMIRA,,,0.00,0.00,"Registre vide honnete: 0 vente enfant prouvee; aucun texte public avant beneficiaire+recu+regle coffrets fermes"

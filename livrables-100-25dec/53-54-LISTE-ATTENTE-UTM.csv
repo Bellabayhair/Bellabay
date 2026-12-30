@@ -1,0 +1,14 @@
+type,categorie_canal,produit,lien_utm,consentement
+utm,payhip,guide-fetes,https://payhip.com/b/OBo3V?utm_source=payhip&utm_medium=organic&utm_campaign=guide_fetes,
+utm,payhip,v18,https://payhip.com/b/V2l1A?utm_source=payhip&utm_medium=organic&utm_campaign=v18,
+utm,youtube,guide-fetes,https://payhip.com/b/OBo3V?utm_source=youtube&utm_medium=organic&utm_campaign=guide_fetes,
+utm,youtube,v18,https://payhip.com/b/V2l1A?utm_source=youtube&utm_medium=organic&utm_campaign=v18,
+utm,snapchat,guide-fetes,https://payhip.com/b/OBo3V?utm_source=snapchat&utm_medium=organic&utm_campaign=guide_fetes,
+utm,snapchat,v18,https://payhip.com/b/V2l1A?utm_source=snapchat&utm_medium=organic&utm_campaign=v18,
+utm,pinterest,guide-fetes,https://payhip.com/b/OBo3V?utm_source=pinterest&utm_medium=organic&utm_campaign=guide_fetes,
+utm,pinterest,v18,https://payhip.com/b/V2l1A?utm_source=pinterest&utm_medium=organic&utm_campaign=v18,
+utm,instagram,guide-fetes,https://payhip.com/b/OBo3V?utm_source=instagram&utm_medium=organic&utm_campaign=guide_fetes,
+utm,instagram,v18,https://payhip.com/b/V2l1A?utm_source=instagram&utm_medium=organic&utm_campaign=v18,
+utm,facebook,guide-fetes,https://payhip.com/b/OBo3V?utm_source=facebook&utm_medium=organic&utm_campaign=guide_fetes,
+utm,facebook,v18,https://payhip.com/b/V2l1A?utm_source=facebook&utm_medium=organic&utm_campaign=v18,
+waitlist,454-categories,,,explicite requis

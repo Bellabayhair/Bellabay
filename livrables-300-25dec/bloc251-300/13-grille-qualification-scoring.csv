@@ -1,0 +1,9 @@
+segment,cible_type,ville_pays,contact_nom,contact_courriel,canal,frais_0,commission_marge,expedition_directe,retour_clair,etiquetage_fr_en,paiement_teste,produit_vert,score_100,statut,prochaine_etape,autorisation_samira
+QC retail,,,,,,,,,,,,,,a_qualifier,remplir avant envoi,non
+ON retail,,,,,,,,,,,,,,a_qualifier,remplir avant envoi,non
+US retail,,,,,,,,,,,,,,a_qualifier,douane/retour US,non
+Salon,,,,,,,,,,,,,,a_qualifier,commission ecrite,non
+Hotel/spa,,,,,,,,,,,,,,a_qualifier,conformite,non
+Corporatif,,,,,,,,,,,,,,a_qualifier,paiement avant production,non
+Marketplace,,,,,,,,,,,,,,a_qualifier,frais totaux,non
+Affiliation,,,,,,,,,,,,,,a_qualifier,paiement complete,non

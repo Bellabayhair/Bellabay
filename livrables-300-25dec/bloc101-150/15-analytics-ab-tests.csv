@@ -1,0 +1,10 @@
+action,element,definition,statut
+143,view_item,vue fiche produit,externe acces requis
+143,add_to_cart,ajout panier,externe
+143,begin_checkout,debut checkout,externe
+143,purchase,commande payee plateforme,externe; 0 a ce jour
+144,utm,utm_source/medium/campaign minuscules sans donnees perso,convention prete
+145,heatmap,hypotheses scroll CTA/FAQ,trafic reel requis
+146,AB1 titre,benefice vs occasion ICE a noter,non lance
+146,AB2 CTA,Obtenir le guide vs Voir le sommaire,non lance
+150,dashboard hebdo,visites/paniers/checkouts/commandes/revenu net/remboursements/taux,template; donnees 0 commande

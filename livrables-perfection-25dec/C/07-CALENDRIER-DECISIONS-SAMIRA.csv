@@ -1,0 +1,8 @@
+priorite,fournisseur,gates_prouves,etat_25dec,prochain_geste,date_au_plus_tot,texte_pret,decision_samira,envoye,preuve_a_archiver
+A1,Maurina Beaute - Hanane Ben Khay,6/15,Attente lien personnalise demande 24 et 25 dec.,Relance courte si silence,2026-12-29,C-A1-1 dans 02,Approuver texte exact avant envoi,NON,Lien teste total affiche versements retours CNF FR-EN
+A2,Silhouet-Tone - Louis-Daniel Simard cliente 58600,5/15,Compte ouvert ferme jusqu au 4 janv.,Demande soumission Blu Stream XV + base,2027-01-05,C-A2-1 dans 03,Approuver prix vente et texte,NON,Soumission ecrite total taxes livraison directe retours
+A3,Aosom Canada - Grace Xu,1/15,Liste SKU envoyee 24 dec. certificats attendus,Verifier tout lien recu puis relance si silence,2026-12-30 verification / 2027-01-02 relance,C-A3-1 dans 04,Choisir SKU pilotes apres certificats,NON,Certificats par SKU regle revente ecrite prix livre
+A4,Equipro - Laurent Fantin,4/15,Photos apres formulaire de compte,Decision formulaire par Samira seule,Quand Samira est reposee,C-A4-1 dans 05,Oui ou non formulaire + produit pilote,NON,Photos droits prix taxes transport retours garantie
+A5,Indigo via Kobo Writing Life,3/15 adaptes,Activation bloquee epub seulement,Samira termine activation dans son compte,Quand Samira est reposee,C-A5-1 dans 06 si echec,Publier ou non epub 9.99 $ CAD,NON,Lien public prix redevance seuil versement
+B,Pera Cosmetics - Walid Mihoubi,Non classe,Reponse attendue question 24 dec.,Relance oui/non si silence,2027-01-02,C-B-1 dans 05,Approuver texte exact,NON,Oui ecrit unite Canada ou arret definitif
+B,8Seasons,Non classe,Principe dropshipping a confirmer par article,Demande article pilote,Après A1-A3,C-B-2 dans 05,Choisir reference exacte,NON,Prix MOQ livraison matiere photos retours

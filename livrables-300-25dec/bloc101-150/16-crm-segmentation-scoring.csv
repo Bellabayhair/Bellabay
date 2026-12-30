@@ -1,0 +1,8 @@
+action,tag_ou_signal,regle,consentement
+148,interessee_guide,lead magnet telecharge,opt-in courriel
+148,panier_abandonne,panier sans achat 2h,relance consentie seulement
+148,acheteuse,commande payee confirmee,transactionnel + opt-in marketing separe
+148,academy,interet formation,certification interne seulement
+149,score +30,visite fiche 2x 7j,modele local non deploye
+149,score +50,panier cree,relance consentie
+149,score -100,desinscription/opt-out,arret immediat

@@ -1,0 +1,5 @@
+produit,cout_fournisseur,expedition_qc,frais_plateforme_%,commission_%,prix_affiche_cad,taxes,marge_estimee,statut
+Maurina sérum vit C 60ml,,,,30,89.95,à confirmer,26.99 si 30% du prix,ORANGE attente lien
+Guide Fêtes Payhip,,,Payhip,,9.99,checkout 10.49 vérifié,à réconcilier,public 0 commande
+V18 Payhip,,,Payhip,,29.99,checkout 31.49 vérifié,à réconcilier,public 0 commande
+Exemple POD tablier,X,Y,Z,,P,TPS/TVQ selon vendeur,P-X-Y-frais,gabarit
