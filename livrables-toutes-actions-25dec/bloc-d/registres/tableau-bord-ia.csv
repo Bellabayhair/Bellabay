@@ -1,0 +1,2 @@
+date,objet_ou_canal,ventes_confirmees,encaisse_cad,produits_verts,blockers,prochaine_preuve,source_preuve
+2026-12-25,Bloc D — état réel,0,0.00,0,aucun produit 100 % vert prouvé dans ce bloc,première preuve externe écrite,comptage-bloc-d.py
