@@ -1,0 +1,7 @@
+# NOUVEAU — Description Payhip V18 corrective (page mince vérifiée 25 déc. 2026)
+Titre unique vérifié par script dédup (voir RAPPORT.md). Constat nouveau du 25 déc. (lecture page publique https://payhip.com/b/V2l1A, 29,99 $ CAD, InStock, PDF 387 KB) : description actuelle limitée à « Manuel Bella Bay Academy — certification interne. » — les descriptions des vagues précédentes étaient des résumés internes, pas un texte correctif prêt à coller sur la fiche. NON appliqué : modification Payhip = autorisation exacte Samira.
+## Texte prêt à coller FR
+Manuel Bella Bay Academy — Maquillage de mariée, de soirée et pour la photographie. Techniques professionnelles détaillées : préparation de la peau, choix des produits selon le contexte (jour, soirée, appareil photo), tenue longue durée, corrections et retouches. Certification interne Bella Bay Academy. PDF numérique, 29,99 $ CAD + taxes au checkout. bellabay.ca
+## EN (si champ EN disponible)
+Bella Bay Academy manual — Bridal, Evening & Photography Makeup. Detailed professional techniques: skin prep, product choices by context (daytime, evening, camera), long wear, corrections and touch-ups. Internal Bella Bay Academy certification. Digital PDF, CAD 29.99 + taxes at checkout. bellabay.ca
+Guide Fêtes vérifié le même jour : https://payhip.com/b/OBo3V, 9,99 $ CAD, InStock, PDF 90 KB, description déjà complète — aucune correction proposée (éviter la répétition). 0 commande chacun, 0 vente, 0 $.

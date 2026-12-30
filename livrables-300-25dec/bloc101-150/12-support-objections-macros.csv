@@ -1,0 +1,8 @@
+action,situation,reponse_fr
+130,prix/taxes,Le prix est en CAD; les taxes applicables s'affichent au checkout avant confirmation.
+130,acces,"Produit digital: acces apres paiement confirme; verifiez courriel/spam, sinon support bellabay.ca."
+130,remboursement,Selon la politique affichee sur la fiche; ecrivez-nous avec le numero de commande.
+131,trop cher,Commencez par l'apercu gratuit et le sommaire; achetez seulement si le contenu vous convient.
+131,debutante,Verifiez les prerequis dans la fiche; les etapes sont numerotees.
+131,gratuit YouTube,"Le guide structure l'ordre, les corrections et les listes en un seul document."
+131,temps,"Chaque section indique l'ordre; avancez a votre rythme, acces digital."

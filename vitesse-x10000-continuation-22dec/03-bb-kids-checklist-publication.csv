@@ -1,0 +1,16 @@
+porte,exigence,statut_22dec,preuve_exigee,qui
+1,Histoire originale « Coquille et l'étoile de Noël » texte+storyboard,PREPARE_NON_VALIDE,"texte final relu + storyboard 18 scènes (narration ~684 mots)",Samira valide le texte
+2,Production vidéo 5-7 min (CapCut ou équivalent),NON_FAIT,"export final 1080p + durée mesurée",Production
+3,Narration FR claire + sous-titres FR relus,NON_FAIT,"piste audio + fichier sous-titres relu mot à mot",Production + relecture
+4,Illustrations et musique originales ou droits documentés,NON_PROUVE,"registre de droits par image/piste; aucun personnage copié",Production
+5,Sécurité enfants: aucune peur/achat demandé/donnée d'enfant/chat/lien externe,EN_SPECIFICATION,"visionnage complet coché point par point",Samira
+6,Compte et URL YouTube BB Kids vérifiés connectés,NON_VERIFIE,"URL réelle de la chaîne lue dans le compte de Samira",Samira (accès compte)
+7,Déclaration « conçu pour les enfants » correcte,NON_FAIT,"capture du réglage au téléversement",Samira/parent navigateur
+8,Validation explicite de Samira sur CET export précis,NON_FAIT,"« oui » écrit nommant cette vidéo",Samira
+9,Programmation 7 h 40 America/Toronto,INTERDIT_AVANT_8,"horaire programmé visible après validation",Après porte 8 seulement
+10,Lien sur bellabay.ca + playlist,INTERDIT_AVANT_PUBLICATION,"URL vidéo réelle publiée et relue",Après publication vérifiée
+11,Réserve pour tenir le quotidien (cible 7 vidéos validées),0_SUR_7,"7 exports validés un par un",Production
+12,Don 1 $ par produit enfants vendu — bénéficiaire UNICEF Canada retenu,RETENU_NON_DOCUMENTE,"bénéficiaire exact + reçu officiel + règle coffrets (par coffret ou par article) + part redonnée, par écrit; aucune annonce avant",Samira
+13,Registre don réconcilié,Vide_honnete,"0 vente enfant prouvée; don dû 0.00 $; écart 0.00 $",Registre existant
+14,Coloriage physique 6-12 ans (priorité) — modèle vendable,NON_PROUVE,"preuve impression/vente réelle; aucun cahier 800 pages prouvé en vente; volumes <=550 pages si KDP",Fournisseur/POD à prouver
+15,Numérique enfants écran seulement (aucun imprimable maison),REGLE_APPLIQUEE,"aucune fiche imprimable dans l'offre",Permanent

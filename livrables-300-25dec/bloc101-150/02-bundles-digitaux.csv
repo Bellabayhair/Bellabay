@@ -1,0 +1,9 @@
+action,offre,contenu,prix_cad_a_approuver,statut,note
+104,Guide Fêtes seul,PDF guide,9.99,existant Payhip 0 commande,ne pas modifier sans Samira
+104,V18 Mariée seul,PDF 21 pages,29.99,existant Payhip 0 commande,
+104,Duo Fêtes+Mariée,2 PDF,34.99 a approuver,non publie,economie affichee seulement si prix reels
+105,Order-bump,checklist premium ecran,4.99 a approuver,non actif,"1 seul bump, refus facile"
+111,Comparateur,Guide vs V18 vs Duo,-,brouillon,pages/duree/niveau/occasion
+112,Upsell merci,produit complementaire,a approuver,non actif,acces achete d abord
+114,Cross-sell Academy,intro module + certification interne,a approuver,brouillon,jamais diplome reconnu
+132,Bundle cadeau,duo + message cadeau digital,a approuver,brouillon,aucune fausse urgence/stock

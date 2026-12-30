@@ -1,0 +1,14 @@
+indicateur,valeur_verifiee,cible_premiere_preuve,source,statut
+Ventes confirmees,0,1 commande payee livree,contexte 25 dec + aucun registre de commande rempli,ROUGE
+Revenu net disponible CAD,0.00,>=1.00 apres frais/taxes a remettre,definition premier dollar,ROUGE
+Commissions recues CAD,0.00,>0 recu (pas seulement promis),contexte 25 dec,ROUGE
+Catalogue fiches,454,1 produit VERT 15/15,454-STATUTS...csv compte script,BLEU/ROUGE
+VERT / ORANGE / ROUGE / BLEU,0 / 0 / 185 / 269,VERT>=1,compte script statut,ROUGE
+Guide Fetes Payhip 9.99 CAD commandes,0,1,https://payhip.com/b/OBo3V (contexte),EN VENTE 0 COMMANDE
+V18 Payhip 29.99 CAD commandes,0,1,https://payhip.com/b/V2l1A (contexte),EN VENTE 0 COMMANDE
+Paiement bout-en-bout teste,0,1 test reel autorise + rembourse selon regles plateforme si applicable,contexte,NON TESTE
+Actions matricees,40400 (40000 CSV +100+300),convertir 1 en commande,40000-actions...csv =40000 lignes,"PREPARE, PAS VENDU"
+Actions FAIT LOCAL (dans 40000),21111,—,compte script,LOCAL
+Actions PRET AUTORISATION SAMIRA (dans 40000),7777,1 decision a la fois,compte script,ATTENTE
+Actions EXTERNE REQUIS (dans 40000),11112,reponse fournisseur/plateforme,compte script,ATTENTE
+Budget depense Bloc D CAD,0.00,0 sans autorisation exacte,execution locale,VERT OPERATIONNEL

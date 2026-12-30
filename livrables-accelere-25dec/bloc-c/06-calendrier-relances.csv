@@ -1,0 +1,10 @@
+date,jour,dossier,action,condition,autorisation_requise
+2026-12-28,lundi,Kobo,"Une tentative propre Verify Email (dernier courriel, session connectée, un clic)","Samira disponible","Samira fait les clics"
+2026-12-29,mardi,Maurina,"Proposer la relance Hanane Ben Khay (brouillon 03-maurina-gate-15.md)","Aucune réponse au courriel du 25 déc.","Envoi seulement sur autorisation exacte"
+2027-01-05,mardi,Silhouet-Tone,"Proposer l'envoi du courriel de soumission exact (05-silhouet-pack)","Retour de Louis-Daniel Simard","Envoi seulement sur autorisation exacte"
+2027-01-05,mardi,Kobo,"Proposer l'envoi du brouillon soutien (04-kobo-plan)","Toujours bloqué Verify Email; soutien de retour","Envoi seulement sur autorisation exacte"
+2027-01-05,mardi,Maurina,"2e relance proposée si silence","Aucune réponse depuis le 25 déc.","Envoi seulement sur autorisation exacte"
+2027-01-07,jeudi,Silhouet-Tone,"Relance courte proposée","Soumission envoyée le 5 janv. sans réponse","Envoi seulement sur autorisation exacte"
+2027-01-07,jeudi,Kobo,"Relance soutien proposée","Brouillon envoyé le 5 janv. sans réponse","Envoi seulement sur autorisation exacte"
+2027-01-12,mardi,Maurina,"Bilan gate 15/15; classer en attente fournisseur si silence","—","Publication seulement sur publie de Samira"
+2027-01-12,mardi,Silhouet-Tone,"Bilan soumission; fiche + test paiement si réponse reçue","—","Publication seulement sur publie de Samira"

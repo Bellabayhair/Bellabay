@@ -1,0 +1,10 @@
+critere_departage_/5,15_Politiques_reservation_annulation_no-show_salon,6_Maquillage_mariee_pro_lie_V18,justification
+Delai vers fichier final,3,4,"V18 PDF 21 pages existe déjà; politiques = 22 pages à écrire"
+Non-duplication d'un actif déjà en vente,5,2,"Le n°6 recoupe le V18 Payhip publié (7/15, 0 commande): risque doublon/remboursement et il ne teste aucun nouveau canal"
+Risque conformité (5 = faible),3,4,"Politiques = modèles génériques, pas un avis juridique, validation droit applicable requise; mariage = technique, risque moindre"
+Synergie Academy + Bella AI,5,3,"Politiques nourrissent V19/V20 gestion et la démo Bella AI Beauty (annulation/rendez-vous); mariage nourrit V18 seulement"
+Acheteuse identifiable sans pub payante,4,4,"Salons/autonomes B2B vs maquilleuses: les deux identifiables, aucune preuve de demande ni pour l'une ni pour l'autre"
+Total_departage_/25,20,17,"Jugement interne transparent, pas une preuve de vente"
+Total_matrice_initiale_/20,17,17,"Égalité du 22 déc. tranchée par ce départage"
+Decision,P1_UNIQUE,P2_GATED,"Un seul P1; n°6 seulement après premier encaissement V18 prouvé ou abandon assumé du doublon"
+Vert_15_sur_15,NON,NON,"0 produit vert; prix 24.99 $ CAD et net hypothèse 22.72 $ = hypothèses seulement"
