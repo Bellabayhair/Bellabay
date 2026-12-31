@@ -1,0 +1,81 @@
+<!-- Centre d'achat simplifié — PRÉPARATION seulement, rien publié.
+     Décision Samira 30 déc. : simple, clair, facile; pas trop de choses en même temps.
+     Visuel verrouillé inchangé : aucune couleur/police/image nouvelle, réutilise .chips/.chip existantes.
+     Principe : 8 portes visibles. Les sous-catégories n'apparaissent qu'après le clic
+     sur leur porte (élément natif details, aucun JavaScript ajouté).
+     Règle clics : 1 libellé = 1 destination filtrée catalogue.html?cat=<slug>,
+     jamais catalogue.html nu (cause du bug vêtements hommes -> perles).
+     Physique 0 vert : aucun prix/panier ici; seuls les 13 Payhip vérifiés
+     ont un bouton d'achat, dans le bloc « Achetables maintenant » existant. -->
+<nav aria-label="Centre d'achat Bella Bay — 8 portes">
+  <h3>Choisis ta porte</h3>
+  <div class="chips">
+    <a class="chip" href="#articles-confirmes">Achetables maintenant</a>
+    <a class="chip" href="#porte-beaute">Beauté</a>
+    <a class="chip" href="#porte-mode">Mode</a>
+    <a class="chip" href="#porte-maison">Maison et cuisine</a>
+    <a class="chip" href="#porte-enfants">Enfants</a>
+    <a class="chip" href="#porte-animaux">Animaux</a>
+    <a class="chip" href="#academy">Academy</a>
+    <a class="chip" href="#porte-everyday">BB Everyday et Café</a>
+  </div>
+
+  <details id="porte-beaute">
+    <summary>Beauté</summary>
+    <div class="chips">
+      <a class="chip" href="catalogue.html?cat=maquillage">Maquillage</a>
+      <a class="chip" href="catalogue.html?cat=coiffure">Coiffure</a>
+      <a class="chip" href="catalogue.html?cat=ongles">Onglerie</a>
+      <a class="chip" href="catalogue.html?cat=parfum">Parfumerie</a>
+      <a class="chip" href="catalogue.html?cat=bijouterie">Bijouterie</a>
+    </div>
+  </details>
+
+  <details id="porte-mode">
+    <summary>Mode</summary>
+    <div class="chips">
+      <a class="chip" href="catalogue.html?cat=vetements-femme">Vêtements femmes</a>
+      <a class="chip" href="catalogue.html?cat=vetements-homme">Vêtements hommes</a>
+      <a class="chip" href="catalogue.html?cat=vetements-enfant">Vêtements enfants</a>
+      <a class="chip" href="catalogue.html?cat=articles-accessoires">Accessoires</a>
+    </div>
+  </details>
+
+  <details id="porte-maison">
+    <summary>Maison et cuisine</summary>
+    <div class="chips">
+      <a class="chip" href="catalogue.html?cat=maison-deco">Maison</a>
+      <a class="chip" href="catalogue.html?cat=cuisine">Cuisine</a>
+      <a class="chip" href="catalogue.html?cat=meubles-meubles">Meubles</a>
+    </div>
+  </details>
+
+  <details id="porte-enfants">
+    <summary>Enfants</summary>
+    <div class="chips">
+      <a class="chip" href="#articles-confirmes">Livres et coloriage</a>
+      <a class="chip" href="catalogue.html?cat=enfants">Jeux et jouets</a>
+      <a class="chip" href="catalogue.html?cat=vetements-enfant">Mode enfants</a>
+    </div>
+  </details>
+
+  <details id="porte-animaux">
+    <summary>Animaux</summary>
+    <div class="chips">
+      <a class="chip" href="catalogue.html?cat=chiens">Chiens</a>
+      <a class="chip" href="catalogue.html?cat=chats">Chats</a>
+      <a class="chip" href="catalogue.html?cat=animaux-jouets">Jouets</a>
+    </div>
+  </details>
+
+  <details id="porte-everyday">
+    <summary>BB Everyday et Café</summary>
+    <div class="chips">
+      <a class="chip" href="catalogue.html?cat=bureau-voyage">Bureau et voyage</a>
+      <a class="chip" href="catalogue.html?cat=exterieur-jardin">Extérieur et jardin</a>
+      <a class="chip" href="catalogue.html?cat=cafe">Café</a>
+    </div>
+  </details>
+  <!-- Academy et Achetables maintenant : aucune sous-catégorie, clic direct.
+       C'est voulu : moins de choix = plus clair. -->
+</nav>

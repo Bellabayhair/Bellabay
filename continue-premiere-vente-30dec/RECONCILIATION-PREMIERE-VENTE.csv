@@ -1,0 +1,14 @@
+champ,valeur,preuve_requise
+date_commande,,Payhip commande
+produit,,Payhip commande
+code_trafic_attribue,,UTM ou source prouvée seulement sinon non attribuée
+prix_affiche_cad,,Fiche Payhip
+brut_encaisse_cad,,Payhip/PayPal relevé
+frais_payhip_cad,,Relevé réel jamais estimé
+frais_paiement_cad,,Relevé réel jamais estimé
+taxes_a_remettre_cad,,Relevé réel
+remboursements_cad,,Relevé réel
+net_disponible_cad,,Calcul brut moins frais taxes remboursements
+ecart_reconciliation_cad,,Doit être 0.00
+livraison_numerique_prouvee,,Téléchargement Payhip confirmé
+premiere_vente_prouvee,,Oui seulement si net >= 1.00 et écart = 0.00 et aucun remboursement

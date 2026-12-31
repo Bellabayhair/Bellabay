@@ -1,0 +1,28 @@
+priorite,nom,type,ville_province,contact_public,source,statut_local,action
+1,CFP de Lévis (CSS des Navigateurs),Centre public coiffure+esthétique,Lévis QC,cfplevis@cssdn.gouv.qc.ca,https://www.211quebecregions.ca/record/QBC0989,Aucune trace de contact,Prêt — oui séparé Samira
+1,CFP Le Tremplin (CSS des Appalaches),Centre public coiffure+esthétique,Thetford Mines QC,tremplincsa@csappalaches.qc.ca,https://www.211quebecregions.ca/record/QBC1824,Aucune trace de contact,Prêt — oui séparé Samira
+1,CFP Compétences Outaouais (CSS des Draveurs),Centre public coiffure,Gatineau QC,cco-maloney@cssd.gouv.qc.ca,https://cco.cssd.gouv.qc.ca/formations/programmes/coiffure-edifice-maloney,Aucune trace de contact,Prêt — oui séparé Samira
+1,CFP Pozer (CSS de la Beauce-Etchemin),Centre public esthétique,Saint-Georges QC,cfp.pozer@cssbe.gouv.qc.ca,https://cfppozer.cssbe.gouv.qc.ca/choisis-ta-formation/estheticien/,Aucune trace de contact (fermé 23 déc.–5 janv. selon site),Prêt — oui séparé Samira; envoi après 5 janv. conseillé
+1,Campus Brome-Missisquoi (CSS du Val-des-Cerfs),Centre public coiffure,Granby/Cowansville QC,info@cssvdc.gouv.qc.ca,https://cbm.cssvdc.gouv.qc.ca/formation-professionnelle/programmes-francophones/coiffure/,Aucune trace de contact,Prêt — oui séparé Samira
+1,CFP de Verdun (CSS Marguerite-Bourgeoys),Centre public coiffure+esthétique,Montréal QC,viragefp@csmb.qc.ca,https://eleveunjour.csmb.qc.ca/programmes-formation/dep-en-coiffure/,Aucune trace de contact,Prêt — oui séparé Samira
+1,Laurier Macdonald Vocational Centre (EMSB),Centre public coiffure+esthétique,Saint-Léonard QC,lmacadult@emsb.qc.ca,https://lmaccareercentre.com/fr/,Aucune trace de contact,Prêt — oui séparé Samira
+2,Académie Esthétique Avant-Garde,École privée esthétique,Laval QC,info@innobella.ca,https://academieesthetiqueavantgarde.com/fr/decouvrez-equipe,Aucune trace de contact (fermé 25 déc.–3 janv. selon site),Prêt — oui séparé Samira; envoi dès 4 janv. conseillé
+2,Collège Succès Élite,École privée esthétique/maquillage,Montréal QC,info@elitecollegemtl.com,https://elitecollegemtl.com/why-us/,Aucune trace de contact,Prêt — oui séparé Samira
+3,Health & Beauty Canadian College,École privée coiffure/esthétique/maquillage,Thornhill ON,info@healthbeautycollege.com,https://healthbeautycollege.com/llms.txt,Aucune trace de contact,Prêt — oui séparé Samira (anglais à valider)
+3,Body Pro Beauty & Aesthetics Academy,École privée esthétique,Brampton ON,info@bodypro.ca,https://www.bodypro.ca/take-a-tour/,Aucune trace de contact,Prêt — oui séparé Samira (anglais à valider)
+3,Cosmic College,École privée coiffure/cosmétologie,Brampton ON,info@cosmiccollege.ca,https://cosmiccollege.ca/about/,Aucune trace de contact,Prêt — oui séparé Samira (anglais à valider)
+2,Monsieur Émile,Salon (2 succursales),Laval/Île-Perrot QC,coiffure@monsieuremile.com,https://www.monsieuremile.com/en/contact,Aucune trace de contact,Prêt — oui séparé Samira
+À VÉRIFIER,Académie Dolorès Couturier,École privée esthétique/ongles,Saint-Jérôme QC,info@academiedolores.com (guide 2018 — à revérifier),https://www.salonmagazine.ca/professional-hairdressing-beauty-schools-in-canada/,Aucune trace de contact,Ne pas envoyer avant revérification du courriel
+À VÉRIFIER,Académie Edith Serei,École privée esthétique,Laval/Montréal QC,courriel non affiché dans la source (masqué),https://www.salonmagazine.ca/professional-hairdressing-beauty-schools-in-canada/,Aucune trace de contact,À vérifier sur site officiel
+À VÉRIFIER,Académie de coiffure Pure,École privée coiffure,Montréal QC,courriel non trouvé,https://www.salonmagazine.ca/professional-hairdressing-beauty-schools-in-canada/,Aucune trace de contact,À vérifier
+À VÉRIFIER,Académie de coiffure Tornade,École privée coiffure,Brossard QC,courriel non trouvé,https://www.salonmagazine.ca/professional-hairdressing-beauty-schools-in-canada/,Aucune trace de contact,À vérifier
+À VÉRIFIER,CFP Pierre-Dupuy,Centre public esthétique,Longueuil QC,courriel non trouvé (tél. seulement),https://pierredupuy.cssmv.gouv.qc.ca/programmes/esthetique,Aucune trace de contact,À vérifier
+À VÉRIFIER,Club Coiffure,Salon/boutique pro,Saint-Hyacinthe QC,info@clubcoiffure.ca (Crunchbase seulement),https://www.crunchbase.com/organization/club-coiffure,Aucune trace de contact,À vérifier sur site officiel
+À VÉRIFIER,Le Barbu Sportif,Chaîne salons barbier (18 succursales),Québec,formulaire franchise seulement — aucun courriel public trouvé,https://barbusportif.ca/franchise,Aucune trace de contact,À vérifier
+EXCLU,Marca College,École privée,Ontario,—,—,REFUSÉ 14 déc. 2026 (Klaudia Tracewicz — curriculum déjà établi),NE PAS RECONTACTER
+EXCLU,CFP de Limoilou,Centre public,Québec QC,—,—,DÉCLINÉ 18 déc. 2026,NE PAS RECONTACTER
+EXCLU,Spa Le Finlandais,Spa,Québec,—,—,Réponse 23 déc. : coiffure/esthétique/cosmétologie hors services; proposition conservée au dossier,NE PAS RELANCER sans décision Samira
+EXCLU,Only You Esthetics,—,—,—,—,Fermé jusqu'au 5 janv. 2027 (réponse automatique),Attendre / décision Samira
+EXCLU,Diadema Milan/Mantoue,Écoles,Italie,—,—,Fermées jusqu'au 6-7 janv. 2027,Attendre / décision Samira
+EXCLU,Direction de l'enseignement privé du Québec,Ministère/administration,Québec,—,—,Accusé de réception 29 déc. seulement,Ne pas présenter comme partenariat
+EXCLU,Académie Saint-Laurent / Saco,École de formation de Samira,Montréal QC,—,—,Objectif long terme non officiel; aucune demande de partenariat Saco (règle Samira),NE PAS CONTACTER sans décision explicite de Samira

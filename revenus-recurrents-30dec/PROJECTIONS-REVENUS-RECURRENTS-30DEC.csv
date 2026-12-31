@@ -1,0 +1,76 @@
+scenario,periode,poste,montant_CAD
+Prudent,driver_mensuel_fin_an1,Livres et produits numériques,800
+Prudent,driver_mensuel_fin_an1,Abonnements Bella AI / pro,495
+Prudent,driver_mensuel_fin_an1,Academy / licences écoles,499.98
+Prudent,driver_mensuel_fin_an1,Commissions affiliation,100
+Prudent,driver_mensuel_fin_an1,Marketplace / achats répétés,200
+Prudent,annee_1,CA_projete,10055.9
+Prudent,annee_1,disponible_avant_impot_revenu_projete,6737.46
+Prudent,annee_2,CA_projete,28910.72
+Prudent,annee_2,disponible_avant_impot_revenu_projete,19370.19
+Prudent,annee_3,CA_projete,33247.33
+Prudent,annee_3,disponible_avant_impot_revenu_projete,22275.71
+Prudent,annee_4,CA_projete,38234.43
+Prudent,annee_4,disponible_avant_impot_revenu_projete,25617.07
+Prudent,annee_5,CA_projete,43969.6
+Prudent,annee_5,disponible_avant_impot_revenu_projete,29459.63
+Prudent,annee_6,CA_projete,48366.56
+Prudent,annee_6,disponible_avant_impot_revenu_projete,32405.59
+Prudent,annee_7,CA_projete,53203.21
+Prudent,annee_7,disponible_avant_impot_revenu_projete,35646.15
+Prudent,annee_8,CA_projete,58523.53
+Prudent,annee_8,disponible_avant_impot_revenu_projete,39210.77
+Prudent,annee_9,CA_projete,64375.89
+Prudent,annee_9,disponible_avant_impot_revenu_projete,43131.84
+Prudent,annee_10,CA_projete,70813.48
+Prudent,annee_10,disponible_avant_impot_revenu_projete,47445.03
+Réaliste,driver_mensuel_fin_an1,Livres et produits numériques,4500
+Réaliste,driver_mensuel_fin_an1,Abonnements Bella AI / pro,3725
+Réaliste,driver_mensuel_fin_an1,Academy / licences écoles,2499.9
+Réaliste,driver_mensuel_fin_an1,Commissions affiliation,1000
+Réaliste,driver_mensuel_fin_an1,Marketplace / achats répétés,2000
+Réaliste,annee_1,CA_projete,65879.52
+Réaliste,annee_1,disponible_avant_impot_revenu_projete,40845.3
+Réaliste,annee_2,CA_projete,222343.38
+Réaliste,annee_2,disponible_avant_impot_revenu_projete,137852.9
+Réaliste,annee_3,CA_projete,300163.56
+Réaliste,annee_3,disponible_avant_impot_revenu_projete,186101.41
+Réaliste,annee_4,CA_projete,405220.81
+Réaliste,annee_4,disponible_avant_impot_revenu_projete,251236.9
+Réaliste,annee_5,CA_projete,547048.09
+Réaliste,annee_5,disponible_avant_impot_revenu_projete,339169.82
+Réaliste,annee_6,CA_projete,656457.71
+Réaliste,annee_6,disponible_avant_impot_revenu_projete,407003.78
+Réaliste,annee_7,CA_projete,787749.25
+Réaliste,annee_7,disponible_avant_impot_revenu_projete,488404.54
+Réaliste,annee_8,CA_projete,945299.11
+Réaliste,annee_8,disponible_avant_impot_revenu_projete,586085.45
+Réaliste,annee_9,CA_projete,1134358.93
+Réaliste,annee_9,disponible_avant_impot_revenu_projete,703302.53
+Réaliste,annee_10,CA_projete,1361230.71
+Réaliste,annee_10,disponible_avant_impot_revenu_projete,843963.04
+Ambitieux,driver_mensuel_fin_an1,Livres et produits numériques,24000
+Ambitieux,driver_mensuel_fin_an1,Abonnements Bella AI / pro,19900
+Ambitieux,driver_mensuel_fin_an1,Academy / licences écoles,9999.6
+Ambitieux,driver_mensuel_fin_an1,Commissions affiliation,5000
+Ambitieux,driver_mensuel_fin_an1,Marketplace / achats répétés,10000
+Ambitieux,annee_1,CA_projete,330718.08
+Ambitieux,annee_1,disponible_avant_impot_revenu_projete,188509.31
+Ambitieux,annee_2,CA_projete,1322872.32
+Ambitieux,annee_2,disponible_avant_impot_revenu_projete,754037.22
+Ambitieux,annee_3,CA_projete,2116595.71
+Ambitieux,annee_3,disponible_avant_impot_revenu_projete,1206459.56
+Ambitieux,annee_4,CA_projete,3386553.14
+Ambitieux,annee_4,disponible_avant_impot_revenu_projete,1930335.29
+Ambitieux,annee_5,CA_projete,5418485.02
+Ambitieux,annee_5,disponible_avant_impot_revenu_projete,3088536.46
+Ambitieux,annee_6,CA_projete,7044030.53
+Ambitieux,annee_6,disponible_avant_impot_revenu_projete,4015097.4
+Ambitieux,annee_7,CA_projete,9157239.69
+Ambitieux,annee_7,disponible_avant_impot_revenu_projete,5219626.62
+Ambitieux,annee_8,CA_projete,11904411.59
+Ambitieux,annee_8,disponible_avant_impot_revenu_projete,6785514.61
+Ambitieux,annee_9,CA_projete,15475735.07
+Ambitieux,annee_9,disponible_avant_impot_revenu_projete,8821168.99
+Ambitieux,annee_10,CA_projete,20118455.6
+Ambitieux,annee_10,disponible_avant_impot_revenu_projete,11467519.69

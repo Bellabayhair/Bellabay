@@ -1,0 +1,25 @@
+<!-- Bloc prêt à insérer sous « Boutique Bella Bay » dans centre-achat.html.
+     Visuel verrouillé inchangé : réutiliser les classes existantes .chips/.chip.
+     Règle : 1 libellé = 1 destination filtrée. Aucun lien générique catalogue.html. -->
+<nav aria-label="Sous-catégories Boutique Bella Bay">
+  <h3>Choisis ta sous-catégorie</h3>
+  <div class="chips">
+    <a class="chip" href="#cat-vetements-femmes">Vêtements femmes</a>
+    <a class="chip" href="#cat-vetements-hommes">Vêtements hommes</a>
+    <a class="chip" href="#cat-vetements-enfants">Vêtements enfants</a>
+    <a class="chip" href="#cat-bebe">Bébé</a>
+    <a class="chip" href="#cat-ados">Ados</a>
+    <a class="chip" href="#cat-animaux">Animaux</a>
+    <a class="chip" href="#cat-bijouterie">Bijouterie</a>
+    <a class="chip" href="#cat-parfum">Parfumerie</a>
+    <a class="chip" href="#cat-beaute">Beauté</a>
+    <a class="chip" href="#cat-onglerie">Onglerie</a>
+    <a class="chip" href="#cat-maison">Maison</a>
+    <a class="chip" href="#cat-cuisine">Cuisine</a>
+    <a class="chip" href="#cat-meubles">Meubles</a>
+    <a class="chip" href="#articles-confirmes">Achetables maintenant</a>
+  </div>
+</nav>
+<!-- Chaque chip de rayon doit ensuite pointer vers catalogue.html?cat=<slug>#<slug>
+     et catalogue.html doit filtrer sur ce slug (data-cat par article), sinon
+     le bug hommes->perles revient. Voir rapport. -->
