@@ -1,0 +1,20 @@
+code,canal,produit,prix_cad,utm_content,date_prevue,date_publication,url_preuve,impressions,sauvegardes_partages,clics_sortants,vues_payhip,commandes,brut_cad,frais_cad,taxes_a_remettre_cad,remboursements_cad,net_disponible_cad,ecart_reconciliation_cad,statut,notes
+P-05,pinterest,V18,29.99,p05_v18_fiancailles2027,2026-12-30,,,,,,,,,,,,,,pret_oui_exact,visuel V18 existant
+F-02,facebook,Coiffure Livre Unique,249.99,f02_coiffure_janvier,2026-12-31,,,,,,,,,,,,,,pret_oui_exact,si compte pret
+K-02,kijiji,Coiffure Livre Unique,249.99,k02_coiffure,2027-01-01,,,,,,,,,,,,,,pret_oui_exact,verifier categorie gratuite et lien permis
+P-06,pinterest,Coiffure Livre Unique,249.99,p06_coiffure_livre,2027-01-02,,,,,,,,,,,,,,visuel_a_produire,visuel premium 1000x1500 a valider
+P-07,pinterest,Esthetique Cosmetologie,249.99,p07_esthetique_livre,2027-01-03,,,,,,,,,,,,,,visuel_a_produire,visuel premium 1000x1500 a valider
+G-01,facebook_groupe,Coiffure Livre Unique,249.99,g01_coiffure_groupe,2027-01-03,,,,,,,,,,,,,,accord_admin_dabord,demande admin puis publication si accord ecrit
+F-04,facebook,Vente Gestion + Technologie,99.99,f04_vente_gestion,2027-01-04,,,,,,,,,,,,,,pret_oui_exact,2 liens UTM f04_vente_gestion et f04_technologie
+YS-03,youtube_short,Calculateur marge,24.99,ys03_calculateur_erreurs,2027-01-04,,,,,,,,,,,,,,video_a_valider,publication seulement apres validation Samira de la video
+D-01,pamphlet_depot,Pamphlet pliable,,d01_depot,2027-01-05,,,,,,,,,,,,,,permission_dabord,etablissement nomme par Samira; aucune impression payee sans autorisation
+P-08,pinterest,Vente Gestion,99.99,p08_vente_gestion,reserve,,,,,,,,,,,,,,visuel_a_produire,
+P-09,pinterest,Technologie,99.99,p09_technologie,reserve,,,,,,,,,,,,,,visuel_a_produire,
+F-03,facebook,Esthetique Cosmetologie,249.99,f03_esthetique_janvier,reserve,,,,,,,,,,,,,,pret_oui_exact,
+K-03,kijiji,Esthetique Cosmetologie,249.99,k03_esthetique,reserve,,,,,,,,,,,,,,pret_oui_exact,verifier categorie gratuite et lien permis
+K-04,kijiji,Vente Gestion,99.99,k04_vente_gestion,reserve,,,,,,,,,,,,,,pret_oui_exact,verifier categorie gratuite et lien permis
+K-05,kijiji,Technologie,99.99,k05_technologie,reserve,,,,,,,,,,,,,,pret_oui_exact,verifier categorie gratuite et lien permis
+YS-01,youtube_short,Coiffure Livre Unique,249.99,ys01_coiffure_short,reserve,,,,,,,,,,,,,,video_a_valider,
+YS-02,youtube_short,Esthetique Cosmetologie,249.99,ys02_esthetique_short,reserve,,,,,,,,,,,,,,video_a_valider,
+G-02,facebook_groupe,Esthetique Cosmetologie,249.99,g02_esthetique_groupe,reserve,,,,,,,,,,,,,,accord_admin_dabord,
+G-03,facebook_groupe,Vente Gestion,99.99,g03_vente_groupe,reserve,,,,,,,,,,,,,,accord_admin_dabord,

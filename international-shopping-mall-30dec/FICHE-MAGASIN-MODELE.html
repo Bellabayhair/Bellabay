@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche magasin modèle — Bella Bay International Shopping Mall</title>
+<meta name="description" content="Modèle de fiche magasin Bella Bay : bouton désactivé tant que l'approbation et le lien suivi ne sont pas confirmés.">
+<style>
+  :root{
+    --rose:#f6dbe3;          /* rose poudré Bella Bay */
+    --magenta:#c2187a;       /* accent magenta */
+    --or:#e8cf98;            /* doré clair */
+    --or2:#c9a45c;           /* doré profond */
+    --noir:#070405;          /* noir Bella Bay */
+    --carte:rgba(20,10,16,.86);
+    --texte:#fdf3f6;
+    --doux:#e9cdd8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;color:var(--texte);
+    font-family:Georgia,"Times New Roman",serif;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(194,24,122,.38), transparent 60%),
+      radial-gradient(900px 520px at -10% 10%, rgba(246,219,227,.20), transparent 55%),
+      linear-gradient(180deg,#160a10 0%, var(--noir) 55%);
+  }
+  .page{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+  .ariane{font-size:.95rem;color:var(--doux);margin:0 0 18px}
+  .ariane a{color:var(--or);text-decoration:none}
+  .ariane a:hover,.ariane a:focus{text-decoration:underline}
+  .fiche{
+    background:var(--carte);
+    border:1px solid rgba(201,164,92,.55);
+    border-radius:22px;padding:34px 30px 30px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(246,219,227,.18);
+  }
+  .entete{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  /* Monogramme générique en CSS — aucun logo de marque copié. */
+  .monogramme{
+    width:92px;height:92px;border-radius:50%;flex:0 0 auto;
+    display:grid;place-items:center;
+    font-size:2.4rem;color:var(--noir);
+    background:linear-gradient(140deg,var(--rose),var(--or) 70%);
+    border:2px solid var(--or2);
+    box-shadow:0 0 0 6px rgba(194,24,122,.22);
+  }
+  .surtitle{letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;color:var(--or);margin:0 0 6px}
+  h1{margin:0;font-size:2.1rem;line-height:1.15;font-weight:normal}
+  h1 .en{display:block;font-size:1.05rem;color:var(--doux);margin-top:6px;font-style:italic}
+  .badge{
+    display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;
+    border:1px solid var(--magenta);color:var(--rose);
+    background:rgba(194,24,122,.18);font-size:.9rem;
+  }
+  .filet{height:1px;border:0;margin:26px 0;
+    background:linear-gradient(90deg,transparent,var(--or2),var(--magenta),transparent)}
+  p{font-size:1.06rem;line-height:1.65}
+  .en-texte{color:var(--doux);font-style:italic}
+  .infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0 4px}
+  .info{border:1px solid rgba(246,219,227,.22);border-radius:14px;padding:14px 16px;background:rgba(246,219,227,.05)}
+  .info h2{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin:0 0 8px;font-weight:normal}
+  .info p{margin:0;font-size:1rem}
+  .divulgation{
+    margin:26px 0 18px;padding:16px 18px;border-radius:14px;
+    border:1px dashed rgba(232,207,152,.7);background:rgba(232,207,152,.07);
+    font-size:1rem;line-height:1.6;
+  }
+  .divulgation strong{color:var(--or)}
+  .action{text-align:center;margin:8px 0 6px}
+  button[disabled]{
+    min-height:56px;padding:14px 34px;border-radius:999px;
+    font-family:inherit;font-size:1.08rem;letter-spacing:.04em;
+    color:#9d8b93;background:linear-gradient(180deg,#3a2b33,#241a20);
+    border:1px solid rgba(246,219,227,.25);cursor:not-allowed;
+  }
+  /* Style du futur bouton actif — appliqué seulement quand statut=approuve
+     ET lien suivi vérifié ET approbation exacte de Samira (voir le .md §3). */
+  .bouton-actif{
+    display:inline-block;min-height:56px;line-height:56px;padding:0 38px;
+    border-radius:999px;text-decoration:none;font-size:1.1rem;color:#fff;
+    background:linear-gradient(120deg,var(--magenta),#8e0f57);
+    border:1px solid var(--or2);
+  }
+  .note{font-size:.95rem;color:var(--doux);text-align:center}
+  .retour{margin-top:26px;font-size:1rem}
+  .retour a{color:var(--or)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+  @media (max-width:560px){ h1{font-size:1.7rem} .fiche{padding:26px 20px} }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <p class="ariane">
+    <a href="#">Centre commercial Bella Bay</a> ›
+    <a href="#">Parfumerie</a> › Magasin modèle
+    <span lang="en">/ Bella Bay Shopping Mall › Fragrance › Model store</span>
+  </p>
+
+  <article class="fiche" aria-labelledby="nom-magasin">
+    <div class="entete">
+      <div class="monogramme" aria-hidden="true">M</div>
+      <div>
+        <p class="surtitle">Parfumerie · Fragrance</p>
+        <h1 id="nom-magasin">Magasin modèle
+          <span class="en" lang="en">Model store — example listing, not a real merchant</span>
+        </h1>
+        <span class="badge">Approbation en attente · <span lang="en">Approval pending</span></span>
+      </div>
+    </div>
+
+    <hr class="filet">
+
+    <p>Exemple de fiche magasin Bella Bay. La description réelle sera rédigée
+    par Bella Bay, à partir de faits confirmés par écrit par le magasin —
+    jamais copiée de son site, et sans son logo tant qu'une autorisation
+    écrite ne le permet pas.</p>
+    <p class="en-texte" lang="en">Example Bella Bay store listing. The real
+    description will be written by Bella Bay from facts confirmed in writing
+    by the store — never copied from its website, and without its logo unless
+    written permission allows it.</p>
+
+    <div class="infos">
+      <section class="info">
+        <h2>Livraison · <span lang="en">Shipping</span></h2>
+        <p>À confirmer avant l'ouverture.<br>
+        <span class="en-texte" lang="en">To be confirmed before opening.</span></p>
+      </section>
+      <section class="info">
+        <h2>Retours · <span lang="en">Returns</span></h2>
+        <p>À confirmer avant l'ouverture.<br>
+        <span class="en-texte" lang="en">To be confirmed before opening.</span></p>
+      </section>
+      <section class="info">
+        <h2>Devise · <span lang="en">Currency</span></h2>
+        <p>Confirmée sur le site du magasin.<br>
+        <span class="en-texte" lang="en">Confirmed on the store's website.</span></p>
+      </section>
+    </div>
+
+    <div class="divulgation" role="note">
+      <strong>Divulgation d'affiliation :</strong> si vous achetez via un lien
+      d'affiliation Bella Bay, Bella Bay peut recevoir une commission du
+      magasin, sans frais supplémentaires pour vous. Ce magasin n'est pas
+      encore ouvert à l'achat sur Bella Bay.<br>
+      <span lang="en"><strong>Affiliate disclosure:</strong> if you buy
+      through a Bella Bay affiliate link, Bella Bay may earn a commission
+      from the store, at no extra cost to you. This store is not yet open
+      for shopping on Bella Bay.</span>
+    </div>
+
+    <div class="action">
+      <!-- Bouton désactivé : aucun href. Il ne devient « ACHETER / SHOP NOW »
+           (lien suivi rel="sponsored nofollow noopener") qu'après programme
+           approuvé + lien suivi testé + commission confirmée + approbation
+           exacte de Samira pour ce magasin. Voir 04-integration-…md §3. -->
+      <button type="button" disabled aria-disabled="true">
+        Approbation en attente · <span lang="en">Approval pending</span>
+      </button>
+    </div>
+
+    <p class="note">Les prix, taxes et frais de livraison sont confirmés sur
+    le site du magasin au moment de l'achat.<br>
+    <span lang="en">Prices, taxes and shipping are confirmed on the store's
+    website at checkout.</span></p>
+
+    <p class="retour"><a href="#">← Retour au département Parfumerie</a>
+    <span lang="en">/ <a href="#">Back to Fragrance</a></span></p>
+  </article>
+
+</main>
+</body>
+</html>

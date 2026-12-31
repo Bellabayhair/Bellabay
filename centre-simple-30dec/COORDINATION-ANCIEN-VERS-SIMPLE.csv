@@ -1,0 +1,16 @@
+ancien_rayon,decision,porte_simple,sous_categorie_visible,raison
+Vêtements,gardé fusionné,Mode,Vêtements femmes/hommes/enfants,le public se choisit après la porte Mode seulement
+Articles (sacs lunettes portefeuilles montres),fusionné,Mode,Accessoires,évite un rayon vague en double
+Bijouterie,sous-catégorie,Beauté,Bijouterie,perles ici seulement jamais sous Hommes
+Enfants,gardé,Enfants,Livres et coloriage / Jeux et jouets / Mode enfants,livres achetables séparés des vêtements
+Animaux,gardé,Animaux,Chiens / Chats / Jouets,3 choix maximum
+Accessoires beauté,fusionné,Beauté,Maquillage / Coiffure / Onglerie,outils dans Coiffure pas dans formations
+Maison + Cuisine + Meubles,fusionnés,Maison et cuisine,Maison / Cuisine / Meubles,une porte au lieu de trois
+Café + Coffrets,fusionnés,BB Everyday et Café,Café,supprime doublon Café x2 et coffrets éparpillés
+Beauté + Parfumerie,fusionnés,Beauté,Maquillage / Coiffure / Onglerie / Parfumerie / Bijouterie,le coeur Bella Bay en une porte
+BB Clothing hiver,fusionné,Mode,Vêtements femmes/hommes/enfants,saison = filtre pas une porte de plus
+BB Everyday + Sport,fusionnés,BB Everyday et Café,Bureau et voyage / Extérieur et jardin / Café,rayons vides honnêtes en préparation
+Articles confirmés à vendre,remplacé,Achetables maintenant,aucune,13 Payhip une seule fois pas de doublon 7
+Academy,gardé,Academy,aucune,clic direct modèle verrouillé non touché
+Cinéma BB Kids x2,dédoublonné,Enfants,via Livres et coloriage,un seul accès
+Bébé / Ados,retirés du premier écran,Mode ou Enfants,aucune au premier niveau,trop de choix; reviennent seulement avec produits réels

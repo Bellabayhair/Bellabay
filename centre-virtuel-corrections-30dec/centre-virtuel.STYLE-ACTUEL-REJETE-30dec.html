@@ -1,0 +1,411 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centre commercial Bella Bay — Beauty Without Borders</title>
+<meta name="description" content="Centre commercial Bella Bay : boutique, onglerie, Academy, bijouterie, parfumerie et BB Everyday.">
+<link rel="canonical" href="https://bellabay.ca/centre-virtuel.html"><meta property="og:image" content="https://bellabay.ca/img/centre-hero-wow.webp">
+<style>
+:root{--rose:#f6dbe3;--or:#e8cf98;--or2:#c9a45c;--verre:rgba(10,5,8,.46);--verre2:rgba(20,10,16,.58)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:#fff8fa;font-family:Georgia,'Times New Roman',serif;background:#070405}
+/* L'image EST la page : fond plein écran fixe, tout vit par-dessus */
+.fond{position:fixed;inset:0;z-index:0}
+.fond img{width:100%;height:100%;object-fit:cover;object-position:50% 36%;animation:souffle 26s ease-in-out infinite alternate}
+@keyframes souffle{to{transform:scale(1.07)}}
+.fond:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,4,5,.30),rgba(7,4,5,.08) 34%,rgba(7,4,5,.42) 72%,rgba(7,4,5,.78))}
+.page{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+/* Première seconde : titre + options, directement sur l'image */
+.entree{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:28px 18px 34px}
+.logo{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 8px 24px #000)}
+.eyebrow{letter-spacing:.42em;text-transform:uppercase;color:var(--or);font-size:.72rem;margin:10px 0 0;text-shadow:0 2px 14px #000}
+h1{font-size:clamp(2.9rem,9vw,6.4rem);line-height:.95;margin:.1em 0 .28em;font-weight:500;text-shadow:0 14px 48px #000}
+h1 em{color:var(--rose);font-style:italic}
+.portes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(980px,100%)}
+.porte{background:var(--verre);border:1px solid rgba(232,207,152,.65);border-radius:0;padding:20px 12px 16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.3s}
+.porte:hover{transform:translateY(-4px);background:var(--verre2);border-color:var(--or)}
+.porte b{display:block;font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:500}
+.porte span{color:var(--or);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.defiler{margin-top:20px;color:var(--rose);letter-spacing:.3em;font-size:.68rem;text-transform:uppercase;text-shadow:0 2px 12px #000}
+/* Recherche flottante sur l'image */
+.barre{position:sticky;top:12px;z-index:10;width:min(980px,calc(100% - 28px));margin:0 auto;background:var(--verre2);border:1px solid rgba(232,207,152,.55);border-radius:0;padding:12px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.barre input{width:100%;background:rgba(255,248,250,.1);color:#fff;border:1px solid rgba(246,219,227,.45);border-radius:0;padding:13px 20px;font:inherit;outline:none}
+.barre input::placeholder{color:#ecd3dc}
+.chips{display:flex;gap:8px;overflow:auto;padding-top:10px;scrollbar-width:none}
+.chips button{white-space:nowrap;background:transparent;color:var(--rose);border:1px solid rgba(246,219,227,.5);border-radius:0;padding:8px 16px;font:inherit;cursor:pointer}
+.chips button.actif{background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;border-color:transparent;font-weight:bold}
+/* Promenade : étages en verre sur la même image */
+.wrap{width:min(980px,calc(100% - 28px));margin:auto;padding:34px 0 20px}
+.etage{margin:0 0 30px}
+.etage-tete{display:flex;align-items:baseline;gap:16px;padding:0 6px 12px;text-shadow:0 3px 18px #000}
+.num{color:var(--or);letter-spacing:.3em;font-size:.7rem;text-transform:uppercase;white-space:nowrap}
+h2{font-size:clamp(1.9rem,5.4vw,3rem);margin:0;font-weight:500;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--verre);border:1px solid rgba(232,207,152,.45);border-radius:0;padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.3s}
+.card:hover{transform:translateY(-4px);background:var(--verre2);border-color:var(--or)}
+.card.grande{grid-column:span 2}
+.badge{display:inline-block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;border-radius:0;padding:5px 12px;font-weight:bold}
+.card h3{font-size:clamp(1.55rem,4.4vw,2.3rem);font-weight:500;margin:.4em 0 .15em}
+.card p{color:#f0dbe2;margin:0 0 .7em;line-height:1.45}
+.entrer{color:var(--or);letter-spacing:.14em;text-transform:uppercase;font-size:.76rem}
+.conditions{background:var(--verre2);border:1px solid rgba(232,207,152,.6);border-radius:0;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);line-height:1.55;color:#f6e6ec}
+footer{text-align:center;color:var(--rose);padding:26px 18px 48px;text-shadow:0 2px 14px #000}
+
+/* Coins droits professionnels: aucun arrondi */
+*{border-radius:0!important}
+/* V6 premium wow: profondeur 3D, lumière, parallaxe douce */
+:root{--mx:50%;--my:38%;--px:0px;--py:0px}
+body{overflow-x:hidden}
+.fond{transform:translate3d(var(--px),var(--py),0) scale(1.045);will-change:transform}
+.fond:before{content:"";position:absolute;inset:-8%;z-index:1;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,226,178,.34),rgba(246,190,205,.14) 24%,transparent 48%);mix-blend-mode:screen;pointer-events:none}
+.fond:after{z-index:2}
+.lueur{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,236,205,.16),transparent 62%);mix-blend-mode:screen}
+.etincelles{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,rgba(255,232,190,.9) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(246,219,227,.8) 0 1px,transparent 1.5px);background-size:190px 230px,260px 310px;background-position:20px 40px,120px 90px;animation:derive 18s linear infinite}
+@keyframes derive{to{background-position:20px -190px,120px -220px}}
+.page{z-index:2;perspective:1200px}
+.entree{transform-style:preserve-3d}
+.logo{animation:flotte 5s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-6px)}}
+h1{background:linear-gradient(105deg,#fff 20%,var(--rose) 42%,var(--or) 58%,#fff 78%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 7s ease-in-out infinite}
+h1 em{color:transparent}
+@keyframes reflet{50%{background-position:100% center}}
+.porte,.card,.barre,.conditions{position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);transform-style:preserve-3d;will-change:transform}
+.porte:before,.card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--cx,50%) var(--cy,50%),rgba(255,232,190,.24),transparent 58%);opacity:0;transition:opacity .35s;pointer-events:none}
+.porte:hover:before,.card:hover:before{opacity:1}
+.porte:after,.card:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),transparent);transform:skewX(-18deg);transition:left .8s;pointer-events:none}
+.porte:hover:after,.card:hover:after{left:125%}
+.porte b,.card h3{transform:translateZ(24px)}
+.porte span,.card .badge,.card p,.entrer{transform:translateZ(14px)}
+.reveal{opacity:0;transform:translateY(26px) scale(.985)}
+.reveal.visible{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:700px){.fond{transform:scale(1.03)}.etincelles{opacity:.32}.porte,.card,.barre,.conditions{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 16px 38px rgba(0,0,0,.34)}h1{text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.fond,.logo,h1,.etincelles{animation:none!important;transform:none}.reveal{opacity:1;transform:none}}
+@media(max-width:700px){.portes{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.card.grande{grid-column:auto}.etage-tete{display:block}.num{display:block;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.fond img{animation:none}}
+
+
+/* Bella Bay — Academy fusionnée en bas de page. Coins carrés, contraste fort,
+   aucun chevauchement mobile 360 px, aucun élément fixe. */
+.bb-acf,.bb-acf *{box-sizing:border-box;border-radius:0!important}
+.bb-acf{background:#fff0f6;color:#3d1230;font-family:Georgia,'Times New Roman',serif;
+  border-top:4px solid #c9a45c;padding:28px 16px 112px;margin:0}
+.bb-acf-in{max-width:980px;margin:0 auto}
+.bb-acf-eyebrow{font-family:system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  font-size:.75rem;font-weight:700;color:#8e0e57;margin:0 0 6px}
+.bb-acf h2{font-size:clamp(1.9rem,7vw,3rem);line-height:1.05;margin:0 0 8px;font-weight:500}
+.bb-acf-sub{font-size:1.05rem;line-height:1.5;margin:0 0 20px;max-width:42em}
+/* Option Academy avant tout : grande carte rose cliquable, pleine largeur, en premier.
+   Aucun texte sur l'image : le texte vit dans la barre prune unie sous l'image. */
+.bb-acf-hero{display:block;text-decoration:none;border:2px solid #c9a45c;background:#3d1230}
+.bb-acf-hero img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.bb-acf-hero-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  justify-content:space-between;background:#3d1230;color:#fff;padding:18px}
+.bb-acf-hero-bar b{font-size:clamp(1.4rem,5.5vw,2rem);font-weight:500}
+.bb-acf-hero-bar span{font-family:system-ui,sans-serif;font-weight:700;background:#8e0e57;
+  color:#fff;padding:14px 20px;min-height:52px;display:inline-flex;align-items:center}
+.bb-acf-formations{font-family:system-ui,sans-serif;line-height:1.6;margin:18px 0 4px}
+.bb-acf-attest{font-family:system-ui,sans-serif;font-weight:700;color:#8e0e57;margin:0 0 22px}
+.bb-acf h3{font-size:1.5rem;margin:0 0 12px;font-weight:500}
+/* Manuels : grille, jamais deux boutons côte à côte en mobile */
+.bb-acf-manuels{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 18px}
+.bb-acf-manuel{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  min-height:64px;padding:14px 16px;background:#fff;color:#3d1230;text-decoration:none;
+  border:2px solid #8e0e57;font-family:system-ui,sans-serif}
+.bb-acf-manuel b{display:block;font-size:1rem;line-height:1.3}
+.bb-acf-manuel small{display:block;color:#6b3355;font-size:.85rem;margin-top:2px}
+.bb-acf-prix{flex:0 0 auto;background:#8e0e57;color:#fff;font-weight:800;font-size:1.15rem;
+  padding:12px 14px;min-height:52px;display:inline-flex;align-items:center;white-space:nowrap}
+.bb-acf-photo{display:block;width:100%;height:auto;max-height:260px;object-fit:cover;
+  border:2px solid #c9a45c;margin:0 0 18px}
+.bb-acf-note{font-family:system-ui,sans-serif;font-size:.92rem;line-height:1.55;color:#3d1230;margin:0}
+.bb-acf a:focus-visible{outline:3px solid #3d1230;outline-offset:2px}
+@media(min-width:641px){
+  .bb-acf{padding:44px 24px 56px}
+  .bb-acf-manuels{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.bb-acf *{transition:none!important;animation:none!important}}
+
+.bb-acf{margin:0 0 30px;padding-bottom:28px}.porte-academy{border:2px solid var(--or)}.articles .card h3{font-size:1.35rem}.prix{color:var(--or);font-weight:bold;font-size:1.2rem}@media(max-width:700px){.porte-academy{grid-column:1/-1}}
+
+/* ============================================================
+   Lisibilité + magasinage facile — 30 déc. 2026
+   Palette VERROUILLÉE inchangée : rose #f6dbe3, doré #e8cf98/#c9a45c,
+   noir #070405. Aucune nouvelle couleur, aucune image changée.
+   Seuls changements : contraste du verre noir existant, tailles,
+   espacements, cibles tactiles 48px, focus visible, onglets boutique.
+   ============================================================ */
+body{font-size:17px;line-height:1.55}
+.saut{position:absolute;left:12px;top:-80px;z-index:30;background:#16090e;color:var(--or);
+  border:1px solid var(--or);padding:12px 18px;min-height:48px}
+.saut:focus{top:12px}
+.accroche{max-width:42em;margin:0 auto 20px;color:#fff8fa;font-size:1.08rem;line-height:1.6;
+  text-shadow:0 2px 16px #000}
+.accroche strong{color:var(--or)}
+.eyebrow{font-size:.82rem;letter-spacing:.3em}
+.porte,.card{background:rgba(10,5,8,.72)}
+.barre,.conditions{background:rgba(20,10,16,.86)}
+.porte{min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.porte span{font-size:.8rem;letter-spacing:.16em;line-height:1.4}
+.num{font-size:.8rem;letter-spacing:.2em}
+h2,h3{line-height:1.15}
+.card p{color:#fff8fa;font-size:1.06rem;line-height:1.65}
+.badge{font-size:.74rem;letter-spacing:.12em;padding:7px 12px}
+.prix{font-size:1.35rem}
+.entrer{display:inline-flex;align-items:center;min-height:48px;margin-top:10px;
+  padding:10px 18px;border:1px solid rgba(232,207,152,.75);font-size:.86rem;letter-spacing:.1em}
+body a:focus-visible,body button:focus-visible,body input:focus-visible{
+  outline:3px solid var(--or);outline-offset:3px}
+.barre-titre{display:block;color:var(--or);font-size:.86rem;letter-spacing:.16em;
+  text-transform:uppercase;margin:2px 2px 10px}
+.barre input{min-height:54px;font-size:1.06rem;background:rgba(7,4,5,.72)}
+.chips button,.chips a{min-height:48px;display:inline-flex;align-items:center;
+  padding:12px 18px;font-size:1rem}
+.legende{color:#f6dbe3;font-size:.96rem;line-height:1.55;margin:10px 2px 0}
+.legende strong{color:var(--or)}
+.resultats{color:var(--or);font-size:.98rem;margin:8px 2px 0;min-height:1.5em}
+.vide{background:rgba(20,10,16,.9);border:1px solid rgba(232,207,152,.65);
+  padding:24px;font-size:1.08rem;line-height:1.6}
+.vide button{min-height:48px;padding:12px 20px;margin-top:12px;cursor:pointer;
+  background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;
+  border:0;font:inherit;font-weight:bold}
+/* Boutique Bella Bay — onglets par rayon, mêmes couleurs */
+.bb-rayons{background:rgba(20,10,16,.86);border:1px solid rgba(232,207,152,.6);
+  padding:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bb-rayons>p{color:#fff8fa;font-size:1.06rem;line-height:1.65;margin:0 0 16px;max-width:46em}
+.bb-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.bb-tab{white-space:nowrap;min-height:52px;padding:13px 20px;cursor:pointer;font:inherit;
+  font-size:1.02rem;background:transparent;color:var(--rose);
+  border:1px solid rgba(246,219,227,.55)}
+.bb-tab[aria-selected="true"]{background:linear-gradient(90deg,var(--rose),var(--or));
+  color:#16090e;border-color:transparent;font-weight:bold}
+.bb-panel{border-top:1px solid rgba(232,207,152,.45);padding-top:18px}
+.bb-panel h3{font-size:clamp(1.5rem,4vw,2.1rem);margin:.35em 0 .2em}
+.bb-panel p{color:#fff8fa;font-size:1.06rem;line-height:1.65;max-width:46em;margin:0 0 8px}
+.bb-etat{display:inline-block;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--or);color:var(--or);padding:7px 12px;font-weight:bold}
+.bb-etat.pret{background:linear-gradient(90deg,var(--rose),var(--or));color:#16090e;border-color:transparent}
+@media(max-width:700px){
+  body{font-size:16.5px}
+  .entree{padding:22px 14px 26px}
+  .accroche{font-size:1.02rem}
+  .barre{top:8px}
+  .card,.bb-rayons{padding:20px}
+  .porte{min-height:88px;padding:16px 10px 14px}
+  .bb-tab{min-height:52px;padding:13px 16px}
+}
+</style><link rel="stylesheet" href="bella-univers-unique.css?v=20261227"></head><body>
+<div class="fond" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="/img/centre-hero-wow-mobile.webp"><img src="/img/centre-hero-wow.webp" fetchpriority="high" alt=""></picture></div>
+<a class="saut" href="#magasiner">Aller directement aux magasins</a>
+<div class="lueur" aria-hidden="true"></div><div class="etincelles" aria-hidden="true"></div><div class="page">
+<section class="entree">
+<img class="logo" src="/logo-bb.png" alt="Bella Bay">
+<p class="eyebrow">Beauty Without Borders</p>
+<h1>Centre commercial<br><em>Bella Bay</em></h1>
+<p class="accroche">Choisissez une porte, puis magasinez par rayon. <strong>Prêt à acheter</strong> = paiement maintenant. <strong>Découvrir</strong> = ouverture en préparation, aucun achat proposé.</p>
+<nav class="portes" aria-label="Entrées du centre">
+<a class="porte porte-academy" href="/academie.html"><span>Avant tout · Prêt</span><b>Academy</b></a>
+<a class="porte" href="#boutique-bb"><span>Magasiner par rayon</span><b>Boutique BB</b></a>
+<a class="porte" href="/onglerie.html"><span>Numérique prêt</span><b>Onglerie</b></a>
+
+<a class="porte" href="/bb-everyday.html"><span>Pilote en préparation</span><b>BB Everyday</b></a>
+</nav>
+<p class="defiler">La promenade ↓</p>
+</section>
+
+<div class="barre" id="magasiner"><label class="barre-titre" for="recherche">Magasiner dans le centre</label><input id="recherche" type="search" placeholder="Rechercher : cils, trousses, ongles, parfum, formation…" aria-label="Rechercher un magasin ou un rayon">
+<div class="chips" role="group" aria-label="Filtrer les magasins"><button class="actif" data-filtre="tous" aria-pressed="true">Tous</button><button data-filtre="numerique" aria-pressed="false">Prêt à acheter</button><button data-filtre="beaute" aria-pressed="false">Beauté</button><button data-filtre="apprendre" aria-pressed="false">Apprendre</button><button data-filtre="quotidien" aria-pressed="false">Quotidien</button><button data-filtre="bientot" aria-pressed="false">Bientôt</button><a href="/panier.html" style="white-space:nowrap;color:var(--or);border:1px solid rgba(232,207,152,.7)">Panier →</a></div>
+<p class="legende"><strong>Prêt à acheter</strong> : prix affiché, paiement maintenant. <strong>Découvrir / Bientôt</strong> : pas encore achetable.</p>
+<p class="resultats" id="resultats" aria-live="polite"></p></div>
+
+<main class="wrap">
+<section class="etage" id="boutique-bb" aria-label="Boutique Bella Bay par rayon"><div class="etage-tete"><p class="num">Boutique Bella Bay</p><h2>Magasiner par rayon</h2></div>
+<div class="bb-rayons">
+<p>Un rayon à la fois, sans chercher partout. Seul l'onglet <strong>Numérique prêt</strong> mène à un achat immédiat; les autres rayons s'ouvrent après confirmation du fournisseur, de la vraie photo et du prix CAD exact.</p>
+<div class="bb-tabs" role="tablist" aria-label="Rayons de la boutique Bella Bay">
+<button class="bb-tab" role="tab" id="tab-numerique" aria-controls="panel-numerique" aria-selected="true">Numérique prêt</button>
+<button class="bb-tab" role="tab" id="tab-cils" aria-controls="panel-cils" aria-selected="false" tabindex="-1">Cils</button>
+<button class="bb-tab" role="tab" id="tab-trousses" aria-controls="panel-trousses" aria-selected="false" tabindex="-1">Trousses</button>
+<button class="bb-tab" role="tab" id="tab-extensions" aria-controls="panel-extensions" aria-selected="false" tabindex="-1">Extensions &amp; perruques</button>
+<button class="bb-tab" role="tab" id="tab-accessoires" aria-controls="panel-accessoires" aria-selected="false" tabindex="-1">Accessoires &amp; tabliers</button>
+<button class="bb-tab" role="tab" id="tab-onglerie" aria-controls="panel-onglerie" aria-selected="false" tabindex="-1">Onglerie</button>
+</div>
+<div class="bb-panel" role="tabpanel" id="panel-numerique" aria-labelledby="tab-numerique">
+<span class="bb-etat pret">Prêt à acheter</span><h3>Articles numériques</h3>
+<p>Prix affichés sur chaque carte plus bas. PDF livré après paiement, là où c'est indiqué. Aucun envoi physique pour ces articles.</p>
+<a class="entrer" href="#articles-numeriques">Voir les articles et les prix →</a></div>
+<div class="bb-panel" role="tabpanel" id="panel-cils" aria-labelledby="tab-cils" hidden>
+<span class="bb-etat">En préparation</span><h3>Cils Bella Bay</h3>
+<p>Faux cils et essentiels du regard. Aucun prix ni bouton d'achat avant vraie photo, prix CAD exact et fournisseur confirmé par écrit.</p>
+<a class="entrer" href="/">Découvrir la boutique actuelle →</a></div>
+<div class="bb-panel" role="tabpanel" id="panel-trousses" aria-labelledby="tab-trousses" hidden>
+<span class="bb-etat">En préparation</span><h3>Trousses coiffure &amp; esthétique</h3>
+<p>Trousses Academy et professionnelles. La composition exacte et le prix seront affichés seulement quand la trousse complète sera confirmée — rien n'est promis inclus avant.</p>
+<a class="entrer" href="/academie.html">Voir l'Academy →</a></div>
+<div class="bb-panel" role="tabpanel" id="panel-extensions" aria-labelledby="tab-extensions" hidden>
+<span class="bb-etat">En préparation</span><h3>Extensions &amp; perruques</h3>
+<p>Extensions et perruques présentées séparément, par couleur et longueur, dès les photos réelles et les conditions confirmées.</p>
+<a class="entrer" href="/">Découvrir la boutique actuelle →</a></div>
+<div class="bb-panel" role="tabpanel" id="panel-accessoires" aria-labelledby="tab-accessoires" hidden>
+<span class="bb-etat">Découvrir</span><h3>Accessoires &amp; tabliers</h3>
+<p>Accessoires salon et tabliers Bella Bay. Vérifiez le badge de chaque carte : seul « Prêt à acheter » permet de payer maintenant.</p>
+<a class="entrer" href="/">Entrer dans la boutique →</a></div>
+<div class="bb-panel" role="tabpanel" id="panel-onglerie" aria-labelledby="tab-onglerie" hidden>
+<span class="bb-etat pret">Numérique prêt</span><h3>Onglerie — B.B Nails &amp; Co</h3>
+<p>Guide numérique prêt à acheter; produits ongles en préparation, vente après confirmation fournisseur.</p>
+<a class="entrer" href="/onglerie.html">Entrer dans l'onglerie →</a></div>
+</div></section>
+
+<section class="etage"><div class="etage-tete"><p class="num">Rez-de-chaussée</p><h2>Beauté signature</h2></div>
+<div class="grid">
+<a class="card grande" data-cat="pret beaute" data-mots="boutique maquillage cils extensions accessoires tabliers" href="/"><span class="badge">Prêt</span><h3>Boutique Bella Bay</h3><p>Cils, extensions, accessoires, tabliers. BELLA −10 % sur les produits physiques admissibles.</p><span class="entrer">Entrer →</span></a>
+<a class="card grande" data-cat="pret beaute" data-mots="onglerie ongles nails press-on gel kit" href="/onglerie.html"><span class="badge">Prêt · numérique</span><h3>Onglerie — B.B Nails &amp; Co</h3><p>100 Nail Art Designs, 14,99 $. 124 produits préparés, vente après confirmation fournisseur.</p><span class="entrer">Découvrir →</span></a>
+<a class="card" data-cat="bientot beaute" data-mots="bijouterie bijoux or diamants" href="/bijoux.html"><span class="badge">Bientôt</span><h3>Bijouterie</h3><p>Vrais bijoux et fantaisie, toujours séparés.</p><span class="entrer">Découvrir →</span></a>
+<a class="card" data-cat="bientot beaute" data-mots="parfumerie parfum dior chanel givenchy hugo boss" href="/magasins-500.html?rayon=Beaut%C3%A9%20%2F%20Parfumerie"><span class="badge">65 portes nommées</span><h3>Parfumerie</h3><p>65 portes beauté et parfumerie rentrées au centre, ouverture après approbation officielle.</p><span class="entrer">Voir les 65 portes →</span></a>
+</div></section>
+
+<section class="etage"><div class="etage-tete"><p class="num">Premier étage</p><h2>Apprendre &amp; grandir</h2></div>
+<div class="grid">
+<a class="card" data-cat="pret apprendre" data-mots="bb kids enfants livres coloriage" href="/enfants.html"><span class="badge">Prêt · numérique</span><h3>BB Kids &amp; Livres</h3><p>Coloriages et activités à télécharger, dès 6,99 $ CAD sur Payhip.</p><span class="entrer">Découvrir →</span></a>
+<a class="card" data-cat="apprendre bientot" data-mots="bella ia carrieres emploi coiffure esthetique technologies entreprise" href="/carrieres.html"><span class="badge">Candidatures ouvertes</span><h3>Bella IA &amp; Carrières</h3><p>Possibilités d’emploi : coiffure, esthétique, technologies. Candidatures spontanées, aucun frais.</p><span class="entrer">Voir les possibilités →</span></a>
+</div></section>
+
+<section class="etage"><div class="etage-tete"><p class="num">Aile quotidienne</p><h2>Tous les jours</h2></div>
+<div class="grid">
+<a class="card grande" data-cat="quotidien bientot" data-mots="bb everyday livraison rapide essentiels doordash uber" href="/bb-everyday.html"><span class="badge">Pilote en préparation</span><h3>BB Everyday</h3><p>Essentiels beauté, hygiène, bébé et maison, livraison rapide par applications avec un partenaire local qui détient l’inventaire.</p><span class="entrer">Voir le pilote →</span></a>
+<a class="card" data-cat="bientot quotidien" data-mots="grandes marques affiliation" href="/magasins-500.html"><span class="badge">500 portes nommées</span><h3>Grandes marques</h3><p>Les 500 magasins marques sont rentrés et classés par rayon. Ouverture achetable après approbation officielle et liens partenaires vérifiés.</p><span class="entrer">Voir les 500 magasins →</span></a>
+<a class="card grande" data-cat="pret quotidien" data-mots="maison bureau patio jardin animaux sport catalogue 750 produits" href="/catalogue-lots-25.html"><span class="badge">Prêt · 750 produits</span><h3>Catalogue maison, patio &amp; animaux</h3><p>750 produits vérifiés par lots de 25 : maison, bureau, patio, jardin, animaux et sport. Panier et paiement PayPal sur bellabay.ca.</p><span class="entrer">Entrer dans le catalogue →</span></a>
+<a class="card" data-cat="pret quotidien" data-mots="services coiffure esthetique maquillage nettoyage domicile" href="/services.html#nettoyage"><span class="badge">Sur demande</span><h3>Services Bella Bay</h3><p>Coiffure, esthétique, maquillage et nettoyage résidentiel à domicile.</p><span class="entrer">Voir les services →</span></a>
+</div></section>
+
+
+<section class="etage articles" id="articles-numeriques"><div class="etage-tete"><p class="num">Prêts à encaisser</p><h2>Articles numériques — acheter maintenant</h2></div>
+<div class="grid">
+<a class="card" data-cat="pret numerique beaute" data-mots="boutique beaute 400 produits guides routines planners pdf" href="/boutique-beaute-400.html"><span class="badge">Prêt · 400 produits</span><h3>Boutique beauté Bella Bay — 400 produits officiels</h3><p class="prix">4,99 $ à 19,99 $ CAD</p><p>Guides, routines, planners et trackers PDF créés par Bella Bay. Panier et paiement PayPal sur le site, livraison par courriel après paiement.</p><span class="entrer">Entrer dans la boutique beauté →</span></a>
+
+<a class="card" data-cat="pret numerique" data-mots="bb kids coloriage lionceaux enfants" href="https://payhip.com/b/9eHFu" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Les Lionceaux Royaux — coloriage</h3><p class="prix">6,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids hiver activites enfants" href="https://payhip.com/b/HpkNF" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>BB Kids Winter Activity Book</h3><p class="prix">7,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids noel coloriage enfants" href="https://payhip.com/b/VTYCe" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>BB Kids Christmas Coloring Book</h3><p class="prix">6,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids livre pinky browny" href="https://payhip.com/b/v6xTa" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Pinky & Browny au centre commercial — livre</h3><p class="prix">8,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="famille jeu chasse tresor" href="https://payhip.com/b/3OB0N" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Chasse au Trésor en Famille</h3><p class="prix">9,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids coloriage train nuages" href="https://payhip.com/b/Hlh7L" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Coloriage — Les Lionceaux et le Train des Nuages</h3><p class="prix">8,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids coloriage basil patissier" href="https://payhip.com/b/5ocHs" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Coloriage — Basil le Pâtissier</h3><p class="prix">8,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids coloriage pinky browny etoiles" href="https://payhip.com/b/WyUj8" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Coloriage — Pinky et Browny au Parc des Étoiles</h3><p class="prix">8,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="bb kids coloriage luna bibliotheque" href="https://payhip.com/b/zhsmZ" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Coloriage — Luna et la Bibliothèque Magique</h3><p class="prix">8,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="ongles press-on guide beaute" href="https://payhip.com/b/iM1cy" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Guide ongles press-on</h3><p class="prix">9,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="planner beaute 2027" href="https://payhip.com/b/Fbaft" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Beauty Planner 2027</h3><p class="prix">14,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="affirmations cartes bien-etre" href="https://payhip.com/b/Fo29S" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Cartes d'affirmations</h3><p class="prix">9,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="cadres 3d rose poudre maison" href="https://payhip.com/b/9bXWN" target="_blank" rel="noopener"><span class="badge">Prêt · numérique</span><h3>Cadres 3D IA Rose Poudré</h3><p class="prix">12,99 $ CAD</p><p>PDF à télécharger après paiement Payhip. Aucun envoi physique.</p><span class="entrer">Acheter sur Payhip →</span></a>
+<a class="card" data-cat="pret numerique" data-mots="pinky securite essentiel complet" href="/pinky-security.html"><span class="badge">Prêt</span><h3>Pinky Sécurité</h3><p class="prix">99 $ / 306 $ CAD</p><p>Essentiel ou Complet, paiement unique PayPal. Aucun frais mensuel obligatoire.</p><span class="entrer">Entrer chez Pinky →</span></a>
+<a class="card" data-cat="pret quotidien" data-mots="marketplace partenaires commission" href="/marketplace.html"><span class="badge">Inscription 0 $</span><h3>Marketplace Bella Bay</h3><p>Partenaires : commission 30 % seulement sur vente confirmée et encaissée.</p><span class="entrer">Rejoindre →</span></a>
+<a class="card" data-cat="bientot quotidien" data-mots="vetements hoodies mode" href="/vetements.html"><span class="badge">En préparation</span><h3>Vêtements</h3><p>Ouverture dès fournisseurs, photos et prix exacts confirmés.</p><span class="entrer">Découvrir →</span></a>
+<a class="card" data-cat="bientot quotidien" data-mots="hotel spa bien-etre" href="/entree-portes-fr-en.html"><span class="badge">Bientôt</span><h3>Hôtel &amp; Spa</h3><p>Bien-être, offres officielles seulement.</p><span class="entrer">Voir les portes →</span></a>
+<a class="card" data-cat="bientot quotidien" data-mots="vitrine 500 magasins marques affiliation" href="/magasins-500.html"><span class="badge">500 portes rentrées</span><h3>500 magasins marques</h3><p>Registre de 500 magasins marques affiliées + 13 magasins Bella Bay = 513 emplacements. Chaque magasin ouvre seulement après approbation écrite, lien vérifié, vraie photo, prix CAD exact et conditions confirmées — aucune fiche annoncée vendable avant.</p><span class="entrer">Voir les 500 portes nommées →</span></a>
+</div></section>
+
+<section class="bb-acf" id="academy" aria-label="Bella Bay Academy">
+  <div class="bb-acf-in">
+    <p class="bb-acf-eyebrow">Bella Bay Academy · 5,0/5</p>
+    <h2>Apprendre le métier, à la Bella Bay.</h2>
+    <p class="bb-acf-sub">Coiffure, esthétique et cosmétologie — 32 cours, 884 heures, 9 modules,
+      en français et toutes langues.</p>
+
+    <!-- OPTION ACADEMY AVANT TOUT : clic = accueil rose /academie.html -->
+    <a class="bb-acf-hero" href="/academie.html" aria-label="Entrer à la Bella Bay Academy">
+      <img src="/academie-accueil.svg?v=20261221d" alt="Bella Bay Academy, salon et académie de beauté rose poudré, magenta et doré" loading="lazy">
+      <span class="bb-acf-hero-bar"><b>Bella Bay Academy</b><span>Entrer à l'Academy →</span></span>
+    </a>
+
+    <p class="bb-acf-formations">Coiffure 4 500 $ · Esthétique 3 500 $ · Maquillage professionnel 2 500 $ · Programme complet 10 000 $ CAD. Formation en français; manuels PDF en français et en anglais.</p><p><a class="bb-acf-manuel" href="/academie.html#formations"><span><b>Voir les formations et demander l’inscription</b><small>Confirmation écrite avant paiement PayPal</small></span><span class="bb-acf-prix">Academy →</span></a></p>
+    <p class="bb-acf-attest">Attestation privée Bella Bay Academy.</p>
+
+    <img class="bb-acf-photo" src="/img/academy-photo-professionnelle-HQ-2026-12-19.webp"
+         alt="Bella Bay Academy, formation professionnelle en beauté" loading="lazy">
+
+    <h3>Manuels Academy — prêts à acheter</h3>
+    <div class="bb-acf-manuels">
+      <a class="bb-acf-manuel" href="https://payhip.com/b/ulXj3">
+        <span><b>Manuel Vente et Gestion</b><small>Français et anglais · PDF après paiement</small></span>
+        <span class="bb-acf-prix">69 $</span></a>
+      <a class="bb-acf-manuel" href="https://payhip.com/b/zj8RO">
+        <span><b>Manuel Coiffure</b><small>Français et anglais · PDF après paiement</small></span>
+        <span class="bb-acf-prix">89 $</span></a>
+      <a class="bb-acf-manuel" href="https://payhip.com/b/eF9c5">
+        <span><b>Manuel Esthétique</b><small>Français et anglais · PDF après paiement</small></span>
+        <span class="bb-acf-prix">89 $</span></a>
+      <a class="bb-acf-manuel" href="https://payhip.com/b/FIieo">
+        <span><b>Pack toutes langues — Vente et Gestion</b><small>Manuel 3 en 5 langues : français, anglais, italien, arabe, espagnol · ZIP après paiement</small></span>
+        <span class="bb-acf-prix">199 $</span></a>
+    </div>
+
+    <p class="bb-acf-note">Prix en dollars canadiens. Paiement PayPal · Visa/Mastercard · carte de crédit ou de débit via PayPal.
+      Le manuel est livré après paiement. Une question ? WhatsApp 514-582-2856 — conseil et suivi ;
+      les commandes se font sur bellabay.ca.</p>
+  </div>
+</section>
+<div class="vide" id="vide" hidden><strong>Aucun magasin trouvé.</strong><br>Essayez un autre mot — par exemple « ongles », « coloriage » ou « formation ».<br><button type="button" id="effacer">Effacer la recherche</button></div>
+<div class="conditions"><strong>Panier :</strong> <a href="/panier.html">voir mon panier</a>. <strong>Paiement :</strong> PayPal · Visa/Mastercard · carte de crédit ou de débit via PayPal. <strong>Prix :</strong> Aucune TPS/TVQ ajoutée par Bella Bay au paiement à ce jour (petit fournisseur); le total affiché à la caisse est le total à payer à Bella Bay. <strong>Livraison :</strong> incluse ou indiquée sur la fiche produit avant paiement. Une question ? <a href="https://wa.me/15145822856">WhatsApp 514-582-2856</a> — conseil et suivi, commandes sur bellabay.ca.</div>
+</main>
+<footer>Bella Bay · Beauty Without Borders · 5,0/5</footer>
+</div>
+<script>
+const cartes=[...document.querySelectorAll('.card')],input=document.getElementById('recherche'),
+resultats=document.getElementById('resultats'),vide=document.getElementById('vide');let filtre='tous';
+const sansAccents=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function appliquer(){const q=sansAccents(input.value.trim());let visibles=0;
+cartes.forEach(c=>{const cats=(c.dataset.cat||'').split(/\s+/);
+const okF=filtre==='tous'||cats.includes(filtre);
+const okQ=!q||sansAccents(c.textContent+' '+(c.dataset.mots||'')).includes(q);
+const show=okF&&okQ;c.style.display=show?'':'none';if(show)visibles++});
+document.querySelectorAll('.etage').forEach(e=>{const cs=[...e.querySelectorAll('.card')];
+e.style.display=(!cs.length||cs.some(c=>c.style.display!=='none'))?'':'none'});
+const academy=document.getElementById('academy');if(academy)academy.style.display=q?'none':'';
+vide.hidden=visibles>0;
+resultats.textContent=visibles+' magasin'+(visibles>1?'s':'')+' affiché'+(visibles>1?'s':'')+(q?' pour « '+input.value.trim()+' »':'')+'.'}
+input.addEventListener('input',appliquer);
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.chips button').forEach(x=>{x.classList.remove('actif');x.setAttribute('aria-pressed','false')});
+b.classList.add('actif');b.setAttribute('aria-pressed','true');filtre=b.dataset.filtre;appliquer()});
+document.getElementById('effacer').onclick=()=>{input.value='';filtre='tous';
+document.querySelectorAll('.chips button').forEach(x=>{const on=x.dataset.filtre==='tous';
+x.classList.toggle('actif',on);x.setAttribute('aria-pressed',on?'true':'false')});
+appliquer();input.focus()};
+appliquer();
+/* Onglets Boutique BB : clic + flèches clavier */
+const onglets=[...document.querySelectorAll('.bb-tab')];
+function choisirOnglet(tab,focus){onglets.forEach(t=>{const on=t===tab;
+t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
+document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+if(focus)tab.focus()}
+onglets.forEach((tab,i)=>{tab.addEventListener('click',()=>choisirOnglet(tab,false));
+tab.addEventListener('keydown',e=>{let j=null;
+if(e.key==='ArrowRight')j=(i+1)%onglets.length;
+if(e.key==='ArrowLeft')j=(i-1+onglets.length)%onglets.length;
+if(e.key==='Home')j=0;if(e.key==='End')j=onglets.length-1;
+if(j!==null){e.preventDefault();choisirOnglet(onglets[j],true)}})});
+
+/* V6: parallaxe + inclinaison douce, transform seulement */
+const doux=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fin=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!doux&&fin){
+ let raf=0;
+ addEventListener('pointermove',e=>{
+  if(raf)return;
+  raf=requestAnimationFrame(()=>{
+   const x=e.clientX/innerWidth,y=e.clientY/innerHeight;
+   document.documentElement.style.setProperty('--mx',(x*100)+'%');
+   document.documentElement.style.setProperty('--my',(y*100)+'%');
+   document.documentElement.style.setProperty('--px',((x-.5)*-14)+'px');
+   document.documentElement.style.setProperty('--py',((y-.5)*-10)+'px');
+   raf=0;
+  });
+ },{passive:true});
+ document.querySelectorAll('.porte,.card').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty('--cx',(x*100)+'%');el.style.setProperty('--cy',(y*100)+'%');
+   el.style.transform=`translateY(-5px) rotateX(${((.5-y)*5).toFixed(2)}deg) rotateY(${((x-.5)*6).toFixed(2)}deg)`;
+  });
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+ });
+}
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.etage,.conditions').forEach(el=>{el.classList.add('reveal');obs.observe(el)});
+</script><script src="/bella-etiquette-produits.js?v=20261225-etiquette" defer></script><script src="bella-univers-unique.js?v=20261227" defer></script></body></html>

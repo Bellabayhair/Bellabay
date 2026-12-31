@@ -1,0 +1,20 @@
+departement,sous_categorie,ancre_section,destination_clic,statut,regle
+Boutique,Vêtements femmes,#cat-vetements-femmes,catalogue.html?cat=vetements-femmes#vetements-femmes,en préparation,Aucun produit homme/enfant/bijou
+Boutique,Vêtements hommes,#cat-vetements-hommes,catalogue.html?cat=vetements-hommes#vetements-hommes,en préparation,Jamais perles/bijouterie
+Boutique,Vêtements enfants,#cat-vetements-enfants,catalogue.html?cat=vetements-enfants#vetements-enfants,en préparation,Pas les livres BB Kids
+Boutique,Bébé,#cat-bebe,catalogue.html?cat=bebe#bebe,en préparation,Séparé enfants/ados
+Boutique,Ados,#cat-ados,catalogue.html?cat=ados#ados,en préparation,Séparé enfants/bébé
+Boutique,Animaux chiens,#cat-animaux-chiens,catalogue.html?cat=animaux-chiens#animaux-chiens,en préparation,Pas maison/cuisine
+Boutique,Animaux chats,#cat-animaux-chats,catalogue.html?cat=animaux-chats#animaux-chats,en préparation,Pas maison/cuisine
+Boutique,Bijouterie colliers,#cat-bijouterie-colliers,catalogue.html?cat=bijouterie-colliers#bijouterie-colliers,en préparation,Perles ici seulement
+Boutique,Bijouterie bagues,#cat-bijouterie-bagues,catalogue.html?cat=bijouterie-bagues#bijouterie-bagues,en préparation,Perles ici seulement
+Boutique,Bijouterie boucles,#cat-bijouterie-boucles,catalogue.html?cat=bijouterie-boucles#bijouterie-boucles,en préparation,Perles ici seulement
+Boutique,Parfumerie femme,#cat-parfum-femme,catalogue.html?cat=parfum-femme#parfum-femme,en préparation,Autorisation marque requise
+Boutique,Parfumerie homme,#cat-parfum-homme,catalogue.html?cat=parfum-homme#parfum-homme,en préparation,Autorisation marque requise
+Boutique,Beauté maquillage,#cat-beaute-maquillage,catalogue.html?cat=beaute-maquillage#beaute-maquillage,en préparation,Pas formations
+Boutique,Onglerie,#cat-onglerie,catalogue.html?cat=onglerie#onglerie,en préparation,Pas formations
+Boutique,Maison,#cat-maison,catalogue.html?cat=maison#maison,en préparation,Pas animaux/cuisine
+Boutique,Cuisine,#cat-cuisine,catalogue.html?cat=cuisine#cuisine,en préparation,Pas animaux/maison
+Boutique,Meubles,#cat-meubles,catalogue.html?cat=meubles#meubles,en préparation,Vaisselle hors meubles
+Enfants,Livres BB Kids,#cat-enfants-livres,#articles-confirmes,achetable Payhip,Coloriage/Coquille/Activités seulement
+Academy,Manuels,#academy,produits-numeriques.html#achetables-maintenant,achetable Payhip,Prix livres uniques verrouillés

@@ -1,0 +1,19 @@
+element,statut,preuve_requise,blocage_publication
+Fournisseur précis,MANQUANT,"Nom légal, SKU, devis écrit CAD livré Québec",OUI
+Modèle sans stock/minimum/abonnement,NON CONFIRME,"Conditions écrites et route Amazon compatible",OUI
+INCI complète,MANQUANTE,"INCI ordonnée + concentrations/plages + allergènes",OUI
+Liste critique Santé Canada,NON VERIFIEE,"Vérification ingrédient par ingrédient signée/datée",OUI
+Étiquette FR/EN,MANQUANTE,"Preuve emballage toutes faces relue",OUI
+Responsable canadien/contact,A REGLER,"Fabricant/importateur et contact d'étiquette documentés",OUI
+Déclaration cosmétique Santé Canada,A PREPARER,"Responsable identifié; transmission dans les 10 jours suivant première vente",OUI avant vente
+GTIN ou exemption,MANQUANT,"GTIN fournisseur ou exemption Amazon accordée",OUI
+Autorisation Amazon/marque/photos,MANQUANTE,"Autorisation écrite fournisseur/marque",OUI
+Photos produit final,MANQUANTES,"Photos réelles toutes faces, INCI et lot lisibles",OUI
+Lot/péremption/PAO,MANQUANT,"Photo et données du lot vendu",OUI
+Sécurité/microbiologie/stabilité,MANQUANT,"Rapports applicables au SKU et au lot",OUI
+Prix fournisseur,MANQUANT,"Devis DDP Québec taxes/droits inclus",OUI
+Prix de vente,PROVISOIRE,"28,99 $ CAD hypothétique à recalculer avec frais Amazon",OUI
+Expédition/retours,NON CONFIRMES,"Délais, suivi, retours/défauts et payeur écrits",OUI
+Compte/catégorie Amazon,A VERIFIER,"Compte actif et catégorie autorisée dans Seller Central",OUI
+Fiche FR/EN,BROUILLON,"Finaliser après formule, quantité nette et preuves",NON - brouillon seulement
+Publication,INTERDITE POUR L'INSTANT,"Oui exact séparé de Samira après dossier complet",OUI

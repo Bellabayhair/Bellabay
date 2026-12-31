@@ -1,0 +1,117 @@
+section,libelle,avant,apres,statut
+cat-vetements,Femme,catalogue.html,catalogue.html?cat=vetements-femme,corrigé
+cat-vetements,Homme,catalogue.html,catalogue.html?cat=vetements-homme,corrigé
+cat-vetements,Enfant,bb-kids-deux-livres.html,catalogue.html?cat=vetements-enfant,corrigé
+cat-vetements,Bébé,bb-kids-deux-livres.html,catalogue.html?cat=bebe,corrigé
+cat-vetements,Ado,bb-kids-deux-livres.html,catalogue.html?cat=ado,corrigé
+cat-vetements,Unisexe,catalogue.html,catalogue.html?cat=vetements,corrigé
+cat-articles,Sacs,catalogue.html,catalogue.html?cat=sacs,corrigé
+cat-articles,Lunettes,catalogue.html,catalogue.html?cat=lunettes,corrigé
+cat-articles,Portefeuilles,catalogue.html,catalogue.html?cat=portefeuilles,corrigé
+cat-articles,Montres,catalogue.html,catalogue.html?cat=montres,corrigé
+cat-articles,Accessoires,catalogue.html,catalogue.html?cat=articles-accessoires,corrigé
+cat-bijouterie,Colliers,catalogue.html,catalogue.html?cat=colliers,corrigé
+cat-bijouterie,Bagues,catalogue.html,catalogue.html?cat=bagues,corrigé
+cat-bijouterie,Boucles d’oreilles,catalogue.html,catalogue.html?cat=boucles-d-oreilles,corrigé
+cat-bijouterie,Bracelets,catalogue.html,catalogue.html?cat=bracelets,corrigé
+cat-bijouterie,Piercings,catalogue.html,catalogue.html?cat=piercings,corrigé
+cat-enfants,Livres,bb-kids-deux-livres.html,bb-kids-deux-livres.html,gardé (livres/activités confirmés)
+cat-enfants,Coloriage,bb-kids-deux-livres.html,bb-kids-deux-livres.html,gardé (livres/activités confirmés)
+cat-enfants,Activités,bb-kids-deux-livres.html,bb-kids-deux-livres.html,gardé (livres/activités confirmés)
+cat-enfants,Cinéma BB Kids,bb-kids-deux-livres.html,bb-kids-deux-livres.html,gardé (livres/activités confirmés)
+cat-enfants,Vêtements enfants,bb-kids-deux-livres.html,catalogue.html?cat=vetements-enfant,corrigé
+cat-animaux,Chiens,catalogue.html,catalogue.html?cat=chiens,corrigé
+cat-animaux,Chats,catalogue.html,catalogue.html?cat=chats,corrigé
+cat-animaux,Accessoires,catalogue.html,catalogue.html?cat=animaux-accessoires,corrigé
+cat-animaux,Jouets,bb-kids-deux-livres.html,catalogue.html?cat=animaux-jouets,corrigé
+cat-accessoires-beaute,Brosses,formations.html,catalogue.html?cat=brosses,corrigé
+cat-accessoires-beaute,Peignes,formations.html,catalogue.html?cat=peignes,corrigé
+cat-accessoires-beaute,Ciseaux,formations.html,catalogue.html?cat=ciseaux,corrigé
+cat-accessoires-beaute,Outils coiffure,formations.html,catalogue.html?cat=outils-coiffure,corrigé
+cat-accessoires-beaute,Trousse Academy,formations.html,catalogue.html?cat=trousse-academy,corrigé
+cat-maison,Décor,catalogue.html,catalogue.html?cat=decor,corrigé
+cat-maison,Chambre,catalogue.html,catalogue.html?cat=chambre,corrigé
+cat-maison,Salle de bain,catalogue.html,catalogue.html?cat=salle-de-bain,corrigé
+cat-maison,Rangement,catalogue.html,catalogue.html?cat=rangement,corrigé
+cat-kitchen,Couteaux Bella Bay,catalogue.html,catalogue.html?cat=couteaux-bella-bay,corrigé
+cat-kitchen,Appareils,catalogue.html,catalogue.html?cat=appareils,corrigé
+cat-kitchen,Ustensiles,catalogue.html,catalogue.html?cat=ustensiles,corrigé
+cat-kitchen,Mijoteuse,catalogue.html,catalogue.html?cat=mijoteuse,corrigé
+cat-meubles,Tables,catalogue.html,catalogue.html?cat=tables,corrigé
+cat-meubles,Meubles,catalogue.html,catalogue.html?cat=meubles-meubles,corrigé
+cat-meubles,Vaisselle,catalogue.html,catalogue.html?cat=vaisselle,corrigé
+cat-meubles,Art de la table,catalogue.html,catalogue.html?cat=art-de-la-table,corrigé
+cat-cafe,Matcha,#articles-confirmes,catalogue.html?cat=cafe,corrigé
+cat-cafe,Café,#articles-confirmes,catalogue.html?cat=cafe,corrigé
+cat-cafe,Thé,#articles-confirmes,catalogue.html?cat=cafe,corrigé
+cat-cafe,Pâtisserie,#articles-confirmes,catalogue.html?cat=cafe,corrigé
+cat-cafe,Tasses,#articles-confirmes,catalogue.html?cat=tasses,corrigé
+cat-coffrets,Coffrets beauté,#articles-confirmes,catalogue.html?cat=coffrets,corrigé
+cat-coffrets,Coffrets café,#articles-confirmes,catalogue.html?cat=coffrets,corrigé
+cat-coffrets,Coffrets enfants,bb-kids-deux-livres.html,catalogue.html?cat=coffrets-enfants,corrigé
+cat-coffrets,Coffrets cadeaux,#articles-confirmes,catalogue.html?cat=coffrets,corrigé
+cat-beaute,Accessoires,catalogue.html,catalogue.html?cat=accessoires-beaute,corrigé
+cat-beaute,Maquillage,#academy,catalogue.html?cat=maquillage,corrigé
+cat-beaute,Coiffure,#academy,catalogue.html?cat=coiffure,corrigé
+cat-beaute,Esthétique,#academy,catalogue.html?cat=esthetique,corrigé
+cat-beaute,Extensions,formations.html,catalogue.html?cat=extensions,corrigé
+cat-beaute,Ongles / Nails,formations.html,catalogue.html?cat=ongles,corrigé
+cat-beaute,Cosmétologie,formations.html,catalogue.html?cat=cosmetologie,corrigé
+cat-parfum,Femme,catalogue.html,catalogue.html?cat=parfum-femme,corrigé
+cat-parfum,Homme,catalogue.html,catalogue.html?cat=parfum-homme,corrigé
+cat-parfum,Unisexe,catalogue.html,catalogue.html?cat=parfum,corrigé
+cat-parfum,Coffrets,#articles-confirmes,catalogue.html?cat=coffrets-parfum,corrigé
+cat-bb-clothing,Manteau femme,catalogue.html,catalogue.html?cat=manteau-femme,corrigé
+cat-bb-clothing,Manteau homme,catalogue.html,catalogue.html?cat=manteau-homme,corrigé
+cat-bb-clothing,Ensemble neige enfant,bb-kids-deux-livres.html,catalogue.html?cat=vetements-enfant,corrigé
+cat-bb-clothing,Tuque BB,catalogue.html,catalogue.html?cat=tuque-bb,corrigé
+cat-bb-clothing,Foulard premium,catalogue.html,catalogue.html?cat=foulard-premium,corrigé
+cat-bb-clothing,Gants hiver,catalogue.html,catalogue.html?cat=gants-hiver,corrigé
+cat-bb-clothing,Bottes hiver,catalogue.html,catalogue.html?cat=bottes-hiver,corrigé
+cat-bb-clothing,Chandail laine,catalogue.html,catalogue.html?cat=chandail-laine,corrigé
+cat-bb-everyday,Maison / déco,catalogue.html,catalogue.html?cat=maison-deco,corrigé
+cat-bb-everyday,Cuisine,catalogue.html,catalogue.html?cat=cuisine,corrigé
+cat-bb-everyday,Rangement,catalogue.html,catalogue.html?cat=rangement,corrigé
+cat-bb-everyday,Femmes,catalogue.html,catalogue.html?cat=vetements-femme,corrigé
+cat-bb-everyday,Hommes,catalogue.html,catalogue.html?cat=vetements-homme,corrigé
+cat-bb-everyday,Bébé / famille,bb-kids-deux-livres.html,catalogue.html?cat=bebe,corrigé
+cat-bb-everyday,Enfants / jouets,bb-kids-deux-livres.html,catalogue.html?cat=enfants,corrigé
+cat-bb-everyday,Extérieur / jardin,catalogue.html,catalogue.html?cat=exterieur-jardin,corrigé
+cat-bb-everyday,Hiver,catalogue.html,catalogue.html?cat=hiver,corrigé
+cat-bb-everyday,Électronique,catalogue.html,catalogue.html?cat=electronique,corrigé
+cat-bb-everyday,Animaux,catalogue.html,catalogue.html?cat=animaux,corrigé
+cat-bb-everyday,Bureau / voyage,catalogue.html,catalogue.html?cat=bureau-voyage,corrigé
+cat-sport-exterieur-interieur,Sport,catalogue.html,catalogue.html?cat=sport-exterieur-interieur-sport,corrigé
+cat-sport-exterieur-interieur,Yoga,catalogue.html,catalogue.html?cat=yoga,corrigé
+cat-sport-exterieur-interieur,Musculation,catalogue.html,catalogue.html?cat=musculation,corrigé
+cat-sport-exterieur-interieur,Extérieur,catalogue.html,catalogue.html?cat=sport-exterieur-interieur-exterieur,corrigé
+cat-sport-exterieur-interieur,Jardin,catalogue.html,catalogue.html?cat=jardin,corrigé
+cat-sport-exterieur-interieur,Terrasse,catalogue.html,catalogue.html?cat=terrasse,corrigé
+cat-sport-exterieur-interieur,Intérieur,catalogue.html,catalogue.html?cat=sport-exterieur-interieur-interieur,corrigé
+cat-sport-exterieur-interieur,Salon,catalogue.html,catalogue.html?cat=salon,corrigé
+cat-sport-exterieur-interieur,Confort,catalogue.html,catalogue.html?cat=confort,corrigé
+academy,Coiffure,formations.html,formations.html,gardé (hors catégories boutique)
+academy,Esthétique,formations.html,formations.html,gardé (hors catégories boutique)
+academy,Maquillage,formations.html,formations.html,gardé (hors catégories boutique)
+academy,Langues,#bibliotheque,#bibliotheque,gardé (hors catégories boutique)
+academy,Technologie,#bibliotheque,#bibliotheque,gardé (hors catégories boutique)
+academy,Vente / Gestion,#bibliotheque,#bibliotheque,gardé (hors catégories boutique)
+academy,Espace élève,espace-etudiant.html,espace-etudiant.html,gardé (hors catégories boutique)
+academy,Enseignant virtuel,#academy,#academy,gardé (hors catégories boutique)
+cat-bb-clothing,image: BB Clothing collection vêtements d’hiver Bella Bay,catalogue.html,catalogue.html?cat=bb-clothing,corrigé
+cat-bb-everyday,image: BB Everyday articles de tous les jours Bella Bay,catalogue.html,catalogue.html?cat=bb-everyday,corrigé
+cat-sport-exterieur-interieur,image: Sport extérieur intérieur Bella Bay,catalogue.html,catalogue.html?cat=sport,corrigé
+articles-confirmes,image: BB Kids Coloriage 800 pages — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/5LTkD,corrigé
+articles-confirmes,image: BB Kids Story — Coquille et ses amis — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/76kbT,corrigé
+articles-confirmes,image: BB Kids Activités 6-8 ans — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/XwzyH,corrigé
+articles-confirmes,image: Guide entretien des extensions — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/p2Qrs,corrigé
+articles-confirmes,image: Journal beauté 30 jours — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/pS94r,corrigé
+articles-confirmes,image: Fiches clientes salon — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/KgpbQ,corrigé
+articles-confirmes,image: Calculateur de marge Bella Bay — photo de vente premium Bella Bay,catalogue.html,https://payhip.com/b/P1iQ4,corrigé
+cafe-section,"image: Bella Bay Café, matcha, pâtisserie et coffret",catalogue.html,centre-achat.html#cat-cafe,corrigé
+academy,image: Academy Bella Bay,catalogue.html,academie.html,corrigé
+centre,"image: Centre d’achat Bella Bay, étages et vitrines",catalogue.html,centre-achat.html#boutique,corrigé
+centre,"image: Bibliothèque Bella Bay, manuels beauté langues technologie, contes et coloriage",catalogue.html,centre-achat.html#bibliotheque,corrigé
+centre,"image: Cinéma BB Kids, dessins animés, chansons et coloriage",catalogue.html,bb-kids-ai.html,corrigé
+cinema,"image: Cinéma BB Kids, licorne 4 pattes, panda et dinosaure chantent",catalogue.html,bb-kids-ai.html,corrigé
+cinema,image: Concours Bella Bay 250 $ service au choix jusqu’au 7 janvier,catalogue.html,centre-achat.html#concours,corrigé
