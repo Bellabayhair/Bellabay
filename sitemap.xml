@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<!-- Bella Bay, 2026-12-31 : pages de vente numériques confirmées et pages de conformité seulement. Les fiches physiques /produit/ (0 article physique confirmé vendable) et les pages de vente physiques ou expirées sont retirées du sitemap sans supprimer les pages. -->
+<!-- Bella Bay, 2026-12-31 : pages numériques confirmées, conformité, plus extensions-quebec et 2 fiches physiques sur commande (confirmation personnelle avant paiement) ajoutées le 2026-12-31. Les autres fiches physiques /produit/ restent retirées du sitemap sans supprimer les pages. -->
   <url><loc>https://bellabay.ca/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://bellabay.ca/bb-kids-coloriage.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://bellabay.ca/formations.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -11,6 +11,9 @@
   <url><loc>https://bellabay.ca/centre-achat.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bellabay.ca/produits-numeriques.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bellabay.ca/ambassadrices.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bellabay.ca/extensions-quebec.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bellabay.ca/produit/bb-ext-weft-body-wave-16.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bellabay.ca/produit/bb-coffret-maquillage-complet.html</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bellabay.ca/academie-en.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://bellabay.ca/academie-faq-en.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://bellabay.ca/academie-faq.html</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
